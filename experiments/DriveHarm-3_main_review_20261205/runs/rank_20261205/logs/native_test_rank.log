@@ -1,0 +1,83 @@
+[12-05 15:47:52|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-05 15:47:52|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-05 15:47:52|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-05 15:47:52|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-05 15:47:54|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 50, 'expected': 2750, 'seconds': 33.702007699757814}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 100, 'expected': 2750, 'seconds': 68.16540895402431}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 150, 'expected': 2750, 'seconds': 102.93595656193793}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 200, 'expected': 2750, 'seconds': 137.95443025790155}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 250, 'expected': 2750, 'seconds': 173.1533643566072}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 300, 'expected': 2750, 'seconds': 208.2290728315711}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 350, 'expected': 2750, 'seconds': 243.33206195011735}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 400, 'expected': 2750, 'seconds': 278.47686201147735}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 450, 'expected': 2750, 'seconds': 313.66565213911235}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 500, 'expected': 2750, 'seconds': 348.5418533310294}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 550, 'expected': 2750, 'seconds': 383.322800334543}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 600, 'expected': 2750, 'seconds': 418.22552720829844}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 650, 'expected': 2750, 'seconds': 454.4375042580068}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 700, 'expected': 2750, 'seconds': 491.01874705962837}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 750, 'expected': 2750, 'seconds': 527.7463971972466}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 800, 'expected': 2750, 'seconds': 564.3590336814523}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 850, 'expected': 2750, 'seconds': 601.1024272628129}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 900, 'expected': 2750, 'seconds': 637.8785667270422}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 950, 'expected': 2750, 'seconds': 674.399290272966}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1000, 'expected': 2750, 'seconds': 710.8424042556435}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1050, 'expected': 2750, 'seconds': 747.2575013320893}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1100, 'expected': 2750, 'seconds': 783.5918396431953}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1150, 'expected': 2750, 'seconds': 820.0155314542353}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1200, 'expected': 2750, 'seconds': 856.6695223748684}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1250, 'expected': 2750, 'seconds': 893.3314701318741}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1300, 'expected': 2750, 'seconds': 929.9525801185519}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1350, 'expected': 2750, 'seconds': 966.5805143807083}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1400, 'expected': 2750, 'seconds': 1002.7912536934018}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1450, 'expected': 2750, 'seconds': 1038.783938812092}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1500, 'expected': 2750, 'seconds': 1074.5048182085156}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1550, 'expected': 2750, 'seconds': 1110.296485800296}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1600, 'expected': 2750, 'seconds': 1146.1650937292725}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1650, 'expected': 2750, 'seconds': 1182.0701904520392}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1700, 'expected': 2750, 'seconds': 1218.1769654322416}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1750, 'expected': 2750, 'seconds': 1254.338647134602}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1800, 'expected': 2750, 'seconds': 1290.585902987048}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1850, 'expected': 2750, 'seconds': 1326.8903599455953}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1900, 'expected': 2750, 'seconds': 1363.562914898619}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 1950, 'expected': 2750, 'seconds': 1400.6234570313245}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2000, 'expected': 2750, 'seconds': 1437.4990322962403}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2050, 'expected': 2750, 'seconds': 1474.0371237918735}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2100, 'expected': 2750, 'seconds': 1509.5942010991275}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2150, 'expected': 2750, 'seconds': 1545.797022756189}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2200, 'expected': 2750, 'seconds': 1582.0566669926047}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2250, 'expected': 2750, 'seconds': 1618.4183210674673}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2300, 'expected': 2750, 'seconds': 1654.543475503102}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2350, 'expected': 2750, 'seconds': 1690.8891237229109}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2400, 'expected': 2750, 'seconds': 1727.1669738236815}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2450, 'expected': 2750, 'seconds': 1763.403563823551}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2500, 'expected': 2750, 'seconds': 1799.7187912985682}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2550, 'expected': 2750, 'seconds': 1836.029940161854}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2600, 'expected': 2750, 'seconds': 1872.4318362437189}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2650, 'expected': 2750, 'seconds': 1908.7694101966918}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2700, 'expected': 2750, 'seconds': 1945.3417698871344}
+NATIVE_PROGRESS {'method': 'rank', 'split': 'test', 'shard': 0, 'completed': 2750, 'expected': 2750, 'seconds': 1981.5277239829302}

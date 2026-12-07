@@ -1,0 +1,56 @@
+{
+  "started_utc": "2026-12-03T12:23:25.682338+00:00",
+  "jobs": [
+    {
+      "metric": "fid",
+      "gpu": 5,
+      "pid": 1336287,
+      "log": "/mnt/ojc/workplace2/dh_unified_eval/logs/core_fid_engineering_v1.log",
+      "command": [
+        "/mnt/ojc/workplace2/dh_unified_eval/run.sh",
+        "code/core_metrics.py",
+        "--family",
+        "gt",
+        "--metric",
+        "fid",
+        "--limit",
+        "16"
+      ],
+      "engineering_only": true
+    },
+    {
+      "metric": "fvd",
+      "gpu": 6,
+      "pid": 1336304,
+      "log": "/mnt/ojc/workplace2/dh_unified_eval/logs/core_fvd_engineering_v1.log",
+      "command": [
+        "/mnt/ojc/workplace2/dh_unified_eval/run.sh",
+        "code/core_metrics.py",
+        "--family",
+        "gt",
+        "--metric",
+        "fvd",
+        "--limit",
+        "2"
+      ],
+      "engineering_only": true
+    },
+    {
+      "metric": "lpips",
+      "gpu": 7,
+      "pid": 1336334,
+      "log": "/mnt/ojc/workplace2/dh_unified_eval/logs/core_lpips_engineering_v1.log",
+      "command": [
+        "/mnt/ojc/workplace2/dh_unified_eval/run.sh",
+        "code/core_metrics.py",
+        "--family",
+        "gt",
+        "--metric",
+        "lpips",
+        "--limit",
+        "2"
+      ],
+      "engineering_only": true
+    }
+  ]
+}

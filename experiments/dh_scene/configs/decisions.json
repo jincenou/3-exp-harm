@@ -1,0 +1,27 @@
+{
+  "locked_before_new_training": true,
+  "date_utc": "2026-12-03",
+  "source": "user goal and dh_scene_research protocol",
+  "common_training": {"passes": 2, "checkpoint": "final common pass"},
+  "specialization": {
+    "budgets_in_passes": [2, 4, 8],
+    "extension_rule": "At a budget boundary, extend BOTH uniform and all specialists if either uniform or input-routed validation LPIPS improved by more than 0.5 percent relative from the preceding full pass to the current pass; stop at eight passes. Compare only fixed scene-balanced validation diagnostics at matching pass boundaries.",
+    "extension_relative_improvement": 0.005,
+    "matching": "same cumulative sample ledger and fixed per-exposure weight for uniform and the expert bank in aggregate",
+    "last_partial_batch": "use all remaining samples with true batch denominator; report extra expert optimizer updates"
+  },
+  "grouping": {
+    "k": [2, 3, 4],
+    "selection_scope": "training and development validation only",
+    "support": {"train_logs": 3, "val_logs": 2},
+    "test_policy": "report frozen test coverage without changing K, representation, assignments or split"
+  },
+  "routing": {"first": "nearest frozen training centroid, one expert ID for the entire image and four layers", "learned_head": "only after a measured selection deficit or a concrete condition-encoder cost reduction"},
+  "confirmation": {
+    "relative_lpips_threshold": 0.01,
+    "requirements": ["multiple independent logs improve", "no systematic asset ROI regression", "compare fixed best, fixed mean and permuted routing"],
+    "additional_training_if_positive": ["matched random grouping", "function-equivalent expanded rank-8K uniform LoRA", "three fixed seeds for supported design"]
+  },
+  "selection_unit": "scene-equal LPIPS with log-level paired uncertainty",
+  "test_use": "one frozen final method family; no test-driven retraining or selection"
+}

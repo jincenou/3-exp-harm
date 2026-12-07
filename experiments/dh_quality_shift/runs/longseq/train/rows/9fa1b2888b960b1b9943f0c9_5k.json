@@ -1,0 +1,108 @@
+{
+  "key": "longseq_fcf510559e2f4167a555a06ceab001c1_multi",
+  "experiment": "longseq",
+  "scene": "scene-1081",
+  "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+  "split": "train",
+  "exposure_token": "fcf510559e2f4167a555a06ceab001c1",
+  "camera": "CAM_FRONT",
+  "edited": true,
+  "timestamp_us": 1542800462862460,
+  "edit_mode": "multi",
+  "known_semantic_issue": null,
+  "prior_semantic_exclusion": null,
+  "log_overlap": {
+    "main34": true,
+    "old_test": false,
+    "old_train": true,
+    "old_val": false
+  },
+  "log_independent_of_main34": null,
+  "overlap_old_test_exposure": false,
+  "schema_version": 1,
+  "version": "5k",
+  "manifest_sha256": "1975431c2faf74f001f866c9c26edd420c0cf3d4abd4d400a78bc7acf8faec3c",
+  "identity_sha256": "28f9216afecb0853f7a5960f1fec12a0bfd6fbffe05716376ca5d60ddeafe4b3",
+  "identity": {
+    "old_protocol_sha256": "75aabbf551fc09a503ed3488839b56f7ea7c3af995cb16c467b02d1affddc7f1",
+    "core_sha256": "47fa4e2bc9706784f7d11810f657b5a070d4200c3a463f49cafd787f242d13fe",
+    "wrapper_sha256": "b1fa8c47cf318543e1773ac774edd4a469b63efed8bea5fedcb3fce6265aa664",
+    "weights_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+    "engine_sha256": "03d39a659b70c021fa3492231b9c4b381e23c91429df0d8d24132bafd87f6dc4",
+    "worker_sha256": "712d52f6cb41f14f390731ba9ae2691b600caa0760a85bf72f74bf494f7e5d56",
+    "history": 0,
+    "batch": 1,
+    "statistical_plan_sha256": "fb09fc723b71f66b5390739f667dd0072a599a6a2834253202c2ee977f835589",
+    "preprocessing": "PIL RGB LANCZOS full image 1024x576, [-1,1]",
+    "metric": "FP32 LPIPS VGG v0.1, predicted clamp [-1,1]; PSNR/SSIM [0,1]"
+  },
+  "source": {
+    "input": "/mnt/ojc/workplace2/dataset/long_sequence_demos/versions/v1/frames/scene-1081/step5000/000179/input.png",
+    "gt": "/mnt/ojc/workplace2/dataset/long_sequence_demos/versions/v1/frames/scene-1081/step5000/000179/gt.png",
+    "input_sha256": "31b3b2386bbd928b273c32e5d8474be354cff91753c24a7831672cb39ce15e97",
+    "gt_sha256": "384556f0078730ea4447d76b39ed71df7b9cdaa31c5c26ea0e20d413cef7a5ac"
+  },
+  "input_metrics": {
+    "lpips": 0.528358519077301,
+    "psnr": 15.773197174072266,
+    "ssim": 0.47209322452545166,
+    "background_lpips": 0.5770048499107361,
+    "background_psnr": 26.123388290405273,
+    "background_ssim": 0.46557489037513733,
+    "asset_lpips": 0.6346558928489685,
+    "asset_psnr": 9.48675537109375,
+    "asset_ssim": 0.3390798270702362
+  },
+  "regions": {
+    "background_box": [
+      256,
+      0,
+      512,
+      192
+    ],
+    "asset_box": [
+      190,
+      277,
+      592,
+      576
+    ],
+    "support_paths": 6,
+    "reason": "union_both_versions_all_support_dilated16",
+    "support_fraction": 0.3726823594835069
+  },
+  "candidates": [
+    {
+      "actual_sigma": [
+        0.25
+      ],
+      "sigma_dtype": "torch.bfloat16",
+      "dit_calls": 1,
+      "latent_shape": [
+        1,
+        16,
+        1,
+        72,
+        128
+      ],
+      "actual_dit_time": [
+        [
+          0.2001953125
+        ]
+      ],
+      "dit_time_dtype": "torch.bfloat16",
+      "tau": 250,
+      "seconds": 0.254276055842638,
+      "peak_gpu_bytes": 5974909440,
+      "lpips": 0.5155578851699829,
+      "psnr": 15.715974807739258,
+      "ssim": 0.4624522924423218,
+      "background_lpips": 0.5640143156051636,
+      "background_psnr": 26.14560890197754,
+      "background_ssim": 0.4470359981060028,
+      "asset_lpips": 0.6313422322273254,
+      "asset_psnr": 9.424939155578613,
+      "asset_ssim": 0.3357970714569092,
+      "prediction_rgb_sha256": "85ac786f166f53f6cee337a8de638cc86804d0f2674245b91e2b1097d99fc73e"
+    }
+  ]
+}

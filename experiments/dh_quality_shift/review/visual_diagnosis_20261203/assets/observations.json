@@ -1,0 +1,87 @@
+{
+  "coordinate_space": [
+    1024,
+    576
+  ],
+  "scope": "Existing frozen pretrained inference, B case4 plus six Next50 exposures; static qualitative sample only.",
+  "method": "Input/GT RGB LANCZOS at evaluation size, candidates native 1024x576, identical ROI; no synthesized content.",
+  "observations": [
+    {
+      "id": "thin_structure_simplification",
+      "case_key": "next50_cd056f618d401439a3f4a91b0ce44de5",
+      "scene": "scene-0067",
+      "camera": "CAM_FRONT",
+      "version": "production",
+      "roi_xyxy": [
+        240,
+        330,
+        350,
+        460
+      ],
+      "taus": [
+        175,
+        250,
+        350,
+        750
+      ],
+      "figure": "01_thin_objects_and_structure.png",
+      "input_state": "Orange-white vertical structures already blurred and overlapped with inserted vehicle wheel.",
+      "output_change": "Several input vertical traces vanish or merge; principally one strong right-side pole remains; reflective segments weaken at large tau.",
+      "gt_reference": "Multiple real orange-white poles are visible in this region.",
+      "attribution": "simplified/unfaithfully recovered, with pre-existing degradation and asset occlusion confound",
+      "confidence": "High for changed local structure; insufficient for counting true objects newly removed.",
+      "limitation": "Cannot equate every removed input ghost with a real pole or prove exact lost count."
+    },
+    {
+      "id": "unsupported_character_like_texture",
+      "case_key": "next50_c835c36f0092328a079b6edfe4b01019",
+      "scene": "scene-0065",
+      "camera": "CAM_FRONT_RIGHT",
+      "version": "production",
+      "roi_xyxy": [
+        625,
+        375,
+        695,
+        415
+      ],
+      "taus": [
+        350,
+        750
+      ],
+      "figure": "02_unsupported_plate_texture.png",
+      "input_state": "Rear license plate already contains unreadable character-like texture; VAE-only largely preserves its layout.",
+      "output_change": "Existing character-like strokes become more contrasted/regular at larger tau; no evidence for a newly invented readable plate number.",
+      "gt_reference": "Real GT plate is also unreadable; does not establish true text.",
+      "attribution": "amplified uncertain texture, not demonstrated creation of new text",
+      "confidence": "High for pre-existing texture and contrast change; insufficient to establish text correctness or character identity.",
+      "limitation": "Input already contains these traces. GT plate unreadable. VAE-only does not reproduce full contrast change, but interacting module causes not fully isolated."
+    },
+    {
+      "id": "ground_contact_not_fully_resolved",
+      "case_key": "next50_2e6a6113cfa528c7a5f631fcfa6b4da2",
+      "scene": "scene-0060",
+      "camera": "CAM_BACK",
+      "version": "production",
+      "roi_xyxy": [
+        400,
+        270,
+        660,
+        470
+      ],
+      "taus": [
+        175,
+        250,
+        350,
+        750
+      ],
+      "figure": "03_ground_contact_residual.png",
+      "input_state": "Inserted vehicle already appears floating and does not match GT asset appearance.",
+      "output_change": "Darker, smoother, larger underbody shadow increasingly introduced; some floating impression reduced but tire-road relation remains unconvincing.",
+      "gt_reference": "GT vehicle and light/reflections differ from original inserted asset.",
+      "attribution": "inherited issue partially improved; smooth shadow added, not geometric contact guarantee",
+      "confidence": "High for input origin and shadow evolution; naturalness is qualitative.",
+      "limitation": "Do not state that DH caused initial floating or changed the vehicle identity."
+    }
+  ],
+  "vae_followup": "See vae_observations.md and 04_vae_local_control.png; updated after actual 2x local VAE inspection."
+}

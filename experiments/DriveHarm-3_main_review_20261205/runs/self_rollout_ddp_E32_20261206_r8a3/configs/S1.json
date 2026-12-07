@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "seed": 20261203,
+  "foundation_directory": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos",
+  "foundation_sha256": {
+    "model.pt": "566cf8b4eb8409a645cffc1f550974608170cc7ba2f5ba7a05a85adeb379029d",
+    "tokenizer/tokenizer.pth": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"
+  },
+  "size": [
+    1024,
+    576
+  ],
+  "parameter_dtype": "float32",
+  "learning_rate": 2e-05,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "weight_decay": 0.01,
+  "max_grad_norm": 1.0,
+  "lambda_lpips": 0.3,
+  "lambda_temporal": 1.0,
+  "checkpoint_every": 250,
+  "weight_checkpoints": [
+    250,
+    500,
+    1000,
+    1500,
+    2500,
+    5000,
+    7500,
+    10000
+  ],
+  "status": "engineering_only",
+  "common_initialization": "strict_single_stage_from_Cosmos_foundation",
+  "parallel_preference": "B1 GPUs0-3 and B2 GPUs4-7; shared E32 with accumulation8; subject to measured resource availability",
+  "decode_current_only": false,
+  "vae_recompute": false,
+  "saved_tensor_storage": "gpu",
+  "allocator_cap_gib": 41,
+  "allocator_reserve_gib": 39,
+  "formal_training": false
+}

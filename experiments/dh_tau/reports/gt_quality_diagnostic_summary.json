@@ -1,0 +1,129 @@
+{
+  "selection": {
+    "tau_by_group": {
+      "high_input_lpips": 250,
+      "low_input_lpips": 250,
+      "middle_input_lpips": 250
+    },
+    "validation_curve": {
+      "high_input_lpips": {
+        "50": 0.4175661635002904,
+        "100": 0.3979104799254862,
+        "175": 0.37107497697556424,
+        "250": 0.3608426488426573,
+        "350": 0.3611229420157063,
+        "500": 0.370968086400142,
+        "750": 0.388286488480642
+      },
+      "low_input_lpips": {
+        "50": 0.27213589501111257,
+        "100": 0.25584519498467956,
+        "175": 0.23679173232064854,
+        "250": 0.23448448012285325,
+        "350": 0.24349401687936,
+        "500": 0.2632180110690512,
+        "750": 0.28908419817372866
+      },
+      "middle_input_lpips": {
+        "50": 0.33974448286385905,
+        "100": 0.32051032024029147,
+        "175": 0.29613089582849883,
+        "250": 0.289265155249275,
+        "350": 0.2932663200756367,
+        "500": 0.30779228542139503,
+        "750": 0.32965689927562536
+      }
+    },
+    "validation_coverage": {
+      "high_input_lpips": {
+        "frames": 568,
+        "scenes": [
+          "scene-0002",
+          "scene-0246",
+          "scene-0395",
+          "scene-0398"
+        ]
+      },
+      "low_input_lpips": {
+        "frames": 569,
+        "scenes": [
+          "scene-0002",
+          "scene-0246",
+          "scene-0398"
+        ]
+      },
+      "middle_input_lpips": {
+        "frames": 568,
+        "scenes": [
+          "scene-0002",
+          "scene-0246",
+          "scene-0395",
+          "scene-0398"
+        ]
+      }
+    },
+    "cuts": [
+      0.31049013137817383,
+      0.37330400943756104
+    ],
+    "rule": "val frame-weighted input-to-GT LPIPS tertiles; group tau selected by scene-equal LPIPS",
+    "inference_known": false,
+    "interpretation": "GT-dependent offline diagnostic; not deployable"
+  },
+  "test_group_fixed": {
+    "frames": 1635,
+    "scenes": 4,
+    "scene_equal": {
+      "lpips": 0.32284192139884466,
+      "psnr": 25.231038841688775,
+      "ssim": 0.8123965514220435,
+      "asset_lpips": 0.40832788608744863,
+      "asset_psnr": 17.180574317806983,
+      "asset_ssim": 0.5712186062509059
+    },
+    "per_scene": [
+      {
+        "scene": "scene-0018",
+        "count": 444,
+        "lpips": 0.32121796523397034,
+        "psnr": 25.060703960624902,
+        "ssim": 0.7883241294740556,
+        "asset_lpips": 0.37011191294979806,
+        "asset_psnr": 18.320846179096968,
+        "asset_ssim": 0.6101957602599233
+      },
+      {
+        "scene": "scene-0103",
+        "count": 607,
+        "lpips": 0.26445962989448124,
+        "psnr": 26.45189743733288,
+        "ssim": 0.8411065569819492,
+        "asset_lpips": 0.3770271221688692,
+        "asset_psnr": 16.486391637636267,
+        "asset_ssim": 0.571604067756646
+      },
+      {
+        "scene": "scene-0345",
+        "count": 220,
+        "lpips": 0.3302311979911544,
+        "psnr": 25.344769607890736,
+        "ssim": 0.7927966123277491,
+        "asset_lpips": 0.45375655852642255,
+        "asset_psnr": 16.2817355087123,
+        "asset_ssim": 0.5198884941253465
+      },
+      {
+        "scene": "scene-0637",
+        "count": 364,
+        "lpips": 0.3754588924757727,
+        "psnr": 24.06678436090658,
+        "ssim": 0.8273589069044197,
+        "asset_lpips": 0.4324159507047046,
+        "asset_psnr": 17.6333239457824,
+        "asset_ssim": 0.5831861028617079
+      }
+    ]
+  },
+  "inference_known": false,
+  "interpretation": "Requires GT to assign group; offline diagnostic excluded from realizable strategy table"
+}

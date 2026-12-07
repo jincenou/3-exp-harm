@@ -1,0 +1,42 @@
+{
+  "grid": [
+    50,
+    100,
+    175,
+    250,
+    350,
+    500,
+    750
+  ],
+  "primary": "unclipped VGG LPIPS, mean of per-scene means",
+  "seed": 42,
+  "history_frames": 0,
+  "batch": 1,
+  "model_weights": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+  "weights_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "frozen_parameters_sha256": "21eadf84c41449793e270ae9fbc89bd8e94d2d38a86359b553a7b21653ea0ea4",
+  "wrapper_sha256": "b1fa8c47cf318543e1773ac774edd4a469b63efed8bea5fedcb3fce6265aa664",
+  "preprocessing": "PIL RGB LANCZOS full image 1024x576, [-1,1]",
+  "inference": "BF16 autocast; one DiT; no explicit added noise; scheduler unused",
+  "metric": "FP32 LPIPS VGG v0.1, predicted clamp [-1,1]; PSNR/SSIM [0,1]",
+  "image_saving": "round uint8 PNG 1024x576; metrics before saving/quantization",
+  "vgg_backbone_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+  "lpips_weights_sha256": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+    "cuda": "12.8",
+    "packages": {
+      "lpips": "0.1.4",
+      "torchmetrics": "1.8.2",
+      "Pillow": "11.1.0",
+      "numpy": "1.26.4"
+    },
+    "gpu": "_CudaDeviceProperties(name='NVIDIA GeForce RTX 4090', major=8, minor=9, total_memory=48519MB, multi_processor_count=128, uuid=f9cfc0e8-a5ac-7168-2700-4b52fee1e21d, L2_cache_size=72MB)",
+    "gpu_uuid": "f9cfc0e8-a5ac-7168-2700-4b52fee1e21d"
+  },
+  "tau_mapping": "sigma=tau/1000; u=sigma/(1+sigma); c_in=c_skip=1-u, c_out=-u, DiT time=u",
+  "source_scaling_file": null,
+  "metric_source_sha256": "47fa4e2bc9706784f7d11810f657b5a070d4200c3a463f49cafd787f242d13fe",
+  "image": "sha256:42825c44f15e6b2b425b09a0e1053e5c7d02b2a3952356b8b07b44ddc3245624"
+}

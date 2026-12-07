@@ -1,0 +1,24 @@
+{"event": "launch", "utc_epoch": 1796297953.0943005, "command": ["/mnt/ojc/miniconda3/bin/python", "-B", "code/finalize.py", "--confirmation", "reports/val_decision.json", "--stage", "benchmark", "--wait-for-benchmark-gpu"], "gpus": [], "container_name": null, "resource": "job_finish_benchmark"}
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_scene/code/finalize.py", line 611, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/ojc/workplace2/dh_scene/code/finalize.py", line 607, in main
+    asyncio.run(orchestrate(args))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/ojc/workplace2/dh_scene/code/finalize.py", line 580, in orchestrate
+    await execute('benchmark_test', ['code/benchmark.py', '--family', str(family_path),
+    ...<3 lines>...
+        '--out', str(benchmark_output)], [args.benchmark_gpu])
+  File "/mnt/ojc/workplace2/dh_scene/code/jobs.py", line 257, in execute
+    raise RuntimeError(f'{name} failed with return code {returncode}; see {log_path}')
+RuntimeError: benchmark_test failed with return code 1; see /mnt/ojc/workplace2/dh_scene/logs/benchmark_test.log

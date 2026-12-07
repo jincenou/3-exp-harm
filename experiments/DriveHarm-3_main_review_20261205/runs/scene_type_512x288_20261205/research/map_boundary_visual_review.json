@@ -1,0 +1,29 @@
+{
+  "status": "reviewed_with_qualified_semantics",
+  "reviewed_utc": "2026-12-05T07:25:34.186615+00:00",
+  "sheets": [
+    {
+      "path": "runs/scene_type_512x288_20261205/research/map_boundary_review_00.png",
+      "sha256": "29ed8f3a29689a6743a241277f36e67640b931d646898577ffce1e82561aa6fc"
+    },
+    {
+      "path": "runs/scene_type_512x288_20261205/research/map_boundary_review_01.png",
+      "sha256": "7feae4cde7ce16c4d05e6294b097deae2a493517ee070d1a1b3ce4f915c07775"
+    },
+    {
+      "path": "runs/scene_type_512x288_20261205/research/map_boundary_review_02.png",
+      "sha256": "1937ade240ccdb18a2f691626e65b36fcc9bd71873b0a6986e3d066d95e014f6"
+    }
+  ],
+  "examples_reviewed": 14,
+  "findings": [
+    "All 14 deterministic examples reviewed alongside real front-camera GT and local map. Central junction examples and far road examples support the qualified ego-map distinction.",
+    "Near-boundary examples can visually show a junction while ego is on a nonintersection segment. The label must describe ego map position, not absence/presence of a junction in the image.",
+    "Map flags include short connector or crossing regions. Use map-defined intersection region wording; do not infer visual complexity or planning maneuver from the flag.",
+    "Holland Village night examples have fragmented road support and remain unqualified for this two-class mapping.",
+    "1,708 qualified exposures lie within 1m of intersection-union boundary; retain in primary and predeclare a fixed-policy >1m sensitivity subset."
+  ],
+  "label_edits_from_visual_review": 0,
+  "main_or_branch_metric_access": false,
+  "scope": "Qualitative consistency review, not an independently annotated accuracy benchmark."
+}

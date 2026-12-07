@@ -1,0 +1,109 @@
+{
+  "version": "shared_saved_rgb_core3_v1",
+  "status": "three_definitions_frozen_other_four_unresolved",
+  "frozen_utc": "2026-12-03T12:22:43.151227+00:00",
+  "allowed_metrics": [
+    "FID",
+    "FVD",
+    "FID-A*",
+    "LPIPS",
+    "DINO",
+    "Temporal",
+    "Geometry"
+  ],
+  "implemented_metrics": [
+    "FID",
+    "FVD",
+    "LPIPS"
+  ],
+  "unresolved_metrics": [
+    "FID-A*",
+    "DINO",
+    "Temporal",
+    "Geometry"
+  ],
+  "manifest": "/mnt/ojc/workplace2/dh_unified_eval/data/common_long_test_candidate_v1.jsonl",
+  "manifest_sha256": "f9effa28639f631fef8c7d8924c57e45d5abc67bfdd5cd50c3c48eda326052ad",
+  "burn_in": 4,
+  "expected_frames_per_condition": 683,
+  "size_wh": [
+    1024,
+    576
+  ],
+  "image_protocol": "Recorded RGB PNG uint8; Pillow BILINEAR resize 1024x576, no crop, identical for all methods and GT; never reuse old pre-PNG float scores",
+  "reference": "Identical GT bytes for the same physical exposure across all four conditions verified",
+  "main_condition": {
+    "step": 30000,
+    "edit": "multi",
+    "selection": "Fixed before observing new unified metric scores"
+  },
+  "additional_conditions": [
+    "5000_none",
+    "5000_multi",
+    "30000_none"
+  ],
+  "fid": {
+    "version": "0.4.0",
+    "feature": "inception-v3-compat/2048",
+    "weights": "/mnt/ojc/workplace2/dh_scene/models/inception.pt",
+    "weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "batch_size": 8,
+    "internal_resize": "torch-fidelity TensorFlow-compatible bilinear 299x299",
+    "normalization": "internal (x-128)/128",
+    "aggregation": "Pooled 683 exposure vectors per condition",
+    "covariance_ddof": 1,
+    "statistics": "float64; unchanged torch_fidelity.metric_fid.fid_statistics_to_metric"
+  },
+  "fvd": {
+    "weights": "/mnt/ojc/workplace2/dh_scene/models/i3d_torchscript.pt",
+    "weights_sha256": "bec6519f66ea534e953026b4ae2c65553c17bf105611c746d904657e5860a5e2",
+    "implementation": "/mnt/ojc/workplace2/dh_scene/code/fvd_metrics.py",
+    "implementation_sha256": "0106b3729da94a8157eeb5fb5e81e74a49b1dab38ba59647f0ab15763f916b0d",
+    "features": "400-dimensional I3D pre-softmax temporal-mean logits",
+    "detector_kwargs": {
+      "rescale": true,
+      "resize": true,
+      "return_features": true
+    },
+    "frames": 16,
+    "clips": 36,
+    "covariance_ddof": 1,
+    "distance": "Reuse existing dh_scene fvd_metrics.frechet, float64 exact low-rank sample-covariance identity",
+    "temporal_sampling": "After first four exposures, split at gaps >125000us; nonoverlapping 16-frame blocks per segment; no interpolation, padding or repetition; identical tails excluded",
+    "effective_fps_range": [
+      11.998454599047642,
+      12.00162261937814
+    ],
+    "aggregation": "Pooled clips per condition; three independent logs, within-log clips correlated"
+  },
+  "lpips": {
+    "backbone": "/mnt/ojc/models/torch_cache/hub/checkpoints/vgg16-397923af.pth",
+    "backbone_sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+    "calibration_sha256": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868",
+    "net": "vgg",
+    "version": "0.1",
+    "spatial": false,
+    "normalization": "uint8 / 127.5 - 1, float32",
+    "clipping": "No LPIPS score clipping",
+    "aggregation": "Mean of three scene means; retain all paired per-frame scores"
+  },
+  "clip_manifest": "/mnt/ojc/workplace2/dh_unified_eval/data/common_clips16_v1.jsonl",
+  "clip_manifest_sha256": "04e1c47c5a3d00bf102b5b375e2313e515a5e430600b60fd646297a4aab86412",
+  "prediction_families": {
+    "official": {
+      "root": "/mnt/ojc/workplace2/dh_history_rollout/runs/long_v1",
+      "model_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+      "protocol_path": "/mnt/ojc/workplace2/dh_history_rollout/configs/protocol_v1.json",
+      "protocol_canonical_sha256": "d686863053dd88448eac33cd19327d33cb5eb1476058c87b287da3d79bde0fe0",
+      "manifest_sha256": "657655649cec7e3439b89388d9e6f89da7de33ab122106ee5ef152c0fc4b98a8"
+    },
+    "trained": {
+      "root": "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/runs/long_v1",
+      "model_sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c",
+      "protocol_path": "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/configs/inference_v1.json",
+      "protocol_canonical_sha256": "e232a1e18d3736bc36cb13b6f284dd56ddfba5bde4f40c7f8cb9c4e98f3a0114",
+      "manifest_sha256": "657655649cec7e3439b89388d9e6f89da7de33ab122106ee5ef152c0fc4b98a8"
+    }
+  },
+  "code_sha256": "f83adfe5376e5b9a3e22d0fc100f41225fee50c878667fb3b4b4b5c2dee1259e"
+}

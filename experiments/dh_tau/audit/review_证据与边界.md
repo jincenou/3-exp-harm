@@ -1,0 +1,13 @@
+# 审查补充证据
+
+旧2355条验证候选逐条核对了身份、输出PNG哈希与解码，涉及的原输入和GT重新计算了字节哈希。protocol、core、scan、wrapper和5GB官方权重哈希一致。旧记录没有逐帧sigma hook，不能补写成逐帧实测；已有独立smoke在七个候选实测sigma和DiT条件，扫描代码逐次修改真正被读取的self.timesteps。
+
+公开官方训练配方显式使用固定250，训练入口把args.timestep传入模型后没有每步重采样。但该具体发布pkl没有可恢复的timestep训练参数字符串，现有下载哈希证据不等于完整训练日志。因此精确训练条件分布标为未独立核实。
+
+资产计划中的source_observation与production_identity把生成资产绑定到原物理实例，属于预期身份对应；它不能证明生成资产几何、纹理、颜色与每张GT完全一致。asset_*应称资产及上下文裁剪对原实拍的差异诊断，不能称纯光照质量或严格资产身份保真。未编辑样本另列更容易解释。
+
+review_masks.json已逐文件验证所有固定帧的可见资产、native_actor_alpha、unoccluded_asset_alpha、edit_envelope。背景诊断应排除同曝光全部组这些区域的并集，保守缩放与膨胀；并集之外仍不能称绝对正确背景。
+
+review_clusters.json覆盖全部val/test，同一源窗口六相机归为同块，重叠窗口按共享曝光合并。块bootstrap仍仅条件于现有四场景，不代表跨场景总体泛化。
+
+现存step5000/8000/15000重放素材另见review_existing_stages.json；仅只读审计，没有加入主扫描、没有生成新pair，也没有读取测试候选分数。较短训练独立重新初始化，不必然是原训练轨迹的同前缀checkpoint；严格仅改变训练阶段的因果解释仍须控制渲染实现、相机和输入字节并验证实际质量排序。

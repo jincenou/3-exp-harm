@@ -1,0 +1,120 @@
+{
+  "created_at_utc": "2026-12-06T12:02:12.816516+00:00",
+  "status": "passed_existing_data_scope",
+  "violations": [],
+  "source_manifest_sha256": {
+    "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/single_frames.jsonl": "5bea479873d56d5e581ea93a6005058f4442e228bcc6ab6c334cddf2a44dac61",
+    "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/windows_W9.jsonl": "2e530d59416192677ae968c5765d0675602002502de79ba732b01986e507484d",
+    "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/holdout_val_baseline_v1.jsonl": "98905064d9dc8baf39f73458c52740bf0f607aa3a727cc0db42acd296551c454",
+    "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/holdout_extension_candidate.jsonl": "858eb47fa678e2fafeedb40986f73a64d3de117e673db22565111dad48786918",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/seven_metrics_512x288_20261206/evaluation/evaluation_manifest.jsonl": "a30361a06a5fc3ea42786fa2c03c29ca8a569edd6a7913878f493dea99720b13"
+  },
+  "existing_protocol_sha256": {
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/protocol.json": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/seven_metrics_512x288_20261206/evaluation/protocol.yaml": "e2a0c43f3c7022987edb89792505d3d0150bd538af4dff8609f80ed85169bfb2"
+  },
+  "history_max_gap_us": 200000,
+  "FVD_Temporal_clip_max_gap_us": 125000,
+  "FVD_Temporal_clip_boundaries": [
+    {
+      "sequence": "Bext_scene-1109_CAM_FRONT_1542801700362460_1542801709262460",
+      "before_frame": 47,
+      "after_frame": 48,
+      "gap_us": 150000,
+      "original_next_matches": true
+    }
+  ],
+  "candidate_video_clips": 12,
+  "candidate_clip_frames": 16,
+  "candidate_clip_count_by_scene": {
+    "scene-0194": 7,
+    "scene-1109": 5
+  },
+  "gap_policy_correction": "The first audit applied the stricter 125 ms video-clip rule to entire A3 histories. Current audit uses the existing 200 ms history and 125 ms video-clip protocols separately, without relaxing either threshold.",
+  "validation_manifest_sha256": "98905064d9dc8baf39f73458c52740bf0f607aa3a727cc0db42acd296551c454",
+  "training_single_conditions": 23000,
+  "training_single_physical_exposures": 11463,
+  "training_W9_conditions": 2696,
+  "training_W9_physical_windows": 1348,
+  "training_W9_scenes": 21,
+  "training_W9_logs": 16,
+  "training_all_logs": [
+    "20db5722b62c4c17bbff2d7b265a3c51",
+    "246e7da6bb344941bac92be421a545e2",
+    "3313a6a85b264e4c86ee44d6e6329cf3",
+    "343d984344e440c7952d1e403b572b2a",
+    "3a43824b84534c98bda1d07548db5817",
+    "47620afea3c443f6a761e885273cb531",
+    "4de1fda752ae4cf8b650a5245734eb4c",
+    "69271ec7af1f446ca16820ac46d2047a",
+    "7a0fde44c3504eaeb18f9ad83bed65bc",
+    "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+    "8e0ced20b9d847608afcfbc23056460e",
+    "8fefc430cbfa4c2191978c0df302eb98",
+    "b2685a235700404581dc7354dd5b4eda",
+    "d0450edaed4a46f898403f45fa9e5f0d",
+    "ddc03471df3e4c9bb9663629a4097743",
+    "f38ef5a1e9c941aabb2155768670b92a"
+  ],
+  "validation_sequences": [
+    {
+      "sequence_id": "Bext_scene-0194_CAM_FRONT_1533107753612460_1533107763512460",
+      "scene": "scene-0194",
+      "log_token": "b5622d4dcb0d4549b813b3ffb96fbdc9",
+      "camera": "CAM_FRONT",
+      "frames": 120,
+      "scored_after_first_four": 116,
+      "duration_seconds": 9.9,
+      "min_gap_us": 50000,
+      "max_gap_us": 100000,
+      "next_link_errors": [],
+      "edit_modes": [
+        "none"
+      ],
+      "reconstruction_steps": [
+        30000
+      ]
+    },
+    {
+      "sequence_id": "Bext_scene-1109_CAM_FRONT_1542801700362460_1542801709262460",
+      "scene": "scene-1109",
+      "log_token": "f93e8d66ce4b4fbea7062d19b1fe29fb",
+      "camera": "CAM_FRONT",
+      "frames": 107,
+      "scored_after_first_four": 103,
+      "duration_seconds": 8.9,
+      "min_gap_us": 50000,
+      "max_gap_us": 150000,
+      "next_link_errors": [],
+      "edit_modes": [
+        "none"
+      ],
+      "reconstruction_steps": [
+        30000
+      ]
+    }
+  ],
+  "validation_real_frames": 227,
+  "validation_scored_after_first_four": 219,
+  "validation_files_rehashed_and_decoded": 454,
+  "overlap_checks": {
+    "train_val_log": [],
+    "train_common_test_log": [],
+    "val_common_test_log": [],
+    "train_sealed_test_log": [],
+    "val_sealed_test_log": [],
+    "train_val_source_exposure": [],
+    "train_val_camera_timestamp": [],
+    "train_val_gt_file_sha256": []
+  },
+  "sealed_test_metadata_only": true,
+  "sealed_test_rgb_read": false,
+  "sealed_test_frames": 374,
+  "scope": "Two existing CAM_FRONT sequences, 30k reconstruction, no inserted assets. No 5k/multi or longer sequence coverage claimed.",
+  "eligible_for_independent_validation_in_this_scope": true,
+  "new_training_started": false,
+  "full_training_gate_opened": false,
+  "checkpoint_selection_rule_changed": false,
+  "scoring_protocol_frozen_by_this_audit": false,
+  "pretraining_membership_of_public_Cosmos_weights": "not established by this local split audit"
+}

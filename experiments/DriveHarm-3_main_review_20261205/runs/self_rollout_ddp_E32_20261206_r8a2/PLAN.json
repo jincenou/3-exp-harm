@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-12-06T13:13:06.186836+00:00",
+  "formal_training": false,
+  "purpose": "Original 1024 full-compute DDP two-update E32 execution witness with same original sampling ledgers",
+  "original_train_source_sha256": "74302f64d786bf77c52f98ecf0da6a328426dfc401f57c20ce77f83e894d095a",
+  "probe_source_sha256": "56b0ff46c9a9efc67ccc00a93af09e632f0792676fabfb9ee241526e4302b381",
+  "initialization": "foundation_only; not shared trained S1",
+  "checks": [
+    "exact accumulated/clipped gradients across ranks",
+    "exact AdamW state across ranks",
+    "exact final parameters across ranks",
+    "frozen parameters unchanged",
+    "full original history/dropout ledger and rollout",
+    "finite losses and gradients"
+  ],
+  "S1_storage": "GPU",
+  "B_storage": "broadcast-preserving built-in CPU storage; exact r9 model checks and full-resolution r10 two-update witnesses passed",
+  "no_formal_checkpoints_emitted": true,
+  "launch_dependency": "r7 complete full-resolution storage audit; r9 exact fixed-VJP; r10 full-resolution finite two-update capacity; live GPU and host memory reservation checks",
+  "suggested_world_sizes": {
+    "S1": 8,
+    "B1": 4,
+    "B2": 4
+  },
+  "temporal_total_concurrent_ranks_limit": 8,
+  "no_claim_of_single_rank_bitwise_equivalence": true,
+  "S1_scheduling": "8 ranks when all eight GPUs satisfy original full-compute memory requirement; temporal probes max four total ranks due host RAM",
+  "host_margin_gib": 48,
+  "host_temporal_per_rank_budget": "max observed r10 B1/B2 RSS + 2 GiB for DDP/data loader; active jobs reserve their future peak as well",
+  "retry_of": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_ddp_E32_20261206_r8",
+  "prior_failure": "torchrun argparse treated child --run as an ambiguous abbreviation; failed before model loading and GPU allocation",
+  "change": "explicit -- boundary before the training script",
+  "training_or_storage_math_changed": false,
+  "source_sha256": {
+    "broadcast_storage.py": "f4915e055b2714ccd4d7ed9c926fca1cadb3a7fa08650fbffa5103dae10199f7",
+    "train_probe.py": "56b0ff46c9a9efc67ccc00a93af09e632f0792676fabfb9ee241526e4302b381",
+    "launch.py": "4a7f38f62bccb33a5c5a540540e43314c69b88efdb576f2e85232ee341b2b8ea",
+    "monitor.py": "d4eeb11354487ddf643667d1b5ed5343b1d41d9bd9553a868ee3200c8f92e98b"
+  }
+}

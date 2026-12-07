@@ -1,0 +1,24 @@
+{
+  "method": "rank",
+  "split": "test",
+  "manifest_sha256": "fcc839f9ee6d8329c2024c2f0f71de82ec5749e9bd07b056737dccc3505e05fc",
+  "records": 2750,
+  "base_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "adapter_sha256": "97228579b58382370fcc88f7116a3f44fc96d0c205a4a8b6562389a49d1e723b",
+  "size_wh": [
+    1024,
+    576
+  ],
+  "precision": "original global BF16 autocast; LPIPS FP32",
+  "metric": "LPIPS 0.1.4 VGG v0.1, float prediction clamped to [-1,1], no loss truncation",
+  "aggregation": "variant mean per exposure, exposure mean per scene, equal scene mean",
+  "prediction_png": "round((clamp(pred.float(),-1,1)+1)*127.5); metric uses float tensor before quantization",
+  "source_sha256": {
+    "native_worker.py": "bd41d36461cd84490e344079a865fafa1d0727537cc48213c3f4a181f9443c29",
+    "model.py": "1df4cec96c7ce6d88f256dd23b9426a143fc5cfc0267cf570a498a4cbcc116d1",
+    "adapters.py": "7a5362d1f0e4210db7e5699c38623e01ed7e8fe6f9981742f8e843625fa38cd7",
+    "trace.py": "5c9627f247a1cfe5a54b4ebfc26c04db9ba493143ea584aa6bc4492474899335",
+    "vendor/pix2pix_turbo_harmonizer.py": "b1fa8c47cf318543e1773ac774edd4a469b63efed8bea5fedcb3fce6265aa664"
+  },
+  "engineering_only": false
+}

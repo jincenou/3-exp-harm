@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "scope": "Full fixed-budget controlled rank study and scientific delivery",
+  "checked_utc": "2026-12-06T02:54:29.857822+00:00",
+  "requirements": [
+    {
+      "requirement": "原数据与实拍监督、log 划分",
+      "status": "proved",
+      "path": "audit/data.json",
+      "sha256": "b67ef4e2b52b0a30b005c93bd1c9982850e6206ef5c8919e82a19da932f38922"
+    },
+    {
+      "requirement": "共同官方主干/U、三组定义与固定训练配方",
+      "status": "proved",
+      "path": "protocol.json",
+      "sha256": "c61de06445c470bcd38475f7ed6b360f3181f2b7eaa8b65a9c45c9debd4c28b6"
+    },
+    {
+      "requirement": "原生初始/关闭/重载等价、梯度与单步实测",
+      "status": "proved",
+      "path": "audit/check.json",
+      "sha256": "ab03d35c1b13640d581a1d82b9d8f8ff71db3f59a3605d45844c43a3a9cb6968"
+    },
+    {
+      "requirement": "实际 rank 八卡同步及断点恢复工程验收",
+      "status": "proved",
+      "path": "audit/ddp.json",
+      "sha256": "734a42a64980d8a2be3cf9e8622d3808560a5707aff26085d89c783f9aa55301"
+    },
+    {
+      "requirement": "三组各 3208 步、完整台账与最终张量、冻结主干",
+      "status": "proved",
+      "path": "audit/training_complete.json",
+      "sha256": "ed37052146baaa921d748fbcca31ad54b7d0cbb2703d40c18e7f59aaf3db218c"
+    },
+    {
+      "requirement": "公共精度与真实 512 入口等价性",
+      "status": "proved",
+      "path": "audit/shared_preflight.json",
+      "sha256": "ad2efdc6873186a37f3c0acd35fe40c77e83034242e8e68776abeebe11b89e72"
+    },
+    {
+      "requirement": "旧原生基线成员/权重/像素/固定重推核验后复用",
+      "status": "proved",
+      "path": "audit/native_reference_reuse.json",
+      "sha256": "e6cb44cadc1584e76c40b43e0e4c6bd9eea2c7b370eeb8339e9d3d29c70fccc8"
+    },
+    {
+      "requirement": "完整原生验证与测试、逐图/场景/log、配对差值",
+      "status": "proved",
+      "path": "reports/native.json",
+      "sha256": "f4613b19320e20456ba3d85a583ee0ca2d9b12e2a52f90e55ec67a36ea8bfbc8"
+    },
+    {
+      "requirement": "公共四条件 FID/DINO-struct/LPIPS/FVD 与配对区间",
+      "status": "proved",
+      "path": "reports/shared.json",
+      "sha256": "72356653733636b53f78a3896bcc59ebddfd8bf23929bbd1876b4e37f37190ff"
+    },
+    {
+      "requirement": "真实专家注入位置及 uniform 空干预等价",
+      "status": "proved",
+      "path": "audit/intervention_preflight.json",
+      "sha256": "2e7680aeceb3770b99b67841b52b1d3d6aaff4cf1962983009070ec5fd48e2c0"
+    },
+    {
+      "requirement": "仅训练成员标定范数阈值",
+      "status": "proved",
+      "path": "audit/intervention_calibration.json",
+      "sha256": "8b0fbce53913025632829be38745eaf78b378a8d384ff06a2301d7dc9e777660"
+    },
+    {
+      "requirement": "全验证 21 条件、单层/联合、覆盖及量化误差",
+      "status": "proved",
+      "path": "reports/interventions.json",
+      "sha256": "83e98a1bc5f3b32b58576e29fac0dcfab3d0d3af8a733b9010b57ad030a7a56c"
+    },
+    {
+      "requirement": "固定/改善/退化样例、相同裁剪与盲排映射",
+      "status": "proved",
+      "path": "reports/visual_cases.json",
+      "sha256": "f866022054e4b3fef48cc21d1cc4357c4a94605a36a46765151b2bbe25434a95"
+    },
+    {
+      "requirement": "资产与背景响应、门控图、贡献范数",
+      "status": "proved",
+      "path": "reports/review/routing_regions.json",
+      "sha256": "c56becd9c9fd6d6e978f35b3c442e20f82834204662dfddf402b088cafc79ac1"
+    },
+    {
+      "requirement": "所有计算完成且预测/输入/权重/评分身份检查",
+      "status": "proved",
+      "path": "reports/completion.json",
+      "sha256": "8a9b1c87a5ce896b8d0344bbeeee31f0d9200cf79da5318835b7cc9f8adc78e8"
+    },
+    {
+      "requirement": "视觉检查、收益归因、指标取舍与下一轮决策",
+      "status": "proved",
+      "path": "reports/scientific_review.json",
+      "sha256": "c473a368969a24b7faa8d7f6fb6ac8edf654cebae8407632912466d0e3f82a85"
+    },
+    {
+      "requirement": "实际命令与环境、复现交付",
+      "status": "proved",
+      "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/多专家运行指南.md",
+      "sha256": "26b00e2f8d6d326b2ccaaf8bcaea010b4de2734c7792dba90c14706bf67c41d8"
+    },
+    {
+      "requirement": "完整科学结论",
+      "status": "proved",
+      "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/多专家实验结论.md",
+      "sha256": "ab55d8a2b25bac2356915f6fcac7657e34575e30d8c1f5251762137d0e68a1f6"
+    },
+    {
+      "requirement": "旧 B1/B2/B3 同协议结果已完成且不重做",
+      "status": "proved",
+      "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/reports/integrity.json",
+      "sha256": "f46edd0c284be2d32e95f2c7a901f1f0e13b5a23fad194a8e6cf0272006c61a4"
+    }
+  ],
+  "outstanding_required_work": [],
+  "native_members": {
+    "val": 2810,
+    "test": 2750
+  },
+  "completed_jobs": 196,
+  "raw_result_files_bound": 95756,
+  "raw_inventory_sha256": "f8e125b47fbd93083c288e4263c02ce86c71a8121623f89ce1b3d2f6e6e77917",
+  "computational_artifacts_rechecked": 282,
+  "full_image_file_verification_receipt": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/reports/completion.json",
+  "full_image_file_verification_count": 48908,
+  "source_sha256": "53e23b4dc3aba3434de5060dc4decd4fd91589a6019cbd30e048195a0a32f96e",
+  "no_new_training_or_quality_metric": true,
+  "scientific_review_note": "The historical computational receipt retains pending at generation time; scientific_review.json now resolves that separate stage."
+}

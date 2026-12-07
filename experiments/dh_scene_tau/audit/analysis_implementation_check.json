@@ -1,0 +1,20 @@
+{
+  "status": "implementation_self_check_passed",
+  "created_utc": "2026-12-03T03:59:54.958493+00:00",
+  "script": "/mnt/ojc/workplace2/dh_scene_tau/code/analyze.py",
+  "script_sha256": "66a3a6e8a31c032bf37e18db1382b97137d2f00aaacd93ff9af620c8846b225b",
+  "command": "python3 code/analyze.py --self-test",
+  "scope": "Synthetic fixtures only; no final real-data analysis before all tau=400 are measured.",
+  "checks": [
+    "Heldout log excluded for both global and tag selection, including sibling scene in same log",
+    "At least 2 other same-tag logs required; otherwise explicit global fallback",
+    "One-log tag cannot claim cross-log evidence",
+    "B variant means precede exposure mean and per-exposure oracle selection",
+    "Five taus required; missing 400 rejected",
+    "Input baseline/flags consistent across candidates; official scene/log and paired versions checked",
+    "JSON/CSV/Chinese Markdown export integration passed",
+    "Next50 main-log-independent pool computed from official log/main A/B support; false declaration rejected; one-log subset has no CV estimate",
+    "Regional metric triplets and cross-timestep/cross-version availability invariant are enforced"
+  ],
+  "updated_utc": "2026-12-03T04:03:01.572210+00:00"
+}

@@ -1,0 +1,65 @@
+{
+  "recorded_utc": "2026-12-06T13:16:26.125635+00:00",
+  "status": "full_resolution_two_update_capacity_passed",
+  "formal_training": false,
+  "size_wh": [
+    1024,
+    576
+  ],
+  "world_size": 1,
+  "accumulation": 2,
+  "microbatch": 1,
+  "data": "four actual W9 windows, same previous sampling ledger, 5k and30k",
+  "original_full_five_frame_decode": true,
+  "new_recomputation": false,
+  "original_losses_and_parameter_dtypes": true,
+  "rows": [
+    {
+      "run": "self_rollout_fullres_storage_audit_20261206_r7",
+      "branch": "B1",
+      "kind": "audited_standard",
+      "updates": 2,
+      "peak_host_gib": 102.55255126953125,
+      "peak_gpu_allocated_gib": 27.700839042663574,
+      "elapsed_seconds": 1626.4845621623099,
+      "mean_update_seconds_including_instrumentation": 799.8620108691975,
+      "result_sha256": "a887c7e07266f98d02449046c60d1e5abbdeb356010cf3e633229c6a2a4ee066"
+    },
+    {
+      "run": "self_rollout_fullres_storage_audit_20261206_r7",
+      "branch": "B2",
+      "kind": "audited_standard",
+      "updates": 2,
+      "peak_host_gib": 102.49784851074219,
+      "peak_gpu_allocated_gib": 27.701995372772217,
+      "elapsed_seconds": 1514.1170035805553,
+      "mean_update_seconds_including_instrumentation": 743.9710634900257,
+      "result_sha256": "b1ca62c2ba45f76a4477d116d922ece13c3c4d4a51f1860f25f159d01bb87cd6"
+    },
+    {
+      "run": "self_rollout_broadcast_fullres_20261206_r10",
+      "branch": "B1",
+      "kind": "broadcast",
+      "updates": 2,
+      "peak_host_gib": 83.6649398803711,
+      "peak_gpu_allocated_gib": 27.287355422973633,
+      "elapsed_seconds": 254.37033042870462,
+      "mean_update_seconds_including_instrumentation": 113.84444547537714,
+      "result_sha256": "4f2c35d85201a47a612762481ab606a2c4dc6eab55f0dc20f20b2acef4c669aa"
+    },
+    {
+      "run": "self_rollout_broadcast_fullres_20261206_r10",
+      "branch": "B2",
+      "kind": "broadcast",
+      "updates": 2,
+      "peak_host_gib": 83.6083869934082,
+      "peak_gpu_allocated_gib": 27.28281831741333,
+      "elapsed_seconds": 289.81728228367865,
+      "mean_update_seconds_including_instrumentation": 131.8683287575841,
+      "result_sha256": "b85e48d0495d79631a1e73b1efb022d4a92e12ad363970f5658145b33ed446e5"
+    }
+  ],
+  "r9_fixed_vjp_exact_both_branches": true,
+  "DDP_E32_still_unverified": true,
+  "S1_checkpoint_still_untrained": true
+}

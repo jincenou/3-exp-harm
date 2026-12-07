@@ -1,0 +1,36 @@
+{
+  "domain": "STORM",
+  "images": 3032,
+  "scenes": 98,
+  "timestep": 350,
+  "real_gt": "nuScenes original RGB for the same exposure and camera, from the published STORM val __gt.png",
+  "unique_real_frames": 1996,
+  "crop_source_sha256": "2ec072089da98a2f1a546f966d4011b33d71bdc2722f8305e50e62a16a0d8562",
+  "input_result_sha256": "0e4b295a01577da212f561968923410a30e462f71f4d8c13141c214e134ef2b1",
+  "median_crop_area_fraction": 0.020880805121527776,
+  "intervention": "For each frozen asset box, replace pixels inside or outside with existing t=350 pixels, using complementary smoothstep feathering up to 4 pixels within the box. All conditions use the same view and full cohort.",
+  "unchanged": {
+    "whole_fid": 25.02887792175443,
+    "asset_fid": 56.365715839308905
+  },
+  "models": {
+    "Harmonizer": {
+      "inside_only_whole_fid": 25.341676774400014,
+      "outside_only_whole_fid": 26.43391708067861,
+      "fully_corrected_whole_fid": 27.310386368245247,
+      "asset_fid": 49.38580859353368
+    },
+    "DiFix": {
+      "inside_only_whole_fid": 23.330876203297066,
+      "outside_only_whole_fid": 34.76882778177509,
+      "fully_corrected_whole_fid": 35.979852577673455,
+      "asset_fid": 45.362509095989196
+    },
+    "R3D2": {
+      "inside_only_whole_fid": 22.927171963913736,
+      "outside_only_whole_fid": 36.68360950657171,
+      "fully_corrected_whole_fid": 35.804348258973505,
+      "asset_fid": 54.19127050460759
+    }
+  }
+}

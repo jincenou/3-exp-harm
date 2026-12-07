@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_scene/code/check_evaluation.py", line 79, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/ojc/workplace2/dh_scene/code/check_evaluation.py", line 63, in main
+    await evaluate(labels[0], [], 'resume_missing_visual')
+  File "/mnt/ojc/workplace2/dh_scene/code/check_evaluation.py", line 23, in evaluate
+    raise RuntimeError(f'Evaluation {suffix} exit {code}, expected success={expected == 0}')
+RuntimeError: Evaluation resume_missing_visual exit 1, expected success=True

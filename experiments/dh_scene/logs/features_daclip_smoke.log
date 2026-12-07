@@ -1,0 +1,30 @@
+/usr/local/lib/python3.12/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_scene/code/features.py", line 216, in <module>
+    main()
+  File "/mnt/ojc/workplace2/dh_scene/code/features.py", line 191, in main
+    encoder = DAClipFeatures(args.checkpoint,device) if args.backend == 'daclip' else HarmonizerFeatures(device)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/dh_scene/code/features.py", line 73, in __init__
+    self.model, _ = open_clip.create_model_from_pretrained('daclip_ViT-B-32', pretrained=str(checkpoint), device=device)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/dh_scene/vendor/daclip_source/universal-image-restoration/open_clip/factory.py", line 379, in create_model_from_pretrained
+    model = create_model(
+            ^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/dh_scene/vendor/daclip_source/universal-image-restoration/open_clip/factory.py", line 241, in create_model
+    load_checkpoint(model, checkpoint_path)
+  File "/mnt/ojc/workplace2/dh_scene/vendor/daclip_source/universal-image-restoration/open_clip/factory.py", line 100, in load_checkpoint
+    state_dict = load_state_dict(checkpoint_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/dh_scene/vendor/daclip_source/universal-image-restoration/open_clip/factory.py", line 89, in load_state_dict
+    checkpoint = torch.load(checkpoint_path, map_location=map_location)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/serialization.py", line 1486, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL numpy.core.multiarray.scalar was not an allowed global by default. Please use `torch.serialization.add_safe_globals([scalar])` or the `torch.serialization.safe_globals([scalar])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.

@@ -1,0 +1,9 @@
+{"event": "launch", "utc_epoch": 1796297981.270186, "command": ["/mnt/ojc/workplace2/dh_scene/run.sh", "code/benchmark.py", "--family", "/mnt/ojc/workplace2/dh_scene/runs/formal_test/family.json", "--labels", "B0", "G_continue", "E0", "mean", "routed", "--identity-split", "test", "--manifest", "/mnt/ojc/workplace2/dh_scene/data/val.jsonl", "--rounds", "5", "--warmup", "3", "--maximum-inputs", "20", "--out", "/mnt/ojc/workplace2/dh_scene/reports/benchmark/final"], "gpus": [0], "container_name": "dh-scene-benchmark-test-329df74a2288", "resource": "job_benchmark_test"}
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_scene/code/benchmark.py", line 322, in <module>
+    main()
+  File "/mnt/ojc/workplace2/dh_scene/code/benchmark.py", line 252, in main
+    gpu_processes(gpu_uuid)
+  File "/mnt/ojc/workplace2/dh_scene/code/benchmark.py", line 106, in gpu_processes
+    raise RuntimeError(f'Benchmark requires exactly its own live compute process on {uuid}; observed {processes}')
+RuntimeError: Benchmark requires exactly its own live compute process on 0db9aa59-0293-a3ea-06a0-395913880fbd; observed []

@@ -1,0 +1,42 @@
+[12-06 07:38:11|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-06 07:38:12|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-06 07:38:12|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-06 07:38:12|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-06 07:38:14|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+{"completed": 50, "expected": 687, "seconds": 34.89928096719086, "method": "common", "split": "test"}
+{"completed": 100, "expected": 687, "seconds": 70.43942724727094, "method": "common", "split": "test"}
+{"completed": 150, "expected": 687, "seconds": 100.3983366843313, "method": "common", "split": "test"}
+{"completed": 200, "expected": 687, "seconds": 123.69062359072268, "method": "common", "split": "test"}
+{"completed": 250, "expected": 687, "seconds": 146.9861068148166, "method": "common", "split": "test"}
+{"completed": 300, "expected": 687, "seconds": 171.11784820631146, "method": "common", "split": "test"}
+{"completed": 350, "expected": 687, "seconds": 194.95259271934628, "method": "common", "split": "test"}
+{"completed": 400, "expected": 687, "seconds": 218.53447345085442, "method": "common", "split": "test"}
+{"completed": 450, "expected": 687, "seconds": 242.58684686757624, "method": "common", "split": "test"}
+{"completed": 500, "expected": 687, "seconds": 266.8805376328528, "method": "common", "split": "test"}
+{"completed": 550, "expected": 687, "seconds": 290.59960630722344, "method": "common", "split": "test"}
+{"completed": 600, "expected": 687, "seconds": 314.2141813505441, "method": "common", "split": "test"}
+{"completed": 650, "expected": 687, "seconds": 337.94157198630273, "method": "common", "split": "test"}
+{"completed": 687, "expected": 687, "seconds": 355.43918519094586, "method": "common", "split": "test"}

@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "scope": "Visual inspection of one large projected vehicle in each of the three scenes; analytic projection check and all paired-quality projections checked separately.",
+  "preflight_sha256": "61ab27c72dc75a1578c3c31477d17cc24423af3e8eb4ded3d12674ebfc37453e",
+  "reviewer": "Codex image inspection",
+  "observations": [
+    "scene-0018 projected box encloses right clipped truck; full 3D projection extends beyond visible detector box.",
+    "scene-0103 projected box encloses left clipped car, detector narrower as expected for visible silhouette.",
+    "scene-0637 projected box encloses right van; fixed COCO detector misses selected class in real GT. Keep miss=0; do not tune threshold or remove this sample."
+  ],
+  "limitations": [
+    "Projected 3D boxes are amodal and differ from visible 2D silhouettes.",
+    "Detector errors exist even on real GT; retain GT detector audit and interpret Geometry as detector-based vehicle-box score, not pure physical geometry."
+  ],
+  "images": {
+    "projection_scene-0018.png": "9f6f948ea0199880b3322764bb1d020ff063ffabe703b99f9997cda6a26efd10",
+    "projection_scene-0103.png": "7076d96ee3882827b1e6b4ea42f3fa096e914e354353571a7aa057882c87fdcd",
+    "projection_scene-0637.png": "4bac9f364fe43b7ee2aaaef72ad8e8969b1dcb69a2ac588048260139d240eddd"
+  }
+}

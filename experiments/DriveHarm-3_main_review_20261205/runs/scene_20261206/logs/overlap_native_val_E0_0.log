@@ -1,0 +1,47 @@
+[12-06 07:32:39|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-06 07:32:40|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-06 07:32:40|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-06 07:32:40|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-06 07:32:42|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+/usr/local/lib/python3.12/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+{"completed": 50, "expected": 849, "seconds": 27.39199012517929, "method": "E0", "split": "val"}
+{"completed": 100, "expected": 849, "seconds": 60.31725435331464, "method": "E0", "split": "val"}
+{"completed": 150, "expected": 849, "seconds": 93.62514298595488, "method": "E0", "split": "val"}
+{"completed": 200, "expected": 849, "seconds": 127.66961968876421, "method": "E0", "split": "val"}
+{"completed": 250, "expected": 849, "seconds": 155.72007742151618, "method": "E0", "split": "val"}
+{"completed": 300, "expected": 849, "seconds": 184.2073722369969, "method": "E0", "split": "val"}
+{"completed": 350, "expected": 849, "seconds": 212.02977238595486, "method": "E0", "split": "val"}
+{"completed": 400, "expected": 849, "seconds": 239.86114845611155, "method": "E0", "split": "val"}
+{"completed": 450, "expected": 849, "seconds": 267.1399062965065, "method": "E0", "split": "val"}
+{"completed": 500, "expected": 849, "seconds": 294.82326562702656, "method": "E0", "split": "val"}
+{"completed": 550, "expected": 849, "seconds": 323.498153494671, "method": "E0", "split": "val"}
+{"completed": 600, "expected": 849, "seconds": 362.82583454437554, "method": "E0", "split": "val"}
+{"completed": 650, "expected": 849, "seconds": 401.5594862960279, "method": "E0", "split": "val"}
+{"completed": 700, "expected": 849, "seconds": 440.5213264711201, "method": "E0", "split": "val"}
+{"completed": 750, "expected": 849, "seconds": 478.46874379739165, "method": "E0", "split": "val"}
+{"completed": 800, "expected": 849, "seconds": 514.9491074122488, "method": "E0", "split": "val"}
+{"completed": 849, "expected": 849, "seconds": 552.5655051283538, "method": "E0", "split": "val"}

@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "source_sha256": {
+    "harmonizer_eval/moe_runtime.py": "19ab4114b01e1d3e940e6ec14c0a44ea539e7b92ac514dc427ca1472d26ce2df",
+    "harmonizer_eval/moe_preflight.py": "f79afd06bcae618e5885677b5026920460c89a9b35c5877e00607af1841817e5",
+    "harmonizer_eval/runtime.py": "1cce33606c29dcbce54643377c6e1e7ea70209b1b5e3592a443c57149beeaee6",
+    "harmonizer_eval/sequence_runtime.py": "8106ee97cf0271bcffd08fe2f6ea1ac804b7931011c0898850619038440c1126",
+    "vendor/existing_moe/experts.py": "874e684986cf29f791da6485d9671fccfeb01a000ebdf12dd7a01c42f68b2dc2",
+    "vendor/existing_moe/adapter_autocast.py": "aa86d811f4dc4376d40749bd30800e4f957c7f4ba94760f1711073143ff77c37",
+    "vendor/existing_moe/PROVENANCE.json": "ac9794a47e64b58a03f0007141a0e8cf4349b2a9456f8378865eb044fff92502"
+  },
+  "registry_sha256": "6a7338602fbba1cf87654297566dec6963bb196ad7913c4c773a79039530142e",
+  "results": [
+    {
+      "method": "B1",
+      "disabled_vs_official_max_pixel_error": 0,
+      "repeat_max_pixel_error": 0,
+      "native_forward_max_pixel_error": 0,
+      "training_scene": "scene-1081",
+      "event": {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "B1",
+        "adapter_autocast": "BF16 scoped to original adapter forwards",
+        "adapter_master_parameters": "FP32",
+        "mean_gate": false
+      },
+      "adapter_sha256": "fddb480c2b0be8205cd95512cdec196b8eb1c70b3a37832fafc2335a6c7fd7f0",
+      "parameters_unchanged": true
+    },
+    {
+      "method": "B2",
+      "disabled_vs_official_max_pixel_error": 0,
+      "repeat_max_pixel_error": 0,
+      "native_forward_max_pixel_error": 0,
+      "training_scene": "scene-1081",
+      "event": {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "B2",
+        "adapter_autocast": "BF16 scoped to original adapter forwards",
+        "adapter_master_parameters": "FP32",
+        "mean_gate": false
+      },
+      "adapter_sha256": "421008b8764b66c6c345ecd599c9f1331271be85a71928185d784f9a536f49d9",
+      "parameters_unchanged": true
+    },
+    {
+      "method": "B3",
+      "disabled_vs_official_max_pixel_error": 0,
+      "repeat_max_pixel_error": 0,
+      "native_forward_max_pixel_error": 0,
+      "training_scene": "scene-1081",
+      "event": {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "B3",
+        "adapter_autocast": "BF16 scoped to original adapter forwards",
+        "adapter_master_parameters": "FP32",
+        "mean_gate": false
+      },
+      "adapter_sha256": "d2aa536c15e499e8b4994462db60f021604f8863fc5239135d33d0b65bb79216",
+      "parameters_unchanged": true
+    }
+  ],
+  "official_witness_id": "A_00107e9f865c4774800c12ffef1dbf4b__5k",
+  "scope": "Engineering equivalence only; no adapter training or selection from test scores."
+}

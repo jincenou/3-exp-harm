@@ -1,0 +1,26 @@
+{
+  "name": "eval_write_check",
+  "stages": [
+    [
+      {
+        "name": "eval_write_check_G_continue",
+        "gpus": [
+          0
+        ],
+        "arguments": [
+          "code/evaluate.py",
+          "--manifest",
+          "audit/eval_write_fix/manifest.jsonl",
+          "--split",
+          "engineering",
+          "--label",
+          "write_fix_G_continue",
+          "--checkpoint",
+          "runs/G_continue/final.pt",
+          "--assignments",
+          "features/selection_single/val_assignments.jsonl"
+        ]
+      }
+    ]
+  ]
+}

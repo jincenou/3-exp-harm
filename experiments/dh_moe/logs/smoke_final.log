@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_moe/code/smoke.py", line 5, in <module>
+    import lpips
+  File "/usr/local/lib/python3.12/dist-packages/lpips/__init__.py", line 7, in <module>
+    import torch
+  File "/usr/local/lib/python3.12/dist-packages/torch/__init__.py", line 2232, in <module>
+    from torch import quantization as quantization  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/quantization/__init__.py", line 2, in <module>
+    from .fake_quantize import *  # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/quantization/fake_quantize.py", line 10, in <module>
+    from torch.ao.quantization.fake_quantize import (
+  File "/usr/local/lib/python3.12/dist-packages/torch/ao/quantization/__init__.py", line 12, in <module>
+    from .pt2e._numeric_debugger import (  # noqa: F401
+  File "/usr/local/lib/python3.12/dist-packages/torch/ao/quantization/pt2e/_numeric_debugger.py", line 9, in <module>
+    from torch.ao.quantization.pt2e.graph_utils import bfs_trace_with_node_process
+  File "/usr/local/lib/python3.12/dist-packages/torch/ao/quantization/pt2e/graph_utils.py", line 9, in <module>
+    from torch.export import ExportedProgram
+  File "/usr/local/lib/python3.12/dist-packages/torch/export/__init__.py", line 27, in <module>
+    from torch.fx.passes.infra.pass_base import PassResult
+  File "/usr/local/lib/python3.12/dist-packages/torch/fx/passes/infra/__init__.py", line 1, in <module>
+    from . import pass_manager
+  File "/usr/local/lib/python3.12/dist-packages/torch/fx/passes/infra/pass_manager.py", line 5, in <module>
+    from queue import Queue
+ImportError: cannot import name 'Queue' from 'queue' (/mnt/ojc/workplace2/dh_moe/code/queue.py)

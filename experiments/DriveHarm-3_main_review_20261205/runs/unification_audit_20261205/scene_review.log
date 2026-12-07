@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/harmonizer_eval/scene_review.py", line 43, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/harmonizer_eval/scene_review.py", line 29, in main
+    font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',14)
+  File "/mnt/ojc/miniconda3/lib/python3.13/site-packages/PIL/ImageFont.py", line 864, in truetype
+    return freetype(font)
+  File "/mnt/ojc/miniconda3/lib/python3.13/site-packages/PIL/ImageFont.py", line 861, in freetype
+    return FreeTypeFont(font, size, index, encoding, layout_engine)
+  File "/mnt/ojc/miniconda3/lib/python3.13/site-packages/PIL/ImageFont.py", line 277, in __init__
+    self.font = core.getfont(
+                ~~~~~~~~~~~~^
+        font, size, index, encoding, layout_engine=layout_engine
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+OSError: cannot open resource

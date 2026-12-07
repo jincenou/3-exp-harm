@@ -1,0 +1,604 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "instance_analysis_row_v1",
+  "title": "One exposure × stage × instance × branch instance diagnostic row",
+  "type": "object",
+  "required": [
+    "sequence_id",
+    "scene",
+    "log_token",
+    "camera",
+    "sample_data_token",
+    "research_split",
+    "edit_mode",
+    "instance_token",
+    "analysis_config_sha256",
+    "inference_protocol_sha256",
+    "output_sha256",
+    "frame_index",
+    "timestamp_us",
+    "reconstruction_step",
+    "native_visible_pixels_from_saved_alpha",
+    "condition_visible_pixels_eval",
+    "common_visible_pixels_eval",
+    "common_boundary_pixels_eval",
+    "branch",
+    "status",
+    "active_in_condition",
+    "relative_time_s",
+    "delta_time_s",
+    "previous_frame_index",
+    "source_object_visibility",
+    "events",
+    "nearby_events",
+    "features",
+    "comparisons",
+    "temporal_delta"
+  ],
+  "properties": {
+    "sequence_id": {
+      "type": "string"
+    },
+    "scene": {
+      "type": "string"
+    },
+    "log_token": {
+      "type": "string"
+    },
+    "camera": {
+      "type": "string"
+    },
+    "sample_data_token": {
+      "type": "string"
+    },
+    "research_split": {
+      "type": "string"
+    },
+    "edit_mode": {
+      "type": "string"
+    },
+    "instance_token": {
+      "type": "string"
+    },
+    "analysis_config_sha256": {
+      "type": "string"
+    },
+    "inference_protocol_sha256": {
+      "type": "string"
+    },
+    "output_sha256": {
+      "type": "string"
+    },
+    "frame_index": {
+      "type": "integer"
+    },
+    "timestamp_us": {
+      "type": "integer"
+    },
+    "reconstruction_step": {
+      "type": "integer"
+    },
+    "native_visible_pixels_from_saved_alpha": {
+      "type": "integer"
+    },
+    "condition_visible_pixels_eval": {
+      "type": "integer"
+    },
+    "common_visible_pixels_eval": {
+      "type": "integer"
+    },
+    "common_boundary_pixels_eval": {
+      "type": "integer"
+    },
+    "branch": {
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    "status": {
+      "enum": [
+        "measured",
+        "N/A_zero_condition_visibility"
+      ]
+    },
+    "active_in_condition": {
+      "type": "boolean"
+    },
+    "relative_time_s": {
+      "type": "number"
+    },
+    "delta_time_s": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "previous_frame_index": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "source_object_visibility": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "nearby_events": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "features": {
+      "type": "object",
+      "required": [
+        "input",
+        "gt",
+        "output"
+      ],
+      "properties": {
+        "input": {
+          "type": "object",
+          "required": [
+            "mean_rgb",
+            "texture_sobel_mean",
+            "boundary_sobel_mean",
+            "boundary_edge_fraction"
+          ],
+          "properties": {
+            "mean_rgb": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              ]
+            },
+            "texture_sobel_mean": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_sobel_mean": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_edge_fraction": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "gt": {
+          "type": "object",
+          "required": [
+            "mean_rgb",
+            "texture_sobel_mean",
+            "boundary_sobel_mean",
+            "boundary_edge_fraction"
+          ],
+          "properties": {
+            "mean_rgb": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              ]
+            },
+            "texture_sobel_mean": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_sobel_mean": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_edge_fraction": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "required": [
+            "mean_rgb",
+            "texture_sobel_mean",
+            "boundary_sobel_mean",
+            "boundary_edge_fraction"
+          ],
+          "properties": {
+            "mean_rgb": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              ]
+            },
+            "texture_sobel_mean": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_sobel_mean": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_edge_fraction": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "comparisons": {
+      "type": "object",
+      "required": [
+        "output_minus_gt",
+        "output_minus_input",
+        "input_minus_gt"
+      ],
+      "properties": {
+        "output_minus_gt": {
+          "type": "object",
+          "required": [
+            "mean_rgb_delta",
+            "mean_rgb_delta_l1",
+            "texture_sobel_delta",
+            "boundary_sobel_delta",
+            "boundary_edge_fraction_delta",
+            "boundary_gradient_mae"
+          ],
+          "properties": {
+            "mean_rgb_delta": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              ]
+            },
+            "mean_rgb_delta_l1": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "texture_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_edge_fraction_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_gradient_mae": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "output_minus_input": {
+          "type": "object",
+          "required": [
+            "mean_rgb_delta",
+            "mean_rgb_delta_l1",
+            "texture_sobel_delta",
+            "boundary_sobel_delta",
+            "boundary_edge_fraction_delta",
+            "boundary_gradient_mae"
+          ],
+          "properties": {
+            "mean_rgb_delta": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              ]
+            },
+            "mean_rgb_delta_l1": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "texture_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_edge_fraction_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_gradient_mae": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "input_minus_gt": {
+          "type": "object",
+          "required": [
+            "mean_rgb_delta",
+            "mean_rgb_delta_l1",
+            "texture_sobel_delta",
+            "boundary_sobel_delta",
+            "boundary_edge_fraction_delta",
+            "boundary_gradient_mae"
+          ],
+          "properties": {
+            "mean_rgb_delta": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              ]
+            },
+            "mean_rgb_delta_l1": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "texture_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_edge_fraction_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_gradient_mae": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "temporal_delta": {
+      "type": "object",
+      "required": [
+        "input",
+        "gt",
+        "output"
+      ],
+      "properties": {
+        "input": {
+          "type": "object",
+          "required": [
+            "mean_rgb_delta",
+            "texture_sobel_delta",
+            "boundary_sobel_delta"
+          ],
+          "properties": {
+            "mean_rgb_delta": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              ]
+            },
+            "texture_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "gt": {
+          "type": "object",
+          "required": [
+            "mean_rgb_delta",
+            "texture_sobel_delta",
+            "boundary_sobel_delta"
+          ],
+          "properties": {
+            "mean_rgb_delta": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              ]
+            },
+            "texture_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "output": {
+          "type": "object",
+          "required": [
+            "mean_rgb_delta",
+            "texture_sobel_delta",
+            "boundary_sobel_delta"
+          ],
+          "properties": {
+            "mean_rgb_delta": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              ]
+            },
+            "texture_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "boundary_sobel_delta": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

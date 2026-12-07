@@ -1,0 +1,50 @@
+[W1201 13:29:33.171895115 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:29:33.635130682 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:29:34.321345977 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:29:35.986589808 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:29:37.878843863 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:29:40.681098241 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:29:45.577373292 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:29:51.675687184 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:30:03.154066020 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:30:10.722458318 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:30:34.263857120 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:30:43.844222660 TCPStore.cpp:330] [c10d] TCP client failed to connect/validate to host 11ed39d2e955:38257 - retrying (try=0, timeout=300000ms, delay=41299ms): Interrupted system call
+Exception raised from delay at /opt/pytorch/pytorch/torch/csrc/distributed/c10d/socket.cpp:115 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x98 (0x7fdd21b32368 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x590544e (0x7fdd75e3544e in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #2: <unknown function> + 0x10dc5f1 (0x7fdd7160c5f1 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #3: <unknown function> + 0x594edd9 (0x7fdd75e7edd9 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #4: <unknown function> + 0x594f191 (0x7fdd75e7f191 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #5: <unknown function> + 0x590082b (0x7fdd75e3082b in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #6: c10d::TCPStore::TCPStore(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, c10d::TCPStoreOptions const&) + 0x254 (0x7fdd75e32cd4 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #7: <unknown function> + 0xbf5b15 (0x7fdd7e014b15 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #8: <unknown function> + 0xc27514 (0x7fdd7e046514 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #9: <unknown function> + 0x37badd (0x7fdd7d79aadd in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #10: /mnt/ojc/miniconda3/envs/dh_moe/bin/python() [0x58208f]
+frame #11: _PyObject_MakeTpCall + 0x13e (0x54924e in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #12: /mnt/ojc/miniconda3/envs/dh_moe/bin/python() [0x54cec5]
+frame #13: _PyObject_Call + 0xf5 (0x54b6a5 in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #14: /mnt/ojc/miniconda3/envs/dh_moe/bin/python() [0x59e231]
+frame #15: /mnt/ojc/miniconda3/envs/dh_moe/bin/python() [0x599b63]
+frame #16: <unknown function> + 0x379b5b (0x7fdd7d798b5b in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #17: _PyObject_MakeTpCall + 0x13e (0x54924e in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #18: _PyEval_EvalFrameDefault + 0xa89 (0x5d73c9 in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #19: _PyObject_Call_Prepend + 0xc2 (0x54a9d2 in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #20: /mnt/ojc/miniconda3/envs/dh_moe/bin/python() [0x5a3628]
+frame #21: PyObject_Call + 0x6c (0x54b30c in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #22: _PyEval_EvalFrameDefault + 0x4c1b (0x5db55b in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #23: PyEval_EvalCode + 0x15b (0x5d58eb in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #24: /mnt/ojc/miniconda3/envs/dh_moe/bin/python() [0x5d347c]
+frame #25: /mnt/ojc/miniconda3/envs/dh_moe/bin/python() [0x581f0d]
+frame #26: PyObject_Vectorcall + 0x35 (0x549b85 in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #27: _PyEval_EvalFrameDefault + 0xa89 (0x5d73c9 in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #28: /mnt/ojc/miniconda3/envs/dh_moe/bin/python() [0x6bcce2]
+frame #29: Py_RunMain + 0x232 (0x6bc912 in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #30: Py_BytesMain + 0x2d (0x6bc57d in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+frame #31: <unknown function> + 0x2a1ca (0x7fdd89f691ca in /usr/lib/x86_64-linux-gnu/libc.so.6)
+frame #32: __libc_start_main + 0x8b (0x7fdd89f6928b in /usr/lib/x86_64-linux-gnu/libc.so.6)
+frame #33: _start + 0x25 (0x657ce5 in /mnt/ojc/miniconda3/envs/dh_moe/bin/python)
+
+[W1201 13:31:25.147439258 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).
+[W1201 13:32:21.114892984 socket.cpp:755] [c10d] The IPv6 network addresses of (11ed39d2e955, 38257) cannot be retrieved (gai error: -3 - Temporary failure in name resolution).

@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "reviewer": "Codex visual inspection via view_image, 2026-12-03 UTC",
+  "scope": "AI non-blind representative review; not exhaustive human quality certification",
+  "prior_exclusions": {
+    "source": "/mnt/ojc/workplace2/dh_moe/audit/semantic_decisions.json",
+    "source_sha256": "dad08b8cdc80c56cbc582208a1d46294e248702941472ed427c99dcdaa5f795e",
+    "instances": 9,
+    "heading_reversed": 8,
+    "body_type_mismatch": 1,
+    "finding": "All nine existing decisions visually corroborated: eight clear front/rear reversals and one tall SUV for a sedan. Current matching pairs retain the exact input/GT hashes; excluded by instance as before.",
+    "review_sheet": "/mnt/ojc/workplace2/dh_scene/audit/data_flagged_review.jpg",
+    "sheet_sha256": "b9e6b3298cdc556ae3b64956a4714e3bb33e44100f7f64166c425c644138fc41"
+  },
+  "retained_review": {
+    "samples": 50,
+    "scenes": 50,
+    "sampling_rule": "One edited median-time view per retained scene, fixed without model output or score; input and GT full views and visible-mask union crop.",
+    "samples_manifest": "/mnt/ojc/workplace2/dh_scene/audit/data_review_samples.jsonl",
+    "samples_sha256": "043517d5e63c03f5286739e23e661202922f170af5b9977275a9e4a78bf89e91",
+    "sheets": [
+      "/mnt/ojc/workplace2/dh_scene/audit/data_retained_review_00.jpg",
+      "/mnt/ojc/workplace2/dh_scene/audit/data_retained_review_01.jpg",
+      "/mnt/ojc/workplace2/dh_scene/audit/data_retained_review_02.jpg",
+      "/mnt/ojc/workplace2/dh_scene/audit/data_retained_review_03.jpg",
+      "/mnt/ojc/workplace2/dh_scene/audit/data_retained_review_04.jpg"
+    ],
+    "findings": [
+      "Road geometry, landmarks and camera view correspond in all reviewed pairs; generated assets occupy the corresponding physical-object region with imperfect shape/scale/appearance.",
+      "Rain blur, low-light noise, bright generated assets, weak contact/shadow, occlusion and reconstructed-background artifacts remain valid difficult samples.",
+      "scene-0246 tall/floating appearance was additionally inspected at three times: sedan identity and heading remain recognizable; geometry/contact difference alone did not trigger exclusion.",
+      "No additional unambiguous heading reversal or object absence was identified in this representative sample. No claim is made for unseen views/frames or exact original-asset identity."
+    ],
+    "additional_sheet": "/mnt/ojc/workplace2/dh_scene/audit/data_new_mismatch_review.jpg"
+  },
+  "decisions": {
+    "new_excluded_instances": [],
+    "original_data_modified": false,
+    "brightness_or_error_threshold_exclusion": false
+  }
+}

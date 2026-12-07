@@ -1,0 +1,36 @@
+{
+  "time_utc": "2026-12-02T14:07:41.751905+00:00",
+  "status": "no_qualified_common_single_frame_checkpoint_in_checked_paths",
+  "candidates": [
+    {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+      "role": "official temporal checkpoint",
+      "eligible_B_single_frame": false,
+      "evidence": "Official temporal pkl, used for A. Training history not fully established.",
+      "exists": true
+    },
+    {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/harmonizer_nontemporal.pt",
+      "role": "TorchScript V=1 inference export",
+      "eligible_B_single_frame": false,
+      "evidence": "Training structure/source and lossless equivalence not verified; prior jit-remap-error.log records device mismatch.",
+      "exists": true
+    },
+    {
+      "path": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/runs/formal/checkpoints/model_4074.pkl",
+      "role": "historical temporal adaptation",
+      "eligible_B_single_frame": false,
+      "evidence": "RUN_CONTRACT and earlier audit show history-conditioned adaptation, not stage-one checkpoint.",
+      "exists": true
+    },
+    {
+      "path": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202",
+      "role": "other ongoing experiment",
+      "eligible_B_single_frame": false,
+      "evidence": "Read-only launch.sh explicitly initial=official temporal pkl; not a single-frame origin.",
+      "exists": true
+    }
+  ],
+  "search_scope": "named official/model/harmonization/DriveHarm-3 and known historical/ongoing Harmonizer projects, not server-wide exhaustive",
+  "action": "Complete A first; no training launched; if A triggers B, recover official single-frame trainable checkpoint or submit one shared-stage cost proposal for approval."
+}

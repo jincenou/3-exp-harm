@@ -1,0 +1,110 @@
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe.py", line 16, in <module>
+    from b_model import build,rgb_tensor,self_history,sha,save_json
+  File "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/code/b_model.py", line 17, in <module>
+    from pix2pix_turbo_harmonizer import Pix2Pix_Turbo
+  File "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/pix2pix_turbo_harmonizer.py", line 13, in <module>
+    from cosmos_predict2.conditioner import DataType
+  File "/usr/local/lib/python3.12/dist-packages/cosmos_predict2/conditioner.py", line 35, in <module>
+    from cosmos_predict2.utils.context_parallel import broadcast, broadcast_split_tensor
+  File "/usr/local/lib/python3.12/dist-packages/cosmos_predict2/utils/context_parallel.py", line 22, in <module>
+    from imaginaire.utils import distributed
+  File "/usr/local/lib/python3.12/dist-packages/imaginaire/utils/distributed.py", line 45, in <module>
+    from megatron.core import parallel_state
+  File "/usr/local/lib/python3.12/dist-packages/megatron/core/__init__.py", line 3, in <module>
+    import megatron.core.tensor_parallel
+  File "/usr/local/lib/python3.12/dist-packages/megatron/core/tensor_parallel/__init__.py", line 4, in <module>
+    from .layers import (
+  File "/usr/local/lib/python3.12/dist-packages/megatron/core/tensor_parallel/layers.py", line 27, in <module>
+    from ..transformer.utils import make_sharded_tensors_for_checkpoint
+  File "/usr/local/lib/python3.12/dist-packages/megatron/core/transformer/__init__.py", line 3, in <module>
+    from .module import MegatronModule
+  File "/usr/local/lib/python3.12/dist-packages/megatron/core/transformer/module.py", line 13, in <module>
+    from megatron.core.transformer.utils import (
+  File "/usr/local/lib/python3.12/dist-packages/megatron/core/transformer/utils.py", line 41, in <module>
+    @jit_fuser
+     ^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/__init__.py", line 2554, in compile
+    from torch._inductor.compiler_bisector import CompilerBisector
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compiler_bisector.py", line 625, in <module>
+    CompilerBisector.bisection_enabled = get_is_bisection_enabled()
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compiler_bisector.py", line 620, in get_is_bisection_enabled
+    CompilerBisector.get_subsystem() is not None
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compiler_bisector.py", line 205, in get_subsystem
+    file_path = os.path.join(cls.get_dir(), "bisect_status.txt")
+                             ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compiler_bisector.py", line 123, in get_dir
+    return f"{cache_dir() if not cls.in_process_cache else cls.in_process_cache}/{SUBDIR_NAME}"
+              ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/runtime/cache_dir_utils.py", line 13, in cache_dir
+    os.environ["TORCHINDUCTOR_CACHE_DIR"] = cache_dir = default_cache_dir()
+                                                        ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/runtime/cache_dir_utils.py", line 19, in default_cache_dir
+    sanitized_username = re.sub(r'[\\/:*?"<>|]', "_", getpass.getuser())
+                                                      ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/getpass.py", line 169, in getuser
+    return pwd.getpwuid(os.getuid())[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'getpwuid(): uid not found: 1003'
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[12/06/2026-11:34:25] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[12-06 11:34:27|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-06 11:34:28|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/tokenizer/tokenizer.pth
+[12-06 11:34:28|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/tokenizer/tokenizer.pth
+[12-06 11:34:28|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/model.pt
+[12-06 11:34:30|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 124.57M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+[WARNING  | py.warnings        ]: /usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+
+[WARNING  | py.warnings        ]: /usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+running update1.micro1.rollout 13.25
+running update1.micro1.forward 13.27
+running update1.micro1.loss 14.16
+running update1.micro1.backward 14.55
+running update1.micro2.rollout 15.53
+running update1.micro2.forward 15.54
+running update1.micro2.loss 15.92
+running update1.micro2.backward 16.08
+running update1.clip_and_update 16.9
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe.py", line 116, in main
+    save_json(out/f'update{update+1}_hashes.json',{'gradients_after_clip':gradients,'parameters':model_hash(model),'optimizer':optimizer_hash(optimizer,named)})
+                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe.py", line 31, in optimizer_hash
+    return {n:{k:tensor_hash(v) if torch.is_tensor(v) else v for k,v in optimizer.state.get(p,{}).items()} for n,p in named}
+                 ^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe.py", line 21, in tensor_hash
+    return hashlib.sha256(t.view(torch.uint8).numpy().tobytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^
+RuntimeError: self.dim() cannot be 0 to view Float as Byte (different element sizes)
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe.py", line 126, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe.py", line 116, in main
+    save_json(out/f'update{update+1}_hashes.json',{'gradients_after_clip':gradients,'parameters':model_hash(model),'optimizer':optimizer_hash(optimizer,named)})
+                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe.py", line 31, in optimizer_hash
+    return {n:{k:tensor_hash(v) if torch.is_tensor(v) else v for k,v in optimizer.state.get(p,{}).items()} for n,p in named}
+                 ^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe.py", line 21, in tensor_hash
+    return hashlib.sha256(t.view(torch.uint8).numpy().tobytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^
+RuntimeError: self.dim() cannot be 0 to view Float as Byte (different element sizes)

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "protocol_sha256": "d686863053dd88448eac33cd19327d33cb5eb1476058c87b287da3d79bde0fe0",
+  "manifest_sha256": "657655649cec7e3439b89388d9e6f89da7de33ab122106ee5ef152c0fc4b98a8",
+  "model_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "model_path": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl",
+  "key": [
+    "scene-1081_CAM_FRONT_1542800447912463_1542800467412460",
+    5000,
+    "multi"
+  ],
+  "branch": "perturb",
+  "start_position": 78,
+  "end_position_exclusive": 126,
+  "total_window_frames": 235,
+  "expected_frame_indices": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125
+  ],
+  "burn_in": 0,
+  "selected_rows_sha256": "b9069baebea2d8e9cbe25da92eac2d0dc303c64642065c1eec557b183e2681bc",
+  "initial_history": [
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/runs/long_v1/scene-1081_CAM_FRONT_1542800447912463_1542800467412460/step5000/multi/A3/000074.png",
+      "sha256": "8cb108b85fccc93f3c59828a4111280d360f333607fdc832699d780b12ea25c1"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/runs/long_v1/scene-1081_CAM_FRONT_1542800447912463_1542800467412460/step5000/multi/A3/000075.png",
+      "sha256": "878afd09229a11d589bfd20fbded63da5fc75ed520d2bf12f3536d3f831930da"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/runs/long_v1/scene-1081_CAM_FRONT_1542800447912463_1542800467412460/step5000/multi/A3/000076.png",
+      "sha256": "d7cffa6061ed0774eda24f6b947dce7cc0e32e84be498bc12fc3086969d5dc51"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/runs/long_v1/scene-1081_CAM_FRONT_1542800447912463_1542800467412460/step5000/multi/A3/000077.png",
+      "sha256": "63f5d387f985a641943333f9ccaf2c73e92cc4b3cc187d96d47e28d752f1afc3"
+    }
+  ],
+  "diagnostics": {
+    "restart_fraction": 0.5,
+    "perturb_fraction": 0.3333333333333333,
+    "history_lag": 1,
+    "region_xyxy": [
+      0.4,
+      0.4,
+      0.6,
+      0.6
+    ],
+    "delta_rgb_8bit": [
+      8,
+      8,
+      8
+    ],
+    "minimum_followup_frames": 12,
+    "followup_frames": 48
+  },
+  "runner_sha256": "23277da6cce8a19d9f839a2e68c56480df849e4b1ec4ede698571f71920fce6e",
+  "history_protocol_sha256": "388d0c66c94a500d53c121f76a9ef7a95de9ec1c98fc3f7e92e67f2c5f02efa3",
+  "upstream_model_source_sha256": "14e23e3f8ec06d0241ce60a40ad953bc4bf495486d0972a9c6df87849efbb6cf",
+  "execution_signature": {
+    "python": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+    "numpy": "1.26.4",
+    "pillow": "11.1.0",
+    "cuda": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "tokenizer_class": "cosmos_predict2.tokenizers.tokenizer.TokenizerInterface",
+    "tokenizer_encode_source": "    def encode(self, state: torch.Tensor) -> torch.Tensor:\n        latents = self.model.encode(state)\n        num_frames = latents.shape[2]\n        if num_frames == 1:\n            return (latents - self.model.img_mean.type_as(latents)) / self.model.img_std.type_as(latents)\n        else:\n            return (latents - self.model.video_mean[:, :, :num_frames].type_as(latents)) / self.model.video_std[\n                :, :, :num_frames\n            ].type_as(latents)\n",
+    "deterministic_algorithms": true,
+    "allow_tf32": false,
+    "code_sha256": {
+      "run_inference.py": "23277da6cce8a19d9f839a2e68c56480df849e4b1ec4ede698571f71920fce6e",
+      "history_protocol.py": "388d0c66c94a500d53c121f76a9ef7a95de9ec1c98fc3f7e92e67f2c5f02efa3",
+      "official_inference_pix2pix_turbo_harmonizer.py": "49e2a8bbff7db509053ef86c0749fcffb94ca4f7621c16cb9218023085521686",
+      "official_pix2pix_turbo_harmonizer.py": "14e23e3f8ec06d0241ce60a40ad953bc4bf495486d0972a9c6df87849efbb6cf"
+    }
+  }
+}

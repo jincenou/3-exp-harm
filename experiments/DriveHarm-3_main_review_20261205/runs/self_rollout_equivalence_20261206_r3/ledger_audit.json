@@ -1,0 +1,94 @@
+{
+  "created_at_utc": "2026-12-06T12:08:04.526597+00:00",
+  "status": "passed_static_sampling_audit",
+  "results": {
+    "S1": {
+      "status": "passed",
+      "ledger_path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/ledger_single_seed20261203_steps10000_E32_v2.jsonl",
+      "ledger_sha256": "eb9f8be3d23a3b56d8e7e7c36599872048acebba45f36649a7d52ac334a0561d",
+      "manifest_path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/single_frames.jsonl",
+      "manifest_sha256": "5bea479873d56d5e581ea93a6005058f4442e228bcc6ab6c334cddf2a44dac61",
+      "updates": 10000,
+      "supervised_samples": 320000,
+      "stage_counts": {
+        "5000": 160000,
+        "30000": 160000
+      },
+      "history_present_samples": 0,
+      "assignment_checks": {
+        "8": {
+          "accumulation": 4,
+          "updates_checked": 10000,
+          "same_history_shape_each_microbatch_across_ranks": true,
+          "samples_per_rank": 40000
+        },
+        "4": {
+          "accumulation": 8,
+          "updates_checked": 10000,
+          "same_history_shape_each_microbatch_across_ranks": true,
+          "samples_per_rank": 80000
+        },
+        "2": {
+          "accumulation": 16,
+          "updates_checked": 10000,
+          "same_history_shape_each_microbatch_across_ranks": true,
+          "samples_per_rank": 160000
+        },
+        "1": {
+          "accumulation": 32,
+          "updates_checked": 10000,
+          "same_history_shape_each_microbatch_across_ranks": true,
+          "samples_per_rank": 320000
+        }
+      },
+      "B2_history_forward_samples_if_run_without_skip_optimization": null,
+      "shared_by_B1_B2": false
+    },
+    "B1_B2": {
+      "status": "passed",
+      "ledger_path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/ledger_temporal_seed20261203_steps1500_E32_v2.jsonl",
+      "ledger_sha256": "46ee582df6bf813344f8c00a91213dc05691dceeab881853380c08ad63da376a",
+      "manifest_path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/windows_W9.jsonl",
+      "manifest_sha256": "2e530d59416192677ae968c5765d0675602002502de79ba732b01986e507484d",
+      "updates": 1500,
+      "supervised_samples": 48000,
+      "stage_counts": {
+        "5000": 24000,
+        "30000": 24000
+      },
+      "history_present_samples": 24000,
+      "assignment_checks": {
+        "8": {
+          "accumulation": 4,
+          "updates_checked": 1500,
+          "same_history_shape_each_microbatch_across_ranks": true,
+          "samples_per_rank": 6000
+        },
+        "4": {
+          "accumulation": 8,
+          "updates_checked": 1500,
+          "same_history_shape_each_microbatch_across_ranks": true,
+          "samples_per_rank": 12000
+        },
+        "2": {
+          "accumulation": 16,
+          "updates_checked": 1500,
+          "same_history_shape_each_microbatch_across_ranks": true,
+          "samples_per_rank": 24000
+        },
+        "1": {
+          "accumulation": 32,
+          "updates_checked": 1500,
+          "same_history_shape_each_microbatch_across_ranks": true,
+          "samples_per_rank": 48000
+        }
+      },
+      "B2_history_forward_samples_if_run_without_skip_optimization": 384000,
+      "shared_by_B1_B2": true
+    }
+  },
+  "DDP_runtime_validated": false,
+  "formal_training_started": false,
+  "training_budget_changed": false,
+  "scope": "Original sampling files only; confirms assignment semantics, not distributed numerical equivalence or resource feasibility."
+}

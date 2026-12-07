@@ -1,0 +1,53 @@
+[12-01 13:09:49|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-01 13:09:50|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-01 13:09:50|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-01 13:09:50|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-01 13:09:53|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+[{'name': 'x_embedder.proj.1', 'type': 'Linear', 'shape': [1280, 68]}, {'name': 't_embedder.1.linear_1', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 't_embedder.1.linear_2', 'type': 'Linear', 'shape': [3840, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.self_attn.q_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.self_attn.k_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.self_attn.v_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.self_attn.output_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.cross_attn.q_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.cross_attn.k_proj', 'type': 'Linear', 'shape': [1280, 1024]}, {'name': 'blocks.0._checkpoint_wrapped_module.cross_attn.v_proj', 'type': 'Linear', 'shape': [1280, 1024]}, {'name': 'blocks.0._checkpoint_wrapped_module.cross_attn.output_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.mlp.layer1', 'type': 'Linear', 'shape': [5120, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.mlp.layer2', 'type': 'Linear', 'shape': [1280, 5120]}, {'name': 'blocks.0._checkpoint_wrapped_module.adaln_modulation_self_attn.1', 'type': 'Linear', 'shape': [256, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.adaln_modulation_self_attn.2', 'type': 'Linear', 'shape': [3840, 256]}, {'name': 'blocks.0._checkpoint_wrapped_module.adaln_modulation_cross_attn.1', 'type': 'Linear', 'shape': [256, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.adaln_modulation_cross_attn.2', 'type': 'Linear', 'shape': [3840, 256]}, {'name': 'blocks.0._checkpoint_wrapped_module.adaln_modulation_mlp.1', 'type': 'Linear', 'shape': [256, 1280]}, {'name': 'blocks.0._checkpoint_wrapped_module.adaln_modulation_mlp.2', 'type': 'Linear', 'shape': [3840, 256]}, {'name': 'blocks.1._checkpoint_wrapped_module.self_attn.q_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.1._checkpoint_wrapped_module.self_attn.k_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.1._checkpoint_wrapped_module.self_attn.v_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.1._checkpoint_wrapped_module.self_attn.output_proj', 'type': 'Linear', 'shape': [1280, 1280]}, {'name': 'blocks.1._checkpoint_wrapped_module.cross_attn.q_proj', 'type': 'Linear', 'shape': [1280, 1280]}]
+class GPT2FeedForward(nn.Module):
+    def __init__(self, d_model: int, d_ff: int) -> None:
+        super().__init__()
+        self.activation = nn.GELU()
+        self.layer1 = nn.Linear(d_model, d_ff, bias=False)
+        self.layer2 = nn.Linear(d_ff, d_model, bias=False)
+
+        self._layer_id = None
+        self._dim = d_model
+        self._hidden_dim = d_ff
+        self.init_weights()
+
+    def init_weights(self) -> None:
+        std = 1.0 / math.sqrt(self._dim)
+        torch.nn.init.trunc_normal_(self.layer1.weight, std=std, a=-3 * std, b=3 * std)
+
+        # scale init by depth as in https://arxiv.org/abs/1908.11365 -- worked slightly better.
+        std = 1.0 / math.sqrt(self._hidden_dim)
+        if self._layer_id is not None:
+            std = std / math.sqrt(2 * (self._layer_id + 1))
+        torch.nn.init.trunc_normal_(self.layer2.weight, std=std, a=-3 * std, b=3 * std)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self.layer1(x)
+
+        x = self.activation(x)
+        x = self.layer2(x)
+        return x
+
+{'blocks.4._checkpoint_wrapped_module.adaln_modulation_self_attn.1': {'input': [1, 1, 1280], 'output': [1, 1, 256]}, 'blocks.4._checkpoint_wrapped_module.adaln_modulation_self_attn.2': {'input': [1, 1, 256], 'output': [1, 1, 3840]}, 'blocks.4._checkpoint_wrapped_module.adaln_modulation_cross_attn.1': {'input': [1, 1, 1280], 'output': [1, 1, 256]}, 'blocks.4._checkpoint_wrapped_module.adaln_modulation_cross_attn.2': {'input': [1, 1, 256], 'output': [1, 1, 3840]}, 'blocks.4._checkpoint_wrapped_module.adaln_modulation_mlp.1': {'input': [1, 1, 1280], 'output': [1, 1, 256]}, 'blocks.4._checkpoint_wrapped_module.adaln_modulation_mlp.2': {'input': [1, 1, 256], 'output': [1, 1, 3840]}, 'blocks.4._checkpoint_wrapped_module.self_attn.q_proj': {'input': [1, 2304, 1280], 'output': [1, 2304, 1280]}, 'blocks.4._checkpoint_wrapped_module.self_attn.k_proj': {'input': [1, 2304, 1280], 'output': [1, 2304, 1280]}, 'blocks.4._checkpoint_wrapped_module.self_attn.v_proj': {'input': [1, 2304, 1280], 'output': [1, 2304, 1280]}, 'blocks.4._checkpoint_wrapped_module.self_attn.output_proj': {'input': [1, 2304, 1280], 'output': [1, 2304, 1280]}, 'blocks.4._checkpoint_wrapped_module.cross_attn.q_proj': {'input': [1, 2304, 1280], 'output': [1, 2304, 1280]}, 'blocks.4._checkpoint_wrapped_module.cross_attn.k_proj': {'input': [1, 512, 1024], 'output': [1, 512, 1280]}, 'blocks.4._checkpoint_wrapped_module.cross_attn.v_proj': {'input': [1, 512, 1024], 'output': [1, 512, 1280]}, 'blocks.4._checkpoint_wrapped_module.cross_attn.output_proj': {'input': [1, 2304, 1280], 'output': [1, 2304, 1280]}, 'blocks.4._checkpoint_wrapped_module.mlp.layer1': {'input': [1, 1, 36, 64, 1280], 'output': [1, 1, 36, 64, 5120]}, 'blocks.4._checkpoint_wrapped_module.mlp.layer2': {'input': [1, 1, 36, 64, 5120], 'output': [1, 1, 36, 64, 1280]}}

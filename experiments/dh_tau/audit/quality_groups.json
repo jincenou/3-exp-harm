@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-01T15:36:44.357211+00:00",
+  "status": "unavailable",
+  "inference_known": false,
+  "reason": "Fixed val/test contains one production rendering version without verified quality labels or reconstruction training-stage strata. Partial step15000 replay has no test overlap and renderer code equivalence is unverified.",
+  "assignments": {
+    "val": {},
+    "test": {}
+  },
+  "strict_same_content_cross_quality_pairs": 0,
+  "matched_stage_diagnostic": {
+    "present": true,
+    "root": "/mnt/ojc/workplace2/dataset/degraded/step15000/versions/replay_v1",
+    "frozen_rows": 18,
+    "groups": 3,
+    "scene_counts": {
+      "scene-0002": 18
+    },
+    "fixed_manifest_overlap": {
+      "val": 12,
+      "excluded": 6
+    },
+    "same_exposure_gt_asset_plan_motion_pairs": 18,
+    "strict_stage_only_verified_pairs": 0,
+    "reason_strict_stage_only_unverified": "Renderer code hashes differ between source and replay; full equivalence outside checkpoint substitution has not been established. No test rows are present in this frozen snapshot.",
+    "publication_coverage": {
+      "stage_id": "step15000",
+      "updated_utc": "2026-12-01T15:11:39Z",
+      "templates": 2925,
+      "counts": {
+        "pending": 2922,
+        "saved": 3
+      },
+      "saved_groups": 3,
+      "unique_pairs": 18,
+      "six_camera_rows": 18,
+      "unique_source_exposure_ids": 18,
+      "expected_unique_source_exposure_ids": 16206,
+      "saved_by_source_subset": {
+        "fresh_2793": 3
+      },
+      "saved_by_scene": {
+        "scene-0002": 3
+      },
+      "saved_member_count_distribution": {
+        "2": 2,
+        "4": 1
+      },
+      "fresh_multiframe_sequences": 744,
+      "complete_fresh_multiframe_sequences": 1,
+      "fresh_single_windows": 337,
+      "complete_single_windows": 1,
+      "retained_historical_temporal_segments": 23,
+      "complete_retained_historical_segments": 0,
+      "generated_images_verified": true,
+      "all_templates_saved": false
+    }
+  },
+  "excluded_as_quality_labels": [
+    "edited",
+    "camera",
+    "day/night",
+    "object count",
+    "old versus new publication"
+  ],
+  "offline_diagnostic_allowed": "Input-to-GT LPIPS groups defined using validation thresholds only; these require GT and are not deployable quality labels.",
+  "evidence": [
+    "/mnt/ojc/workplace2/dataset/new/versions/production_fd16d868f91f8388/metadata/groups.jsonl",
+    "/mnt/ojc/workplace2/dataset/new/versions/production_fd16d868f91f8388/metadata/quality_policy.json",
+    "/mnt/ojc/workplace2/dataset/degraded/step15000/versions/replay_v1/metadata/stage.json",
+    "/mnt/ojc/workplace2/dataset/old/README.md"
+  ]
+}

@@ -1,0 +1,243 @@
+Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution (https://arxiv.org/html/2511.16024v1)
+citeturn80view0 [wordlim: 200] Crawled: 2 days ago; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2511.16024v1","lineno":null}); Total lines: 414
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Works】
+L16:     1. 【6†2.1 Mixture of Experts】
+L17:     2. 【7†2.2 Real-world Image Super-Resolution】
+L18:   4. 【8†3 Methodology】
+L19:     1. 【9†3.1 Preliminaries】
+L20:     2. 【10†3.2 Overview of MoR-DASR】
+L21:     3. 【11†3.3 Degradation Estimation Module】
+L22:     4. 【12†3.4 MoR with Degradation-Aware Router】
+L23:     5. 【13†3.5 Loss Functions】
+L24:   5. 【14†4 Experiments】
+L25:     1. 【15†4.1 Experiments Setup】
+L26:     2. 【16†4.2 Comparison with State-of-the-Arts】
+L27:     3. 【17†4.3 Ablation Studies】
+L28:   6. 【18†5 Conclusion】
+L29:   7. 【19†References】
+L30:   8. 【20†A Degradation estimation module】
+L31:   9. 【21†B Expert Activation Analysis】
+L32:   10. 【22†C Extended Experimental Results】
+L33:     1. 【23†C.1 Comparison with multi-step Real-ISR methods】
+L34:     2. 【24†C.2 Comparison with GAN-based Real-ISR Methods】
+L35:     3. 【25†C.3 Ablation Study】
+L36:   11. 【26†D More Visual Comparisons】
+L37: 【27†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L38: 
+L39: arXiv:2511.16024v1 [cs.CV] 20 Nov 2025
+L40: # Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+L41: Xiao He Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University Email: xiaohe366@gmail.com    Zhijun Tu Affiliation: Huawei Noah’s Ark Lab Email: zhijun.tu@huawei.com    Kun Cheng Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University Email: nnwang@xidian.edu.cn    Mingrui Zhu Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University    Jie Hu Nannan Wang^{2}^{2} 2 Corresponding author.
+L42: Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University Affiliation: Huawei Noah’s Ark Lab    Xinbo Gao Affiliation: Huawei Noah’s Ark Lab
+L43: ###### Abstract
+L44: The demonstrated success of sparsely-gated Mixture-of-Experts (MoE) architectures, exemplified by models such as DeepSeek and Grok, has motivated researchers to investigate their adaptation to diverse domains. In real-world image super-resolution (Real-ISR), existing approaches mainly rely on fine-tuning pre-trained diffusion models through Low-Rank Adaptation (LoRA) module to reconstruct high-resolution (HR) images.
+L45: However, these dense Real-ISR models are limited in their ability to adaptively capture the heterogeneous characteristics of complex real-world degraded samples or enable knowledge sharing between inputs under equivalent computational budgets. To address this, we investigate the integration of sparse MoE into Real-ISR and propose a Mixture-of-Ranks (MoR) architecture for single-step image super-resolution.
+L46: We introduce a fine-grained expert partitioning strategy that treats each rank in LoRA as an independent expert. This design enables flexible knowledge recombination while isolating fixed-position ranks as shared experts to preserve common-sense features and minimize routing redundancy. Furthermore, we develop a degradation estimation module leveraging CLIP embeddings and predefined positive-negative text pairs to compute relative degradation scores, dynamically guiding expert activation.
+L47: To better accommodate varying sample complexities, we incorporate zero-expert slots and propose a degradation-aware load-balancing loss, which dynamically adjusts the number of active experts based on degradation severity, ensuring optimal computational resource allocation. Comprehensive experiments validate our framework’s effectiveness and state-of-the-art performance.
+L48: ## 1 Introduction
+L49: In image super-resolution (SR) tasks [【28†12】, 【29†52】, 【30†40】, 【31†29】], models process low-resolution (LR) inputs to reconstruct high-resolution (HR) outputs with enhanced high-fidelity details. Traditional SR methodologies [【32†24】, 【33†3】, 【34†7】] typically generate LR images via bicubic downsampling of HR counterparts. However, real-world image degradation processes exhibit inherent complexity, encompassing multifaceted distortions such as blurring, sensor noise, and other ill-defined artifacts.
+L50: This discrepancy between synthetic and real-world degradation has positioned real-world image super-resolution (Real-ISR) [【35†39】, 【36†51】] as a critically challenging problem, driving substantial research efforts in recent years.
+L51: 【37†Image: Refer to caption】 Figure 1: Performance Comparison. Compared to other Real-ISR methods, MoR-DASR achieves superior performance with just a single diffusion step.
+L52: Generative adversarial networks (GANs) [【38†16】] and diffusion models (DMs) [【39†18】, 【40†35】] currently constitute the predominant architectures for Real-ISR tasks, with diffusion models garnering particular research interest due to their superior generative priors. However, the iterative sampling process inherent to DMs—typically requiring multiple sequential steps—imposes prohibitive computational latency, hindering practical deployment.
+L53: Recent efforts [【41†41】, 【42†44】, 【43†17】] mitigate this limitation through single-step SR frameworks, achieved either by distilling multi-step diffusion models or fine-tuning pre-trained diffusion models via Low-Rank Adaptation (LoRA) modules [【44†19】]. While these advancements have accelerated progress in Real-ISR, they remain suboptimal in fully leveraging model capabilities under constrained computational budgets.
+L54: Recently, the remarkable success of Sparse Mixture-of-Experts (MoE) [【45†34】] architectures in transformer-based large language models (LLMs), exemplified by DeepSeek [【46†31】] and Grok, has reinvigorated advancements in deep learning. The MoE framework is grounded in a conceptually elegant principle: decomposing models into specialized subnetworks (“experts”) optimized for distinct data patterns or tasks.
+L55: By dynamically activating only task-relevant experts per input, this paradigm retains access to extensive domain expertise while preserving computational efficiency. Inspired by this success, we explore the application of sparse MoE architectures to Real-ISR tasks, where input samples exhibit substantial heterogeneity in both degradation types (e.g., blur and noise) and severity levels.
+L56: In this paper, we integrate MoE with LoRA to propose a novel mixture-of-ranks (MoR) architecture for one-step Real-ISR tasks. Instead of simply dividing each LoRA module into experts, we treat each rank within the LoRA decomposition as an independent expert, allowing the model to capture fine-grained differences and relationships within the data more effectively. This design also facilitates more flexible decomposition and recombination of expert knowledge, thereby enhancing the model’s learning capacity.
+L57: Additionally, we isolate fixed-position ranks as shared experts to capture common features and reduce routing complexity. To ensure degradation-aware expert activation, we design a degradation estimation module that computes relative degradation scores using CLIP’s cross-modal alignment capabilities. This module calculates cosine similarity between low-resolution (LR) images and predefined multi-dimensional positive/negative text prompts, generating adaptive routing weights.
+L58: Additionally, we introduce zero-expert slots and a degradation-aware load-balancing loss, which dynamically scales the number of active experts based on input degradation severity: severely degraded samples engage more experts for enhanced reconstruction, while simpler cases utilize fewer. This adaptive scaling ensures robust restoration quality across diverse input conditions. As demonstrated in Figure 【47†1】, our framework achieves single-step generation of high-resolution images with enhanced fidelity.
+L59: Furthermore, when compared to the multi-step Real-ISR method SeeSR, MoR-DASR achieves a 40$\times$ speedup in inference time while maintaining comparable reconstruction quality. Our main contribution can be summarized as follows:
+L60:   * •
+L61: 
+L62: We explore the integration of sparse MoE architectures into Real-ISR tasks, introducing a novel MoE architecture for single-step Real-ISR tasks that achieves high-fidelity reconstruction while maintaining resource efficiency.
+L63: 
+L64:   * •
+L65: We propose a Mixture-of-Ranks (MoR) architecture that designates each LoRA rank as an independent expert, enabling dynamic knowledge recombination, while isolating fixed-position ranks as shared experts to capture common knowledge and mitigate redundancy in routed experts.
+L66: 
+L67:   * •
+L68: We design a degradation estimation module to dynamically guide expert activation. This module leverages the cross-modal alignment capabilities to derive relative degradation scores of inputs. These scores are then integrated into the expert routing module to activate the relevant experts.
+L69: 
+L70:   * •
+L71: 
+L72: Furthermore, we introduce zero experts and design a degradation-aware load-balancing loss, which ensures dynamic allocation of computational resources based on the severity of degradation in each sample.
+L73: ## 2 Related Works
+L74: 【48†Image: Refer to caption】 Figure 2: The training framework of MoR-DASR. The LR image is passed through a trainable encoder $Enc_{\theta}$, a diffusion network with a MoR module $\epsilon_{\theta}$ and a frozen decoder $Dec$ to obtain the desired HR image. The training procedure alternates between two phases: 1. Optimizing the variational score network $\epsilon_{\psi}$ through diffusion loss $\mathcal{L}_{diff}$ to fit the distribution of the generated samples. 2.
+L75: Finetune the diffusion model $\epsilon_{\theta}$ and encoder $Enc_{\theta}$ to generate high-quality samples through reconstruction loss $\mathcal{L}_{rec}$, variational score distillation loss $\mathcal{L}_{VSD}$, and GAN loss $\mathcal{L}_{GAN}$.
+L76: ### 2.1 Mixture of Experts
+L77: The Mixture of Experts (MoE) paradigm, initially introduced in [【49†20】, 【50†21】], has undergone significant refinement through subsequent research [【51†9】, 【52†2】]. In MoE architecture, routers dynamically select specialized parameter subsets to process input tokens, with outputs aggregated to form the final output. This sparse activation paradigm remains prevalent in contemporary architectures and has proven instrumental in scaling large language models (LLMs).
+--------------------------------------------------------------------------------
+MiM-DiT: MoE in MoE with Diffusion Transformers for All-in-One Image Restoration (https://arxiv.org/html/2603.02710v1)
+citeturn80view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2603.02710v1","lineno":null}); Total lines: 333
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Back to arXiv】
+L13: 
+L14: 【1†Why HTML?†info.arxiv.org】 【2†Report Issue】 【3†Back to Abstract】 【4†Download PDF】
+L15:   1. 【5†Abstract】
+L16:   2. 【6†1 Introduction】
+L17:   3. 【7†2 Related Work】
+L18:   4. 【8†3 Preliminaries】
+L19:   5. 【9†4 Proposed Method】
+L20:     1. 【10†4.1 Hierarchical MoE in MoE】
+L21:     2. 【11†4.2 Conditional Generation for DiT with MiM】
+L22:   6. 【12†5 Experiments】
+L23:     1. 【13†5.1 Experimental Settings】
+L24:     2. 【14†5.2 Comparisons with Other Methods】
+L25:     3. 【15†5.3 Analysis and Discussion】
+L26:   7. 【16†6 Conclusion】
+L27:   8. 【17†References】
+L28: 
+L29: 【18†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L30: arXiv:2603.02710v1 [cs.CV] 03 Mar 2026
+L31: # MiM-DiT: MoE in MoE with Diffusion Transformers
+L32: for All-in-One Image Restoration
+L33: 
+L34: Lingshun Kong Affiliation: Nanjing University of Science and Technology    Jiawei Zhang    Zhengpeng Duan Affiliation: Nankai University    Xiaohe Wu Affiliation: Harbin Institute of Technology    Yueqi Yang    Xiaotao Wang    Dongqing Zou    Lei Lei    Jinshan Pan Affiliation: Nanjing University of Science and Technology
+L35: ###### Abstract
+L36: All-in-one image restoration is challenging because different degradation types, such as haze, blur, noise, and low-light, impose diverse requirements on restoration strategies, making it difficult for a single model to handle them effectively. In this paper, we propose a unified image restoration framework that integrates a dual-level Mixture-of-Experts (MoE) architecture with a pretrained diffusion model.
+L37: The framework operates at two levels: the Inter-MoE layer adaptively combines expert groups to handle major degradation types, while the Intra-MoE layer further selects specialized sub-experts to address fine-grained variations within each type. This design enables the model to achieve coarse-grained adaptation across diverse degradation categories while performing fine-grained modulation for specific intra-class variations, ensuring both high specialization in handling complex, real-world corruptions.
+L38: Extensive experiments demonstrate that the proposed method performs favorably against the state-of-the-art approaches on multiple image restoration tasks.
+L39: ## 1 Introduction
+L40: All-in-one image restoration aims to reconstruct high-quality images from variably degraded inputs; however, it faces a fundamental challenge: the model must handle multiple degradation types that impose divergent structural requirements. This is because reversing some degradations depends on leveraging global image statistics, while addressing others necessitates the reconstruction of sharp local structures, thus imposing conflicting modeling priorities on a unified architecture.
+L41: These inherent conflicts demand a restoration system capable of dynamically adapting its processing strategy to the specific characteristics of each input degradation without compromising structural fidelity or perceptual quality.
+L42: 【19†Image: Refer to caption】 Figure 1: Homogeneous MoE vs. the proposed MiM. The symbols in the figure are consistent with those defined in our method section and share the same meanings. Our hierarchical MiM adopts a dual-level routing mechanism, which ensures dynamic and specialized processing by routing inputs to appropriate architectural priors and fine-grained specialists.
+L43: Compared with homogeneous MoE, our method enables better restoration for blur, haze, and low-light conditions through adaptive structural selection.
+L44: To solve this problem, existing methods either use a general-purpose network architecture that is trained on different tasks separately [【20†44】, 【21†45】, 【22†2】, 【23†32】, 【24†30】, 【25†31】] or employ unified models with shared parameters to handle multiple degradations [【26†34】, 【27†15】]. However, the former requires task-specific training, while the latter produces generic results due to compromised parameter sharing.
+L45: Although recent methods employ MoE to activate specialized experts dynamically [【28†20】, 【29†43】], they still rely on deterministic regression losses, leading to over-smoothed outputs and limited texture generation.
+L46: Diffusion models have demonstrated powerful generative capabilities in specialized tasks like super-resolution [【30†21】, 【31†41】, 【32†42】, 【33†8】]. Several works have extended them to all-in-one restoration [【34†12】, 【35†50】]. However, they typically apply a uniform diffusion process to all degradations, ignoring their distinct nature. This often leads to outputs with structural distortions or missing textual details.
+L47: While MoE-based methods produce over-smoothed results due to deterministic losses and diffusion models employ uniform sampling that ignores degradation-specific characteristics, combining their strengths appears promising. However, simply integrating diffusion models with MoE frameworks remains suboptimal, as it retains homogeneous expert designs that overlook distinct inductive biases across tasks (Figure 【36†1】(a)).
+L48: For instance, a single attention mechanism struggles to concurrently model long-range spatial dependencies and global cross-channel interactions.
+L49: To address the aforementioned challenges, we propose a hierarchical MoE in MoE (MiM) architecture that seamlessly integrates the MoE paradigm with a pre-trained diffusion model. Our approach tackles the limitation of homogeneous experts through a dual-level routing mechanism (Inter-MoE and Intra-MoE), which ensures dynamic and specialized processing by routing inputs to appropriate architectural priors and fine-grained specialists.
+L50: At the Inter-MoE level, we construct four expert groups based on distinct attention mechanisms: spatial self-attention [【37†38】], channel self-attention [【21†45】], Swin attention [【38†24】], and SE attention [【39†10】]. This set is chosen to capture a comprehensive suite of inductive biases spanning global and local spatial dependencies, as well as inter-channel relationships, that are essential for handling diverse restoration tasks.. All groups process the degraded image concurrently in the latent space.
+L51: A dense router then adaptively integrates their outputs according to the input’s degradation characteristics, enabling dynamic and context-aware feature fusion. Unlike homogeneous models that apply identical processing to all degradations and often yield compromised performance (Figure 【36†1】(a)), our method dynamically selects the most suitable architectural priors for each specific degradation, enabling better and more specialized restoration across diverse conditions (Figure 【36†1】(b)).
+L52: Within each expert group, the Intra-MoE layer further deploys multiple sub-experts that share the same attention mechanism as their parent group but specialize in different intra-class degradation variations (e.g., light vs. heavy haze). A sparse router dynamically selects and activates the most relevant sub-experts for each input, ensuring both specialization and efficiency.
+L53: Together, this dual-level hierarchy enables coarse-grained adaptation across structural model types and fine-grained modulation within each type. By embedding this hierarchical MoE-in-MoE design into a pre-trained diffusion backbone, our method achieves robust restoration across diverse real-world scenarios.
+L54: The main contributions are summarized as follows:
+L55: 
+L56:   * •
+L57: 
+L58: We propose an all-in-one image restoration framework that integrates the Mixture-of-Experts (MoE) paradigm with a pretrained diffusion model, enabling unified modeling of diverse degradation types while preserving the favorable generative capacity of the pre-trained backbone.
+L59: 
+L60:   * •
+L61: We introduce a hierarchical MoE-in-MoE architecture comprising two complementary levels: an Inter-MoE that routes between experts of distinct architectures, and an Intra-MoE that routes to specialized sub-experts within each architecture. This hierarchical setup enables dynamic and granular adaptation to both inter-class and intra-class degradation patterns.
+L62: 
+L63:   * •
+L64: 
+L65: We conduct extensive experiments showing that our method achieves state-of-the-art performance in various image restoration benchmarks.
+L66: ## 2 Related Work
+L67: 【40†Image: Refer to caption】 Figure 2: Overview of the proposed Hierarchical MoE in MoE (MiM) integrated into the DiT backbone. The framework processes low-quality (LQ) images through a series of MiM-DiT blocks. Given the LQ input, the MiM module extracts degradation-specific features and processes them through a hierarchical MoE architecture composed of two levels: Inter-MoE and Intra-MoE.
+L68: At the Inter-MoE level, four expert groups based on distinct attention mechanisms—spatial self-attention channel, self-attention, Swin attention, and SE attention—are combined via a dense router that computes adaptive weights over all groups. This dense fusion enables the model to leverage complementary inductive biases. Within each expert group, Intra-MoE captures fine-grained variations within each degradation category via sparse routing.
+L69: These processed features are then injected as conditional input into the DiT backbone through a Zero-Linear pathway, dynamically guiding the diffusion process to generate restoration results.
+L70: All-in-one image restoration. Recent advances in all-in-one image restoration aim to handle multiple degradation types within a unified framework [【41†18】]. Compared to task-specific methods [【20†44】, 【21†45】, 【42†4】], this paradigm faces greater challenges due to the fundamental differences and sometimes mutually exclusive nature of various degradation processes.
+L71: AirNet [【27†15】] introduced contrastive learning to extract discriminative degradation representations, while PromptIR [【26†34】] and ProRes [【43†27】] proposed using learnable prompts extracted from inputs to guide network behavior. Recent research has explored integrating pretrained large-scale vision models [【44†25】] and multimodal large language models [【45†26】, 【46†5】, 【47†7】] into backbone networks to facilitate high-fidelity universal image restoration.
+L72: FoundIR [【48†17】] introduces an HD all-in-one dataset spanning diverse degradations for unified restoration training. However, their reliance on deterministic regression and pixel-level losses limits their ability to model the ill-posed nature of restoration, often leading to over-smoothed results.
+--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://arxiv.org/html/2503.15868v1)
+citeturn80view2 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2503.15868v1","lineno":null}); Total lines: 414
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Works】
+L16:   4. 【6†3 Methodology】
+L17:     1. 【7†3.1 Multi-degradation Image Formation】
+L18:     2. 【8†3.2 Extracting Low-level Restoration Cues】
+L19:     3. 【9†3.3 Unified Controllable Restoration Network】
+L20:       1. 【10†Task-aware MOE adapter.】
+L21:     4. 【11†3.4 Task-hierarchical Curriculum Learning】
+L22:   5. 【12†4 Experiments】
+L23:     1. 【13†4.1 Performance Analysis】
+L24:     2. 【14†4.2 Ablation on UniCoRN Design】
+L25:     3. 【15†4.3 Single-degradation removal】
+L26:     4. 【16†4.4 Further analysis】
+L27:   6. 【17†5 Conclusion】
+L28:   7. 【18†References】
+L29: 【19†License: CC BY 4.0†info.arxiv.org】
+L30: 
+L31: arXiv:2503.15868v1 [cs.CV] 20 Mar 2025
+L32: # UniCoRN: Latent Diffusion-based Uni fied Co ntrollable Image R estoration N etwork across Multiple Degradations
+L33: 
+L34: Debabrata Mandal Email: debman@cs.unc.edu    Soumitri Chattopadhyay Email: soumitri@cs.unc.edu    Guansen Tong Email: gtong@cs.unc.edu    Praneeth Chakravarthula Affiliation: University of North Carolina at Chapel Hill, USA Email: cpk@cs.unc.edu
+L35: ###### Abstract
+L36: Image restoration is essential for enhancing degraded images across computer vision tasks. However, most existing methods address only a single type of degradation (e.g., blur, noise, or haze) at a time, limiting their real-world applicability where multiple degradations often occur simultaneously. In this paper, we propose UniCoRN, a unified image restoration approach capable of handling multiple degradation types simultaneously using a multi-head diffusion model.
+L37: Specifically, we uncover the potential of low-level visual cues extracted from images in guiding a controllable diffusion model for real-world image restoration and we design a multi-head control network adaptable via a mixture-of-experts strategy. We train our model without any prior assumption of specific degradations, through a smartly designed curriculum learning recipe. Additionally, we also introduce MetaRestore, a metalens imaging benchmark containing images with multiple degradations and artifacts.
+L38: Extensive evaluations on several challenging datasets, including our benchmark, demonstrate that our method achieves significant performance gains and can robustly restore images with severe degradations.
+L39: Project page: 【20†https://codejaeger.github.io/unicorn-gh†codejaeger.github.io】
+L40: 
+L41: 【21†Image: [Uncaptioned image]】
+L42: 
+L43: Figure 1: We present UniCoRN, a unified image restoration approach for handling multiple degradations simultaneously. Our approach shows robust performance on existing benchmarks and excels on MetaRestore, exhibiting multiple degradations. UniCoRN, based on stable diffusion, is corruption-agnostic, flexible, and scalable.
+L44: ## 1 Introduction
+L45: Image restoration [【22†77】, 【23†2】, 【24†95】, 【25†94】, 【26†67】] is a fundamental ill-posed inverse problem [【23†2】, 【25†94】, 【26†67】] in computer vision aimed at recovering high-quality images from its degraded, lower-quality counterparts.
+L46: These degradations often arise during image acquisition due to undesirable environmental conditions [【27†38】, 【28†49】] (e.g., low-light, haze, rain, blur) or inherent camera limitations [【24†95】, 【29†85】, 【30†21】] (e.g., sensor noise, chromatic aberrations), and can impact downstream applications.
+L47: Most image restoration approaches have focused on addressing a single type of degradation, such as denoising [【31†20】], dehazing [【27†38】, 【32†76】], deblurring [【33†17】, 【34†96】], deraining [【25†94】, 【35†44】], or low-light enhancement [【28†49】, 【36†62】].
+L48: In real-world scenarios, imaging systems often capture images in unconstrained, dynamic environments where multiple degradations may occur simultaneously, such as autonomous vehicles facing multiple weather-related degradations [【29†85】], underwater images affected by light scattering and absorption [【37†99】, 【38†35】], or images from low-quality cameras [【29†85】, 【39†23】, 【40†28】] or flat optics [【41†36】, 【42†80】, 【43†79】, 【44†9】] prone to multiple corruptions .
+L49: Unfortunately, the existing approaches [【25†94】, 【26†67】, 【35†44】] are mostly tailored for removing sole presence of individual degradation types and do not generalize well to handle multiple real-world corruptions simultaneously. We ran a simple experiment of applying degradation-specific models [【25†94】, 【26†67】] sequentially to remove simultaneous presence of multiple artifacts.
+L50: As shown in 【45†Fig. 2】, both approaches struggle to accurately restore the original image, often compounding artifacts and losing finer details. This highlights the limitations of single degradation removal methods, and necessitates simultaneous multi-degradation removal image restoration approaches.
+L51: To address the gap in multi-degradation image restoration, we propose UniCoRN, a unified model that simultaneously handles various types of degradations through robust artifact removal and high-fidelity image preservation. Leveraging controllable diffusion [【46†72】] models as powerful generative priors [【47†29】], we model image restoration as a conditional generation task.
+L52: Inspired by ControlNet [【48†97】], we use a multi-head control network where each head targets a specific degradation type commonly seen in real-world images [【24†95】].
+L53: The proposed UniCoRN architecture allows us to utilize low-level^{1}^{1} 1 Low level vision refers to using image features such as edges, contours, color maps, transmission maps and depth maps visual features [【49†14】, 【50†26】, 【51†93】, 【52†84】] as degradation cues that condition image restoration and generation, providing better control than simple textual prompts [【48†97】, 【53†60】].
+L54: To be precise, a non-exhaustive set of low-level visual “hints”, such as transmission, color or edge maps [【50†26】, 【54†31】, 【36†62】], form the conditions for our control network, while a fixed generative diffusion model [【46†72】] serves as a backbone.
+L55: Furthermore, a mixture-of-experts [【55†74】, 【56†8】] strategy adaptively weights degradation cues, and curriculum learning [【57†3】] enables the model to progressively learn handling both single and compound degradations, especially mitigating the risk of catastrophic forgetting [【58†15】, 【59†34】] across tasks.
+L56: We have evaluated UniCoRN on diverse single and multi-degradation image restoration datasets [【28†49】, 【60†61】, 【61†40】, 【62†55】, 【63†1】], and demonstrate significantly improved performance over prior state-of-the-art methods [【25†94】, 【64†30】, 【26†67】, 【65†43】, 【66†101】].
+L57: Additionally, we introduce MetaRestore, a new benchmark dataset with metalens-captured images [【42†80】] containing multiple real-world degradations and we further validate our model’s robustness to real-world in-the-wild unconstrained photography challenges.
+L58: 【67†Image: Refer to caption】 Figure 2: Applying a sequential combination of single degradation image restoration models still struggle to faithfully recover an image corrupted by multiple degradations. UniCoRN, on the other hand, can recover from multiple degradations, without prior knowledge of the corruption type.
+L59: 
+L60: Our core contributions, in summary, are as follows:
+L61: 
+L62:   1. 1.
+L63: We introduce UniCoRN, a controllable latent diffusion model for unified image restoration that effectively recovers images with multiple, unknown degradations. Unlike most previous methods, our approach does not require prior knowledge of the specific degradations present.
+L64: 
+L65:   2. 2.
+L66: We design a multi-head control network that utilizes diverse low-level visual cues, adapting these through a mixture-of-experts strategy. We train the network with a curriculum learning approach to prevent catastrophic forgetting across various degradation removal tasks.
+L67: 
+L68:   3. 3.
+L69: 
+L70: We propose a new benchmark, MetaRestore, consisting of clean and metalens-captured degraded image pairs, to advance multi-degradation image restoration research.
+L71: 
+L72:   4. 4.
+L73: We demonstrate that our approach not only outperforms prior methods but also generalizes robustly to our new metalens imaging benchmark, achieving high efficacy in addressing diverse and challenging artifacts.
+L74: 
+L75: Code and data will be made public upon acceptance.
+L76: ## 2 Related Works
+L77: Image Restoration for Single Degradations: A bulk of image restoration approaches have focused on single degradation removal, i.e. when an image is assumed to have only one form of (known) degradation. These include denoising [【68†7】, 【69†39】, 【31†20】, 【54†31】], dehazing [【32†76】, 【70†18】, 【71†42】, 【27†38】, 【72†41】, 【73†88】], deblurring [【34†96】, 【33†17】, 【74†78】, 【75†90】, 【54†31】], low-light enhancement [【28†49】, 【36†62】, 【76†71】, 【77†91】, 【78†54】], among others.
+L78: Traditional methods have relied on color [【54†31】], dark channel [【73†88】, 【50†26】], bright channel [【36†62】] and low-rank [【76†71】] priors, which are all specific to a given degradation type and hence they cannot be applied across different degradations.
+L79: More recently, deep learning models for image restoration [【32†76】, 【25†94】, 【70†18】, 【72†41】, 【79†86】, 【80†46】] have emerged as superior alternatives by enabling end-to-end mapping of degraded input images to their clean counterparts, and being agnostic to the degradation removal task. Such methods include Restormer [【25†94】], pyramid attention networks [【81†57】], SwinIR [【80†46】], U-Former [【79†86】] and DoubleDIP [【82†22】], to name a few.
+L80: These methods offer a common architecture for image restoration; however, they have to be trained separately for each type of degradation, requiring separate instances for tackling distinct degradations [【25†94】, 【80†46】]. This makes the above approaches computationally complex [【83†81】] and unsuitable for practical usage where multiple (and often unknown) degradations co-exist in images.
+L81: In contrast, our work not only generalizes across various degradations but removes them without any prior assumption of specific degradations.
+L82: Image Restoration for Multiple Degradations:  Departing from single-degradation image restoration, there have been attempts to model multiple degradations jointly [【83†81】, 【35†44】, 【65†43】, 【84†11】, 【85†52】] by learning degradation-aware modules [【84†11】, 【26†67】, 【65†43】, 【83†81】].
+

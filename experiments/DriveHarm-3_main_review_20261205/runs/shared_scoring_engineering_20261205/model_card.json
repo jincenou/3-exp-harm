@@ -1,0 +1,22 @@
+{
+  "model_id": "official_frozen_t250_engineering_parity",
+  "purpose": "engineering only; fixed preflight/gallery records; no policy selection",
+  "checkpoints": [
+    {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+      "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+    }
+  ],
+  "inference": {
+    "size_wh": [
+      512,
+      288
+    ],
+    "prediction_format": "RGB_uint8_PNG",
+    "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+    "output_quantization": "clamp_0_1_times255_truncate_uint8",
+    "timestep": 250,
+    "history": 0,
+    "dit_calls_per_prediction": 1
+  }
+}

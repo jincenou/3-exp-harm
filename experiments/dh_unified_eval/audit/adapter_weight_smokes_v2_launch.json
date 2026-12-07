@@ -1,0 +1,37 @@
+{
+  "started_utc": "2026-12-03T12:44:26.240039+00:00",
+  "jobs": [
+    {
+      "method": "moe_B3",
+      "gpu": 0,
+      "pid": 1370771,
+      "log": "/mnt/ojc/workplace2/dh_unified_eval/logs/weight_smoke_moe_B3_v2.log",
+      "command": [
+        "bash",
+        "/mnt/ojc/workplace2/dh_unified_eval/run_inference.sh",
+        "code/infer_existing_adapter.py",
+        "--method",
+        "moe_B3",
+        "--limit",
+        "2"
+      ],
+      "engineering": true
+    },
+    {
+      "method": "scene_routed",
+      "gpu": 1,
+      "pid": 1370772,
+      "log": "/mnt/ojc/workplace2/dh_unified_eval/logs/weight_smoke_scene_routed_v2.log",
+      "command": [
+        "bash",
+        "/mnt/ojc/workplace2/dh_unified_eval/run_inference.sh",
+        "code/infer_existing_adapter.py",
+        "--method",
+        "scene_routed",
+        "--limit",
+        "2"
+      ],
+      "engineering": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "manifest_sha256": "39cea8735af26b1bd5daa8df54e643d5b645ab136f4da4a5f8594a7ae3edec3b",
+  "model_card_sha256": "e7b3dedf64b244416df418080ed2e39c5cc260b5fff3646b95c369237c064d54",
+  "model_card": {
+    "model_id": "trained3000_A0",
+    "checkpoint_identity": "trained3000",
+    "method": "no history",
+    "checkpoints": [
+      {
+        "path": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+        "sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c"
+      }
+    ],
+    "inference": {
+      "size_wh": [
+        512,
+        288
+      ],
+      "timestep": 250,
+      "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+      "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+      "output_quantization": "clamp_0_1_times255_truncate_uint8",
+      "prediction_format": "RGB_uint8_PNG",
+      "history_order": "current slot0 then newest to oldest",
+      "history_length": 4,
+      "cold_start": "first four frames of every source sequence use no history",
+      "history_max_gap_us": 200000,
+      "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+      "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+      "seed": 42,
+      "dtype": "BF16",
+      "dit_calls_per_prediction": 1,
+      "frozen": true,
+      "history_branch": "A0"
+    },
+    "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+    "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+  },
+  "records": 2732,
+  "size_wh": [
+    512,
+    288
+  ],
+  "feature_order": [
+    "gt",
+    "input",
+    "prediction"
+  ],
+  "dino_order": [
+    "input",
+    "prediction"
+  ],
+  "dino_references": [
+    "camera_gt",
+    "composite_input"
+  ],
+  "aggregation": "record-weighted; repeated GT retained; covariance ddof=1",
+  "scene_bootstrap_repeats": 1000,
+  "source_sha256": {
+    "score_predictions.py": "9a437edbd1f47b4ab026991dfb1054967e720c5b23762de1fec7db3f4b995a03",
+    "common.py": "9758321a55a868c61ddf4e3a479c8ea499eff3702b95097005011681dbab3216",
+    "metrics.py": "398b288d531c3fdd00d125f1cf817a918c98b2df3d432df3c4565de399331029",
+    "fid_inception.py": "850262d47b28a9b8a78edbd6edb43826e7af6d8bc5ab461f22f5eb72066e9d4d",
+    "statistics.py": "2e7171d8876c3f179ca402372887fd1bfc297fe59a74e712b4692aca6fba0c03"
+  },
+  "metric_weights": {
+    "/mnt/ojc/workplace2/dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/models/metrics/dino_vitbase8_pretrain.pth": "575f0efc4838938314afa09897a62ed2b87919928b5edcd133abb907328995eb"
+  }
+}

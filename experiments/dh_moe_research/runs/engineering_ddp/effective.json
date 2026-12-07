@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "seed": 42,
+  "checkpoint": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+  "checkpoint_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "checkpoint_scope": "official temporal checkpoint operated without history",
+  "resolution": [
+    576,
+    1024
+  ],
+  "resize": "PIL LANCZOS whole frame for both input and gt",
+  "precision": "BF16 autocast; FP32 LoRA and AdamW states",
+  "timestep": 250,
+  "history_frames": 0,
+  "diffusion_forward_calls": 1,
+  "layers": [
+    4,
+    9,
+    14,
+    19
+  ],
+  "rank": 8,
+  "lora_alpha": 8,
+  "trainable_parameters": 204980,
+  "effective_batch": 8,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "max_grad_norm": 1.0,
+  "loss": "MSE(pred.float(),gt.float()) + 0.3 * LPIPS_VGG(pred.float(),gt.float()).clamp(0,0.3).mean()",
+  "common_passes": 2,
+  "specialization_initial_passes": 2,
+  "specialization_max_passes": 8,
+  "checkpoint_every": 250,
+  "validation_every": 250,
+  "primary_metric": "scene-equal full-frame LPIPS VGG, unclamped",
+  "practical_relative_lpips_gain": 0.01,
+  "representation_candidates": [
+    "daclip_degradation",
+    "harmonizer_pre_adapter"
+  ],
+  "candidate_k": [
+    2,
+    3,
+    4
+  ],
+  "min_train_logs_per_group": 3,
+  "min_val_logs_per_group": 2,
+  "test_selection_policy": "test is not used to choose features, K, centers, routing, epochs or checkpoints",
+  "authorization": "Mechanism adaptation engineering checks only; formal training not launched in this research review",
+  "routing_mode": "shared_rank",
+  "config_sha256": "a8f688b8f7dec26def7fd59cf9521881e4ae030c8ad09b2c98e063b715952251",
+  "manifest_sha256": "b6f3d48c4476280ff0d09c70cf1966593a02b38b5cccc5ac4543700948142f5e",
+  "validation_manifest_sha256": null,
+  "ledger_sha256": "9279ba43260f81cb36daa90665304be504c80d37c2d39ded0752ae43efedf3ce",
+  "init_sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55",
+  "alpha": 8,
+  "run": "engineering_ddp",
+  "engineering": true,
+  "world_size": 8,
+  "manifest": "/mnt/ojc/workplace2/dh_scene/data/train.jsonl",
+  "ledger": "/mnt/ojc/workplace2/dh_moe_research/audit/engineering_ledger.jsonl",
+  "init": "/mnt/ojc/workplace2/dh_scene/runs/G_continue/final.pt",
+  "samples": 16,
+  "total_updates": 2,
+  "sum_sample_weights": 16.06635887002113,
+  "final_batch_samples": 8,
+  "pass_end_batch_sizes": {
+    "1": 8
+  },
+  "initial_adapter_sha256": "dcc103801697c41bb9a9c83c44c94c91b7e833e419819b6662bb8ca5143b1cfa",
+  "frozen_sha256": "21eadf84c41449793e270ae9fbc89bd8e94d2d38a86359b553a7b21653ea0ea4",
+  "gradient_sync": "SUM all-reduce of FP32 adapter gradients; loss / actual global batch size",
+  "optimizer_reset_at_branch": true,
+  "resume_from_step": 0,
+  "ledger_extended": false,
+  "code_sha256": {
+    "train.py": "977234629b4b040c3c9811502f07a8a0645773c9f1214a73b72eb0a8105902de",
+    "model.py": "357c5840821bb2463fab518a7178af3d0d6d517438d2c0e367af241bf4961e4d",
+    "adapters.py": "7a5362d1f0e4210db7e5699c38623e01ed7e8fe6f9981742f8e843625fa38cd7",
+    "pix2pix_turbo_harmonizer.py": "b1fa8c47cf318543e1773ac774edd4a469b63efed8bea5fedcb3fce6265aa664"
+  },
+  "weight_policy": "globally fixed exposure weights; no per-expert renormalization"
+}

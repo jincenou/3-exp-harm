@@ -1,0 +1,50 @@
+{
+  "status": "visually_reviewed",
+  "reviewed_utc": "2026-12-03T07:58:48.916907+00:00",
+  "reviewer": "root assistant, actual exported images inspected with view_image",
+  "files": [
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/reports/figures/01_type_delta_lpips.png",
+      "sha256": "079bffbd231d9181400c12767e0b3c33244f96cf14d6cb789638593d3cc1586c"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/reports/figures/02_per_scene_best_tau.png",
+      "sha256": "1e11fa52921fde5c82d61312ee9724025cd4bd666a91bb8be39eb196bd43ac84"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/reports/figures/03_oof_type_vs_global.png",
+      "sha256": "7c9de003da6e1b768aa694596a5c1348cf0eeaded2dc12b4bf9dfef7a49bfe33"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/review/selected/panels/01_scene-0637.png",
+      "sha256": "56993b000475dc48cc36580b9d9f83f44348677fc94528f364d82a84121bc1f9"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/review/selected/panels/02_scene-1081.png",
+      "sha256": "5060b65f1eec280304cf84fcb95c23452e98328b9eb339ea46783a8006a62d04"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/review/selected/panels/03_scene-0043.png",
+      "sha256": "6c1627e7072d4738a7919564e9d0b78ff5893b463618c282529416bb4cc7f4fc"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/review/selected/panels/04_scene-0060.png",
+      "sha256": "3f9694258be0f0d5b41fdd65b24836e98bf4b25cd792cb7297f56dab447eba74"
+    }
+  ],
+  "checks": [
+    "White background; no title overlap, clipping or broken glyphs in final exports",
+    "Scene labels, counts, candidate grid and LPIPS direction checked against actual summary",
+    "OOF means are scene-equal; individual log dots and unsupported groups are distinct",
+    "Explicit panel-specific y-scale note; unequal timestep spacing preserved",
+    "Four preselected same-exposure panels; Input/100/175/250/350/400/GT column order",
+    "Full-resolution scene-0043 tau100 and tau400 additionally inspected; originals retained without enhancement"
+  ],
+  "observations": [
+    "scene-0637: larger time conditions suppress some 5k reconstruction blotches; inserted assets remain distinguishable from background",
+    "scene-1081: road and guardrail appear smoother at larger times; real GT contains night exposure noise and cannot be equated with a simple texture target",
+    "scene-0043: larger times reshape/simplify some background texture while reducing some malformed reconstruction contours",
+    "Visual examples are not a prevalence estimate or evidence of temporal stability"
+  ],
+  "numerical_execution_lock_unchanged": true
+}

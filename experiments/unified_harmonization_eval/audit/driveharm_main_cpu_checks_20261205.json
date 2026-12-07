@@ -1,0 +1,115 @@
+{
+  "scope": "CPU algebra, control flow and synthetic PNG checks only; not CUDA/VGG/RAFT/Cosmos parity",
+  "repository": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205",
+  "environment": {
+    "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+    "torch": "2.0.1+cu118",
+    "numpy": "1.24.4",
+    "Pillow": "12.3.0"
+  },
+  "weights_loaded": false,
+  "optimizer_steps": 0,
+  "recipe": {
+    "image_wh": [
+      512,
+      288
+    ],
+    "history_frames": 4,
+    "storm_gap_us": 450000,
+    "seed": 42,
+    "world_size": 8,
+    "steps": 3000,
+    "checkpoint_interval": 1000,
+    "precision": "bf16",
+    "learning_rate": 2e-05,
+    "timestep": 250,
+    "recompute_previous": true,
+    "initial_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+  },
+  "checks": {
+    "identical_images_zero_loss": {
+      "passed": true,
+      "terms": {
+        "l2": 0.0,
+        "perceptual": 0.0,
+        "temporal": 0.0
+      }
+    },
+    "temporal_rgb_sum_and_both_prediction_gradients": {
+      "passed": true,
+      "l2": 1.0,
+      "temporal": 3.0,
+      "current_grad_abs_sum": 17.7919979095459,
+      "previous_grad_abs_sum": 6.0
+    },
+    "backward_flow_direction_and_boundary": {
+      "passed": true,
+      "visible_pixels": 16256,
+      "temporal": 4.7986809838251876e-12
+    },
+    "empty_visible_mask_zero_temporal": {
+      "passed": true
+    },
+    "two_temporal_predictions_recompute_False": {
+      "passed": true,
+      "total_calls_including_backward": 2,
+      "output_shape": [
+        1,
+        3,
+        16,
+        16
+      ]
+    },
+    "two_temporal_predictions_recompute_True": {
+      "passed": true,
+      "total_calls_including_backward": 3,
+      "output_shape": [
+        1,
+        3,
+        16,
+        16
+      ]
+    },
+    "data_history_switch_and_gap_reset": {
+      "passed": true,
+      "input_window_lengths": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5
+      ],
+      "first_temporal_previous_length": 1
+    },
+    "inference_history_order_and_rounding": {
+      "passed": true,
+      "slot_lengths": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        5
+      ],
+      "fifth_frame_slot_values": [
+        -0.373046875,
+        -0.53125,
+        -0.6875,
+        -0.84375,
+        -1.0
+      ],
+      "zero_model_output_png_rgb": [
+        128,
+        128,
+        128
+      ],
+      "truncation_reference_rgb": [
+        127,
+        127,
+        127
+      ]
+    }
+  }
+}

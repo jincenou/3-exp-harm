@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-12-06T13:10:08.210305+00:00",
+  "status": "syntax_source_diff_and_host_memory_controller_reviewed_not_DDP_runtime_validated",
+  "formal_training": false,
+  "updates_limited_to": 2,
+  "config_size_wh": [
+    1024,
+    576
+  ],
+  "effective_batch": 32,
+  "storage": "broadcast_cpu for B1/B2; GPU for S1",
+  "launch_requires": [
+    "r7 fullres exact tensor value recovery",
+    "r9 exact fixed-VJP model comparison",
+    "r10 fullres capacity and finite updates",
+    "live GPU memory and projected host-memory margin at least48GiB"
+  ],
+  "source_sha256": {
+    "broadcast_storage.py": "f4915e055b2714ccd4d7ed9c926fca1cadb3a7fa08650fbffa5103dae10199f7",
+    "train_probe.py": "56b0ff46c9a9efc67ccc00a93af09e632f0792676fabfb9ee241526e4302b381",
+    "launch.py": "799e9cf1f8af44e807005c0a7ed8e0c2116d8c209f6225ebce999eee6dd55fd8",
+    "monitor.py": "d4eeb11354487ddf643667d1b5ed5343b1d41d9bd9553a868ee3200c8f92e98b"
+  }
+}

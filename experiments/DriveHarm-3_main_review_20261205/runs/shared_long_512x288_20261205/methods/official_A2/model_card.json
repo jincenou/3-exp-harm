@@ -1,0 +1,35 @@
+{
+  "model_id": "official_A2",
+  "checkpoint_identity": "official",
+  "method": "four past original inputs",
+  "checkpoints": [
+    {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+      "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+    }
+  ],
+  "inference": {
+    "size_wh": [
+      512,
+      288
+    ],
+    "timestep": 250,
+    "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+    "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+    "output_quantization": "clamp_0_1_times255_truncate_uint8",
+    "prediction_format": "RGB_uint8_PNG",
+    "history_order": "current slot0 then newest to oldest",
+    "history_length": 4,
+    "cold_start": "first four frames of every source sequence use no history",
+    "history_max_gap_us": 200000,
+    "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+    "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+    "seed": 42,
+    "dtype": "BF16",
+    "dit_calls_per_prediction": 1,
+    "frozen": true,
+    "history_branch": "A2"
+  },
+  "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+  "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+}

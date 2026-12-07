@@ -1,0 +1,23 @@
+{
+  "gpus": [
+    4,
+    3,
+    6
+  ],
+  "reserved_gpu": 1,
+  "minimum_free_mib": 26000,
+  "gpu4": "one inference process alongside existing reconstruction; shared runtime reported",
+  "gpu3_6": "available only after corresponding existing training status complete and free memory threshold",
+  "process_policy": "never stop, restart or modify existing jobs",
+  "shards": 16,
+  "additional_lane": {
+    "gpu": 4,
+    "processes_added": 1,
+    "scope": "single val/test only",
+    "entrypoint": "code/accelerate_single.py",
+    "ordering": "descending pending shards; main coordinator controls phase selection",
+    "minimum_free_mib": 26000,
+    "locking": "run.sh flock keyed by exact worker arguments",
+    "started_utc_epoch": 1796140274.8828082
+  }
+}

@@ -1,0 +1,275 @@
+Scaling Mixture-of-Experts Image Generators with Better Representations (https://arxiv.org/html/2611.41781v1)
+citeturn89view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2611.41781v1","lineno":null}); Total lines: 685
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Work】
+L16:     1. 【6†Mixture of experts in language models.】
+L17:     2. 【7†Mixture of experts in visual generation.】
+L18:     3. 【8†Representation learning for diffusion.】
+L19:   4. 【9†3 Method】
+L20:     1. 【10†3.1 Preliminaries】
+L21:       1. 【11†Flow matching.】
+L22:       2. 【12†Mixture of experts.】
+L23:     2. 【13†3.2 Representation grounding】
+L24:       1. 【14†Representation alignment.】
+L25:       2. 【15†Semantic latents.】
+L26:     3. 【16†3.3 Architecture and optimization】
+L27:       1. 【17†MoE designs.】
+L28:       2. 【18†Optimizer.】
+L29:   5. 【19†4 Experiments】
+L30:     1. 【20†Setup.】
+L31:     2. 【21†4.1 Representation breaks the Sparsity Ceiling】
+L32:       1. 【22†Sparsity Ceiling.】
+L33:       2. 【23†Representation alignment.】
+L34:       3. 【24†Semantic latents.】
+L35:       4. 【25†Text-to-image pre-training.】
+L36:       5. 【26†Expert specialization.】
+L37:     3. 【27†4.2 Compute efficiency】
+L38:     4. 【28†4.3 System-level comparison】
+L39:       1. 【29†Class-conditional ImageNet $256{\times}256$.】
+L40:       2. 【30†Text-to-image.】
+L41:     5. 【31†4.4 Ablations】
+L42:       1. 【32†Optimizer.】
+L43:       2. 【33†MoE designs.】
+L44:   6. 【34†5 Conclusion】
+L45:   7. 【35†References】
+L46:   8. 【36†A Experimental setup】
+L47:     1. 【37†A.1 Text-to-image】
+L48:       1. 【38†Scaling study.】
+L49:       2. 【39†System-level model.】
+L50:       3. 【40†Evaluation.】
+L51:       4. 【41†Baselines.】
+L52:     2. 【42†A.2 Class-conditional】
+L53:   9. 【43†B MoE design and optimization】
+L54:     1. 【44†B.1 MoE layer parameter accounting】
+L55:     2. 【45†B.2 Optimizer and training stability】
+L56:   10. 【46†C Additional quantitative results】
+L57:     1. 【47†C.1 Representation breaks the Sparsity Ceiling】
+L58:     2. 【48†C.2 Dense scaling and equivalent compute】
+L59:     3. 【49†C.3 Compute efficiency on ImageNet】
+L60:     4. 【50†C.4 Detailed text-to-image benchmarks】
+L61:   11. 【51†D Routing and specialization analysis】
+L62:     1. 【52†D.1 Effective number of experts】
+L63:     2. 【53†D.2 Expert distinctness and class specialization】
+L64:       1. 【54†Expert distinctness.】
+L65:       2. 【55†Specialization without an alignment loss.】
+L66:     3. 【56†D.3 Concept-specialized experts in text-to-image generation】
+L67:   12. 【57†E Additional visual results】
+L68:     1. 【58†E.1 Class-conditional generation】
+L69:     2. 【59†E.2 Text-to-image generation】
+L70: 【60†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L71: 
+L72: arXiv:2611.41781v1 [cs.CV] 30 Nov 2026
+L73: # Scaling Mixture-of-Experts Image Generators with Better Representations
+L74: Junchen Liu Affiliation: NVIDIA Affiliation: University of Toronto    Wei Xiong Affiliation: NVIDIA    Ruofan Liang Affiliation: NVIDIA    Xuanchi Ren Affiliation: University of Toronto    Zian Wang Affiliation: University of Toronto    Yifan Lu Affiliation: University of Toronto    Sanja Fidler Affiliation: University of Toronto    Jialiang Wang Affiliation: NVIDIA    Shalini De Mello Affiliation: NVIDIA    Haithem Turki Affiliation: NVIDIA
+L75: ###### Abstract
+L76: Sparse mixture-of-experts (MoE) architectures let language models grow to trillions of parameters while activating only 3–10% of them per token. Visual generators have not followed: most state-of-the-art models remain dense, and when experts are added while each token activates the same number of them, the gains eventually plateau. We call this the Sparsity Ceiling.
+L77: The experts remain utilized, so routing collapse does not explain this plateau; instead, we argue that it stems from the semantically weak representations learned from reconstruction or denoising alone, which leave the experts little to specialize on. We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser’s intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-$K$ routing.
+L78: With stronger representations, Repr-MoE breaks the Sparsity Ceiling: on ImageNet $256{\times}256$, increasing the expert count from 256 to 1024 reduces unguided FID by up to 23%. Paired with multi-head latent experts and the MuonH optimizer, Repr-MoEs match the guided FID of dense models with about half the per-image FLOPs, reach the final FIDs of PixelDiT and RAE in $4.1\times$ fewer epochs, and achieve state-of-the-art FIDs of 1.32 without guidance and 0.98 with guidance after 80 epochs.
+L79: In text-to-image generation, a pixel-space Repr-MoE that activates only 10% of its 11.2B parameters outperforms strong pixel-space baselines on GenEval, DPG and Qwen-Image-Bench (QBench) at both 512 and 1024 resolution, and is comparable on GenEval and QBench to latent-space models that activate 2–18$\times$ as many parameters.
+L80: 【61†Image: [Uncaptioned image]】
+L81: 
+L82: Figure 1: Visual results of Repr-MoE on text-to-image generation. All images are generated in pixel space by a sparse MoE that activates 1.1B of its 11.2B parameters. Additional examples are provided in Appendix 【59†E.2】.
+L83: 
+L84: \abscontent
+L85: ## 1 Introduction
+L86: Diffusion transformers have become the backbone of modern visual generation, and their quality improves as model size increases [【62†87】, 【63†77】, 【64†128】, 【65†71】]. However, the training and inference costs of dense models grow with scale, as all parameters are activated at every denoising step. Language models faced the same trade-off and have largely resolved it with sparse mixture-of-experts (MoE) architectures [【66†99】, 【67†38】, 【68†54】, 【69†26】], which route each token to a small subset of experts.
+L87: As experts are added while each token activates the same number of them, these models become sparser and keep improving over a wide range of sparsity [【70†60】], and frontier MoEs now have up to trillions of parameters while activating only 3–10% of them per token [【71†27】, 【72†28】, 【70†60】, 【73†61】].
+L88: One would expect visual generators to benefit in the same way, but so far they have not. Most state-of-the-art visual generators remain dense, and prior image and video MoEs report diminishing returns from additional experts [【74†100】, 【75†78】] and smaller compute savings than in language models [【76†43】]. We observe the same pattern across class-conditional and text-to-image generation: with the number of activated experts held fixed, our MoEs first improve as experts are added but then plateau (Figs.
+L89: 【77†2】 and 【78†5】). We call this the Sparsity Ceiling.
+L90: Figure 2: A semantically strong representation breaks the Sparsity Ceiling. MiniT2I at four scales, S to XL, 0.17B to 1.1B activated parameters, trained without REPA (weak representation) and with REPA (strong representation) [【79†127】]. At each scale, the number of activated experts is fixed, and $N$ grows from 16 to 512. Bottom: dense training compute to match each MoE’s validation loss, relative to the MoE’s (extrapolated beyond the largest dense model where needed).
+L91: The experts remain utilized (Sec. 【22†4.1】), so routing collapse does not explain the plateau. Instead, we find that experts specialize poorly: tokens from different classes stay intermixed at the MoE’s input, and images of different classes share many experts (Fig. 【80†3】, left). Prior visual MoEs note this lack of specialization and add semantic router guidance [【81†117】, 【82†123】].
+L92: However, a router can only partition the features it is given, and features from reconstruction or denoising alone are semantically weak compared with self-supervised vision encoders [【79†127】, 【83†135】]. We therefore argue that the Sparsity Ceiling stems from semantically weak representations.
+L93: In this work, we introduce Repr-MoE, which lets image generators benefit from more experts without activating more of them by strengthening their visual representations (Fig. 【84†4】). We ground the generator in pretrained visual knowledge via two routes: aligning the denoiser’s intermediate features with a frozen vision encoder, as in REPA [【79†127】], or generating directly in semantic latent spaces such as FLUX.2 VAE [【85†6】] and RAE [【83†135】, 【86†103】].
+L94: Both retain standard top-$K$ routing with load balancing, without prescribing semantic groups or expert assignments.
+L95: Semantically stronger representations give experts a clearer basis for specialization. With REPA, for example, tokens cluster by class, and images of different classes are routed to largely different experts (Fig. 【80†3】, right). Most importantly, this more differentiated expert usage accompanies continued improvements as experts are added, extending gains beyond the original plateau.
+L96: On ImageNet, increasing the expert count from 256 to 1024 reduces unguided FID [【87†49】] by up to 23% across seven alignment encoders, with consistent gains across four semantic latent spaces (Fig. 【78†5】 and Table 【88†1】). These benefits extend to text-to-image pre-training: a 512-expert model matches the validation loss of a dense model trained with an estimated 3.4$\times$ its compute, compared with 2.6$\times$ without REPA (Fig. 【77†2】).
+L97: Turning this insight into effective large-scale models also requires a suitable training recipe. We therefore systematically study architectural and optimization choices for MoE diffusion transformers. Through controlled ablations in both pixel and latent space, we examine expert granularity, shared experts, multi-head latent designs [【89†121】, 【90†34】, 【91†25】], and Muon-family optimizers [【92†58】, 【93†73】, 【94†118】].
+L98: We identify which choices improve quality at matched activated compute and show that optimization substantially affects MoE’s advantage over dense models (Table 【95†3】 and Appendix 【45†B.2】). These findings establish a practical recipe combining representation grounding, multi-head latent experts, and hyperball Muon (MuonH).
+--------------------------------------------------------------------------------
+UniRestorer++: Scalable Universal ImageRestoration with Multi-GranularityDegradation Modeling (https://arxiv.org/html/2611.06042v1)
+citeturn89view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2611.06042v1","lineno":null}); Total lines: 501
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†I Introduction】
+L15:   3. 【5†II Related Work】
+L16:     1. 【6†II-A Image Restoration for Specific Degradations】
+L17:     2. 【7†II-B Universal Image Restoration】
+L18:     3. 【8†II-C Scaling Universal Image Restoration Models】
+L19:   4. 【9†III Proposed Method】
+L20:     1. 【10†III-A Preliminaries】
+L21:     2. 【11†III-B Scaling Universal Image Restoration Models】
+L22:     3. 【12†III-C Degradation Hierarchy Construction】
+L23:     4. 【13†III-D Multi-Granularity MoE Restoration Model】
+L24:     5. 【14†III-E Loss Functions】
+L25:   5. 【15†IV Experiments】
+L26:     1. 【16†IV-A Experimental Setup】
+L27:     2. 【17†IV-B Implementation Details】
+L28:     3. 【18†IV-C Method Comparison and Results】
+L29:     4. 【19†IV-D Scaling Universal Restoration Models】
+L30:   6. 【20†V Ablation Study and Analysis】
+L31:     1. 【21†V-A Effect of the Multi-Granularity Degradation Modeling】
+L32:     2. 【22†V-B Effect and Analysis of Multi-Granularity Expert Routing】
+L33:     3. 【23†V-C Effect of Dense DR and Region-Aware Expert Routing】
+L34:     4. 【24†V-D Effect of Loss Functions】
+L35:   7. 【25†VI Conclusion and Limitations】
+L36:   8. 【26†References】
+L37: 【27†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L38: 
+L39: arXiv:2611.06042v1 [cs.CV] 04 Nov 2026
+L40: # UniRestorer++: Scalable Universal Image
+L41: Restoration with Multi-Granularity
+L42: Degradation Modeling
+L43: 
+L44: Jingbo Lin    Zhilu Zhang    Fan Li    Renjing Pei    Wenbo Li Affiliation: Hang Xu, Hongzhi Zhang, and Wangmeng Zuo
+L45: ###### Abstract
+L46: Universal image restoration aims to handle diverse degradations within a single model. Despite rapid progress, a reliable scaling strategy remains underexplored. The conventional strategy of simply increasing backbone depth and width can exhibit performance saturation, with optimization conflicts across restoration objectives remaining a potential bottleneck.
+L47: Degradation-aware methods allocate specialized capacity, but finer specialization requires more accurate degradation estimation and becomes vulnerable to estimation errors, especially on out-of-distribution and real-world inputs. To this end, we propose UniRestorer$++$, a scalable universal image restoration framework driven by multi-granularity degradation modeling.
+L48: Specifically, we construct a degradation hierarchy for model scaling by progressively refining the degradation group and introducing group-specific restoration experts, thereby coupling capacity growth with degradation-specific specialization.
+L49: To ensure reliable scaling, degradation-estimation-based routing selects a root-to-leaf path within the hierarchy, while granularity-estimation-based routing selects an appropriate level along that path, balancing fine-grained specialization with robustness against degradation-estimation errors. Furthermore, spatially dense degradation representation maps enable region-aware expert routing to adaptively handle spatially non-uniform corruptions.
+L50: We develop the CDD-50 benchmark, encompassing 50 degradation categories ranging from single-degradation to penta-degradation. Extensive experiments show approximately log-linear PSNR trends over the evaluated model-size range, with stronger scaling gains on out-of-distribution and real-world data than vanilla MoE scaling. UniRestorer$++$ achieves state-of-the-art performance across comprehensive benchmarks. It also demonstrates zero-shot generalization and few-shot transfer capability on real-world images.
+L51: The code and pre-trained models will be publicly available at 【28†https://github.com/mrluin/UniRestorer_plusplus†github.com】.
+L52: ## I Introduction
+L53: Image restoration aims to recover high-quality visual content from degraded observations, supporting applications in computational photography [【29†1】], medical imaging [【30†2】], remote sensing [【31†3】], autonomous driving [【32†4】], and security surveillance [【33†5】]. Early methods were typically tailored to individual degradations, e.g., DnCNN [【34†6】] for denoising and SRCNN [【35†7】] for super-resolution.
+L54: As degradations diversified and neural architectures advanced, research expanded from task-specific methods to task-agnostic restoration backbones, including MPRNet [【36†8】], SwinIR [【37†9】], Restormer [【38†10】], NAFNet [【39†11】], and X-Restormer [【40†12】]. More recently, universal image restoration has emerged to address multiple restoration tasks and diverse degradation types within a single unified model.
+L55: 【41†Image: Refer to caption】 Fig. 1: Representative universal image restoration frameworks. (a) Degradation-agnostic methods use a shared backbone without explicit degradation conditioning. Degradation-aware methods guide restoration through conditioning (b) or expert-based processing (c) that routes features toward degradation-specific experts. These representative methods typically use a fixed degradation granularity, which can make them sensitive to degradation-estimation errors.
+L56: (d) UniRestorer$++$ proposes multi-granularity degradation modeling, expanding model capacity by introducing finer degradation-specific restoration experts. Degradation-estimation-based routing determines a hierarchical path, while granularity-estimation-based routing selects an expert level along that path, balancing degradation-specific specialization with robustness to degradation-estimation errors.
+L57: Existing universal restoration methods can be broadly categorized into degradation-agnostic and degradation-aware methods. Degradation-agnostic methods jointly train a shared backbone on data across all tasks (see Fig. 【42†1】(a)), but conflicting restoration objectives (such as denoising and deblurring) can hinder restoration quality. Degradation-aware methods use degradation information to guide restoration and can be further divided into conditioning-based and expert-based approaches.
+L58: Conditioning-based methods use learnable prompts [【43†13】, 【44†14】, 【45†15】, 【46†16】], degradation representations [【47†17】, 【48†18】], or adapters [【49†19】] to modulate a shared restoration backbone (see Fig. 【42†1】(b)). Expert-based methods allocate degradation-specific capacity through specialist models [【50†20】, 【51†21】], selective filters [【52†22】, 【53†23】], low-rank adaptation (LoRA) experts [【54†24】], routing features toward specialized pathways (see Fig. 【42†1】(c)).
+L59: Despite rapid progress in universal restoration, existing methods still exhibit a noticeable performance gap compared to specialist models, particularly when confronted with an expanding and diverse degradation space. Drawing inspiration from advances in large language models [【55†25】, 【56†26】] and large-scale vision models [【57†27】, 【58†28】, 【59†29】], scaling up the capacity of universal restoration models represents a promising direction to close this gap and potentially surpass specialist models.
+L60: However, simply increasing the depth and width of a dense restoration network yields limited gains in our experiments (see the upper part of Fig. 【60†3】), as it does not explicitly allocate capacity to different degradation subspaces, leading to conflicts among different restoration objectives. To reduce parameter interference, degradation-aware methods use conditioning or expert specialization to adapt restoration processing to different degradation subspaces.
+L61: Nevertheless, the efficacy of these methods critically hinges on degradation estimation, where the finer parameter specialization required for model scaling demands higher estimation accuracy. For out-of-distribution and real-world degradations, degradation-estimation errors can activate mismatched parameters and compromise the benefit of increased specialization (see ‘Vanilla MoE Scaling’ in the lower part of Fig. 【60†3】).
+L62: In this paper, we argue that a scalable universal restoration framework must ensure that capacity expansion effectively translates into both predictable performance and generalization gains. Achieving this goal fundamentally requires scaling up the model while maintaining robustness against degradation-estimation errors.
+L63: 【61†Image: Refer to caption】 Fig. 2: Model scaling evaluation on our CDD-50 and FoundIR [【62†30】] datasets. The equations give empirical $\operatorname{PSNR}=a+b\log_{10}P_{\mathrm{total}}$ fits for our hierarchy model scaling and vanilla MoE model scaling. See Section 【19†IV-D】 for more details.
+L64: 
+L65: 【63†Image: Refer to caption】 Fig. 3: Universal restoration performance on single-degradation tasks, CDD-11, CDD-50, and real-world datasets.
+L66: To address these challenges, we present UniRestorer$++$, a scalable universal image restoration framework driven by multi-granularity degradation modeling, as illustrated in Fig. 【42†1】(d). First, we construct a degradation hierarchy to govern the capacity scaling of universal restoration models. Each subsequent hierarchy level refines the degradation space of the preceding level into finer groups and introduces group-specific restoration experts for the resulting subspaces.
+L67: The expansion of model capacity is thereby achieved by increasing the depth of this hierarchy. Second, while deeper hierarchies provide more specialized capacity, they can also amplify the consequence of degradation-estimation errors. To enable reliable scaling, we employ a multi-granularity expert routing mechanism that balances expert specialization with robustness against degradation-estimation errors.
+--------------------------------------------------------------------------------
+InstructMoLE: Instruction-Guided Mixture of Low-rank Experts for Multi-Conditional Image Generation (https://arxiv.org/html/2512.21788v2)
+citeturn89view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2512.21788v2","lineno":null}); Total lines: 443
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Work】
+L16:     1. 【6†2.1 Conditional Generation with Diffusion Transformers.】
+L17:     2. 【7†2.2 Mixture-of-Experts for Parameter-Efficient Fine-Tuning.】
+L18:     3. 【8†2.3 MoE Design: Routing Policies and Expert Diversity.】
+L19:   4. 【9†3 Methodology】
+L20:     1. 【10†3.1 InstructMoLE Architecture】
+L21:       1. 【11†Token-level vs. Instance-level Routing.】
+L22:       2. 【12†3.1.1 Instruction-Guided Routing (IGR) Policy】
+L23:         1. 【13†Global Routing Signal ($\mathbf{Z}_{\text{global}}$).】
+L24:         2. 【14†IGR Gating Mechanism.】
+L25:     2. 【15†3.2 Theoretical Analysis】
+L26:     3. 【16†3.3 Training Objectives】
+L27:       1. 【17†Generation Accuracy ($\mathcal{L}_{\text{flow}}$).】
+L28:       2. 【18†Expert Load Balancing ($\mathcal{L}_{\text{aux}}$).】
+L29:       3. 【19†Output-space Orthogonality Loss for Functional Diversity ($\mathcal{L}_{\text{ortho}}$).】
+L30:   5. 【20†4 Experiments】
+L31:     1. 【21†4.1 Experimental Setup】
+L32:       1. 【22†Training Data.】
+L33:       2. 【23†Evaluation Benchmarks.】
+L34:     2. 【24†4.2 Main Results】
+L35:       1. 【25†Implementation Details.】
+L36:       2. 【26†Efficiency Analysis.】
+L37:       3. 【27†Qualitative Comparison.】
+L38:       4. 【28†In-Context Generation.】
+L39:       5. 【29†Multiple Subjects-driven Generation.】
+L40:       6. 【30†Single-image Editing.】
+L41:       7. 【31†Generalization to Unseen Tasks.】
+L42:       8. 【32†Robustness to Complex Instructions.】
+L43:     3. 【33†4.3 Ablation Studies】
+L44:       1. 【34†Implementation Details.】
+L45:       2. 【35†Evaluation Metrics.】
+L46:       3. 【36†Routing Policy Analysis.】
+L47:       4. 【37†Analysis of IGR Components.】
+L48:   6. 【38†5 Conclusion】
+L49:   7. 【39†References】
+L50:   8. 【40†5.1 The Use of Large Language Models (LLMs)】
+L51:   9. 【41†5.2 Training Data Details】
+L52:     1. 【42†Synthesized Data Corpus.】
+L53:     2. 【43†Public Datasets.】
+L54:   10. 【44†5.3 Ablation Study】
+L55:     1. 【45†Analysis of MoLE Hyper-parameters.】
+L56:     2. 【46†Analysis of Expert Specialization Dynamics.】
+L57:   11. 【47†5.4 Qualitative Comparison】
+L58:   12. 【48†5.5 Qualitative Analysis of Extreme Scenarios】
+L59: 【49†License: CC BY 4.0†info.arxiv.org】
+L60: 
+L61: arXiv:2512.21788v2 [cs.CV] 19 Jan 2026
+L62: 
+L63: 1]ByteDance Inc. 2]Rutgers University \contribution[†]Project lead \contribution[‡]Corresponding Authors
+L64: # InstructMoLE: Instruction-Guided Mixture of Low-rank Experts for Multi-Conditional Image Generation
+L65: 
+L66: Jinqi Xiao ^{2,‡} Qing Yan ^{1,†}  Liming Jiang ^{1}  Zichuan Liu ^{1}
+L67: Hao Kang ^{1}  Shen Sang ^{1}  Tiancheng Zhi ^{1}  Jing Liu ^{1}
+L68: Cheng Yang ^{2}  Xin Lu ^{1}  Bo Yuan ^{2}   Affiliation: [ Affiliation: [
+L69: 
+L70: August 24, 2026
+L71: ###### Abstract
+L72: Parameter-Efficient Fine-Tuning of Diffusion Transformers (DiTs) for diverse, multi-conditional tasks often suffers from task interference when using monolithic adapters like LoRA. The Mixture of Low-rank Experts (MoLE) architecture offers a modular solution, but its potential is usually limited by routing policies that operate at a token level.
+L73: Such local routing can conflict with the global nature of user instructions, leading to artifacts like spatial fragmentation and semantic drift in complex image generation tasks. To address these limitations, we introduce InstructMoLE, a novel framework that employs an Instruction-Guided Mixture of Low-Rank Experts. Instead of per-token routing, InstructMoLE utilizes a global routing signal, Instruction-Guided Routing (IGR), derived from the user’s comprehensive instruction.
+L74: This ensures that a single, coherently chosen expert council is applied uniformly across all input tokens, preserving the global semantics and structural integrity of the generation process. To complement this, we introduce an output-space orthogonality loss, which promotes expert functional diversity and mitigates representational collapse.
+L75: Extensive experiments demonstrate that InstructMoLE significantly outperforms existing LoRA adapters and MoLE variants across challenging multi-conditional generation benchmarks. Our work presents a robust and generalizable framework for instruction-driven fine-tuning of generative models, enabling superior compositional control and fidelity to user intent. Code is available at 【50†https://github.com/yanq095/InstructMoLE†github.com】.
+L76: ## 1 Introduction
+L77: The advent of powerful, open-source Diffusion Transformers (DiTs) [【51†25】, 【52†6】, 【53†16】] has unlocked unprecedented capabilities in generative AI, fueling a demand for highly specialized and compositional functionalities, from multi-subject composition to personalized content creation [【54†15】, 【55†31】, 【56†32】, 【57†20】]. Parameter-Efficient Fine-Tuning (PEFT), particularly Low-Rank Adaptation (LoRA) [【58†11】], has become the de facto standard for such customization [【59†37】].
+L78: However, LoRA’s monolithic update structure conflicts with the demands of multi-task fine-tuning, leading to catastrophic forgetting as different task objectives interfere [【60†1】, 【61†10】].
+L79: The Mixture-of-Experts (MoE) architecture offers a structured solution to this interference problem. As theoretically grounded by [【62†18】], MoE mitigates catastrophic forgetting by diversifying its experts to specialize in different tasks, which in turn helps to establish, or at least preserve, task-specific expert circuits and balance the loads across them.
+L80: In the domain of language and multi-modal models, MoE has been extensively studied, leading to established, often task-aware, routing strategies [【63†35】, 【64†21】, 【65†17】, 【66†9】, 【67†3】, 【68†33】, 【69†29】, 【70†8】].
+L81: In contrast, its application to diffusion transformers for multi-conditional image generation (e.g. image editing, multi-subject driven generation) remains comparatively underexplored. Initial works like ICEdit [【71†44】] have adopted conventional token-level routing mechanisms without specializing them for this new problem context. This reliance on token-level routing reveals a potential misalignment with the global nature of image generation instructions.
+L82: A user’s instruction for compositional generation, for instance, to create a scene with “A baby crawling on the grass, a white horse grazing nearby, and a football helmet” (in Figure 【72†2】), establishes a complex set of global semantic relationships. In contrast, token-level routing delegates expert selection to each local image patch independently.
+L83: This uncoordinated decision-making process can lead to critical failures, often resulting in subjects that are incoherently rendered, spatially fragmented, or have their specified relationships and attributes ignored entirely.
+L84: To rectify this misalignment, we propose InstructMoLE, a MoLE framework for multi-conditional image generation built upon a novel, globally consistent routing policy. The core of our framework is Instruction-Guided Routing (IGR), which conditions expert selection entirely on the global semantics of the user’s textual instruction.
+L85: This mechanism ensures that for any given layer of the model, a single, unified “expert council” is chosen based on the instruction and broadcast to all spatial locations within that layer. This enforces processing consistency at each stage of generation, while critically allowing the model to recruit different sets of specialized experts across different layers, tailoring the computation to the varying levels of abstraction.
+L86: However, the effectiveness of this globally-applied council hinges on the functional diversity of its constituent experts. To ensure this diversity and prevent representational collapse, we complement IGR with a novel output-space orthogonality loss. This regularizer encourages the learned experts to occupy distinct functional roles, thereby maximizing the compositional power of the selected council. Our main contributions are:
+L87:   * •
+L88: 
+L89: We identify a critical challenge in applying MoLE to instruction-based editing and generation: the inherent mismatch between local, token-level routing policies and the global, semantic scope of user instructions. To address this, we propose InstructMoLE, a framework centered on Instruction-Guided Routing (IGR), which aligns expert selection with the holistic intent of the instruction.
+L90: 
+L91:   * •
+L92: We introduce a novel output-space orthogonality regularizer to explicitly promote functional diversity among experts. This technique complements standard load-balancing losses by directly penalizing representational redundancy in the expert outputs, thereby mitigating expert collapse and improving the model’s compositional control.
+L93: 
+L94:   * •
+L95: We provide extensive empirical validation across multiple challenging benchmarks for multi-conditional image generation. Our results demonstrate that InstructMoLE achieves state-of-the-art performance, particularly in tasks demanding high compositional fidelity and adherence to complex spatial relationships. These findings establish that Instruction-Guided Routing (IGR) is a more effective and principled approach for multi-conditional generation tasks than traditional token-level routing policies.
+L96: ## 2 Related Work
+L97: ### 2.1 Conditional Generation with Diffusion Transformers.
+L98: The advent of Diffusion Transformers (DiTs) has marked a new era for generative modeling, demonstrating remarkable scalability and performance [【51†25】, 【52†6】]. A significant line of research has focused on enhancing their controllability for complex, instruction-driven tasks. Methods like DreamO [【73†23】] and In-Context Edit [【71†44】] have enabled sophisticated image customization and editing based on diverse user inputs.
+

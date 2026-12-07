@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-02T06:51:16.945239+00:00",
+  "checkpoint_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "official_recipe_fixed_tau": 250,
+  "official_recipe_source": "/mnt/ojc/workplace2/diffusion_harmonizer/official/README.md",
+  "official_recipe_lines": [
+    150,
+    155
+  ],
+  "training_code_source": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/train_pix2pix_turbo_harmonizer.py",
+  "training_code_behavior": "Constructs model with args.timestep once; forward reads self.timesteps; no timestep resampling found in this training path.",
+  "parser_default_caution": "utils/training_utils.py default is999; official README explicitly overrides250. Parser default alone does not establish weight training distribution.",
+  "checkpoint_container_member": "harmonizer_temporal_model_12001_newcodebase/data.pkl",
+  "checkpoint_pickle_sha256": "0ee86fa00358f72484cd209d08ed39ca85089ee2f3263bcdb78091beb79b197c",
+  "checkpoint_time_metadata_strings": [],
+  "exact_checkpoint_training_tau_distribution": "not independently recoverable from available local checkpoint metadata/training logs",
+  "upstream_release_provenance": {
+    "repo": "nvidia/Harmonizer",
+    "revision": "20ca33d4612b1e98e0526b3a7ee604af5b289f58",
+    "file": "diffusion_harmonizer.pkl",
+    "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+    "size": 5042242222,
+    "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+    "source": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl",
+    "verified": true
+  },
+  "recommended_wording": "公开官方训练配方使用固定250；本实验加载经哈希锁定的官方发布权重。该具体pkl完整训练时间条件分布未获独立日志核实，非250是相对公开配方的推理条件外推。",
+  "feasibility_scope": "Inference-time selection for frozen released model; not proof a learned input router can realize GT oracle, and not evidence of task training over all7 conditions."
+}

@@ -1,0 +1,59 @@
+# 历史推理与分析
+
+原目录：`/mnt/ojc/workplace2/dh_history_rollout/scripts`。分类入口使用符号链接，内容和哈希不变。
+
+| 用途 | 文件 |
+|---|---|
+| 模型与推理基础 | [audit_video_panels.py](01_模型与推理基础/audit_video_panels.py) |
+| 模型与推理基础 | [audit_white_download.py](01_模型与推理基础/audit_white_download.py) |
+| 模型与推理基础 | [audit_white_zip.py](01_模型与推理基础/audit_white_zip.py) |
+| 模型与推理基础 | [b_admit_existing_holdout.py](01_模型与推理基础/b_admit_existing_holdout.py) |
+| 模型与推理基础 | [b_inspect_runtime.py](01_模型与推理基础/b_inspect_runtime.py) |
+| 模型与推理基础 | [finalize_measurements.py](01_模型与推理基础/finalize_measurements.py) |
+| 模型与推理基础 | [finalize_video_audit.py](01_模型与推理基础/finalize_video_audit.py) |
+| 模型与推理基础 | [history_protocol.py](01_模型与推理基础/history_protocol.py) |
+| 模型与推理基础 | [make_diagnostic_videos.py](01_模型与推理基础/make_diagnostic_videos.py) |
+| 模型与推理基础 | [make_fixed_qualitative.py](01_模型与推理基础/make_fixed_qualitative.py) |
+| 模型与推理基础 | [run_inference.py](01_模型与推理基础/run_inference.py) |
+| 模型与推理基础 | [scope_evaluation.py](01_模型与推理基础/scope_evaluation.py) |
+| 数据与划分 | [audit_data.py](02_数据与划分/audit_data.py) |
+| 数据与划分 | [audit_data_val.py](02_数据与划分/audit_data_val.py) |
+| 数据与划分 | [b_prepare_data.py](02_数据与划分/b_prepare_data.py) |
+| 数据与划分 | [inventory_training_data.py](02_数据与划分/inventory_training_data.py) |
+| 训练与任务调度 | [audit_training_windows.py](03_训练与任务调度/audit_training_windows.py) |
+| 训练与任务调度 | [b_verify_training_files.py](03_训练与任务调度/b_verify_training_files.py) |
+| 训练与任务调度 | [build_training_selector.py](03_训练与任务调度/build_training_selector.py) |
+| 训练与任务调度 | [launch_queue.py](03_训练与任务调度/launch_queue.py) |
+| 训练与任务调度 | [video_export_queue.py](03_训练与任务调度/video_export_queue.py) |
+| 指标与统计 | [analyze_instances.py](04_指标与统计/analyze_instances.py) |
+| 指标与统计 | [evaluate.py](04_指标与统计/evaluate.py) |
+| 指标与统计 | [finish_instance_analysis.py](04_指标与统计/finish_instance_analysis.py) |
+| 指标与统计 | [metric_utils.py](04_指标与统计/metric_utils.py) |
+| 指标与统计 | [report_metrics.py](04_指标与统计/report_metrics.py) |
+| 指标与统计 | [summarize_findings.py](04_指标与统计/summarize_findings.py) |
+| 指标与统计 | [summarize_instances.py](04_指标与统计/summarize_instances.py) |
+| 指标与统计 | [summarize_perturb_regions.py](04_指标与统计/summarize_perturb_regions.py) |
+| 指标与统计 | [watch_instance_analysis.py](04_指标与统计/watch_instance_analysis.py) |
+| 展示与交付 | [audit_white_media.py](05_展示与交付/audit_white_media.py) |
+| 展示与交付 | [build_review.py](05_展示与交付/build_review.py) |
+| 展示与交付 | [build_visual_mac_pack.py](05_展示与交付/build_visual_mac_pack.py) |
+| 展示与交付 | [derive_ready_long_previews.py](05_展示与交付/derive_ready_long_previews.py) |
+| 展示与交付 | [export_white_media.py](05_展示与交付/export_white_media.py) |
+| 展示与交付 | [finish_instance_plots.py](05_展示与交付/finish_instance_plots.py) |
+| 展示与交付 | [make_videos.py](05_展示与交付/make_videos.py) |
+| 展示与交付 | [make_webm_preview.py](05_展示与交付/make_webm_preview.py) |
+| 展示与交付 | [package_white_media.py](05_展示与交付/package_white_media.py) |
+| 展示与交付 | [plot_instance_curves.py](05_展示与交付/plot_instance_curves.py) |
+| 展示与交付 | [review_probe.cjs](05_展示与交付/review_probe.cjs) |
+| 展示与交付 | [watch_webm_previews.py](05_展示与交付/watch_webm_previews.py) |
+| 核验与工程诊断 | [check_upstream_equivalence.py](06_核验与工程诊断/check_upstream_equivalence.py) |
+| 核验与工程诊断 | [probe_environment.py](06_核验与工程诊断/probe_environment.py) |
+| 核验与工程诊断 | [probe_evaluation_scope.py](06_核验与工程诊断/probe_evaluation_scope.py) |
+| 核验与工程诊断 | [probe_frozen_eval.py](06_核验与工程诊断/probe_frozen_eval.py) |
+| 核验与工程诊断 | [probe_vae_freeze.py](06_核验与工程诊断/probe_vae_freeze.py) |
+| 核验与工程诊断 | [verify_completed_run.py](06_核验与工程诊断/verify_completed_run.py) |
+| 核验与工程诊断 | [verify_findings_aggregation.py](06_核验与工程诊断/verify_findings_aggregation.py) |
+| 核验与工程诊断 | [verify_review.cjs](06_核验与工程诊断/verify_review.cjs) |
+| 核验与工程诊断 | [verify_review_bundle.py](06_核验与工程诊断/verify_review_bundle.py) |
+| 核验与工程诊断 | [verify_training_window_files.py](06_核验与工程诊断/verify_training_window_files.py) |
+| 核验与工程诊断 | [verify_visual_mac_pack.cjs](06_核验与工程诊断/verify_visual_mac_pack.cjs) |

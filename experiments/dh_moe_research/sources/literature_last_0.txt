@@ -1,0 +1,327 @@
+Expert Race: A Flexible Routing Strategy for Scaling Diffusion Transformer with Mixture of Experts (https://arxiv.org/html/2503.16057v1)
+citeturn96view0 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2503.16057v1","lineno":null}); Total lines: 528
+L0:   1. 【0†1 Introduction】
+L1:   2. 【1†2 Related Work】
+L2:     1. 【2†2.1 Mixture of Experts】
+L3:     2. 【3†2.2 Multiple Experts in Diffusion】
+L4:   3. 【4†3 Preliminaries】
+L5:     1. 【5†3.1 Diffusion Models】
+L6:     2. 【6†3.2 Mixture of Experts】
+L7:     3. 【7†3.3 The Rationality of Using MoE in Diffusion Models】
+L8:   4. 【8†4 Taming Diffusion Models with Expert Race】
+L9:     1. 【9†4.1 General Routing Formulation】
+L10:       1. 【10†Suboptimal in Conventional Strategies】
+L11:     2. 【11†4.2 Expert Race】
+L12:   5. 【12†5 Load Balancing via Router Similarity Loss】
+L13:     1. 【13†5.1 Mode Collapse in Balancing Loss.】
+L14:     2. 【14†5.2 Router Similarity Loss.】
+L15:   6. 【15†6 Per-Layer Regularization for Efficient Training】
+L16:   7. 【16†7 Experiments】
+L17:     1. 【17†7.1 Implementation Details】
+L18:     2. 【18†7.2 Routing Strategy】
+L19:     3. 【19†7.3 Gating Function】
+L20:     4. 【20†7.4 Load Balance】
+L21:     5. 【21†7.5 Core Components】
+L22:     6. 【22†7.6 Scaling Law】
+L23:     7. 【23†7.7 Extended Routing Strategy】
+L24:     8. 【24†7.8 More Results on ImageNet $\mathbf{256\times 256}$】
+L25:   8. 【25†8 Conclusion】
+L26:   9. 【26†9 Implemention of the Per-Layer Regularization】
+L27:   10. 【27†10 Analysis of Router Similarity Loss】
+L28:   11. 【28†11 Combination Usage】
+L29:   12. 【29†12 Additional Comparisons with DiT-MoE】
+L30:   13. 【30†13 Additional Image Generation Results】
+L31: 1]ByteDance Seed 2]ShanghaiTech University \contribution[*]Equal Contribution \contribution[†]Corresponding Authors
+L32: # Expert Race: A Flexible Routing Strategy for Scaling Diffusion Transformer with Mixture of Experts
+L33: 
+L34:    Yike Yuan     Ziyu Wang     Zihao Huang     Defa Zhu     Xun Zhou     Jingyi Yu     Qiyang Min [ [ minqiyang@bytedance.com yujingyi@shanghaitech.edu.cn
+L35: 
+L36: (March 20, 2025)
+L37: ###### Abstract
+L38: Diffusion models have emerged as mainstream framework in visual generation. Building upon this success, the integration of Mixture of Experts (MoE) methods has shown promise in enhancing model scalability and performance. In this paper, we introduce Race-DiT, a novel MoE model for diffusion transformers with a flexible routing strategy, Expert Race. By allowing tokens and experts to compete together and select the top candidates, the model learns to dynamically assign experts to critical tokens.
+L39: Additionally, we propose per-layer regularization to address challenges in shallow layer learning, and router similarity loss to prevent mode collapse, ensuring better expert utilization. Extensive experiments on ImageNet validate the effectiveness of our approach, showcasing significant performance gains while promising scaling properties.
+L40: \correspondence
+L41: 
+L42: Qiyang Min at ,
+L43: Jingyi Yu at
+L44: ###### Contents
+L45:   1. 【0†1 Introduction】
+L46:   2. 【1†2 Related Work】
+L47:     1. 【2†2.1 Mixture of Experts】
+L48:     2. 【3†2.2 Multiple Experts in Diffusion】
+L49:   3. 【4†3 Preliminaries】
+L50:     1. 【5†3.1 Diffusion Models】
+L51:     2. 【6†3.2 Mixture of Experts】
+L52:     3. 【7†3.3 The Rationality of Using MoE in Diffusion Models】
+L53:   4. 【8†4 Taming Diffusion Models with Expert Race】
+L54:     1. 【9†4.1 General Routing Formulation】
+L55:     2. 【11†4.2 Expert Race】
+L56:   5. 【12†5 Load Balancing via Router Similarity Loss】
+L57:     1. 【13†5.1 Mode Collapse in Balancing Loss.】
+L58:     2. 【14†5.2 Router Similarity Loss.】
+L59:   6. 【15†6 Per-Layer Regularization for Efficient Training】
+L60:   7. 【16†7 Experiments】
+L61:     1. 【17†7.1 Implementation Details】
+L62:     2. 【18†7.2 Routing Strategy】
+L63:     3. 【19†7.3 Gating Function】
+L64:     4. 【20†7.4 Load Balance】
+L65:     5. 【21†7.5 Core Components】
+L66:     6. 【22†7.6 Scaling Law】
+L67:     7. 【23†7.7 Extended Routing Strategy】
+L68:     8. 【24†7.8 More Results on ImageNet $\mathbf{256\times 256}$】
+L69:   8. 【25†8 Conclusion】
+L70:   9. 【26†9 Implemention of the Per-Layer Regularization】
+L71:   10. 【27†10 Analysis of Router Similarity Loss】
+L72:   11. 【28†11 Combination Usage】
+L73:   12. 【29†12 Additional Comparisons with DiT-MoE】
+L74:   13. 【30†13 Additional Image Generation Results】
+L75: ## 1 Introduction
+L76: 
+L77: 【31†Image: Refer to caption】 Figure 1: (Left) Our proposed Expert Race routing employs Top-$k$ selection over full token-expert affinity logits, achieving the highest flexibility compared to prior methods like Token Choice and Expert Choice.
+L78: (Right) Training curve comparisons between DiT-XL [【32†25】] and ours. Our model, with equal number of activated parameters, achieves a $\mathbf{7.2\times}$ speedup in iterations when reaching the same training loss.
+L79: Recent years have seen diffusion models earning considerable recognition within the realm of visual generation. They have exhibited outstanding performance in multiple facets such as image generation [【33†28】, 【34†23】, 【35†33】, 【36†32】, 【37†7】], video generation [【38†13】, 【39†3】], and 3D generation [【40†41】, 【41†2】]. Thus, diffusion models have solidified their position as a pivotal milestone in the field of visual generation studies.
+L80: Mimicking the triumph of transformer-based large language models (LLMs), diffusion models have effectively transitioned from U-Net to DiT and its variants. This transition yielded not only comparable scaling properties but also an equally successful pursuit of larger models.
+L81: In the quest for larger models, the Mixture of Experts (MoE) approach, proven effective in scaling large language models (LLMs) [【42†18】], exhibits promising potential when incorporated into diffusion models. Essentially, MoE utilizes a routing module to assign tokens among experts (typically, a set of Feed-Forward Networks (FFN)) based on respective scores. This router module, pivotal to MoE’s functionality, employs common strategies such as token-choice and expert-choice.
+L82: Meanwhile, we observe that the visual signals processed by diffusion models exhibit two distinct characteristics compared to those in LLMs. First, visual information tends to have high spatial redundancy. For instance, significant disparity in information density exists between the background and foreground regions, with the latter typically containing more critical details. Second, denoising task complexity exhibits temporal variation across different timesteps.
+L83: Predicting noise at the beginning of the denoising process is substantially simpler than predicting noise towards the end, as later stages require finer detail reconstruction. These unique characteristics necessitate specialized routing strategies for visual diffusion models.
+--------------------------------------------------------------------------------
+PixelMoE: Scaling Pixel-Space Diffusion with LLM-Style Mixture-of-Experts (https://arxiv.org/html/2610.18857v1)
+citeturn96view1 [wordlim: 200] Crawled: 4 days ago; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2610.18857v1","lineno":null}); Total lines: 941
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Work】
+L16:     1. 【6†Pixel-Space Generative Models.】
+L17:     2. 【7†Mixture-of-Experts in Visual Generation.】
+L18:   4. 【8†3 PixelMoE: Pixel-Space Diffusion with Mixture-of-Experts】
+L19:     1. 【9†3.1 LLM-Style Mixture-of-Experts for Pixel-Space Diffusion】
+L20:       1. 【10†Token-Choice Routing.】
+L21:       2. 【11†Expert Aggregation.】
+L22:       3. 【12†Bias-Based Load Balancing.】
+L23:     2. 【13†3.2 Pixel-Space Hierarchical Flow Matching】
+L24:       1. 【14†Hierarchical Flow Trajectory.】
+L25:       2. 【15†Stage-Wise Endpoint Prediction.】
+L26:       3. 【16†Coarse-to-Fine Sampling.】
+L27:       4. 【17†Stage-Aware Timestep Sampling.】
+L28:   5. 【18†4 Experiments】
+L29:     1. 【19†Training Details.】
+L30:     2. 【20†Evaluation Protocol.】
+L31:     3. 【21†4.1 Sparse Scaling Analysis】
+L32:       1. 【22†Active Parameter Scaling.】
+L33:       2. 【23†Expert Scaling.】
+L34:       3. 【24†Computation Scaling via Token Granularity.】
+L35:     4. 【25†4.2 Expert Specialization】
+L36:       1. 【26†Balanced Global Utilization.】
+L37:     5. 【27†4.3 Benchmarking against Previous Systems】
+L38:     6. 【28†4.4 Ablation Studies】
+L39:       1. 【29†The Shared Expert.】
+L40:       2. 【30†Fine-Grained Routed Experts.】
+L41:       3. 【31†Bias-Based Load-Balancing Strategy.】
+L42:       4. 【32†Token-Choice Routing Strategy.】
+L43:       5. 【33†Explicit Routing Guidance.】
+L44:       6. 【34†Hierarchical Flow Schedule.】
+L45:       7. 【35†Stage-Aware Timestep Sampling.】
+L46:       8. 【36†DDT Prediction Head.】
+L47:   6. 【37†5 Conclusion】
+L48:   7. 【38†References】
+L49:   8. 【39†A Additional Details of Bias-Based Load Balancing】
+L50:   9. 【40†B Scale Transition in Pixel-Space Hierarchical Flow Matching】
+L51:     1. 【41†Sampling the Correlated Noise.】
+L52:   10. 【42†C Pseudo-code of PixelMoE】
+L53:   11. 【43†D Model Configuration】
+L54:     1. 【44†Active Parameter Counting.】
+L55:   12. 【45†E Additional Training Details】
+L56:     1. 【46†Controlled Dense Baselines.】
+L57:     2. 【47†Regularization.】
+L58:     3. 【48†Optimization.】
+L59:     4. 【49†Hierarchical Flow Training.】
+L60:     5. 【50†Stage-wise Endpoint Prediction Objective.】
+L61:     6. 【51†MoE Training.】
+L62:     7. 【52†Auxiliary Load-Balancing Baseline.】
+L63:   13. 【53†F Evaluation Details】
+L64:     1. 【54†Classifier-Free Guidance.】
+L65:     2. 【55†Model Selection.】
+L66:   14. 【56†G More Visualization Results】
+L67: 【57†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L68: 
+L69: arXiv:2610.18857v1 [cs.CV] 13 Oct 2026
+L70: # PixelMoE: Scaling Pixel-Space Diffusion with LLM-Style Mixture-of-Experts
+L71: Ruixiao Dong ^{†}^{†}thanks: This work was conducted during the author’s internship at KlingAI. Email: lil1@ustc.edu.cn    Jianmin Bao ^{†}^{†}thanks: Corresponding authors.
+L72: Email: lihq@ustc.edu.cn    Bozhi Luan^{1}^{1}footnotemark: 1    Zijie Meng^{1}^{1}footnotemark: 1    Xin Tao    Pengfei Wan    Kun Gai    Li Li^{2}^{2}footnotemark: 2    Houqiang Li Affiliation:  University of Science and Technology of China Affiliation:  KlingAI Research Affiliation:  Peking University dongruixiaoyx@mail.ustc.edu.cn baojianmin.bjm@kuaishou.com
+L73: ###### Abstract
+L74: Pixel-space diffusion models provide an appealing alternative to latent-space diffusion models by directly modeling raw images without relying on a learned tokenizer. However, scaling pixel-space models has predominantly followed dense strategies, tightly coupling model capacity with active computation. In this work, we show that standard LLM-style Mixture-of-Experts (MoE) architectures can be effectively transferred to pixel-space diffusion.
+L75: Building on this finding, we introduce PixelMoE, a pixel-space generative framework that sparsely scales model capacity with standard LLM-style MoE, without diffusion-specific routing mechanisms or auxiliary routing objectives. Specifically, PixelMoE combines standard Token-Choice (TC) routing with fine-grained routed experts for input-adaptive sparse computation, a shared expert for capturing common representations, and a bias-based load-balancing strategy.
+L76: To complement sparse capacity scaling, PixelMoE further introduces Pixel-Space Hierarchical Flow Matching, which varies spatial resolution along the denoising trajectory from global structure formation to fine-grained detail refinement. At comparable active parameter counts, PixelMoE consistently outperforms its dense counterparts across model scales, demonstrating effective sparse capacity scaling in pixel space.
+L77: On class-conditional ImageNet-1K, PixelMoE achieves FID scores of 1.47 at $256\times 256$ and 1.53 at $512\times 512$ without representation alignment or perceptual losses, comparing favorably with leading pixel-space and latent-space generative models. Code and models will be released soon.
+L78: Figure 1: Progress in pixel-space image generation on ImageNet-1K at $256\times 256$. PixelMoE sparsely scales model capacity with MoE and compares favorably with leading approaches.
+L79: ## 1 Introduction
+L80: Recent advances in diffusion models, particularly Diffusion Transformers (DiTs) (【58†Peebles and Xie, 2023】; 【59†Ma et al., 2024】) trained with flow matching objectives (【60†Lipman et al., 2023】; 【61†Liu et al., 2023】), have substantially improved the quality and scalability of image generation.
+L81: Most modern diffusion models (【62†Rombach et al., 2022】) denoise in latent spaces extracted by variational autoencoders (VAEs) (【63†Kingma and Welling, 2013】), whose lossy compression may discard high-frequency details and introduce structural artifacts, leading to a reconstruction bottleneck that limits achievable image fidelity.
+L82: Recently, pixel-space diffusion models (【64†Dhariwal and Nichol, 2021】; 【65†Li and He, 2026】) have regained attention by directly modeling raw images rather than learned latent representations. Advances in clean-image prediction (【65†Li and He, 2026】), architectural design (【66†He et al., 2026】; 【67†Yu et al., 2026】), and training objectives (【68†Ma et al., 2026b】) have made raw-pixel modeling easier, enabling pixel-space models to achieve performance competitive with leading latent-space approaches.
+--------------------------------------------------------------------------------
+Ortho-Hydra: Orthogonalized Experts for DiT LoRA A structural fix for the MoE-LoRA cold-start deadlock (https://arxiv.org/html/2605.03252v1)
+citeturn96view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2605.03252v1","lineno":null}); Total lines: 247
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:     1. 【5†Contributions.】
+L16:   3. 【6†2 Background】
+L17:     1. 【7†LoRA.】
+L18:     2. 【8†Orthogonal fine-tuning (OFT, BOFT, PSOFT).】
+L19:     3. 【9†HydraLoRA.】
+L20:     4. 【10†Soft expert-specialization regularizers.】
+L21:     5. 【11†The cold-start deadlock.】
+L22:   4. 【12†3 Method: Ortho-Hydra】
+L23:     1. 【13†3.1 Architecture】
+L24:     2. 【14†3.2 Forward and routing】
+L25:       1. 【15†Why RMS over the rank-$r$ bottleneck.】
+L26:     3. 【16†3.3 Why disjoint slices break the deadlock】
+L27:       1. 【17†When disjointness is impossible.】
+L28:   5. 【18†4 Experiments】
+L29:     1. 【19†Base model.】
+L30:     2. 【20†Data.】
+L31:     3. 【21†Optimiser and schedule.】
+L32:     4. 【22†Adapter configuration.】
+L33:     5. 【23†Metrics.】
+L34:     6. 【24†Results.】
+L35:   6. 【25†5 Discussion and limitations】
+L36:     1. 【26†Subspace restriction.】
+L37:     2. 【27†Disjointness is sufficient, not optimal.】
+L38:     3. 【28†Why $\sigma$-jitter is brittle.】
+L39:     4. 【29†Comparison with soft specialization regularizers.】
+L40:     5. 【30†Timestep-axis specialization has the same shape.】
+L41:     6. 【31†Scope of the cold-start experiment.】
+L42:   7. 【32†6 Conclusion】
+L43:   8. 【33†References】
+L44: 【34†License: CC BY-NC-SA 4.0†info.arxiv.org】
+L45: 
+L46: arXiv:2605.03252v1 [cs.LG] 05 May 2026
+L47: # Ortho-Hydra: Orthogonalized Experts for DiT LoRA
+L48: A structural fix for the MoE-LoRA cold-start deadlock
+L49: 
+L50: Seunghyun Ji Email: standingbehindnv@gmail.com
+L51: 
+L52: April 2026
+L53: ###### Abstract
+L54: LoRA fine-tuning of diffusion transformers (DiT) on multi-style data suffers from style bleed: a single low-rank residual cannot represent several distinct artist fingerprints, and the optimiser converges to their average. Mixture-of-experts LoRA in the HydraLoRA style replaces the up-projection with $E$ heads under a router, but when every expert is zero-initialized the router receives identical gradient from each head and remains at the uniform prior.
+L55: The experts then evolve permutation-symmetrically, and the network trains as a single rank-$r$ LoRA at $E{\times}$ the cost. We present Ortho-Hydra, a re-parameterization that combines an OFT-style Cayley-orthogonal shared basis with per-expert disjoint output subspaces carved from the top-$(Er)$ left singular vectors of the pretrained weight. Disjointness makes the router’s per-expert score non-degenerate at step $0$, so specialization receives gradient signal before any expert has trained.
+L56: We test the predicted deadlock on a DiT pipeline by comparing two HydraLoRA baselines, a zero-initialized shared-basis variant and the original $\sigma{=}0.1$ Gaussian-jitter mitigation, against Ortho-Hydra under a matched optimiser, dataset, and step budget. Neither baseline leaves the uniform prior within the first $1\text{k}$ steps; Ortho-Hydra begins de-uniformising within the first few hundred.
+L57: End-task generation quality on multi-style data is out of scope; we report the construction, the cold-start mechanism, and the routing dynamics it changes. Code: 【35†https://github.com/sorryhyun/anima_lora†github.com】.
+L58: ## 1  Introduction
+L59: 
+L60: Low-rank adaptation [【36†1】] replaces a frozen weight $W_{0}\in\mathbb{R}^{d_{\mathrm{out}}\times d_{\mathrm{in}}}$ with a residual $y=W_{0}x+s\,BAx$, where $A\in\mathbb{R}^{r\times d_{\mathrm{in}}}$ and $B\in\mathbb{R}^{d_{\mathrm{out}}\times r}$ are trained and $s=\alpha/r$ is a fixed scalar. For diffusion-transformer fine-tuning at $r\in[4,64]$ this is parameter- and storage-efficient, and it has become the default adapter format for community model distribution.
+L61: Two well-known weaknesses of LoRA compound on multi-style training data. First, the residual $BA$ can drift in directions that fight the pretrained weight, so style adaptation also degrades anatomy or text rendering. Second, with a single shared $(A,B)$ pair the optimiser’s best rank-$r$ compromise across $K$ artists is the subspace that captures common structure, so the union becomes a blended average rather than any individual fingerprint.
+L62: The first weakness motivates orthogonal fine-tuning [【37†2】, 【38†3】, 【39†4】], which constrains the delta to a structurally orthogonal subspace; the second motivates mixture-of-experts LoRA [【40†5】], which equips the up-projection with multiple heads and a learnt router so distinct sample clusters can push different heads in different directions.
+L63: The two fixes solve different problems and compose poorly when stacked naively. Section 【12†3】 describes an MoE-LoRA cold-start deadlock that arises when a shared orthogonal basis is paired with multiple zero-initialized expert heads, and a structural fix: partitioning the top-$(Er)$ singular directions into disjoint per-expert slices breaks the deadlock at initialization, before the router has trained.
+L64: This is a focused methods report. The construction is implemented and trains in our DiT pipeline. We test the deadlock prediction against two shared-basis HydraLoRA baselines under identical optimiser, dataset, and step budgets (Figure 【41†2】). The predicted uniform-routing plateau is directly observable in router entropy, and the original $\sigma$-jitter mitigation does not escape it on the same budget.
+L65: End-task generation quality on multi-style data and sensitivity ablations over $E$, $r$, and the balance-loss weight are out of scope.
+L66: #### Contributions.
+L67: 
+L68:   1. 1.
+L69: 
+L70: We identify a cold-start deadlock specific to MoE-LoRA with a shared orthogonal basis: every expert lives in the same rank-$r$ column span, the router’s per-expert score is an orthogonal-matrix inner product that cannot vanish, and gradients to differentiate experts are degenerate at initialization.
+L71: 
+L72:   2. 2.
+L73: We propose disjoint SVD-slice expert bases: the top-$(Er)$ left singular vectors of $W_{0}$ are partitioned into $E$ orthonormal slices, one per expert, and rotated only within their slice by a per-expert Cayley matrix. Cross-expert orthogonality is preserved exactly through training.
+L74: 
+L75:   3. 3.
+--------------------------------------------------------------------------------
+DiffMoE: Dynamic Token Selection for Scalable Diffusion Transformers (https://arxiv.org/html/2503.14487v1)
+citeturn96view3 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2503.14487v1","lineno":null}); Total lines: 716
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Method】
+L16:     1. 【6†2.1 Preliminaries】
+L17:     2. 【7†2.2 DiffMoE: Dynamic Token Selection】
+L18:   4. 【8†3 Experiments】
+L19:     1. 【9†3.1 Experiment Setup】
+L20:     2. 【10†3.2 Main Results: Class-conditional Image Generation】
+L21:     3. 【11†3.3 Main Results: Text-to-Image Generation】
+L22:     4. 【12†3.4 Dynamic Computation Analysis】
+L23:     5. 【13†3.5 Scaling Behavior】
+L24:   5. 【14†4 Related Works】
+L25:   6. 【15†5 Conclusion】
+L26:   7. 【16†References】
+L27:   8. 【17†A Generative Modeling.】
+L28:     1. 【18†A.1 Denosing Diffusion Probabilistic Models (DDPM)】
+L29:     2. 【19†A.2 Rectified Flow Models (Flow)】
+L30:     3. 【20†A.3 Relationship DDPM and Flow】
+L31:   9. 【21†B More Implementation Details】
+L32:     1. 【22†B.1 Training setup.】
+L33:     2. 【23†B.2 Implementation Algorithms.】
+L34:   10. 【24†C Calculation of Average Activated Parameters and Average Capacity $C^{\rm avg}_{\rm infer}$】
+L35:     1. 【25†C.1 Computing $C^{\rm avg}_{\rm infer}$】
+L36:     2. 【26†C.2 Estimating Average Activated Parameters using $C^{\rm avg}_{\rm infer}$】
+L37:   11. 【27†D More DiffMoE Analysis】
+L38:     1. 【28†D.1 Additional DiffMoE DDPM Class-conditional Generation Qualitative and Quantitative Results】
+L39:     2. 【29†D.2 Additional DiffMoE Text-to-Image Qualitative and Quantitative Results】
+L40:     3. 【30†D.3 Analysis of Token Interaction Strategies.】
+L41:     4. 【31†D.4 Dynamic Conditional Computation: Harder Work needs More Computation】
+L42:     5. 【32†D.5 Dynamic Token Selection across Network Layers】
+L43:   12. 【33†E FID Sensibility and Ablation Study】
+L44:     1. 【34†E.1 VAE Decoder Ablations】
+L45:     2. 【35†E.2 Flow ODE-Sampler Ablations】
+L46:     3. 【36†E.3 Classifier-Free-Guidence Ablations】
+L47:     4. 【37†E.4 Batch Sizes Ablations】
+L48:     5. 【38†E.5 Conclusion: A little thought about FID】
+L49:   13. 【39†F Visual Generation Results】
+L50:     1. 【40†F.1 Class-Conditional Image Generation】
+L51:     2. 【41†F.2 Text-Conditional Image Generation】
+L52: 【42†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L53: 
+L54: arXiv:2503.14487v1 [cs.CV] 18 Mar 2025
+L55: # DiffMoE: Dynamic Token Selection for Scalable Diffusion Transformers
+L56: Minglei Shi Affiliation: Tsinghua University, Beijing, China    Ziyang Yuan Affiliation: Tsinghua University, Beijing, China    Haotian Yang Affiliation: Kuaishou Technology, Beijing, China    Xintao Wang Affiliation: Kuaishou Technology, Beijing, China Correspondence to: xintao.wang@kuaishou.com    Mingwu Zheng Affiliation: Kuaishou Technology, Beijing, China    Xin Tao Affiliation: Kuaishou Technology, Beijing, China    Wenliang Zhao Affiliation: Tsinghua University, Beijing, China    Wenzhao Zheng Affiliation: Tsinghua University, Beijing, China    Jie Zhou Affiliation: Tsinghua University, Beijing, China    Jiwen Lu Affiliation: Tsinghua University, Beijing, China Correspondence to: lujiwen@tsinghua.edu.cn    Pengfei Wan Affiliation: Kuaishou Technology, Beijing, China    Di Zhang Affiliation: Kuaishou Technology, Beijing, China    Kun Gai Affiliation: Kuaishou Technology, Beijing, China
+L57: ###### Abstract
+L58: Diffusion Transformers (DiTs) have emerged as the dominant architecture for visual generation tasks, yet their uniform processing of inputs across varying conditions and noise levels fails to leverage the inherent heterogeneity of the diffusion process. While recent mixture-of-experts (MoE) approaches attempt to address this limitation, they struggle to achieve significant improvements due to their restricted token accessibility and fixed computational patterns.
+L59: We present DiffMoE, a novel MoE-based architecture that enables experts to access global token distributions through a batch-level global token pool during training, promoting specialized expert behavior. To unleash the full potential of inherent heterogeneity, DiffMoE incorporates a capacity predictor that dynamically allocates computational resources based on noise levels and sample complexity.
+L60: Through comprehensive evaluation, DiffMoE achieves state-of-the-art performance among diffusion models on ImageNet benchmark, substantially outperforming both dense architectures with ${3\times}$ activated parameters and existing MoE approaches while maintaining ${1\times}$ activated parameters.
+L61: The effectiveness of our approach extends beyond class-conditional generation to more challenging tasks such as text-to-image generation, demonstrating its broad applicability across different diffusion model applications.
+L62: ^{†}^{†}affiliationnotice: Equal contribution
+L63: 
+L64: Project Page: 【43†https://shiml20.github.io/DiffMoE/†shiml20.github.io】
+L65: 
+L66: 【44†Image: Refer to caption】
+L67: Figure 1: Token Accessibility and Dynamic Computation. (a) Token accessibility levels from token isolation to cross-sample interaction. Colors represent tokens in different samples, $t_{i}$ indicates noise levels. (b) Performance-accessibility analysis across architectures. (c) Computational dynamics during diffusion sampling, showing adaptive computation from noise to image. (d) Class-wise computation allocation from hard (technical diagrams) to easy (natural photos) tasks.
+L68: Results from DiffMoE-L-E16-Flow (700K).
+L69: ## 1 Introduction
+L70: The Mixture-of-Experts (MoE) framework (【45†Shazeer et al., 2017】; 【46†Lepikhin et al., 2020】) has emerged as a powerful paradigm for enhancing overall multi-task performance while maintaining computational efficiency. This is achieved by combining multiple expert networks, each focusing on a distinct task, with their outputs integrated through a gating mechanism.
+L71: In language modeling, MoE has achieved performance comparable to dense models of ${2\times}-{3\times}$ activated parameters  (【47†DeepSeek-AI et al., 2024】; 【48†MiniMax et al., 2025】; 【49†Muennighoff et al., 2024】). The current MoE primarily follows two gating paradigms: Token-Choice (TC), where each token independently selects a subset of experts for processing; and Expert-Choice (EC), where each expert selects a subset of tokens from the sequence for processing.
+

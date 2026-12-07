@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "experiment": "official_zero_shot_quality_timestep_512x288",
+  "repository": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205",
+  "baseline_commit": "e5f6d382c844636f3b4d1cb601c3edfdc0790085",
+  "runtime_sources": {
+    "harmonizer_eval/common.py": "9758321a55a868c61ddf4e3a479c8ea499eff3702b95097005011681dbab3216",
+    "harmonizer_eval/fid_inception.py": "850262d47b28a9b8a78edbd6edb43826e7af6d8bc5ab461f22f5eb72066e9d4d",
+    "harmonizer_eval/metrics.py": "398b288d531c3fdd00d125f1cf817a918c98b2df3d432df3c4565de399331029",
+    "harmonizer_eval/prepare.py": "c8aa0068e98bfd13caacca1c180ff58e3885d4c7e92eb3fa42dc5b162b1523b1",
+    "harmonizer_eval/runtime.py": "1cce33606c29dcbce54643377c6e1e7ea70209b1b5e3592a443c57149beeaee6",
+    "harmonizer_eval/score_server.py": "0a8420b58d6e94d27ecd195132214acebc5cac40da983831c55030f469169085",
+    "harmonizer_eval/worker.py": "e5d223900659c703e77361c422b8b5709d91913f665aa5da4737374ff29f2bd4",
+    "harmonizer_training/backend.py": "08d935260179609fb43e7fbb0bf447e53ce435a5819fed350d45528628255af3",
+    "src/pix2pix_turbo_harmonizer.py": "8999a9e84af991c8c5b975582237625d1ba005bad966debbac40b2e64650d59f",
+    "vendor/dino/hubconf.py": "24bf718db77ad04c0c572ba315b3d295c8ba5bac3a3f8c4b54eed1ac00c8146f",
+    "vendor/dino/utils.py": "87bbc226f00d3830665a003278339d6b38343a51126a413b05ce73ef65bc71d4",
+    "vendor/dino/vision_transformer.py": "b38f9c0446347b487f3f8f4e7b832276e819304810cf8625f2d36af6f6279446"
+  },
+  "weight_identity": {
+    "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl": {
+      "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+      "bytes": 5042242222
+    },
+    "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt": {
+      "sha256": "566cf8b4eb8409a645cffc1f550974608170cc7ba2f5ba7a05a85adeb379029d",
+      "bytes": 1195209249
+    },
+    "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth": {
+      "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+      "bytes": 507609880
+    },
+    "/mnt/ojc/workplace2/dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth": {
+      "sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+      "bytes": 95628359
+    },
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/models/metrics/dino_vitbase8_pretrain.pth": {
+      "sha256": "575f0efc4838938314afa09897a62ed2b87919928b5edcd133abb907328995eb",
+      "bytes": 343279349
+    }
+  },
+  "records_sha256": "bac797327d6e5f30e8898e58bf008049c94b1d6635ec01f3d8803f94785853d8",
+  "source_manifests": {
+    "A": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/A_all.jsonl",
+      "sha256": "e0d7beaff0e3916690c9402189dddcf7d01a304a08463502d9c3481dfdcafe8a"
+    },
+    "B": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/B_visible.jsonl",
+      "sha256": "c10bb20ad74a5b0d373ca630091f1dd406d14f3823dc0db720b9fe06e4644a03"
+    },
+    "next50": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/next50_all.jsonl",
+      "sha256": "e22f59ca02a438ce65d1bb302df2dffd5f907822c9768a8ebda2c319ded60103"
+    }
+  },
+  "timesteps": [
+    150,
+    200,
+    250,
+    300,
+    350,
+    400
+  ],
+  "size_wh": [
+    512,
+    288
+  ],
+  "history": 0,
+  "train_updates": 0,
+  "seed": 42,
+  "denoiser_calls_per_image_timestep": 1,
+  "dit_calls_per_image_timestep": 1,
+  "inference": "pinned Cosmos Docker BF16, torch attention, TF32 disabled; encode once then six denoise/decode calls",
+  "sigma": "torch.tensor(t, dtype=latent.dtype) / 1000",
+  "input_preprocessing": "Pillow 11.1.0 RGB LANCZOS from original image to512x288, FP32 /127.5 -1 then BF16",
+  "output_quantization": "FP32 output *0.5 +0.5, clamp[0,1], *255, truncate uint8",
+  "scoring_environment": {
+    "ready": true,
+    "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "numpy": "1.26.4",
+    "Pillow": "11.1.0"
+  },
+  "fid": {
+    "implementation_sha256": "850262d47b28a9b8a78edbd6edb43826e7af6d8bc5ab461f22f5eb72066e9d4d",
+    "dim": 2048,
+    "preprocessing": "RGB /255 FP32 ->299 bilinear align_cornersFalse ->2*x-1",
+    "covariance": "FP64 unbiased N-1, preserve all repeated record/GT weights"
+  },
+  "dino": {
+    "model": "ViT-B/8",
+    "key_layer": 11,
+    "CLS": true,
+    "distance": "MSE of key cosine self-similarity",
+    "resize": "short224 max640",
+    "normalization": "ImageNet",
+    "references": [
+      "camera_gt",
+      "composite_input"
+    ],
+    "aggregation": "record-weighted mean"
+  },
+  "crop": {
+    "threshold": 128,
+    "bbox_endpoints": "min inclusive,max+1 exclusive",
+    "expand_each_side": 0.15,
+    "projection": "floor left/top, ceil right/bottom",
+    "primary": "own mask, common-valid members",
+    "secondary": "union of both native supports then bbox and expansion, same ROI across qualities"
+  },
+  "selection": {
+    "split": "val",
+    "separate_A_B": true,
+    "quality": "minimum fullframe FID",
+    "common": "minimum equal mean of production and5k FIDs",
+    "tie_atol": 1e-10,
+    "tie_order": [
+      "nearest250",
+      "lower"
+    ],
+    "test_reselection": false
+  },
+  "bootstrap": {
+    "unit": "scene",
+    "repeats": 1000,
+    "seed": 20261203,
+    "paired_quality_timesteps_gt": true,
+    "seed_groups": {
+      "A_all": 0,
+      "B_all": 1,
+      "next50_all": 2,
+      "A_val": 3,
+      "B_val": 4,
+      "A_test": 5,
+      "B_test": 6,
+      "next50_independent": 7,
+      "next50_overlap": 8
+    },
+    "interval": "paired percentiles2.5,97.5",
+    "ties": "atol1e-10 split minimum counts evenly"
+  },
+  "retention": {
+    "all_predictions_png": false,
+    "all_rgb_sha256": true,
+    "all_features_and_dino": true,
+    "visuals": "first new record per worker plus indices divisible by2000",
+    "old_outputs": "unchanged"
+  },
+  "parity": {
+    "local_report_sha256": "d779a00848f941548d035462a45e51d608194c94d568ab3b8f3312a734b5e106",
+    "benchmark_sha256": "28c4770f8dd5cbd7ba7ec59227a365d01d38afdef3128b7cedaa0605a5ee7658",
+    "peer_original_png_and_feature_parity": "not available; original FID source and weights matched, DINO locally verified"
+  }
+}

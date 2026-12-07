@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-12-05T12:04:41.651834+00:00",
+  "scope": "Interpretation checked against the full paired result, with additional sign assertions",
+  "reviewed_sources": {
+    "comparison.json": "b13736fb7c14c56f27890036f24d98eff718fa5c56a861961dd2cdadefce7637",
+    "scores.csv": "af3287e173e57b73c7393d49913b6c46cf649c6fc4b618a64540c03c2908a356",
+    "paired_differences.csv": "b55cdf9159b061f6c207cc9b7d939fedbd5c33b89b1c23cd0d1f2b0c17f1a4a2",
+    "基准结果报告.md": "62bb8aaba40f78116301783f19eddcbb1f434cd0c415a9801112d804e3dd1aef",
+    "结果解读.md": "2d95028b769770b6a9ed3c9853c462f73c0c8df878c64ee57d63d09218d15669"
+  },
+  "checks": [
+    "All three adapters improve 30k edited FID with intervals below zero; other FID contrasts against official cross zero",
+    "Both edited DINO-GT intervals below zero for all adapters",
+    "All 5k LPIPS contrasts against official above zero; all 30k LPIPS intervals cross zero",
+    "B3 versus B2 FID intervals below zero except 30k unedited; all four LPIPS intervals below zero",
+    "FVD and remaining DINO claims manually checked against every paired result",
+    "Small absolute gate gains, three-log exploratory intervals, no training-seed replication and source-training differences stated"
+  ],
+  "no_test_selection": true
+}

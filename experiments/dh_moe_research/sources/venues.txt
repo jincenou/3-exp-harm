@@ -1,0 +1,491 @@
+UniRestorer: Universal Image Restoration via Adaptively Estimating Image Degradation at Proper Granularity (https://proceedings.iclr.cc/paper_files/paper/2026/hash/04fb0ea2010694af12735724a601a3b4-Abstract-Conference.html)
+citeturn105search0 [wordlim: 200] Crawled: last month; International Conference on Learning Representations 2026 (ICLR 2026) Conference ... Experimental results show that our UniRestorer outperforms state-of-the-art all-in-one methods by a large margin, and is promising in closing the performance gap to specific single-task models.
+# UniRestorer: Universal Image Restoration via Adaptively Estimating Image Degradation at Proper Granularity
+
+Jingbo Lin, Zhilu Zhang, Wenbo Li, Renjing Pei, Hang Xu, Hongzhi Zhang, Wangmeng Zuo
+
+International Conference on Learning Representations 2026 (ICLR 2026) Conference
+
+Bibtex Paper
+
+## Abstract
+
+Recently, considerable progress has been made in all-in-one image restoration. Generally, existing methods can be degradation-agnostic or degradation-aware. However, the former are limited in leveraging degradation estimation-based priors, and the latter suffer from the inevitable error in degradation estimation. Consequently, the performance of existing methods has a large gap compared to specific single-task models. In this work, we make a step forward in this topic, and present our UniRestorer with improved restoration performance. Specifically, we perform hierarchical clustering on degradation space, and train a multi-granularity mixture-of-experts (MoE) restoration model. Then, UniRestorer adopts both degradation and granularity estimation to adaptively select an appropriate expert for image restoration. In contrast to existing degradation-agnostic and -aware methods, UniRestorer can leverage degradation estimation to benefit degradation-specific restoration, and use granularity estimation to make the model robust to degradation estimation error. Experimental results show that our UniRestorer outperforms state-of-the-art all-in-one methods by a large margin, and is promising in closing the performance gap to specific single-task models. The code and pre-trained models will be publicly available.--------------------------------------------------------------------------------
+UniCoRN: Unified Controllable Image Restoration (https://unc-vcail.github.io/unicorn/)
+citeturn105search1 [wordlim: 200] Crawled: 3 weeks ago; # UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations ... Image: UniCoRN WACV 2026 Poster
+# UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations
+
+Debabrata Mandal^{1}, Soumitri Chattopadhyay^{1}, Guansen Tong^{1}, Praneeth Chakravarthula^{1}
+
+^{1}University of North Carolina, Chapel Hill
+
+WACV 2026 Oral Presentation
+
+arXiv Paper Code
+
+Image: UniCoRN teaser
+
+## UniCoRN restores images corrupted by unknown, co-existing degradations in a single forward pass — without requiring prior knowledge of the corruption type.
+
+## Abstract
+
+We present UniCoRN, a unified image restoration model that handles multiple simultaneous degradations — blur, haze, noise, and low-light — without requiring prior knowledge of the corruption type. Built on Stable Diffusion v1.5, it conditions a frozen diffusion backbone through a novel multi-head control network driven by cheap, task-agnostic low-level visual cues extracted directly from the degraded input.
+
+### Low-Level Cue Visualisation
+
+Image: Low-level cue visualisation
+
+Dark-channel transmission maps, shock-filtered edge maps, and colour/gradient cues serve as control signals — replacing unreliable semantic prompts and enabling the model to identify degradation type from the image itself.
+
+## MetaRestore Benchmark
+
+Image: SEM image of the metalens
+
+SEM image of the metalens optic.
+
+Image: MetaRestore data capture process
+
+Data capture: metalens camera 1 m from an LCD display.
+
+### Zero-Shot Qualitative Results
+
+Image: MetaRestore zero-shot results 1
+
+Image: MetaRestore zero-shot results 2
+
+[Button: ‹] [Button: ›]
+
+### Fine-Tuned Results
+
+Image: MetaRestore fine-tuned results
+
+## Single-Degradation Results
+
+Image: Single restoration quantitative results
+
+Image: Single restoration qualitative 1
+
+Image: Single restoration qualitative 2
+
+Image: Single restoration qualitative 3
+
+Image: Single restoration qualitative 4
+
+Image: Single restoration qualitative 5
+
+## Mixed-Degradation Results
+
+Image: Mixed degradation results 1
+
+Image: Mixed degradation results 2
+
+Image: Mixed degradation results 3
+
+## Poster
+
+Image: UniCoRN WACV 2026 Poster
+
+Download Poster
+
+## Presentation Slides
+
+Prev Loading... Next
+
+Download Slides
+
+## BibTeX
+    
+    `@article{mandal2025unicorn,
+      title   = {UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations},
+      author  = {Mandal, Debabrata and Chattopadhyay, Soumitri and Tong, Guansen and Chakravarthula, Praneeth},
+      journal = {arXiv preprint arXiv:2503.15868},
+      year    = {2025}
+    }`--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://openaccess.thecvf.com/content/WACV2026/papers/Mandal_UniCoRN_Latent_Diffusion-based_Unified_Controllable_Image_Restoration_Network_across_Multiple_WACV_2026_paper.pdf#page=1)
+citeturn105search12 [wordlim: 200] Published: 6 months ago; This WACV paper is the Open Access version, provided by the Computer Vision Foundation. ... UNICORN: Latent Diffusion-based Unified Controllable Image Restoration
+This WACV paper is the Open Access version, provided by the Computer Vision Foundation.
+Except for this watermark, it is identical to the accepted version;
+the final published version of the proceedings is available on IEEE Xplore.
+UNICORN: Latent Diffusion-based Unified Controllable Image Restoration
+Network across Multiple Degradations
+Debabrata Mandal Soumitri Chattopadhyay Guansen Tong Praneeth Chakravarthula
+University of North Carolina at Chapel Hill, USA
+{debman, soumitri, gtong, cpk}@cs.unc.edu
+Denoising
+Motion Deblurring
+Severely low-light condition
+I
+Dehazing
+Contrast Enhancement
+Deblurring
+II
+Blur + Haze Removal
+Noise + Blur Removal
+Blur + Severe low-light Enhancement
+III
+Real-world Multi-degraded Image Restoration (MetaRestore benchmark)
+Figure 1. We present UNICORN, a unified image restoration approach for handling multiple degradations simultaneously. Our approach
+shows robust performance on existing benchmarks and excels on METARESTORE, exhibiting multiple degradations. UNICORN, based on
+stable diffusion, is corruption-agnostic, flexible, and scalable.
+Abstract
+METARESTORE, a metalens imaging benchmark containing
+images with multiple degradations and artifacts. Extensive
+evaluations on several challenging datasets, including our
+benchmark, demonstrate that our method achieves signif-
+icant performance gains and can robustly restore images
+with severe degradations. Code and dataset is available in
+our project page.
+1. Introduction
+Image restoration is essential for enhancing degraded
+images across computer vision tasks. However, most existing
+methods address only a single type of degradation (e.g., blur,
+noise, or haze) at a time, limiting their real-world applica-
+bility where multiple degradations often occur simultane-
+ously. In this paper, we propose UNICORN, a unified image
+restoration approach capable of handling multiple degrada-
+tion types simultaneously using a multi-head diffusion model.
+Specifically, we uncover the potential of low-level visual cues
+extracted from images in guiding a controllable diffusion
+model for real-world image restoration, and design a multi-
+head control network adaptable via a mixture-of-experts
+strategy. We train our model without any prior assumption
+of specific degradations, through a smartly designed cur-
+riculum learning recipe. Additionally, we also introduce
+Image restoration [2, 67, 76, 91, 92] is a fundamental ill-
+posed inverse problem [2, 67, 91] in computer vision aimed
+at recovering high-quality images from its degraded, lower-
+quality counterparts. These degradations often arise during
+image acquisition due to undesirable environmental condi-
+tions [38, 49] (e.g., low-light, haze, rain, blur) or inherent
+camera limitations [21, 83, 92] (e.g., sensor noise, chromatic
+1543--------------------------------------------------------------------------------
+WACV 2026 Accepted Papers (https://wacv.thecvf.com/Conferences/2026/AcceptedPapers)
+citeturn105search2 [wordlim: 200] Crawled: today; UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations Debabrata Mandal ⋅ Soumitri Chattopadhyay ⋅ Guansen Tong ⋅ Praneeth Chakravarthula  |  | In Room: Tucson Ballroom & Prefunction Space Poster Location: 13 at 4:00 PM MST (America/Phoenix) in Poster Session 2 + Refreshments.
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations Debabrata Mandal ⋅ Soumitri Chattopadhyay ⋅ Guansen Tong ⋅ Praneeth Chakravarthula  |  | In Room: Tucson Ballroom & Prefunction Space Poster Location: 13 at 4:00 PM MST (America/Phoenix) in Poster Session 2 + Refreshments.
+PatchEAD: Unifying Industrial Visual Prompting Frameworks for Patch-Exclusive Anomaly Detection Po-Han Huang ⋅ Jeng-Lin Li ⋅ Po-Hsuan Huang ⋅ Ming-Ching Chang ⋅ Wei-Chao Chen  |  | In Room: Tucson Ballroom & Prefunction Space Poster Location: 119 at 4:30 PM MST (America/Phoenix) in Poster Session 4 + Reception.
+EndoPBR: Photorealistic Synthetic Data for Surgical 3D Vision via Physically-based Rendering John Han ⋅ Jie Ying Wu  |  | In Room: Tucson Ballroom & Prefunction Space Poster Location: 126 at 4:30 PM MST (America/Phoenix) in Poster Session 4 + Reception.
+Beyond the Encoder: Joint Encoder-Decoder Contrastive Pre-Training Improves Dense Prediction Sébastien Quetin ⋅ Tapotosh Ghosh ⋅ Farhad Maleki  |  | In Room: Tucson Ballroom & Prefunction Space Poster Location: 96 at 11:15 AM MST (America/Phoenix) in Poster Session 1.
+Tables Guide Vision: Learning to See the Heart through Tabular Data Marta Hasny ⋅ Maxime Di Folco ⋅ Keno Bressem ⋅ Julia Schnabel  |  | In Room: Tucson Ballroom & Prefunction Space Poster Location: 29 at 4:00 PM MST (America/Phoenix) in Poster Session 2 + Refreshments.
+Pose-Diverse Multi-View Virtual Try-on from a Single Frontal Image via Diffusion Transformer Seonghee Han ⋅ Minchang Chung ⋅ Gyeongsu Cho ⋅ Kyungdon Joo ⋅ Taehwan Kim  |  | In Room: Tucson Ballroom & Prefunction Space Poster Location: 37 at 10:45 AM MST (America/Phoenix) in Poster Session 3.
+--------------------------------------------------------------------------------
+PROGRAM GUIDE — SUNDAY, MARCH 8 (https://media.eventhosts.cc/Conferences/WACV2026/wacv_2026_program_v18_Digital.pdf#page=18)
+citeturn105search13 [wordlim: 200] Published: 9 months ago; UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations, Debabrata Mandal, Soumitri Chattopadhyay, Guansen Tong, Praneeth Chakravarthula ... UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations, Debabrata Mandal, Soumitri Chattopadhyay, Guansen Tong, Praneeth Chakravarthula ... 18 | WACV 2026 | PROGRAM GUIDE
+5. MMHOI: Modeling Complex 3D Multi-Human Multi-Object Interactions, Kaen Kogashi, Anoop Cherian, Meng-Yu Jennifer Kuo
+
+14:45-15:00 — Courtesy Break
+
+15:00-16:00 — Oral Session 3A: Low-level and Physics-based Vision, AZ Ballroom 6  
+1. BrightRate: Quality Assessment for User-Generated HDR Videos, Shreshth Saini, Bowen Chen, Yilin Wang, Neil Birkbeck, Balu Adsumilli, Alan C. Bovik  
+2. Reviving Unsupervised Optical Flow: Concept Reevaluation, Multi-Scale Advances and Full Open-Source Release, Azin Jahedi, Marc Rivinius, Noah Berenguel Senn, Andres Bruhn  
+3. UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations, Debabrata Mandal, Soumitri Chattopadhyay, Guansen Tong, Praneeth Chakravarthula  
+4. DRWKV: Focusing on Object Edges for Low-Light Image Enhancement, Xuecheng Bai, Yuxiang Wang, Boyu Hu, Qinyuan Jie, Chuanzhi Xu, Kechen Li, Hongru Xiao, Vera Chung
+
+15:00-16:00 — Oral Session 3B: Image Recognition and Understanding I, AZ Ballroom 7  
+1. Layout Anything: One Transformer for Universal Room Layout Estimation, Md Sohag Mia, Muhammad Abdullah Adnan  
+10. MMHOI: Modeling Complex 3D Multi-Human Multi-Object Interactions, Kaen Kogashi, Anoop Cherian, Meng-Yu Jennifer Kuo  
+11. BrightRate: Quality Assessment for User-Generated HDR Videos, Shreshth Saini, Bowen Chen, Yilin Wang, Neil Birkbeck, Balu Adsumilli, Alan C. Bovik  
+12. Reviving Unsupervised Optical Flow: Concept Reevaluation, Multi-Scale Advances and Full Open-Source Release, Azin Jahedi, Marc Rivinius, Noah Berenguel Senn, Andres Bruhn  
+13. UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations, Debabrata Mandal, Soumitri Chattopadhyay, Guansen Tong, Praneeth Chakravarthula  
+14. DRWKV: Focusing on Object Edges for Low-Light Image Enhancement, Xuecheng Bai, Yuxiang Wang, Boyu Hu, Qinyuan Jie, Chuanzhi Xu, Kechen Li, Hongru Xiao, Vera Chung  
+15. Layout Anything: One Transformer for Universal Room Layout Estimation, Md Sohag Mia, Muhammad Abdullah Adnan  
+16. BOP-Distrib: Revisiting 6D Pose Estimation Benchmarks for Better Evaluation under Visual Ambiguities, Boris Meden, Asma Brazi, Fabrice Mayran de Chamisso, Steve Bourgeois, Vincent Lepetit
+
+18 | WACV 2026 | PROGRAM GUIDE--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://openaccess.thecvf.com/content/WACV2026/papers/Mandal_UniCoRN_Latent_Diffusion-based_Unified_Controllable_Image_Restoration_Network_across_Multiple_WACV_2026_paper.pdf#page=2)
+citeturn105search14 [wordlim: 200] Published: 6 months ago; We introduce UNICORN, a controllable latent diffusion
+model for unified image restoration that effectively recov- ... We design a multi-head control network that utilizes di-
+Dehaze
+Deblur
+Low-light Enhancement
+Denoise
+Degraded Image
+Deblur
+Low-light Enhancement
+Denoise
+Dehaze
+ (Ours)
+One-step Unified Restoration
+Degraded Image
+Restored Image
+Ground truth
+Figure 2. Applying a sequential combination of single degradation
+image restoration models still struggle to faithfully recover an
+image corrupted by multiple degradations. UNICORN, on the
+other hand, can recover from multiple degradations, without prior
+knowledge of the corruption type.
+dataset with metalens-captured images [79] containing mul-
+tiple real-world degradations and we further validate our
+model’s robustness to real-world in-the-wild unconstrained
+photography challenges.
+Our core contributions, in summary, are as follows:
+1. We introduce UNICORN, a controllable latent diffusion
+model for unified image restoration that effectively recov-
+ers images with multiple, unknown degradations. Unlike
+most previous methods, our approach does not require
+prior knowledge of the specific degradations present.
+2. We design a multi-head control network that utilizes di-
+handles various types of degradations through robust artifact
+removal and high-fidelity image preservation. Leveraging
+controllable diffusion [72] models as powerful generative
+priors [29], we model image restoration as a conditional
+generation task. Inspired by ControlNet [94], we use a multi-
+head control network where each head targets a specific
+degradation type commonly seen in real-world images [92].
+The proposed UNICORN architecture allows us to utilize
+low-level1 visual features [14, 26, 82, 90] as degradation
+cues that condition image restoration and generation, provid-
+ing better control than simple textual prompts [60, 94]. To be
+precise, a non-exhaustive set of low-level visual “hints”, such
+as transmission, color or edge maps [26, 31, 62], form the
+conditions for our control network, while a fixed generative
+diffusion model [72] serves as a backbone. Furthermore, a
+mixture-of-experts [8, 74] strategy adaptively weights degra-
+dation cues, and curriculum learning [3] enables the model
+to progressively learn handling both single and compound
+degradations, especially mitigating the risk of catastrophic
+forgetting [15, 34] across tasks.
+We have evaluated UNICORN on diverse single and
+multi-degradation image restoration datasets [1, 40, 49, 55,
+61], and demonstrate significantly improved performance
+over prior state-of-the-art methods [30, 43, 67, 91, 98]. Ad-
+ditionally, we introduce METARESTORE, a new benchmark
+1Low level vision refers to using image features such as edges, contours,
+color maps, transmission maps and depth maps
+Image Restoration for Single Degradations:
+A bulk of
+image restoration approaches have focused on single degra-
+dation removal, i.e. when an image is assumed to have
+only one form of (known) degradation. These include de-
+noising [7, 20, 31, 39], dehazing [18, 38, 41, 42, 75, 86],
+deblurring [17, 31, 77, 87, 93], low-light enhancement
+[49, 54, 62, 71, 88], among others. Traditional methods
+have relied on color [31], dark channel [26, 86], bright chan-
+nel [62] and low-rank [71] priors, which are all specific to
+1544--------------------------------------------------------------------------------
+dblp: UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations. (https://dblp.org/rec/conf/wacv/MandalCTC26.html)
+citeturn105search3 [wordlim: 200] Crawled: 3 weeks ago; # "UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration ..." ... DOI: 10.1109/WACV61042.2026.00156
+
+# "UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration ..."
+
+Debabrata Mandal et al. (2026)
+
+## Details and statistics
+
+  * show external API response
+
+    * JSON @ openalex.org
+
+see also:
+
+    * API doc @ openalex.org
+
+DOI: 10.1109/WACV61042.2026.00156
+
+access: closed
+
+type: Conference or Workshop Paper
+
+metadata version: 2026-05-27
+
+persistent URL:
+
+      * https://dblp.org/rec/conf/wacv/MandalCTC26
+
+Debabrata Mandal, Soumitri Chattopadhyay, Guansen Tong, Praneeth Chakravarthula:
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations. WACV 2026: 1543-1553--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://openaccess.thecvf.com/content/WACV2026/papers/Mandal_UniCoRN_Latent_Diffusion-based_Unified_Controllable_Image_Restoration_Network_across_Multiple_WACV_2026_paper.pdf#page=7)
+citeturn105search15 [wordlim: 200] Published: 6 months ago; tual image quality when used at the control encoder head. ... In this paper, we presented UNICORN, a unified image
+approaches [30, 52, 98], almost comparable to the non-
+diffusion models PromptIR [67] and AirNet [43]. Thus,
+our approach delivers a robust, efficient universal restoration
+model, surpassing prior SoTA methods.
+5. Conclusion
+(i) Role of task prompt: In the absence of task prompt
+the model is left to “guess” the control type from the
+task-adaptive mixture-of-experts block. As we see in
+Tab. 3, the PSNR drops only by 1.6dB proving its
+generalization capabilities in unseen scenarios.
+(ii) Secondary guidance: Low level cues help increase
+the model’s performance in the cases of mixed degra-
+dations through the use of cheap prior methods.
+(iii) Effectiveness of MLCN & NAFBlock: We observe
+that one of our most impactful additions to the Control-
+Net architecture is using the MLCN instead of a linear
+encoder chain and using a NAFBlock [12] instead of
+the simple convolutional encoder used in the original
+architecture. We record an increase in all 3 metrics
+PSNR, SSIM and LPIPS when using this combination.
+(iv) Curriculum training process: Finally, the curricu-
+lum learning schedule also provides a notable boost
+in terms of SSIM due to its stable training process.
+In this paper, we presented UNICORN, a unified image
+restoration approach designed to handle multiple real-world
+degradations in images.
+Our approach circumvents the
+need for prior knowledge of type and level of degrada-
+tions by leveraging low-level image features to manage un-
+known degradation types. We also introduced METARE-
+1549--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602261622076721)
+citeturn105search4 [wordlim: 200] Crawled: 2 weeks ago; # UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations ... Volume： 2026  Issue： WACV  Page： 1543-1553  Publication year： 2026
+  * Search "Tong Guansen"
+
+(University of North Carolina at Chapel Hill,USA)
+
+About University of North Carolina at Chapel Hill,USA
+
+  * Search "201751000117357458"
+  * Search "University of North Carolina at Chapel Hill,USA"
+
+, 
+
+Chakravarthula Praneeth
+
+About Chakravarthula Praneeth
+
+  * Search "202450001051183078"
+  * Search "Chakravarthula Praneeth"
+
+(University of North Carolina at Chapel Hill,USA)
+
+About University of North Carolina at Chapel Hill,USA
+
+  * Search "201751000117357458"
+  * Search "University of North Carolina at Chapel Hill,USA"
+
+Material：
+
+IEEE Conference Proceedings  (IEEE Conf Proc)
+
+About IEEE Conference Proceedings
+
+  * Search "W2441A"
+  * Detailed information
+
+Volume： 2026  Issue： WACV  Page： 1543-1553  Publication year： 2026 
+JST Material Number： W2441A  Document type： Proceedings
+Article type： 原著論文  Country of issue： United States (USA)  Language： ENGLISH (EN)
+
+Abstract/Point：
+
+Abstract/Point
+Japanese summary of the article(about several hundred characters).
+--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations - researchr publication bibtex (https://researchr.org/publication/MandalCTC26/bibtex)
+citeturn105search5 [wordlim: 200] Crawled: 3 months ago; # UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations ... In IEEE/CVF Winter Conference on Applications of Computer Vision, WACV 2026, Tucson, AZ, USA, March 6-10, 2026. pages 1543-1553, IEEE, 2026. [doi]
+
+# Cite Key
+
+  * MandalCTC26
+
+# Statistics
+
+  * References: 0
+  * Cited by: 0
+  * Reviews: 0
+  * Bibliographies: 0
+
+
+# UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations
+
+Debabrata Mandal, Soumitri Chattopadhyay, Guansen Tong, Praneeth Chakravarthula. UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations. In IEEE/CVF Winter Conference on Applications of Computer Vision, WACV 2026, Tucson, AZ, USA, March 6-10, 2026. pages 1543-1553, IEEE, 2026. [doi]
+
+  * Abstract
+  * Authors
+  * BibTeX
+  * References
+  * Bibliographies
+  * Reviews
+  * Related
+  *   * @inproceedings{MandalCTC26,
+      title = {UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations},
+      author = {Debabrata Mandal and Soumitri Chattopadhyay and Guansen Tong and Praneeth Chakravarthula},
+      year = {2026},
+      doi = {10.1109/WACV61042.2026.00156},
+      url = {https://doi.org/10.1109/WACV61042.2026.00156},
+      researchr = {https://researchr.org/publication/MandalCTC26},
+      cites = {0},
+      citedby = {0},
+      pages = {1543-1553},
+      booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision, WACV 2026, Tucson, AZ, USA, March 6-10, 2026},
+      publisher = {IEEE},
+      isbn = {979-8-3315-5511-5},
+    }--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://openaccess.thecvf.com/content/WACV2026/papers/Mandal_UniCoRN_Latent_Diffusion-based_Unified_Controllable_Image_Restoration_Network_across_Multiple_WACV_2026_paper.pdf#page=5)
+citeturn105search16 [wordlim: 200] Published: 6 months ago; onv}(M^j_h).\texttt {DConv}(M^j_h) ... moe as the final control signal for the controllable
+where, Ej
+control denotes the shared control encoder at level
+j, eimg↓4
+clip
+is the downsized LQ image CLIP [69] embedding
+for semantic guidance and t denotes the diffusion timestep
+[29].
+Given the control information Cj
+h from each task h at a
+control level j and we compute the overall control injection
+into the frozen diffusion model using a lightweight mixture-
+of-experts (MOE) [74] adapter,
+3.4. Task-hierarchical Curriculum Learning
+  
+{C} ^ j_{moe} = \text
+tt {MOE-Adapter}(\{C^j_{1...K}\}) 
+(9)
+Using Cj
+moe as the final control signal for the controllable
+LDM, we can write the loss objective as
+  \resizebox {
+\col
+umn
+width }{!}{ $\m a thcal {L} = \mathb
+b {E
+} _{
+\mathb
+f {z}_0, \mathbf {t}, \mathbf {e}^{img\downarrow _4}_{clip}, \mathbf {C}^j_{moe}, \epsilon \sim \mathcal {N}(0,1)} [ \lVert \epsilon - \epsilon _{(\phi , \mathcal {E})}(\mathbf {z}_t, \mathbf {t}, \mathbf {e}^{img\downarrow _4}_{clip}, \mathbf {C}^j_{moe}) \rVert ^2_2]$ } 
+(10)
+We employ a curriculum learning [3] process to augment the
+training of the control layers. In order to preserve the diver-
+sity of each control path we train on single degradation tasks
+h and then progressively train on a few multi-degradation
+tasks to improve the generalization capabilities of individual
+heads. This separation between tasks helps us categorize
+them based on difficulty levels and train the model with an
+incremental learning [15] curve. Mixed degradation tasks,
+though derived from single degradations, better reflect real-
+Task Stabilizer Unit for switching tasks.
+When the
+model transitions training over the set of possible single and
+mixed tasks many times within an epoch, the control encoder
+layers (E) are forced to juggle between learning different
+1547--------------------------------------------------------------------------------
+conf-paper-collections/wacv2026.md at main · traditionalgithub/conf-paper-collections · GitHub (https://github.com/traditionalgithub/conf-paper-collections/blob/main/wacv2026.md)
+citeturn105search6 [wordlim: 200] Crawled: today; 🗎 QuadraNet V2: Efficient and Sustainable Training of High-Order Neural Networks with Quadratic Adaptation  |  | ... 🗎 Reinforcement Learning-based Adaptive Control of Classifier-Free Guidance and Timestep Embeddings in Diffusion Models  |  | ... 🗎 UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations  |  |
+--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://openaccess.thecvf.com/content/WACV2026/papers/Mandal_UniCoRN_Latent_Diffusion-based_Unified_Controllable_Image_Restoration_Network_across_Multiple_WACV_2026_paper.pdf#page=4)
+citeturn105search17 [wordlim: 200] Published: 6 months ago; Overview of our proposed UNICORN model for unified multi-degradation image restoration. ... Unified Controllable Restoration Network
+--------------------------------------------------------------------------------
+dblp: WACV 2026 (https://dblp.org/db/conf/wacv/wacv2026.html)
+citeturn105search7 [wordlim: 200] Published: 9 months ago; Crawled: 2 days ago; UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations. ... ArchitectHead: Continuous Level of Detail Control for 3D Gaussian Head Avatars.
+--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network [WACV 2026, Oral] - YouTube (https://www.youtube.com/watch?v=S6SKtuF1ZhY)
+citeturn105youtube18 [wordlim: 200] Published: 9 months ago; Crawled: 2 months ago; # UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network [WACV 2026, Oral]
+# UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network [WACV 2026, Oral]
+By: Soumitri Chattopadhyay (17 followers)
+Published: 2026-03-02, 37 views, 1 likes
+
+## Description
+Debabrata Mandal, Soumitri Chattopadhyay, Guansen Tong, Praneeth Chakravarthula -- "UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations" -- accepted at WACV 2026 as an Oral Presentation.
+--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://www.researchgate.net/publication/404576403_UniCoRN_Latent_Diffusion-based_Unified_Controllable_Image_Restoration_Network_across_Multiple_Degradations)
+citeturn105search8 [wordlim: 200] Crawled: 3 months ago; # UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations ...   * Conference: 2026 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+--------------------------------------------------------------------------------
+Research | Debabrata Mandal (https://codejaeger.github.io/research/)
+citeturn105search9 [wordlim: 200] Crawled: 2 months ago; WACV 2026 Conference ... ##### UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network
+--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://conftrace.com/papers/260897-unicorn-latent-diffusion-based-unified-controllable-image-restoration-network-across-multiple-degradations)
+citeturn105search10 [wordlim: 200] Crawled: 2 months ago; 2026 WACV WACV 2026
+
+# UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations
+--------------------------------------------------------------------------------
+Soumitri Chattopadhyay's Homepage (https://soumitri2001.github.io/)
+citeturn105search11 [wordlim: 200] Crawled: today; Image Image UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations ... IEEE/CVF Winter Conference on Applications of Computer Vision ( WACV ), 2026 (Oral presentation) ... Specifically, we uncover the potential of low-level visual cues extracted from images in guiding a controllable diffusion model for real-world image restoration and we design a multi-head control network adaptable via a mixture-of-experts strategy.
+

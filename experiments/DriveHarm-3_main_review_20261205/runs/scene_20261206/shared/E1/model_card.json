@@ -1,0 +1,57 @@
+{
+  "model_id": "scene_E1",
+  "checkpoint_identity": "scene_E1",
+  "method": "E1",
+  "checkpoints": [
+    {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+      "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/scene_20261206/training/bank/final.pt",
+      "sha256": "e4d30fefa58ab93a8c3a45dbc6854965d3d84b97e0e0938c7d08401a75fd6135"
+    }
+  ],
+  "inference": {
+    "size_wh": [
+      512,
+      288
+    ],
+    "timestep": 250,
+    "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+    "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+    "output_quantization": "clamp_0_1_times255_truncate_uint8",
+    "prediction_format": "RGB_uint8_PNG",
+    "history_order": "current slot0 then newest to oldest",
+    "history_length": 0,
+    "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+    "history_max_gap_us": 200000,
+    "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+    "history_feedback": "none",
+    "seed": 42,
+    "dtype": "BF16",
+    "dit_calls_per_prediction": 1,
+    "frozen": true,
+    "history_branch": "A0",
+    "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+  },
+  "benchmark_protocol_sha256": "02b338269ad63e78e8c2c86516826663cc1282046b5fd5dacfa8e7cc004aa513",
+  "shared_reference_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+  "data_qualification": "Shared logs excluded from all new training; historical test inspection retained; official pretraining membership unknown",
+  "training": {
+    "train_manifest_sha256": "cfd689f42b22440ba11cf587c9e67e9add1d0952dc10f44af55c612a3daa0bd6",
+    "resolution_wh": [
+      1024,
+      576
+    ],
+    "history_frames": 0,
+    "timestep": 250
+  },
+  "records_sha256": "a0dce9b04cc47b5a3e853d7624eeb2f8308e5b3fd87bd7ee62bff261d57517bf",
+  "source_sha256": {
+    "shared_worker.py": "6f3741c20f01b0ceed4acbfdb03a0c7d9940bcb68e78e4d78d17d958dea9aaa1",
+    "shared_runtime.py": "4a8495b0d043e515d7d60f69af467193cb7e0daa9c0b589f3385636e02bd5d5a",
+    "adapters.py": "cf32a8ac3ca7adbe5f41b180b4a6e68f29e0a3f038eaca57c5fc58addd3e945d",
+    "runtime.py": "232a3b2f68297fed50ad431edefb0fb63c6679dcabf4ab149ef6e54733f89ec1"
+  }
+}

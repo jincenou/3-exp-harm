@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-12-06T12:34:03.225815+00:00",
+  "formal_training": false,
+  "parent_run": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_torch_determinism_20261206_r5",
+  "purpose": "strict deterministic model backward; original loss backward isolated through fixed incoming gradient controls",
+  "size": [
+    512,
+    288
+  ],
+  "updates_per_variant": 2,
+  "variants": [
+    "gpu_reference",
+    "gpu_natural",
+    "gpu_fixed_vjp",
+    "cpu_natural",
+    "cpu_fixed_vjp"
+  ],
+  "strict_model": true,
+  "original_loss_backward_unchanged": true,
+  "loss_derivative_only_determinism_disabled": true,
+  "full_five_frame_vae": true,
+  "not_1024_ddp_or_full_training_equivalence": true,
+  "formal_default_resolution": [
+    1024,
+    576
+  ],
+  "source_sha256": {
+    "wait_and_run.py": "15596799731721c7db62fccfd8398cc1dc5238c346ab7f00f5a64ada213cc8ab",
+    "launch.py": "e7354cc6a5a0fc65efd09447e313ab93360f21f89533ec81f3e658bfbfb4ffaf",
+    "paired_vjp.py": "235ea6acd4152349b6f272becb96824981879fccccf8c9e373b2b4d6341ffd86"
+  }
+}

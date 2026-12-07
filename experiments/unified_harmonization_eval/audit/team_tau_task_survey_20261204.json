@@ -1,0 +1,1900 @@
+{
+  "created_utc": "2026-12-04T01:24:45.325159+00:00",
+  "status": "research_only_no_inference_no_metric_parity",
+  "script": "/mnt/ojc/workplace2/unified_harmonization_eval/code/survey_team_tau_task.py",
+  "script_sha256": "a481432fe6940c4d9dd4407a59fc14ff6aaa75e1199fed62217640f205984f85",
+  "scope": "Manifest census, static imports, image sample and environment inspection. Does not rehash all source images or large model weights.",
+  "manifests": {
+    "A": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/A_all.jsonl",
+      "bytes": 42716608,
+      "sha256": "e0d7beaff0e3916690c9402189dddcf7d01a304a08463502d9c3481dfdcafe8a",
+      "records": 16002,
+      "unique_keys": 16002,
+      "exposures": 16002,
+      "scenes": 34,
+      "logs": 24,
+      "cameras": 6,
+      "matches_frozen_protocol": true,
+      "splits": {
+        "test": {
+          "records": 2127,
+          "unique_keys": 2127,
+          "exposures": 2127,
+          "scenes": 4,
+          "logs": 4,
+          "cameras": 6
+        },
+        "train": {
+          "records": 11847,
+          "unique_keys": 11847,
+          "exposures": 11847,
+          "scenes": 26,
+          "logs": 17,
+          "cameras": 6
+        },
+        "val": {
+          "records": 2028,
+          "unique_keys": 2028,
+          "exposures": 2028,
+          "scenes": 4,
+          "logs": 3,
+          "cameras": 6
+        }
+      },
+      "top_level_fields": [
+        "b_visible_exposure",
+        "b_visible_keys",
+        "camera",
+        "edited",
+        "experiment",
+        "exposure_token",
+        "key",
+        "log_token",
+        "official_release_split",
+        "prior_dh_exposure_seen",
+        "provenance",
+        "scene",
+        "source_ids",
+        "split",
+        "timestamp_us",
+        "variants",
+        "versions"
+      ],
+      "version_fields": [
+        "asset_bbox_native",
+        "gt",
+        "gt_sha256",
+        "input",
+        "input_role",
+        "input_sha256",
+        "mask",
+        "mask_sha256",
+        "support_masks",
+        "visible_pixels"
+      ],
+      "versions": {
+        "production": 16002,
+        "5k": 16002
+      },
+      "input_roles": {
+        "target": 32004
+      },
+      "edited_flags": {
+        "False": 16002
+      },
+      "version_gt_hash_disagreement": 0,
+      "logs_with_multiple_splits": {},
+      "six_step_logical_predictions": 192024
+    },
+    "B": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/B_visible.jsonl",
+      "bytes": 36844282,
+      "sha256": "c10bb20ad74a5b0d373ca630091f1dd406d14f3823dc0db720b9fe06e4644a03",
+      "records": 6464,
+      "unique_keys": 6464,
+      "exposures": 6440,
+      "scenes": 34,
+      "logs": 24,
+      "cameras": 6,
+      "matches_frozen_protocol": true,
+      "splits": {
+        "test": {
+          "records": 1097,
+          "unique_keys": 1097,
+          "exposures": 1093,
+          "scenes": 4,
+          "logs": 4,
+          "cameras": 6
+        },
+        "train": {
+          "records": 4495,
+          "unique_keys": 4495,
+          "exposures": 4477,
+          "scenes": 26,
+          "logs": 17,
+          "cameras": 6
+        },
+        "val": {
+          "records": 872,
+          "unique_keys": 872,
+          "exposures": 870,
+          "scenes": 4,
+          "logs": 3,
+          "cameras": 6
+        }
+      },
+      "top_level_fields": [
+        "a_key",
+        "camera",
+        "edited",
+        "experiment",
+        "exposure_token",
+        "instance_tokens",
+        "key",
+        "log_token",
+        "official_release_split",
+        "prior_dh_exposure_seen",
+        "prior_dh_record_seen",
+        "prior_semantic_exclusion",
+        "production_metadata_edited",
+        "provenance",
+        "scene",
+        "source_group_ids",
+        "source_ids",
+        "split",
+        "timestamp_us",
+        "variants",
+        "versions",
+        "visibility_class"
+      ],
+      "version_fields": [
+        "asset_bbox_native",
+        "edit_envelope",
+        "edit_envelope_sha256",
+        "gt",
+        "gt_sha256",
+        "input",
+        "input_role",
+        "input_sha256",
+        "mask",
+        "mask_sha256",
+        "native_actor_alpha",
+        "native_actor_alpha_sha256",
+        "support_masks",
+        "visible_pixels"
+      ],
+      "versions": {
+        "production": 6464,
+        "5k": 6464
+      },
+      "input_roles": {
+        "input": 12928
+      },
+      "edited_flags": {
+        "True": 6464
+      },
+      "version_gt_hash_disagreement": 0,
+      "logs_with_multiple_splits": {},
+      "six_step_logical_predictions": 77568
+    },
+    "next50": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/next50_all.jsonl",
+      "bytes": 6839690,
+      "sha256": "e22f59ca02a438ce65d1bb302df2dffd5f907822c9768a8ebda2c319ded60103",
+      "records": 3768,
+      "unique_keys": 3768,
+      "exposures": 3750,
+      "scenes": 17,
+      "logs": 8,
+      "cameras": 6,
+      "matches_frozen_protocol": true,
+      "splits": {
+        "external": {
+          "records": 3768,
+          "unique_keys": 3768,
+          "exposures": 3750,
+          "scenes": 17,
+          "logs": 8,
+          "cameras": 6
+        }
+      },
+      "top_level_fields": [
+        "camera",
+        "edited",
+        "edited_any_version",
+        "edited_both_versions",
+        "experiment",
+        "exposure_token",
+        "instance_tokens",
+        "key",
+        "log_independent_of_main34",
+        "log_overlap",
+        "log_token",
+        "provenance",
+        "release_split",
+        "scene",
+        "split",
+        "timestamp_us",
+        "versions",
+        "visible_by_version"
+      ],
+      "version_fields": [
+        "gt",
+        "gt_sha256",
+        "input",
+        "input_sha256",
+        "mask",
+        "mask_bbox_native",
+        "mask_sha256"
+      ],
+      "versions": {
+        "production": 3768
+      },
+      "input_roles": {
+        "input": 3768
+      },
+      "edited_flags": {
+        "False": 2381,
+        "True": 1387
+      },
+      "version_gt_hash_disagreement": 0,
+      "logs_with_multiple_splits": {},
+      "six_step_logical_predictions": 22608
+    }
+  },
+  "source_files": {
+    "dh_scene_tau/audit/protocol.json": {
+      "sha256": "6faf79f76d9de5130efa03804a81cce77b589adc4fa2c4fdad9b4f4795fcc4ee",
+      "bytes": 4171
+    },
+    "dh_quality_shift/audit/statistical_plan.json": {
+      "sha256": "fb09fc723b71f66b5390739f667dd0072a599a6a2834253202c2ee977f835589",
+      "bytes": 6532
+    },
+    "dh_quality_shift/audit/scene_split_main.json": {
+      "sha256": "a8ca23d5388d402f109537ffe668e00edc531a0ae43daa7c21cf21d0b841d5f5",
+      "bytes": 18877
+    },
+    "dh_scene_tau/audit/unique_scene_metadata.json": {
+      "sha256": "70d348ad51eed94ce7fa84486b5923125ca2243e6db5e83b5368c7cb916852d2",
+      "bytes": 11373
+    },
+    "unified_harmonization_eval/新对话交接_时间步实验按组员协议重评_20261204.md": {
+      "sha256": "2d7713f9f71ce1ad2205931969dd57ba9d63f36765b16bf7fdebdffe7e294e56",
+      "bytes": 16514
+    },
+    "unified_harmonization_eval/三条实验统一与新基线评测任务_20261204.md": {
+      "sha256": "3224bf46ffc5d1399e4b0d5fc63bc8a2697d51e6c28dc557e354c0413fe25193",
+      "bytes": 10462
+    },
+    "unified_harmonization_eval/audit/team_mask128_feasibility_20261204.json": {
+      "sha256": "b88be77d2e5892855177f09f6b153f0384737da5826a0c28fa86f25700d7ebb1",
+      "bytes": 183787
+    },
+    "unified_harmonization_eval/audit/team_archive_full_extraction_20261204.json": {
+      "sha256": "bab9d755db727f509799caf8039f8d5663b966be6e9379ce1957418c748bf885",
+      "bytes": 893
+    }
+  },
+  "team_scripts": {
+    "STORM-SplatAD-DiffusionHarmonizer/评测参考/output/three-model-storm-splatad-asset-dino-20261203/asset_sweep.py": {
+      "bytes": 9256,
+      "sha256": "444bbd21f1a9bd59860bcbe3f25310e63c0b5456ad40a22b7651de62a2e2065a",
+      "imports": [
+        {
+          "line": 2,
+          "module": "argparse"
+        },
+        {
+          "line": 3,
+          "module": "hashlib",
+          "names": [
+            "sha256"
+          ]
+        },
+        {
+          "line": 4,
+          "module": "io",
+          "names": [
+            "BytesIO"
+          ]
+        },
+        {
+          "line": 5,
+          "module": "json"
+        },
+        {
+          "line": 6,
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "line": 7,
+          "module": "sys"
+        },
+        {
+          "line": 8,
+          "module": "time"
+        },
+        {
+          "line": 10,
+          "module": "numpy"
+        },
+        {
+          "line": 12,
+          "module": "shared",
+          "names": [
+            "FROZEN_CROPS",
+            "GRID",
+            "HERE",
+            "SHARDS",
+            "SOURCE",
+            "assert_source",
+            "blocks",
+            "digest",
+            "feature_file",
+            "lines",
+            "load_selection",
+            "old_feature_file",
+            "write_json"
+          ]
+        },
+        {
+          "line": 17,
+          "module": "sweep_full",
+          "names": [
+            "EVAL_SIZE",
+            "EXPECTED_METRIC",
+            "FID_CODE",
+            "FID_WEIGHTS",
+            "INPUT_SIZE",
+            "SEED",
+            "import_from",
+            "load_predictor",
+            "staged"
+          ]
+        },
+        {
+          "line": 18,
+          "module": "sweep",
+          "names": [
+            "DINO_CODE",
+            "DINO_HUB",
+            "DINO_WEIGHTS"
+          ]
+        },
+        {
+          "line": 26,
+          "module": "torchvision",
+          "names": [
+            "transforms"
+          ]
+        },
+        {
+          "line": 134,
+          "module": "torch"
+        }
+      ]
+    },
+    "STORM-SplatAD-DiffusionHarmonizer/评测参考/output/three-model-storm-splatad-asset-dino-20261203/prepare_crops.py": {
+      "bytes": 2314,
+      "sha256": "ae5da5e0e69716752fd157966e9cf64e0be1e0c28ec4b9e7417e63063ad40aaa",
+      "imports": [
+        {
+          "line": 2,
+          "module": "collections",
+          "names": [
+            "Counter"
+          ]
+        },
+        {
+          "line": 3,
+          "module": "concurrent.futures",
+          "names": [
+            "ThreadPoolExecutor"
+          ]
+        },
+        {
+          "line": 4,
+          "module": "hashlib",
+          "names": [
+            "sha256"
+          ]
+        },
+        {
+          "line": 5,
+          "module": "io",
+          "names": [
+            "BytesIO"
+          ]
+        },
+        {
+          "line": 6,
+          "module": "json"
+        },
+        {
+          "line": 7,
+          "module": "math"
+        },
+        {
+          "line": 8,
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "line": 10,
+          "module": "PIL",
+          "names": [
+            "Image"
+          ]
+        },
+        {
+          "line": 12,
+          "module": "shared",
+          "names": [
+            "ARCHIVE",
+            "FROZEN_CROPS",
+            "assert_source",
+            "asset_bounds",
+            "digest",
+            "load_selection"
+          ]
+        }
+      ]
+    },
+    "STORM-SplatAD-DiffusionHarmonizer/评测参考/output/three-model-storm-splatad-scene-fid-20261203/scene_bootstrap.py": {
+      "bytes": 6678,
+      "sha256": "5e1f85dc4b1bfcdce2c967089f021ffd2e9f991422413f00d0a52a0ee7cd6496",
+      "imports": [
+        {
+          "line": 2,
+          "module": "argparse"
+        },
+        {
+          "line": 3,
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "line": 4,
+          "module": "sys"
+        },
+        {
+          "line": 5,
+          "module": "time"
+        },
+        {
+          "line": 7,
+          "module": "numpy"
+        },
+        {
+          "line": 9,
+          "module": "core",
+          "names": [
+            "DOMAINS",
+            "EARLIER",
+            "HERE",
+            "ORDER",
+            "REPEATS",
+            "SEED",
+            "digest",
+            "json_load",
+            "json_save"
+          ]
+        },
+        {
+          "line": 70,
+          "module": "fid_core",
+          "names": [
+            "frechet_distance"
+          ]
+        },
+        {
+          "line": 84,
+          "module": "torch"
+        }
+      ]
+    },
+    "STORM-SplatAD-DiffusionHarmonizer/评测参考/output/three-model-storm-splatad-t350-20261203/infer_t350.py": {
+      "bytes": 6963,
+      "sha256": "d89584f73e347a00cd6fc17a10e648ddc7f11354e22e0b15b2860f6672bd1a51",
+      "imports": [
+        {
+          "line": 2,
+          "module": "argparse"
+        },
+        {
+          "line": 3,
+          "module": "hashlib",
+          "names": [
+            "sha256"
+          ]
+        },
+        {
+          "line": 4,
+          "module": "io",
+          "names": [
+            "BytesIO"
+          ]
+        },
+        {
+          "line": 5,
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "line": 6,
+          "module": "sys"
+        },
+        {
+          "line": 7,
+          "module": "time"
+        },
+        {
+          "line": 9,
+          "module": "numpy"
+        },
+        {
+          "line": 11,
+          "module": "t350_common",
+          "names": [
+            "ASSET",
+            "CROPS",
+            "DINO",
+            "DOMAINS",
+            "EARLIER",
+            "EXPECTED",
+            "HERE",
+            "MODELS",
+            "OLD_GRID",
+            "SEED",
+            "SELECTION",
+            "SHARDS",
+            "T",
+            "WH",
+            "assert_file",
+            "json_lines",
+            "prediction_path",
+            "read",
+            "record_path",
+            "rows",
+            "save",
+            "segments",
+            "sha"
+          ]
+        },
+        {
+          "line": 18,
+          "module": "asset_sweep"
+        },
+        {
+          "line": 66,
+          "module": "torch"
+        }
+      ]
+    },
+    "STORM-SplatAD-DiffusionHarmonizer/评测参考/output/three-model-storm-splatad-t350-20261203/score_t350.py": {
+      "bytes": 16884,
+      "sha256": "74c09d6326ccc710f8347987fc2f060eba0bb6eae7d868531d6cfd661c1af464",
+      "imports": [
+        {
+          "line": 2,
+          "module": "argparse"
+        },
+        {
+          "line": 3,
+          "module": "collections",
+          "names": [
+            "Counter"
+          ]
+        },
+        {
+          "line": 4,
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "line": 5,
+          "module": "sys"
+        },
+        {
+          "line": 6,
+          "module": "time"
+        },
+        {
+          "line": 8,
+          "module": "numpy"
+        },
+        {
+          "line": 10,
+          "module": "t350_common",
+          "names": [
+            "ASSET",
+            "CROPS",
+            "DINO",
+            "DOMAINS",
+            "EARLIER",
+            "EXPECTED",
+            "GRID",
+            "HERE",
+            "MODELS",
+            "NATIVE",
+            "OLD_GRID",
+            "REFS",
+            "SCENE",
+            "SEED",
+            "SELECTION",
+            "SHARDS",
+            "T",
+            "WH",
+            "assert_file",
+            "prediction_path",
+            "read",
+            "record_path",
+            "rows",
+            "save",
+            "segments",
+            "sha"
+          ]
+        },
+        {
+          "line": 17,
+          "module": "core",
+          "names": [
+            "ORDER",
+            "REPEATS",
+            "SEED"
+          ]
+        },
+        {
+          "line": 18,
+          "module": "scene_bootstrap",
+          "names": [
+            "PairedFID",
+            "SHARDS",
+            "scene_weights"
+          ]
+        },
+        {
+          "line": 19,
+          "module": "summarize",
+          "names": [
+            "bootstrap_fid",
+            "paired_delta",
+            "read_structure",
+            "wins"
+          ]
+        },
+        {
+          "line": 117,
+          "module": "fid_core",
+          "names": [
+            "frechet_distance"
+          ]
+        },
+        {
+          "line": 129,
+          "module": "torch"
+        }
+      ]
+    },
+    "STORM-SplatAD-DiffusionHarmonizer/评测参考/output/three-model-storm-splatad-t350-20261203/t350_common.py": {
+      "bytes": 3391,
+      "sha256": "83e7ad8a7044360d1c4cb76a5996a95c13776f494c8855128044032bee5e07b7",
+      "imports": [
+        {
+          "line": 2,
+          "module": "collections",
+          "names": [
+            "Counter"
+          ]
+        },
+        {
+          "line": 3,
+          "module": "hashlib",
+          "names": [
+            "sha256"
+          ]
+        },
+        {
+          "line": 4,
+          "module": "json"
+        },
+        {
+          "line": 5,
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        }
+      ]
+    },
+    "STORM-SplatAD-DiffusionHarmonizer/评测参考/tmp/storm-t350-fid-region-diagnostic-20261203/diagnose.py": {
+      "bytes": 11327,
+      "sha256": "58b617329ffa1c94ac8891d1f6f9889899ca70c746a73f325471270da9e3f5d8",
+      "imports": [
+        {
+          "line": 2,
+          "module": "argparse"
+        },
+        {
+          "line": 3,
+          "module": "importlib.util"
+        },
+        {
+          "line": 4,
+          "module": "hashlib",
+          "names": [
+            "sha256"
+          ]
+        },
+        {
+          "line": 5,
+          "module": "io",
+          "names": [
+            "BytesIO"
+          ]
+        },
+        {
+          "line": 6,
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "line": 7,
+          "module": "sys"
+        },
+        {
+          "line": 9,
+          "module": "numpy"
+        },
+        {
+          "line": 10,
+          "module": "PIL",
+          "names": [
+            "Image"
+          ]
+        },
+        {
+          "line": 17,
+          "module": "t350_common",
+          "names": [
+            "CROPS",
+            "EXPECTED",
+            "MODELS",
+            "SCENE",
+            "SELECTION",
+            "WH",
+            "assert_file",
+            "json_lines",
+            "prediction_path",
+            "read",
+            "rows",
+            "save",
+            "sha"
+          ]
+        },
+        {
+          "line": 102,
+          "module": "torch"
+        },
+        {
+          "line": 103,
+          "module": "torch.nn",
+          "names": [
+            "functional"
+          ]
+        },
+        {
+          "line": 175,
+          "module": "torch"
+        },
+        {
+          "line": 183,
+          "module": "scene_bootstrap",
+          "names": [
+            "PairedFID"
+          ]
+        }
+      ]
+    },
+    "STORM-SplatAD-DiffusionHarmonizer/评测参考/tmp/three-model-storm-splatad-zeroshot-timestep-20261203/sweep_full.py": {
+      "bytes": 9613,
+      "sha256": "ff03cbb0277add071612c44b4ebf8ebc492a09775ac836685227c03e8f4ae41a",
+      "imports": [
+        {
+          "line": 2,
+          "module": "argparse"
+        },
+        {
+          "line": 3,
+          "module": "collections",
+          "names": [
+            "Counter"
+          ]
+        },
+        {
+          "line": 4,
+          "module": "functools",
+          "names": [
+            "wraps"
+          ]
+        },
+        {
+          "line": 5,
+          "module": "hashlib",
+          "names": [
+            "sha256"
+          ]
+        },
+        {
+          "line": 6,
+          "module": "io",
+          "names": [
+            "BytesIO"
+          ]
+        },
+        {
+          "line": 7,
+          "module": "json"
+        },
+        {
+          "line": 8,
+          "module": "os"
+        },
+        {
+          "line": 9,
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "line": 10,
+          "module": "sys"
+        },
+        {
+          "line": 11,
+          "module": "time"
+        },
+        {
+          "line": 13,
+          "module": "numpy"
+        },
+        {
+          "line": 14,
+          "module": "PIL",
+          "names": [
+            "Image"
+          ]
+        },
+        {
+          "line": 16,
+          "module": "cohort",
+          "names": [
+            "ARCHIVE",
+            "BASE",
+            "GRID",
+            "SELECTION",
+            "SHARDS",
+            "VERIFIED",
+            "blocks",
+            "digest",
+            "feature_path",
+            "load_selection",
+            "validate_runtime",
+            "write_json"
+          ]
+        },
+        {
+          "line": 18,
+          "module": "harmonizer_runtime",
+          "names": [
+            "SingleStepHarmonizer"
+          ]
+        },
+        {
+          "line": 22,
+          "module": "sweep",
+          "names": [
+            "EVAL_SIZE",
+            "EXPECTED_METRIC",
+            "FID_CODE",
+            "FID_WEIGHTS",
+            "INPUT_SIZE",
+            "SEED",
+            "import_from",
+            "prepare_model"
+          ]
+        },
+        {
+          "line": 161,
+          "module": "torch"
+        }
+      ]
+    }
+  },
+  "model_files": {
+    "diffusion_harmonizer/models/diffusion_harmonizer.pkl": {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+      "exists": true,
+      "is_symlink": true,
+      "resolved": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl",
+      "bytes": 5042242222
+    },
+    "dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth": {
+      "path": "/mnt/ojc/workplace2/dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth",
+      "exists": true,
+      "is_symlink": false,
+      "resolved": "/mnt/ojc/workplace2/dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth",
+      "bytes": 95628359
+    },
+    "diffusion_harmonizer/official/src/utils/dino_struct.py": {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/utils/dino_struct.py",
+      "exists": true,
+      "is_symlink": false,
+      "resolved": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/utils/dino_struct.py",
+      "bytes": 8070,
+      "sha256": "dd4c61082f1a0f710ec25ec98397f03b8129f5a34339071e551b7b7313f10d7d"
+    },
+    "diffusion_harmonizer/official/src/pix2pix_turbo_harmonizer.py": {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/pix2pix_turbo_harmonizer.py",
+      "exists": true,
+      "is_symlink": false,
+      "resolved": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/pix2pix_turbo_harmonizer.py",
+      "bytes": 15349,
+      "sha256": "14e23e3f8ec06d0241ce60a40ad953bc4bf495486d0972a9c6df87849efbb6cf"
+    }
+  },
+  "A_on_B": {
+    "records": 6464,
+    "unique_a_keys": 6440,
+    "binding_issues": [],
+    "note": "Metadata identities only; source file contents not fully rehashed."
+  },
+  "next50_overlap": {
+    "overlapping": {
+      "records": 3398,
+      "unique_keys": 3398,
+      "exposures": 3380,
+      "scenes": 15,
+      "logs": 7,
+      "cameras": 6
+    },
+    "nonoverlapping": {
+      "records": 370,
+      "unique_keys": 370,
+      "exposures": 370,
+      "scenes": 2,
+      "logs": 1,
+      "cameras": 6
+    },
+    "old_visible_flag_count": 1387,
+    "threshold128_eligibility": "not measured in this survey"
+  },
+  "scene_types": {
+    "A": {
+      "night": {
+        "records": 277,
+        "unique_keys": 277,
+        "exposures": 277,
+        "scenes": 1,
+        "logs": 1,
+        "cameras": 6
+      },
+      "rain": {
+        "records": 3842,
+        "unique_keys": 3842,
+        "exposures": 3842,
+        "scenes": 6,
+        "logs": 6,
+        "cameras": 6
+      },
+      "intersection": {
+        "records": 7562,
+        "unique_keys": 7562,
+        "exposures": 7562,
+        "scenes": 14,
+        "logs": 12,
+        "cameras": 6
+      },
+      "parking": {
+        "records": 3737,
+        "unique_keys": 3737,
+        "exposures": 3737,
+        "scenes": 10,
+        "logs": 8,
+        "cameras": 6
+      },
+      "construction": {
+        "records": 5797,
+        "unique_keys": 5797,
+        "exposures": 5797,
+        "scenes": 11,
+        "logs": 9,
+        "cameras": 6
+      },
+      "congestion": {
+        "records": 1721,
+        "unique_keys": 1721,
+        "exposures": 1721,
+        "scenes": 3,
+        "logs": 3,
+        "cameras": 6
+      }
+    },
+    "B": {
+      "night": {
+        "records": 90,
+        "unique_keys": 90,
+        "exposures": 90,
+        "scenes": 1,
+        "logs": 1,
+        "cameras": 3
+      },
+      "rain": {
+        "records": 1540,
+        "unique_keys": 1540,
+        "exposures": 1525,
+        "scenes": 6,
+        "logs": 6,
+        "cameras": 6
+      },
+      "intersection": {
+        "records": 3028,
+        "unique_keys": 3028,
+        "exposures": 3008,
+        "scenes": 14,
+        "logs": 12,
+        "cameras": 6
+      },
+      "parking": {
+        "records": 1493,
+        "unique_keys": 1493,
+        "exposures": 1490,
+        "scenes": 10,
+        "logs": 8,
+        "cameras": 6
+      },
+      "construction": {
+        "records": 2212,
+        "unique_keys": 2212,
+        "exposures": 2206,
+        "scenes": 11,
+        "logs": 9,
+        "cameras": 6
+      },
+      "congestion": {
+        "records": 492,
+        "unique_keys": 492,
+        "exposures": 492,
+        "scenes": 3,
+        "logs": 3,
+        "cameras": 5
+      }
+    },
+    "next50": {
+      "night": {
+        "records": 0,
+        "unique_keys": 0,
+        "exposures": 0,
+        "scenes": 0,
+        "logs": 0,
+        "cameras": 0
+      },
+      "rain": {
+        "records": 0,
+        "unique_keys": 0,
+        "exposures": 0,
+        "scenes": 0,
+        "logs": 0,
+        "cameras": 0
+      },
+      "intersection": {
+        "records": 1201,
+        "unique_keys": 1201,
+        "exposures": 1186,
+        "scenes": 5,
+        "logs": 4,
+        "cameras": 6
+      },
+      "parking": {
+        "records": 2014,
+        "unique_keys": 2014,
+        "exposures": 1996,
+        "scenes": 4,
+        "logs": 2,
+        "cameras": 6
+      },
+      "construction": {
+        "records": 1094,
+        "unique_keys": 1094,
+        "exposures": 1091,
+        "scenes": 5,
+        "logs": 4,
+        "cameras": 6
+      },
+      "congestion": {
+        "records": 0,
+        "unique_keys": 0,
+        "exposures": 0,
+        "scenes": 0,
+        "logs": 0,
+        "cameras": 0
+      }
+    }
+  },
+  "source_image_samples": [
+    {
+      "cohort": "A",
+      "row_index": 0,
+      "key": "A_00025f7304cb4882a8945d7eec1061db",
+      "version": "production",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/target/0b973e78bcf64813bb358a1af0f8a088.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1094521,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 0,
+      "key": "A_00025f7304cb4882a8945d7eec1061db",
+      "version": "production",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/gt/0b973e78bcf64813bb358a1af0f8a088.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1394457,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 0,
+      "key": "A_00025f7304cb4882a8945d7eec1061db",
+      "version": "production",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/mask/0b973e78bcf64813bb358a1af0f8a088.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1476,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 0,
+      "key": "A_00025f7304cb4882a8945d7eec1061db",
+      "version": "5k",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/target/6618ad96a8403cd7bfb5091efcc83d2a.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1071170,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 0,
+      "key": "A_00025f7304cb4882a8945d7eec1061db",
+      "version": "5k",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/gt/6618ad96a8403cd7bfb5091efcc83d2a.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1394457,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 0,
+      "key": "A_00025f7304cb4882a8945d7eec1061db",
+      "version": "5k",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/mask/6618ad96a8403cd7bfb5091efcc83d2a.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1476,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 8001,
+      "key": "A_80864a1e9b624c4786b097bf116e9809",
+      "version": "production",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/target/fc6c5da102f5897860c78f3dd22eaa33.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 936769,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 8001,
+      "key": "A_80864a1e9b624c4786b097bf116e9809",
+      "version": "production",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/gt/fc6c5da102f5897860c78f3dd22eaa33.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1540086,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 8001,
+      "key": "A_80864a1e9b624c4786b097bf116e9809",
+      "version": "production",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/mask/fc6c5da102f5897860c78f3dd22eaa33.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1476,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 8001,
+      "key": "A_80864a1e9b624c4786b097bf116e9809",
+      "version": "5k",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/target/a5d15c8648e60ba67eeb854c6aa1f752.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 844269,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 8001,
+      "key": "A_80864a1e9b624c4786b097bf116e9809",
+      "version": "5k",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/gt/a5d15c8648e60ba67eeb854c6aa1f752.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1540086,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 8001,
+      "key": "A_80864a1e9b624c4786b097bf116e9809",
+      "version": "5k",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/mask/a5d15c8648e60ba67eeb854c6aa1f752.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1476,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 16001,
+      "key": "A_fffb854896ea43d8aa43fbb96ddbb5c0",
+      "version": "production",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/target/79971728065bf07cb0d71efc7dc1cb3a.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 591291,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 16001,
+      "key": "A_fffb854896ea43d8aa43fbb96ddbb5c0",
+      "version": "production",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/gt/79971728065bf07cb0d71efc7dc1cb3a.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 697234,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 16001,
+      "key": "A_fffb854896ea43d8aa43fbb96ddbb5c0",
+      "version": "production",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/mask/79971728065bf07cb0d71efc7dc1cb3a.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 16646,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 16001,
+      "key": "A_fffb854896ea43d8aa43fbb96ddbb5c0",
+      "version": "5k",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/target/c9428281ee1b21f64fb3b9292815dfa8.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 762340,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 16001,
+      "key": "A_fffb854896ea43d8aa43fbb96ddbb5c0",
+      "version": "5k",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/gt/c9428281ee1b21f64fb3b9292815dfa8.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 697234,
+      "sha_matches": true
+    },
+    {
+      "cohort": "A",
+      "row_index": 16001,
+      "key": "A_fffb854896ea43d8aa43fbb96ddbb5c0",
+      "version": "5k",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/mask/c9428281ee1b21f64fb3b9292815dfa8.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 12867,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 0,
+      "key": "B_000761934c2b86763747eb5c282d84a3",
+      "version": "production",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/input/000761934c2b86763747eb5c282d84a3.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1210697,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 0,
+      "key": "B_000761934c2b86763747eb5c282d84a3",
+      "version": "production",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/gt/000761934c2b86763747eb5c282d84a3.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1208857,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 0,
+      "key": "B_000761934c2b86763747eb5c282d84a3",
+      "version": "production",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/mask/000761934c2b86763747eb5c282d84a3.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 20999,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 0,
+      "key": "B_000761934c2b86763747eb5c282d84a3",
+      "version": "5k",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/input/0d7d4bd96497e96368d667cb324af656.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1293656,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 0,
+      "key": "B_000761934c2b86763747eb5c282d84a3",
+      "version": "5k",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/gt/0d7d4bd96497e96368d667cb324af656.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1208857,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 0,
+      "key": "B_000761934c2b86763747eb5c282d84a3",
+      "version": "5k",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/mask/0d7d4bd96497e96368d667cb324af656.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 20739,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 3232,
+      "key": "B_86f266fd440bea54083a49416cf7d8de",
+      "version": "production",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/val/input/86f266fd440bea54083a49416cf7d8de.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1213990,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 3232,
+      "key": "B_86f266fd440bea54083a49416cf7d8de",
+      "version": "production",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/val/gt/86f266fd440bea54083a49416cf7d8de.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1312375,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 3232,
+      "key": "B_86f266fd440bea54083a49416cf7d8de",
+      "version": "production",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/val/mask/86f266fd440bea54083a49416cf7d8de.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 25962,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 3232,
+      "key": "B_86f266fd440bea54083a49416cf7d8de",
+      "version": "5k",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/val/input/6b7601a26e89391c149e86a51187c687.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1275274,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 3232,
+      "key": "B_86f266fd440bea54083a49416cf7d8de",
+      "version": "5k",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/val/gt/6b7601a26e89391c149e86a51187c687.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1312375,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 3232,
+      "key": "B_86f266fd440bea54083a49416cf7d8de",
+      "version": "5k",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/val/mask/6b7601a26e89391c149e86a51187c687.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 27645,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 6463,
+      "key": "B_fffdcab7095875cdddf79a30d2792dfb",
+      "version": "production",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/input/fffdcab7095875cdddf79a30d2792dfb.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1446649,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 6463,
+      "key": "B_fffdcab7095875cdddf79a30d2792dfb",
+      "version": "production",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/gt/fffdcab7095875cdddf79a30d2792dfb.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1576542,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 6463,
+      "key": "B_fffdcab7095875cdddf79a30d2792dfb",
+      "version": "production",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/train/mask/fffdcab7095875cdddf79a30d2792dfb.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 7484,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 6463,
+      "key": "B_fffdcab7095875cdddf79a30d2792dfb",
+      "version": "5k",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/input/100c7ae6cdf67c181f2d2aa734ee735c.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1437182,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 6463,
+      "key": "B_fffdcab7095875cdddf79a30d2792dfb",
+      "version": "5k",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/gt/100c7ae6cdf67c181f2d2aa734ee735c.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1576542,
+      "sha_matches": true
+    },
+    {
+      "cohort": "B",
+      "row_index": 6463,
+      "key": "B_fffdcab7095875cdddf79a30d2792dfb",
+      "version": "5k",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/train/mask/100c7ae6cdf67c181f2d2aa734ee735c.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 9206,
+      "sha_matches": true
+    },
+    {
+      "cohort": "next50",
+      "row_index": 0,
+      "key": "next50_2341d016713202974361e1c9fcd5cf21",
+      "version": "production",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/val/input/2341d016713202974361e1c9fcd5cf21.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1159712,
+      "sha_matches": true
+    },
+    {
+      "cohort": "next50",
+      "row_index": 0,
+      "key": "next50_2341d016713202974361e1c9fcd5cf21",
+      "version": "production",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/val/gt/2341d016713202974361e1c9fcd5cf21.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1103031,
+      "sha_matches": true
+    },
+    {
+      "cohort": "next50",
+      "row_index": 0,
+      "key": "next50_2341d016713202974361e1c9fcd5cf21",
+      "version": "production",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/val/mask/2341d016713202974361e1c9fcd5cf21.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1476,
+      "sha_matches": true
+    },
+    {
+      "cohort": "next50",
+      "row_index": 1884,
+      "key": "next50_1ba79c4196a6a0226e94007e7d170966",
+      "version": "production",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/input/1ba79c4196a6a0226e94007e7d170966.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1199678,
+      "sha_matches": true
+    },
+    {
+      "cohort": "next50",
+      "row_index": 1884,
+      "key": "next50_1ba79c4196a6a0226e94007e7d170966",
+      "version": "production",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/gt/1ba79c4196a6a0226e94007e7d170966.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1518611,
+      "sha_matches": true
+    },
+    {
+      "cohort": "next50",
+      "row_index": 1884,
+      "key": "next50_1ba79c4196a6a0226e94007e7d170966",
+      "version": "production",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/mask/1ba79c4196a6a0226e94007e7d170966.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1476,
+      "sha_matches": true
+    },
+    {
+      "cohort": "next50",
+      "row_index": 3767,
+      "key": "next50_b2e0133bbe31a162f801bbeb30c4c6ae",
+      "version": "production",
+      "role": "input",
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/input/b2e0133bbe31a162f801bbeb30c4c6ae.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1162319,
+      "sha_matches": true
+    },
+    {
+      "cohort": "next50",
+      "row_index": 3767,
+      "key": "next50_b2e0133bbe31a162f801bbeb30c4c6ae",
+      "version": "production",
+      "role": "gt",
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/gt/b2e0133bbe31a162f801bbeb30c4c6ae.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "bytes": 1214539,
+      "sha_matches": true
+    },
+    {
+      "cohort": "next50",
+      "row_index": 3767,
+      "key": "next50_b2e0133bbe31a162f801bbeb30c4c6ae",
+      "version": "production",
+      "role": "mask",
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/mask/b2e0133bbe31a162f801bbeb30c4c6ae.png",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1476,
+      "sha_matches": true
+    }
+  ],
+  "missing_team_modules_in_archive": [
+    "harmonizer_runtime.py",
+    "fid_inception.py",
+    "sweep.py",
+    "cohort.py",
+    "shared.py",
+    "core.py",
+    "summarize.py",
+    "fid_core.py"
+  ],
+  "filesystem": {
+    "path": "/mnt/ojc/workplace2",
+    "total": 7619773423616,
+    "free": 18556354560,
+    "used": 7217125236736
+  },
+  "gpu_probe": {
+    "returncode": 9,
+    "stdout": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.\n\n",
+    "stderr": "",
+    "meaning": "Current session visibility only, not host hardware diagnosis."
+  },
+  "old_environment_metadata": {
+    "path": "/mnt/ojc/miniconda3/envs/dh_moe",
+    "exists": true,
+    "versions": {},
+    "note": "Metadata only; no import or CUDA runtime compatibility test."
+  },
+  "capacity_estimates": {
+    "version_records": 48700,
+    "logical_predictions": 292200,
+    "whole_feature_bytes_float32": 3191603200,
+    "raw_prediction_rgb_bytes": 129259929600,
+    "scene_second_moment_bytes_per_34_scenes_float64": 1140850688,
+    "primary_bootstrap_fid_evaluations": 35000,
+    "note": "Uncompressed array estimates. Excludes extra ROI features, temporary files and metadata; RGB bytes are not a PNG size estimate. No throughput measured."
+  },
+  "elapsed_seconds": 1.565
+}

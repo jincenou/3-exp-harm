@@ -1,0 +1,54 @@
+| 2026-12-02 14:05:40,519 | [[ natten.context ]] [ WARNING ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | natten.context     ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[12/02/2026-14:05:43] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[12-02 14:05:43|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-02 14:05:44|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-02 14:05:44|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-02 14:05:44|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-02 14:05:45|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 124.57M
+==================================================
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A0", "position": 0, "total": 7, "seconds": 0.5914957523345947}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A0", "position": 1, "total": 7, "seconds": 0.23381208069622517}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A0", "position": 2, "total": 7, "seconds": 0.23246650956571102}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A0", "position": 3, "total": 7, "seconds": 0.23215064406394958}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A0", "position": 4, "total": 7, "seconds": 0.2327954825013876}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A0", "position": 5, "total": 7, "seconds": 0.23045403882861137}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A0", "position": 6, "total": 7, "seconds": 0.23184543661773205}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A1", "position": 0, "total": 7, "seconds": 0.23142391256988049}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A1", "position": 1, "total": 7, "seconds": 0.2311242949217558}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A1", "position": 2, "total": 7, "seconds": 0.23150246031582355}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A1", "position": 3, "total": 7, "seconds": 0.23095394298434258}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A1", "position": 4, "total": 7, "seconds": 0.7902883794158697}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A1", "position": 5, "total": 7, "seconds": 0.7888870947062969}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A1", "position": 6, "total": 7, "seconds": 0.787570808082819}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A2", "position": 0, "total": 7, "seconds": 0.22870667837560177}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A2", "position": 1, "total": 7, "seconds": 0.2286979127675295}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A2", "position": 2, "total": 7, "seconds": 0.2290833182632923}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A2", "position": 3, "total": 7, "seconds": 0.22939742170274258}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A2", "position": 4, "total": 7, "seconds": 0.7865651976317167}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A2", "position": 5, "total": 7, "seconds": 0.7872101478278637}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A2", "position": 6, "total": 7, "seconds": 0.787432948127389}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A3", "position": 0, "total": 7, "seconds": 0.22833484411239624}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A3", "position": 1, "total": 7, "seconds": 0.2287490013986826}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A3", "position": 2, "total": 7, "seconds": 0.22902960889041424}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A3", "position": 3, "total": 7, "seconds": 0.2288934588432312}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A3", "position": 4, "total": 7, "seconds": 0.7886353898793459}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A3", "position": 5, "total": 7, "seconds": 0.7870576698333025}
+{"key": ["31e97fbacd892fc39d1c4bfa92bec072aacc1fb10397b349f87303510befbee6_CAM_BACK_LEFT_adj0", 30000, "multi"], "branch": "A3", "position": 6, "total": 7, "seconds": 0.7883319184184074}

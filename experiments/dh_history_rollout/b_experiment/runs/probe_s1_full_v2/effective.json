@@ -1,0 +1,63 @@
+{
+  "config_sha256": "686f727cd85a9a8e82da3e2522e89188e6712ce538e69f6494486f1e91fb9467",
+  "manifest_sha256": "5bea479873d56d5e581ea93a6005058f4442e228bcc6ab6c334cddf2a44dac61",
+  "ledger_sha256": "08a2d04ebb04a52a88c9f7846240518e5c8c9c2ec7b974e23c5aa1ceb1e6ffe5",
+  "branch": "S1",
+  "initial_sha256": null,
+  "engineering": true,
+  "code_sha256": {
+    "train.py": "f8db58932d9a57c2d7221996bb51964b5683cf49e68c51c504286b80e6877bc8",
+    "b_model.py": "f02d1fa732a3e396e37a3493eeeab629d0c3eacf5911d04b2cfe5306cfa9cd32",
+    "vae_memory.py": "0c700072db940222dfa373f152d9f671729962a11c13bcb98d6fee4782194fe7"
+  },
+  "config": {
+    "schema": 1,
+    "seed": 20261203,
+    "foundation_directory": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos",
+    "foundation_sha256": {
+      "model.pt": "566cf8b4eb8409a645cffc1f550974608170cc7ba2f5ba7a05a85adeb379029d",
+      "tokenizer/tokenizer.pth": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"
+    },
+    "size": [
+      1024,
+      576
+    ],
+    "parameter_dtype": "float32",
+    "learning_rate": 2e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "lambda_lpips": 0.3,
+    "lambda_temporal": 1.0,
+    "checkpoint_every": 250,
+    "weight_checkpoints": [
+      250,
+      500,
+      1000,
+      1500,
+      2500,
+      5000,
+      7500,
+      10000
+    ],
+    "max_memory_fraction": 0.48,
+    "status": "engineering_probe_only_before_resource_lock",
+    "common_initialization": "strict_single_stage_from_Cosmos_foundation",
+    "parallel_preference": "B1 GPUs0-3 and B2 GPUs4-7; shared E32 with accumulation8; subject to measured resource availability"
+  },
+  "world_size": 1,
+  "effective_batch": 8,
+  "accumulation": 8,
+  "requested_updates": 2,
+  "optimizer_reset": true,
+  "rank": 0,
+  "initialization_seconds": 5.394734414294362,
+  "precision": "BF16 autocast; declared parameter and AdamW state dtype",
+  "source_config": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/configs/engineering_v1.json",
+  "source_manifest": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/single_frames.jsonl",
+  "source_ledger": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/ledger_single_seed20261203_steps2_E8.jsonl"
+}

@@ -1,0 +1,33 @@
+[12-06 04:22:21|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-06 04:22:21|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading /mnt/ojc/workplace2/diffusion_harmonizer/checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-06 04:22:21|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded /mnt/ojc/workplace2/diffusion_harmonizer/checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-06 04:22:21|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from /mnt/ojc/workplace2/diffusion_harmonizer/checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-06 04:22:23|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from /mnt/ojc/workplace2/diffusion_harmonizer/checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/harmonizer_scene/shared_check.py", line 35, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/harmonizer_scene/shared_check.py", line 19, in main
+    p,e=runner.predict_frame(image);pictures.append(np.asarray(p));ev.append(e)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/harmonizer_scene/shared_runtime.py", line 26, in predict_frame
+    image,event=super().predict_frame(current,(),250)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/harmonizer_eval/sequence_runtime.py", line 31, in predict_frame
+    assert all(p.mode=='RGB' and p.size==WH for p in [current,*history])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

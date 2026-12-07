@@ -1,0 +1,92 @@
+{
+  "schema": 2,
+  "status": "ready",
+  "version": "merged_20261205_v2",
+  "created_utc": "2026-12-05T06:32:19.237591+00:00",
+  "root": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2",
+  "records": 19831,
+  "physical_exposures": 19752,
+  "scenes": 51,
+  "logs": 25,
+  "groups": 3575,
+  "paired_5k": 16063,
+  "missing_5k": 3768,
+  "original_source_batches": 2,
+  "counts_by_split": {
+    "train": {
+      "records": 14677,
+      "physical_exposures": 14622,
+      "scenes": 39,
+      "logs": 17,
+      "paired_5k": 11884
+    },
+    "val": {
+      "records": 2404,
+      "physical_exposures": 2398,
+      "scenes": 6,
+      "logs": 4,
+      "paired_5k": 2034
+    },
+    "test": {
+      "records": 2750,
+      "physical_exposures": 2732,
+      "scenes": 6,
+      "logs": 4,
+      "paired_5k": 2145
+    }
+  },
+  "sources": {
+    "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db": {
+      "manifest_sha256": "50b1fcca87557cece86af33e538d866183b775474090a76a9f155764aa14401f",
+      "groups_sha256": "c2cd7eef5f68105b19503e7e0a95d0c00558d96ba58132fb4ac57e43eb82450f",
+      "checksums_sha256": "f6e1961cfdb980313de29cae2a4a31f5248708eda7a88030b3cd11706c70f5c6",
+      "records": 16105
+    },
+    "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd": {
+      "manifest_sha256": "6d49091d5ee7e93ca7d8ffc550f340e8b546b1b41084a4aaba2b74b6bb7cea70",
+      "groups_sha256": "efdf6f3cde4eafbf62e69f2352341c070b41de1e109fc2d6b13f386779eb8de7",
+      "checksums_sha256": "7d190c4e13c8f955bf930535f6845edf58b2b16dae9e0c12b185e94125af26b8",
+      "records": 3768
+    }
+  },
+  "low_manifest_sha256": "605150485f258c3216dc5128c3f3816005e895622bc2bd095a9eb1a88583431c",
+  "split_conflicts": {
+    "bc41a49366734ebf978d6a71981537dc": [
+      "train",
+      "val"
+    ]
+  },
+  "split_resolution": "train > val > test at log level; old experiments unchanged",
+  "model_eligibility": "Per-record training/development log flags; trained3000 has no unseen validation in this pool.",
+  "common_test_records": 2750,
+  "link_modes": {
+    "hardlink": 143576
+  },
+  "verified_unique_source_inodes": 86779,
+  "verified_source_bytes": 78771885618,
+  "metadata_sha256": {
+    "metadata/exposures.jsonl": "e5947ca2213fe42b8862d022b778d22cd80afe3217e1207576540e79784672b0",
+    "metadata/paired_5k.jsonl": "5a38dbb69f4a992dc150422361a46208a4a387e9689e08228c779da90da30cac",
+    "metadata/excluded_records.jsonl": "ccd8120d425117faa35f1ab5943fec98cb19d083216d9faa5367e71732f7e224",
+    "metadata/edited_pairs.jsonl": "b767d6b1c86ae916821547873bf224fd73a0d4fd129f57d44e1e141b5b890059",
+    "metadata/temporal_sequences.json": "a9a39bbbd64b3f880fd4d6ae7c3c467bcf4af980b4505e9502dfef7fe7d97aff",
+    "metadata/media_verification.jsonl": "e09a243da2633c9c43bb99a848878e288c334a36fc2bfd4c7380764037c27eea",
+    "metadata/groups.jsonl": "e26dac112d8a41db70abb6b92ec94a92355111509d1644ad74874d55085ea8d1",
+    "splits/common_test.jsonl": "a49a2c5fe188efe9946dbbf7f3455b12a7585e01c267286e7e3d76902e264800",
+    "splits/trained3000_unseen_val.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "splits/train.jsonl": "52c982be86eac0a9860e895660474e1265c25d090b1d5dbf6ea88a60760fe984",
+    "splits/val.jsonl": "de29953b11ddcaf443d873d232475b9429c9d22e0ef412ad79dd4108f01c2edd",
+    "splits/test.jsonl": "a49a2c5fe188efe9946dbbf7f3455b12a7585e01c267286e7e3d76902e264800",
+    "metadata/ancillary_verification.jsonl": "ab430fed28122a418141ca4d31a277b08f19ee5b36aad29601f510cbe15f5020",
+    "splits/log_roles.json": "ab09c2d0b66dc75c88cd254634ccc267eaac11c05bf88433d94e3ae38634474e"
+  },
+  "builder_sha256": "a8103b03cd5cd401a705df01752071474ad5a9830c1ad1765c4c2da3889ffc78",
+  "excluded_records": 42,
+  "excluded_groups": 7,
+  "previous_version": "merged_20261205_v1",
+  "minimum_configured_objects_per_group": 2,
+  "storage_contract": "Hardlinks where permitted, symlinks otherwise. Read-only use; never modify images in place. Source releases retained. Not a portable independent copy.",
+  "scope": "Published multi-object groups from both batches; historical single-human groups excluded. long_sequence_demos remains a separate registered sequence collection.",
+  "verifier_sha256": "8e5cca58801675883a6e2f7c321b7c68394ad0d94471ad9c80e383c9ba35d39e",
+  "ancillary_files_verified": 132451
+}

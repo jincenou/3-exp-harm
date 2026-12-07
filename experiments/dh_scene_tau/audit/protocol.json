@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-03T03:56:27.627509+00:00",
+  "status": "locked_before_new400",
+  "objective": "Different scene descriptions: candidate time preferences, practical swap cost, and leave-one-log-out type selection.",
+  "grid": [
+    100,
+    175,
+    250,
+    350,
+    400
+  ],
+  "reused_grid": [
+    100,
+    175,
+    250,
+    350
+  ],
+  "new_grid": [
+    400
+  ],
+  "sources": {
+    "A": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/A_all.jsonl",
+      "sha256": "e0d7beaff0e3916690c9402189dddcf7d01a304a08463502d9c3481dfdcafe8a"
+    },
+    "B": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/B_visible.jsonl",
+      "sha256": "c10bb20ad74a5b0d373ca630091f1dd406d14f3823dc0db720b9fe06e4644a03"
+    },
+    "next50": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/next50_all.jsonl",
+      "sha256": "e22f59ca02a438ce65d1bb302df2dffd5f907822c9768a8ebda2c319ded60103"
+    }
+  },
+  "official_scene_source": {
+    "path": "/mnt/public_data/nuScenes/v1.0-trainval/scene.json",
+    "sha256": "bdc3211bfbfda652d5e9dab73c45c7132925ca84f869bf45e8e14edeafb1d20b"
+  },
+  "tag_rules": {
+    "night": {
+      "label_zh": "明确夜间",
+      "regex": "\\bnight\\b"
+    },
+    "rain": {
+      "label_zh": "明确降雨",
+      "regex": "\\brain\\b"
+    },
+    "intersection": {
+      "label_zh": "明确路口",
+      "regex": "\\bintersection\\b"
+    },
+    "parking": {
+      "label_zh": "停车区域",
+      "regex": "\\bparking lots?\\b|\\bcar park\\b"
+    },
+    "construction": {
+      "label_zh": "施工相关",
+      "regex": "\\bconstruction\\b"
+    },
+    "congestion": {
+      "label_zh": "明确拥堵",
+      "regex": "\\bcongestion\\b|\\bdense traffic\\b"
+    }
+  },
+  "history": 0,
+  "batch": 1,
+  "training": false,
+  "dit_calls_per_prediction": 1,
+  "base_model": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+  "base_model_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "old_identity_sha256": "28f9216afecb0853f7a5960f1fec12a0bfd6fbffe05716376ca5d60ddeafe4b3",
+  "expected_new_predictions": 48700,
+  "expected_reused_candidates": 194800,
+  "main_metric": "FP32 VGG LPIPS, untruncated; other metrics PSNR and SSIM",
+  "preprocessing": "PIL RGB LANCZOS 1024x576, [-1,1]; BF16 inference",
+  "aggregation": "variant mean per physical exposure, exposure mean per scene, equal scenes per type",
+  "selection_tie_break": [
+    "lowest LPIPS",
+    "nearest 250",
+    "lower tau"
+  ],
+  "near_optimal_absolute_lpips": 0.001,
+  "near_optimal_role": "descriptive tolerance only, not practical-benefit threshold",
+  "cv": {
+    "unit": "entire acquisition log",
+    "scope": "separate experiment and version",
+    "global_selection": "minimum scene-equal LPIPS over all other logs",
+    "type_selection": "minimum scene-equal LPIPS over same-tag scenes in other logs",
+    "minimum_other_type_logs": 2,
+    "unsupported": "report separately; global fallback is not type-specialist success",
+    "evaluation": "same held-out type scenes for 250, selected global, selected type",
+    "leakage": "No held-out log frames, cameras, variants, other versions, or related A/B/Next50 views used for selection"
+  },
+  "sensitivities": [
+    "rain excluding night mention",
+    "A on B-visible exposures",
+    "Next50 edited/un-edited",
+    "Next50 main-log-independent subset"
+  ],
+  "interpretation": [
+    "Exploratory follow-up: old candidates and scenes already inspected.",
+    "Tags are overlapping description keywords, not exhaustive frame-level labels.",
+    "One night/rain log cannot establish night generalization or separate night/rain causes.",
+    "400 is a candidate interval boundary, not proof of continuous optimum or no benefit above400.",
+    "Type-conditioned OOF assumes known tag; not a trained image-only selector.",
+    "Old500/750 only contextual boundary evidence, excluded from new primary selection."
+  ],
+  "research_sources": [
+    "https://arxiv.org/html/2602.24096v1",
+    "https://github.com/NVIDIA/harmonizer",
+    "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md"
+  ]
+}

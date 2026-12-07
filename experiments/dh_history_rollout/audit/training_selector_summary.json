@@ -1,0 +1,113 @@
+{
+  "status": "reviewable_candidates_only_no_training",
+  "rows": 90307,
+  "manifest_sha256": "88099ea9516f897e823e349ae815744715927b5e2ec406df4a824673e40a1374",
+  "counts": [
+    {
+      "source": "degraded_5000",
+      "decision": "exclude_current_quality_prune",
+      "rows": 115
+    },
+    {
+      "source": "degraded_5000",
+      "decision": "exclude_research_test_log",
+      "rows": 2151
+    },
+    {
+      "source": "degraded_5000",
+      "decision": "exclude_research_val_log",
+      "rows": 2056
+    },
+    {
+      "source": "degraded_5000",
+      "decision": "expanded_pool_candidate_new_scene",
+      "rows": 384
+    },
+    {
+      "source": "degraded_5000",
+      "decision": "main_pool_candidate_train_scene",
+      "rows": 11500
+    },
+    {
+      "source": "new",
+      "decision": "exclude_research_test_log",
+      "rows": 2145
+    },
+    {
+      "source": "new",
+      "decision": "exclude_research_val_log",
+      "rows": 2076
+    },
+    {
+      "source": "new",
+      "decision": "expanded_pool_candidate_new_scene",
+      "rows": 384
+    },
+    {
+      "source": "new",
+      "decision": "main_pool_candidate_train_scene",
+      "rows": 11500
+    },
+    {
+      "source": "next50",
+      "decision": "exclude_research_test_log",
+      "rows": 605
+    },
+    {
+      "source": "next50",
+      "decision": "expanded_pool_candidate_new_scene",
+      "rows": 3163
+    },
+    {
+      "source": "old",
+      "decision": "exclude_research_test_log",
+      "rows": 1198
+    },
+    {
+      "source": "old",
+      "decision": "exclude_research_val_log",
+      "rows": 714
+    },
+    {
+      "source": "old",
+      "decision": "exclude_source_holdout_log",
+      "rows": 3842
+    },
+    {
+      "source": "old",
+      "decision": "optional_old_source_requires_selected_window_QA",
+      "rows": 48474
+    }
+  ],
+  "main_candidate_rows": 23000,
+  "main_unique_physical_exposures": 11463,
+  "main_scenes": 25,
+  "main_logs": 16,
+  "expanded_candidate_rows": 26931,
+  "expanded_unique_physical_exposures": 14992,
+  "expanded_scenes": 41,
+  "expanded_logs": 18,
+  "identical_all_four_file_hash_sets": [
+    {
+      "a": "new",
+      "b": "old",
+      "count": 2312
+    },
+    {
+      "a": "new",
+      "b": "next50",
+      "count": 0
+    },
+    {
+      "a": "old",
+      "b": "next50",
+      "count": 898
+    },
+    {
+      "a": "new",
+      "b": "degraded_5000",
+      "count": 0
+    }
+  ],
+  "meaning": "All-four key includes input, target, GT and mask hash metadata. Same physical token with different input/stage/edit remains a valid condition variant, not an independent exposure. Candidate counts do not certify temporal/visual training eligibility."
+}

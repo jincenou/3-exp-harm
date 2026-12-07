@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "profile": "shared_long_512x288_v1",
+  "status": "frozen_before_predictions",
+  "source_manifest": "/mnt/ojc/workplace2/dh_unified_eval/data/common_long_test_candidate_v1.jsonl",
+  "source_manifest_sha256": "f9effa28639f631fef8c7d8924c57e45d5abc67bfdd5cd50c3c48eda326052ad",
+  "records_sha256": "a0dce9b04cc47b5a3e853d7624eeb2f8308e5b3fd87bd7ee62bff261d57517bf",
+  "preflight_sha256": "5e80a4e618a1d0818c39deb3c5ac000c83ca54054b1905a6eb0c2afd015f8f92",
+  "source_sha256": {
+    "harmonizer_eval/sequence_runtime.py": "8106ee97cf0271bcffd08fe2f6ea1ac804b7931011c0898850619038440c1126",
+    "harmonizer_eval/long_worker.py": "022407471084badc7c4ccf6d47a218e15b639b8f3790e15c1083e06d4e81aa41",
+    "harmonizer_eval/prepare_long.py": "68d27addcadd2aa41c905bd8c319567528b7ff10d75ad0f72f27086a10a5bb07",
+    "harmonizer_eval/runtime.py": "1cce33606c29dcbce54643377c6e1e7ea70209b1b5e3592a443c57149beeaee6",
+    "harmonizer_eval/common.py": "9758321a55a868c61ddf4e3a479c8ea499eff3702b95097005011681dbab3216"
+  },
+  "checkpoints": {
+    "official": {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+      "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+    },
+    "trained3000": {
+      "path": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+      "sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c"
+    }
+  },
+  "branches": {
+    "A0": "no history",
+    "A1": "four past real GTs; oracle reference only",
+    "A2": "four past original inputs",
+    "A3": "four past own quantized predictions"
+  },
+  "inference": {
+    "size_wh": [
+      512,
+      288
+    ],
+    "timestep": 250,
+    "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+    "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+    "output_quantization": "clamp_0_1_times255_truncate_uint8",
+    "prediction_format": "RGB_uint8_PNG",
+    "history_order": "current slot0 then newest to oldest",
+    "history_length": 4,
+    "cold_start": "first four frames of every source sequence use no history",
+    "history_max_gap_us": 200000,
+    "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+    "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+    "seed": 42,
+    "dtype": "BF16",
+    "dit_calls_per_prediction": 1,
+    "frozen": true
+  },
+  "inference_frames_per_method": 2780,
+  "scored_frames_per_method": 2732,
+  "frames_per_condition": 695,
+  "scored_frames_per_condition": 683,
+  "sequences": 12,
+  "physical_exposures": 695,
+  "scenes": 3,
+  "logs": [
+    "01ebe4444f624b4699ec6bf58837b153",
+    "53cf9c55dd8644bea67b9f009fc1ee38",
+    "d31dc715d1c34b99bd5afb0e3aea26ed"
+  ],
+  "training_overlap": {
+    "moe/train": [],
+    "scene/train": [],
+    "trained3000/schedule": [],
+    "moe/val": [],
+    "scene/val": []
+  },
+  "qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown",
+  "fvd_clip_source": "/mnt/ojc/workplace2/dh_unified_eval/data/common_clips16_v1.jsonl",
+  "fvd_clip_source_sha256": "04e1c47c5a3d00bf102b5b375e2313e515a5e430600b60fd646297a4aab86412",
+  "fvd_clip_policy": "Same fixed 36 nonoverlapping 16-frame clips; max gap125000us; 576 frames; no padding/interpolation",
+  "differences_from_old_1024_profile": [
+    "512x288 LANCZOS input",
+    "512x288 output and history feedback without BICUBIC upsample",
+    "shared seed42; VAE encode RNG consumption tested false"
+  ]
+}

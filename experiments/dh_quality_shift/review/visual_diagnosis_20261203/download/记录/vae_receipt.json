@@ -1,0 +1,160 @@
+{
+  "status": "complete",
+  "purpose": "Post-hoc selected-case diagnostic, not a full benchmark.",
+  "model_weights": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+  "weights_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "script_sha256": "47a96f377b8c0c04243f479ef042d495162200c2872b9f857b5c3f556a2a369a",
+  "core_sha256": "47fa4e2bc9706784f7d11810f657b5a070d4200c3a463f49cafd787f242d13fe",
+  "preprocessing": "PIL RGB LANCZOS 1024x576, [-1,1], BF16 same frozen VAE",
+  "model_training": false,
+  "dit_calls": 0,
+  "history": 0,
+  "seconds": 10.898216962814331,
+  "psnr_definition": "Round-trip compared to its own resized source, not restoration quality against GT.",
+  "results": [
+    {
+      "name": "A01_5k",
+      "key": "A_005678f0c656481dbe77ed112b440b93",
+      "version": "5k",
+      "role": "input",
+      "source": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/val/target/0935fb2f29e7fd36c5d7185d5a446838.png",
+      "source_sha256": "37cf93124f2c36302997f55bf8284a8f30ce6ce895be11c1f23a8636512640f4",
+      "file": "/mnt/ojc/workplace2/dh_quality_shift/review/visual_diagnosis_20261203/vae_control/A01_5k_input_vae.png",
+      "sha256": "88043ef113b2a3eaae9af7f7cae59385412c30fce88780d603b6f1c596b091ba",
+      "latent_shape": [
+        1,
+        16,
+        1,
+        72,
+        128
+      ],
+      "round_trip_psnr_db": 45.59405517578125
+    },
+    {
+      "name": "A01_5k",
+      "key": "A_005678f0c656481dbe77ed112b440b93",
+      "version": "5k",
+      "role": "gt",
+      "source": "/mnt/ojc/workplace2/dataset/degraded/step5000/versions/replay_v1/val/gt/0935fb2f29e7fd36c5d7185d5a446838.png",
+      "source_sha256": "93b6611481a0237b5f6bf6b10d4ab75eb64721a65d11e8e4b9f6f04efb27264d",
+      "file": "/mnt/ojc/workplace2/dh_quality_shift/review/visual_diagnosis_20261203/vae_control/A01_5k_gt_vae.png",
+      "sha256": "27bc51fa71d5e381f8772675e8d043b4d152259a354d295c16cb61225dcf2831",
+      "latent_shape": [
+        1,
+        16,
+        1,
+        72,
+        128
+      ],
+      "round_trip_psnr_db": 38.66571807861328
+    },
+    {
+      "name": "A03_production",
+      "key": "A_00afaf528cf6480e933bcae153e5d7c5",
+      "version": "production",
+      "role": "input",
+      "source": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/val/target/372b6d6f00f1e28aa9f1e63aa20a58b2.png",
+      "source_sha256": "fd8dd2f691050bbdbc761140b909bbe2958f288d85eaa4ff66f30d4bdf9ab26d",
+      "file": "/mnt/ojc/workplace2/dh_quality_shift/review/visual_diagnosis_20261203/vae_control/A03_production_input_vae.png",
+      "sha256": "274edea5e771f5ec59ac467e7f82af749e0d0ab94804dd1c05a915863a9443ef",
+      "latent_shape": [
+        1,
+        16,
+        1,
+        72,
+        128
+      ],
+      "round_trip_psnr_db": 45.78672409057617
+    },
+    {
+      "name": "A03_production",
+      "key": "A_00afaf528cf6480e933bcae153e5d7c5",
+      "version": "production",
+      "role": "gt",
+      "source": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/val/gt/372b6d6f00f1e28aa9f1e63aa20a58b2.png",
+      "source_sha256": "0825c626e7734ac844d065cecc21e49bc0fb60eb1643ed7660f98c486bbd1a13",
+      "file": "/mnt/ojc/workplace2/dh_quality_shift/review/visual_diagnosis_20261203/vae_control/A03_production_gt_vae.png",
+      "sha256": "7dca52d5160e90ea3ac89dbe6ddbe4ccd247fdb1901351c5103836529da8c9ec",
+      "latent_shape": [
+        1,
+        16,
+        1,
+        72,
+        128
+      ],
+      "round_trip_psnr_db": 41.10901641845703
+    },
+    {
+      "name": "next50_0046820362e83a0d8c666e7b",
+      "key": "next50_cd056f618d401439a3f4a91b0ce44de5",
+      "version": "production",
+      "role": "input",
+      "source": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/input/cd056f618d401439a3f4a91b0ce44de5.png",
+      "source_sha256": "d53df024a79af6d44e78ca10b8315079a4909ac0de5b593cd1547d0b250c2a9c",
+      "file": "/mnt/ojc/workplace2/dh_quality_shift/review/visual_diagnosis_20261203/vae_control/next50_0046820362e83a0d8c666e7b_input_vae.png",
+      "sha256": "67b9a16841582c34c015a021cf5bc24608331cc4a7ef9cd261a730fd48034f75",
+      "latent_shape": [
+        1,
+        16,
+        1,
+        72,
+        128
+      ],
+      "round_trip_psnr_db": 41.242835998535156
+    },
+    {
+      "name": "next50_0046820362e83a0d8c666e7b",
+      "key": "next50_cd056f618d401439a3f4a91b0ce44de5",
+      "version": "production",
+      "role": "gt",
+      "source": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/gt/cd056f618d401439a3f4a91b0ce44de5.png",
+      "source_sha256": "ce433bfc59c1701c2801f7af15ef20a7c4997d5d310125a89f3c38f66abba7b3",
+      "file": "/mnt/ojc/workplace2/dh_quality_shift/review/visual_diagnosis_20261203/vae_control/next50_0046820362e83a0d8c666e7b_gt_vae.png",
+      "sha256": "6420ce4efd1f44488710aab3d7c0cf7d43da92249eeb2426687102f6f22bc740",
+      "latent_shape": [
+        1,
+        16,
+        1,
+        72,
+        128
+      ],
+      "round_trip_psnr_db": 37.61325454711914
+    },
+    {
+      "name": "next50_0015c75e9475868a8ed7ad80",
+      "key": "next50_c835c36f0092328a079b6edfe4b01019",
+      "version": "production",
+      "role": "input",
+      "source": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/input/c835c36f0092328a079b6edfe4b01019.png",
+      "source_sha256": "6ec5b03b8c8d1dd00fde2cd68258cc15176e9953d7a1bb020abc861f1b253235",
+      "file": "/mnt/ojc/workplace2/dh_quality_shift/review/visual_diagnosis_20261203/vae_control/next50_0015c75e9475868a8ed7ad80_input_vae.png",
+      "sha256": "93a5fb6cf55ba205aa0868ebfcd165dd1b2bffaee3051c43287e60edc146275e",
+      "latent_shape": [
+        1,
+        16,
+        1,
+        72,
+        128
+      ],
+      "round_trip_psnr_db": 47.51388931274414
+    },
+    {
+      "name": "next50_0015c75e9475868a8ed7ad80",
+      "key": "next50_c835c36f0092328a079b6edfe4b01019",
+      "version": "production",
+      "role": "gt",
+      "source": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/train/gt/c835c36f0092328a079b6edfe4b01019.png",
+      "source_sha256": "62c2d214a071e8e161f9194d5e37a8e62153f1462da09f0fcf93954735e38754",
+      "file": "/mnt/ojc/workplace2/dh_quality_shift/review/visual_diagnosis_20261203/vae_control/next50_0015c75e9475868a8ed7ad80_gt_vae.png",
+      "sha256": "08fd01e2a91c1691d57e5866681e60cc3a3dc94d889707baf917efd64ddca128",
+      "latent_shape": [
+        1,
+        16,
+        1,
+        72,
+        128
+      ],
+      "round_trip_psnr_db": 40.722084045410156
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "scope": "Research/plan only; no new inference or metric evaluation launched",
+  "common_benchmark_logs": [
+    {
+      "log_token": "01ebe4444f624b4699ec6bf58837b153",
+      "scenes": [
+        "scene-0637"
+      ],
+      "main_roles": {
+        "A": [
+          "test"
+        ],
+        "B": [
+          "test"
+        ]
+      },
+      "environment_role": {
+        "log_token": "01ebe4444f624b4699ec6bf58837b153",
+        "split": "development",
+        "class_id": "day_rain_wet",
+        "location": "boston-seaport"
+      },
+      "environment_policy_independent_test_eligible": false
+    },
+    {
+      "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+      "scenes": [
+        "scene-0103"
+      ],
+      "main_roles": {
+        "A": [
+          "test"
+        ],
+        "B": [
+          "test"
+        ]
+      },
+      "environment_role": {
+        "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+        "split": "val",
+        "class_id": "day_ordinary",
+        "location": "boston-seaport"
+      },
+      "environment_policy_independent_test_eligible": false
+    },
+    {
+      "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+      "scenes": [
+        "scene-0018"
+      ],
+      "main_roles": {
+        "A": [
+          "test"
+        ],
+        "B": [
+          "test"
+        ],
+        "next50": [
+          "external"
+        ]
+      },
+      "environment_role": {
+        "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+        "split": "val",
+        "class_id": "day_ordinary",
+        "location": "singapore-onenorth"
+      },
+      "environment_policy_independent_test_eligible": false
+    }
+  ],
+  "environment_policy_fitted_on_common_test_logs": 2,
+  "environment_development_common_test_logs": 1,
+  "main_validation_common_test_log_intersection": [],
+  "proposal_shared_tau": {
+    "existing_tau": [
+      250
+    ],
+    "missing_tau": [
+      150,
+      200,
+      300,
+      350,
+      400
+    ],
+    "frames_per_tau": 2780,
+    "scored_frames_per_tau": 2732,
+    "maximum_new_predictions": 13900,
+    "inference_history": 0,
+    "source_protocol_unchanged": true,
+    "execution_scope": "optional future extension only; excluded from default next-goal scope by latest user steering",
+    "launch_authorized_by_this_review": false
+  },
+  "sources": {
+    "long_protocol": {
+      "path": "runs/shared_long_512x288_20261205/protocol.json",
+      "sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836"
+    },
+    "long_records": {
+      "path": "runs/shared_long_512x288_20261205/records.jsonl",
+      "sha256": "a0dce9b04cc47b5a3e853d7624eeb2f8308e5b3fd87bd7ee62bff261d57517bf"
+    },
+    "main_records": {
+      "path": "runs/tau_512x288_20261205/manifests/records.jsonl",
+      "sha256": "bac797327d6e5f30e8898e58bf008049c94b1d6635ec01f3d8803f94785853d8"
+    },
+    "environment_roles": {
+      "path": "runs/scene_type_512x288_20261205/versions/environment_conditions_v1/log_splits.json",
+      "sha256": "ce1a95e226906f92d239d01c6fc2dee05512256c873074746580e2e7384ccee7"
+    },
+    "release": {
+      "path": "data/driveharm_unified/current/RELEASE.json",
+      "sha256": "43e129bc83a7da5335a3c66702a8708418d7b5889f31812df8f0983753dff744"
+    }
+  },
+  "default_next_goal": "Reuse completed A/B quality and environment studies; organize evidence; compute missing descriptive asset oracle summaries only from retained features. Additional full-image LPIPS requires explicit inclusion in the next goal. No compulsory shared-long six-timestep rerun."
+}

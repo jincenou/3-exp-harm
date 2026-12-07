@@ -1,0 +1,91 @@
+{
+  "model_id": "moe_B1",
+  "checkpoint_identity": "moe_B1",
+  "method": "two rank4 experts, constant half gates",
+  "checkpoints": [
+    {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+      "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_moe/runs/B1/final.pt",
+      "sha256": "fddb480c2b0be8205cd95512cdec196b8eb1c70b3a37832fafc2335a6c7fd7f0"
+    }
+  ],
+  "inference": {
+    "size_wh": [
+      512,
+      288
+    ],
+    "timestep": 250,
+    "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+    "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+    "output_quantization": "clamp_0_1_times255_truncate_uint8",
+    "prediction_format": "RGB_uint8_PNG",
+    "history_order": "current slot0 then newest to oldest",
+    "history_length": 0,
+    "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+    "history_max_gap_us": 200000,
+    "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+    "history_feedback": "none",
+    "seed": 42,
+    "dtype": "BF16",
+    "dit_calls_per_prediction": 1,
+    "frozen": true,
+    "history_branch": "A0",
+    "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+  },
+  "benchmark_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+  "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown",
+  "training_exposure": {
+    "train": {
+      "path": "/mnt/ojc/workplace2/dh_moe/audit/train.jsonl",
+      "sha256": "2e4351477908e7b3aacab7ae3e63c8aba440b6ac8a8d6296830e3f6ba699a9bb",
+      "logs": [
+        "20db5722b62c4c17bbff2d7b265a3c51",
+        "246e7da6bb344941bac92be421a545e2",
+        "3313a6a85b264e4c86ee44d6e6329cf3",
+        "343d984344e440c7952d1e403b572b2a",
+        "3a43824b84534c98bda1d07548db5817",
+        "47620afea3c443f6a761e885273cb531",
+        "4de1fda752ae4cf8b650a5245734eb4c",
+        "69271ec7af1f446ca16820ac46d2047a",
+        "7a0fde44c3504eaeb18f9ad83bed65bc",
+        "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+        "8e0ced20b9d847608afcfbc23056460e",
+        "8fefc430cbfa4c2191978c0df302eb98",
+        "b2685a235700404581dc7354dd5b4eda",
+        "d0450edaed4a46f898403f45fa9e5f0d",
+        "ddc03471df3e4c9bb9663629a4097743",
+        "f38ef5a1e9c941aabb2155768670b92a"
+      ],
+      "common_overlap_logs": []
+    },
+    "val": {
+      "path": "/mnt/ojc/workplace2/dh_moe/audit/val.jsonl",
+      "sha256": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+      "logs": [
+        "08ba46dd716d42a69d108638fef5bbb9",
+        "6b6513e6c8384cec88775cae30b78c0e",
+        "efa31cf3cd2f452789ca7f3e7541ea69"
+      ],
+      "common_overlap_logs": []
+    },
+    "test": {
+      "path": "/mnt/ojc/workplace2/dh_moe/audit/test.jsonl",
+      "sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0",
+      "logs": [
+        "01ebe4444f624b4699ec6bf58837b153",
+        "53cf9c55dd8644bea67b9f009fc1ee38",
+        "92af2609d31445e5a71b2d895376fed6",
+        "d31dc715d1c34b99bd5afb0e3aea26ed"
+      ],
+      "common_overlap_logs": [
+        "01ebe4444f624b4699ec6bf58837b153",
+        "53cf9c55dd8644bea67b9f009fc1ee38",
+        "d31dc715d1c34b99bd5afb0e3aea26ed"
+      ]
+    }
+  },
+  "base_preserved": "official frozen checkpoint, not trained3000"
+}

@@ -1,0 +1,34 @@
+{
+  "review_date_utc": "2026-12-06",
+  "formal_self_rollout_training_started": false,
+  "scope": "Read-only review of existing B experiment evidence and available 8x48GB-class hardware; no repeated OOM probe or training compute modification.",
+  "evidence": {
+    "full_compute_capacity_20261203.json": {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/full_compute_capacity_20261203.json",
+      "sha256": "7d61861281c893672acd7c8ae34b54ad628916d965d5a8ad1112c8740202b928"
+    },
+    "ledger_v2_verification.json": {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/ledger_v2_verification.json",
+      "sha256": "b0ac33201eacc87a8df6d89f9e446919313a9bdc525de76bb2a35ab0ca90ab9d"
+    },
+    "holdout_val_inference_verification_v2.json": {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/holdout_val_inference_verification_v2.json",
+      "sha256": "982db377181366383abec6b3996b70a08c8cb9f76e75c952176de798d749a23b"
+    },
+    "user_supplied_trained_checkpoint_20261203.json": {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/user_supplied_trained_checkpoint_20261203.json",
+      "sha256": "e62a189d4d3cb25e5a20bd8a3db99d765d38342e591c553165737ebbb30f376e"
+    }
+  },
+  "training_pool": "Existing new+paired5k frozen pool retained; v2 exposure-aware ledgers passed existing audit.",
+  "common_initialization": "No qualified pure single-frame formal checkpoint established in audited records; two-step S1 engineering completion is not that checkpoint; model_3000 remains its own mixed-history fine-tuning identity.",
+  "validation": "Two B-only held-out sequences scene-0194/1109,120/107 frames, have completed baseline history/diagnostic inference and passed 1310-output verification; these short sequences do not establish a qualified longer validation protocol. Do not repeat the stale claim that baseline inference is absent.",
+  "capacity": "Same local eight GPUs, capacities46068/49140MiB; original full1024x576 five-frame microbatch1 VAE decode OOM remains applicable. No new equivalent full-compute training solution established.",
+  "next_action": "Seven-metric evaluation proceeds independently. Preserve B1/B2 as incomplete conditional tasks until common initialization, validation qualification and unchanged-compute capacity are established.",
+  "not_inferred": [
+    "H1 identity",
+    "Self-Rollout effectiveness",
+    "completed B1/B2 training",
+    "permission to alter decoder/resolution/loss/history"
+  ]
+}

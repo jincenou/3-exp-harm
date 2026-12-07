@@ -1,0 +1,94 @@
+{
+  "status": "complete",
+  "canonical_grid": [
+    50,
+    100,
+    175,
+    250,
+    350,
+    500,
+    750
+  ],
+  "plan_sha256": "cf0022be9bd7ac932d34d6d0852efb85195092650435bf9367375d54de6c8ef3",
+  "reuse_receipt_sha256": "9f39eb9abe2597217e810b61a5514e79e0793b7338e1f4695232c65b4ccbde89",
+  "counts": {
+    "A_all": {
+      "logs": 24,
+      "rows": 16002,
+      "rows_by_split": {
+        "test": 2127,
+        "train": 11847,
+        "val": 2028
+      },
+      "scenes": 34,
+      "unique_exposures": 16002
+    },
+    "B_zero_all": {
+      "logs": 24,
+      "rows": 9592,
+      "rows_by_split": {
+        "test": 1046,
+        "train": 7384,
+        "val": 1162
+      },
+      "scenes": 34,
+      "unique_exposures": 9556
+    },
+    "nonidentical": {
+      "logs": 20,
+      "rows": 110,
+      "rows_by_split": {
+        "test": 16,
+        "train": 74,
+        "val": 20
+      },
+      "scenes": 25,
+      "unique_exposures": 108
+    },
+    "one_sided": {
+      "logs": 5,
+      "rows": 7,
+      "rows_by_split": {
+        "test": 2,
+        "train": 5
+      },
+      "scenes": 5,
+      "unique_exposures": 7
+    },
+    "reusable": {
+      "logs": 24,
+      "rows": 9482,
+      "rows_by_split": {
+        "test": 1030,
+        "train": 7310,
+        "val": 1142
+      },
+      "scenes": 34,
+      "unique_exposures": 9448
+    }
+  },
+  "cohorts": [
+    "zero_reused_only",
+    "zero_nonidentical",
+    "one_sided",
+    "zero_all"
+  ],
+  "aggregation": "mean edit variants within exposure, mean exposures within scene, equal-weight scenes; zero controls separate from B_visible",
+  "scope": "full_image_metrics_only",
+  "reuse_dit_calls": 0,
+  "reused_candidates": 132748,
+  "actual_nonidentical_candidate_calls": 1540,
+  "actual_one_sided_candidate_calls": 98,
+  "reused_nonidentical_exposure_overlap": 0,
+  "baseline_tau_label": "input",
+  "artifacts": {
+    "curves.csv": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/reports/zero_edit_supplement/curves.csv",
+      "sha256": "ff4d6e16ac841f3b89456f45f1360c6e951c0e6bbdf85ba88fbb212745e4e69c"
+    },
+    "per_scene.csv": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/reports/zero_edit_supplement/per_scene.csv",
+      "sha256": "32d3a7e0865027bd7da00f06d5c932d0a99cd3bf0794f3f6f3842674b2d58f40"
+    }
+  }
+}

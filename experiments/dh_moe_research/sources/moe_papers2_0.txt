@@ -1,0 +1,250 @@
+Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution (https://arxiv.org/html/2511.16024v1)
+citeturn81view0 [wordlim: 200] Crawled: 2 days ago; Content type: text/html; Source: find({"ref_id":"turn80view0","pattern":"github"}); Total lines: 414
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Works】
+L16:     1. 【6†2.1 Mixture of Experts】
+L17:     2. 【7†2.2 Real-world Image Super-Resolution】
+L18:   4. 【8†3 Methodology】
+L19:     1. 【9†3.1 Preliminaries】
+L20:     2. 【10†3.2 Overview of MoR-DASR】
+L21:     3. 【11†3.3 Degradation Estimation Module】
+L22:     4. 【12†3.4 MoR with Degradation-Aware Router】
+L23:     5. 【13†3.5 Loss Functions】
+L24:   5. 【14†4 Experiments】
+L25:     1. 【15†4.1 Experiments Setup】
+L26:     2. 【16†4.2 Comparison with State-of-the-Arts】
+L27:     3. 【17†4.3 Ablation Studies】
+L28:   6. 【18†5 Conclusion】
+L29:   7. 【19†References】
+L30:   8. 【20†A Degradation estimation module】
+L31:   9. 【21†B Expert Activation Analysis】
+L32:   10. 【22†C Extended Experimental Results】
+L33:     1. 【23†C.1 Comparison with multi-step Real-ISR methods】
+L34:     2. 【24†C.2 Comparison with GAN-based Real-ISR Methods】
+L35:     3. 【25†C.3 Ablation Study】
+L36:   11. 【26†D More Visual Comparisons】
+L37: 【27†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L38: 
+L39: arXiv:2511.16024v1 [cs.CV] 20 Nov 2025
+L40: # Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+L41: Xiao He Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University Email: xiaohe366@gmail.com    Zhijun Tu Affiliation: Huawei Noah’s Ark Lab Email: zhijun.tu@huawei.com    Kun Cheng Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University Email: nnwang@xidian.edu.cn    Mingrui Zhu Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University    Jie Hu Nannan Wang^{2}^{2} 2 Corresponding author.
+L42: Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University Affiliation: Huawei Noah’s Ark Lab    Xinbo Gao Affiliation: Huawei Noah’s Ark Lab
+L43: ###### Abstract
+L44: The demonstrated success of sparsely-gated Mixture-of-Experts (MoE) architectures, exemplified by models such as DeepSeek and Grok, has motivated researchers to investigate their adaptation to diverse domains. In real-world image super-resolution (Real-ISR), existing approaches mainly rely on fine-tuning pre-trained diffusion models through Low-Rank Adaptation (LoRA) module to reconstruct high-resolution (HR) images.
+L45: However, these dense Real-ISR models are limited in their ability to adaptively capture the heterogeneous characteristics of complex real-world degraded samples or enable knowledge sharing between inputs under equivalent computational budgets. To address this, we investigate the integration of sparse MoE into Real-ISR and propose a Mixture-of-Ranks (MoR) architecture for single-step image super-resolution.
+L46: We introduce a fine-grained expert partitioning strategy that treats each rank in LoRA as an independent expert. This design enables flexible knowledge recombination while isolating fixed-position ranks as shared experts to preserve common-sense features and minimize routing redundancy. Furthermore, we develop a degradation estimation module leveraging CLIP embeddings and predefined positive-negative text pairs to compute relative degradation scores, dynamically guiding expert activation.
+L47: To better accommodate varying sample complexities, we incorporate zero-expert slots and propose a degradation-aware load-balancing loss, which dynamically adjusts the number of active experts based on degradation severity, ensuring optimal computational resource allocation. Comprehensive experiments validate our framework’s effectiveness and state-of-the-art performance.
+L48: ## 1 Introduction
+L49: In image super-resolution (SR) tasks [【28†12】, 【29†52】, 【30†40】, 【31†29】], models process low-resolution (LR) inputs to reconstruct high-resolution (HR) outputs with enhanced high-fidelity details. Traditional SR methodologies [【32†24】, 【33†3】, 【34†7】] typically generate LR images via bicubic downsampling of HR counterparts. However, real-world image degradation processes exhibit inherent complexity, encompassing multifaceted distortions such as blurring, sensor noise, and other ill-defined artifacts.
+L50: This discrepancy between synthetic and real-world degradation has positioned real-world image super-resolution (Real-ISR) [【35†39】, 【36†51】] as a critically challenging problem, driving substantial research efforts in recent years.
+L51: 【37†Image: Refer to caption】 Figure 1: Performance Comparison. Compared to other Real-ISR methods, MoR-DASR achieves superior performance with just a single diffusion step.
+L52: Generative adversarial networks (GANs) [【38†16】] and diffusion models (DMs) [【39†18】, 【40†35】] currently constitute the predominant architectures for Real-ISR tasks, with diffusion models garnering particular research interest due to their superior generative priors. However, the iterative sampling process inherent to DMs—typically requiring multiple sequential steps—imposes prohibitive computational latency, hindering practical deployment.
+L53: Recent efforts [【41†41】, 【42†44】, 【43†17】] mitigate this limitation through single-step SR frameworks, achieved either by distilling multi-step diffusion models or fine-tuning pre-trained diffusion models via Low-Rank Adaptation (LoRA) modules [【44†19】]. While these advancements have accelerated progress in Real-ISR, they remain suboptimal in fully leveraging model capabilities under constrained computational budgets.
+L372: Table 9: Ablation study of varying numbers of zero experts in the MoR module.
+L373: Zero experts  | CLIPIQA $\uparrow$  | MANIOA $\uparrow$  | TRES$\uparrow$
+L374: 0  | 0.704  | 0.491  | 80.32
+L375: 4  | 0.717  | 0.509  | 81.78
+L376: 8  | 0.695  | 0.476  | 78.48
+L377: Table 10: Impact of prompt design on model performance.
+L381: Table 11: Quantitative results of different MoR ranks on DRealSR dataset.
+L382: Zero experts  | CLIPIQA $\uparrow$  | MANIOA $\uparrow$  | TRES$\uparrow$
+L383: 20  | 0.687  | 0.03  | 80.44
+L384: 40  | 0.717  | 0.509  | 81.78
+L385: 60  | 0.703  | 0.506  | 82.25
+L386: Table 12: Quantitative results of different top-k settings of router on DRealSR dataset.
+L387: Activated experts  | CLIPIQA $\uparrow$  | MANIOA $\uparrow$  | TRES$\uparrow$
+L388: 4  | 0.696  | 0.482  | 79.83
+L389: 8  | 0.717  | 0.509  | 81.78
+L390: 16  | 0.664  | 0.451  | 78.93
+L391: Table 13: Loss ablation on DRealSR dataset.
+L392: Methods  | CLIPIQA $\uparrow$  | MANIOA $\uparrow$  | TRES$\uparrow$
+L393: w/o GAN loss  | 0.664  | 0.451  | 74.83
+L394: w/o deg-aware loss  | 0.699  | 0.479  | 79.41
+L395: Ours  | 0.717  | 0.509  | 81.78
+L396: ## Appendix D More Visual Comparisons
+L397: 
+L398: Figures 【125†8】 【126†9】 present an extended qualitative comparison with state-of-the-art diffusion-based Real ISR methods. These visualized empirical results highlight the strong restoration capability of MoR-DASR, which generates high-definition textures while preserving structural integrity and minimizing the occurrence of illusory artifacts.
+L399: 【127†Image: Refer to caption】 Figure 8: Visual comparisons of different Real-ISR methods. Please zoom in for a better view. 【128†Image: Refer to caption】 Figure 9: Visual comparisons of different Real-ISR methods. Please zoom in for a better view.
+L400: 
+L401: Experimental support, please 【129†view the build logs】 for errors. Generated by 【130†L A T E xml†math.nist.gov】 .
+L402: ## Instructions for reporting errors
+L403: 
+L404: We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+L405: 
+L406:   * Click the "Report Issue" () button, located in the page header.
+L407: 
+L408: Tip: You can select the relevant text first, to include it in your report.
+L409: Our team has already identified 【131†the following issues†github.com】. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+L410: Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a 【132†list of packages that need conversion†github.com】, and welcome 【133†developer contributions†github.com】.
+L411: 
+L412: We gratefully acknowledge support from our 【134†major funders†info.arxiv.org】, 【135†member institutions†info.arxiv.org】, , and all contributors.
+L413: 【136†About†info.arxiv.org】 · 【137†Help†info.arxiv.org】 · 【138†Contact†info.arxiv.org】 · 【139†Subscribe†info.arxiv.org】 · 【140†Copyright†info.arxiv.org】 · 【141†Privacy†info.arxiv.org】 · 【142†Accessibility†info.arxiv.org】 · 【143†Operational Status (opens in new tab)†status.arxiv.org】
+--------------------------------------------------------------------------------
+MiM-DiT: MoE in MoE with Diffusion Transformers for All-in-One Image Restoration (https://arxiv.org/html/2603.02710v1)
+citeturn81view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn80view1","pattern":"step"}); Total lines: 333
+L166: MUSIQ $\uparrow$  | 22.602  | 23.3077  | 23.6453  | 26.7194  | 34.1731  | 33.7250  | 27.1415  | 28.0119  | 39.2011  | 39.5840  | 40.6206
+L167: CLIP-IQA $\uparrow$  | 0.3417  | 0.4095  | 0.4195  | 0.4167  | 0.4287  | 0.4558  | 0.4040  | 0.4212  | 0.4791  | 0.5043  | 0.5214
+L168: ### 4.2 Conditional Generation for DiT with MiM
+L169: Building upon the hierarchical MoE architecture defined in Section 【10†4.1】, we employ the MiM module as a powerful conditioning mechanism for the DiT backbone. The purpose of this integration is to transform the low-quality input into a feature representation that carries a high-quality restoration prior, thereby providing effective guidance throughout the generative reconstruction process of the Diffusion Transformer.
+L170: Specifically, the latent LQ image is first processed through MiM, which produces a feature map that captures clear structural priors. This feature map is then transformed by a Zero Linear layer (a linear projection initialized with zero weights). The resulting conditioning features are concatenated with the current latent token sequence, forming an augmented input to the attention layer. For the $n$-th block in the proposed MiM-DiT, the detailed computation proceeds as follows:
+L171:  | $$\begin{split}&\mathbf{z}_{\text{cond}}^{(n)}=\begin{cases}MiM^{(n)}(\mathbf{z}_{\text{LQ}})&\text{if }n=0,\\
+L172: MiM^{(n)}(\mathbf{z}_{\text{MiM}}^{(n)})&\text{if }n\geq 1.\\
+L173: \end{cases}\\
+L174: &\mathbf{z}_{\text{cat}}^{(n)}=Concat(\mathbf{z}_{\text{Text}}^{(n)};\mathbf{z}_{\text{DiT}}^{(n)};ZeroLinear(\mathbf{z}_{\text{cond}}^{(n)})),\\
+L175: &\mathbf{z}_{\text{out}}^{(n)}=MLP^{(n)}(Attention^{(n)}(\mathbf{z}_{\text{cat}}^{(n)})),\\
+L176: &\mathbf{z}_{\text{Text}}^{(n+1)};\mathbf{z}_{\text{DiT}}^{(n+1)};\mathbf{z}_{\text{MiM}}^{(n+1)}=Split(\mathbf{z}_{\text{out}}^{(n)}),\end{split}$$  |  | (5)
+L177: where $\mathbf{z}_{\text{LQ}}$ denotes the latent representation of the LQ image, $\mathbf{z}_{\text{Text}}^{(n)}$ denotes the text representation to the $n$-th block, $\mathbf{z}_{\text{DiT}}^{(n)}$ denotes the input latent features to the $n$-th block: noise input when $n=0$, and the output from the previous MiM-DiT block when $n\geq 1$, $MiM^{(n)}$ denotes the proposed MiM module in the $n$-th block, $MLP^{(n)}$ and $Attention^{(n)}$ denote the self-attention and MLP operations in the $n$-th block, respectively, $ZeroLinear$ denotes a linear projection layer with zero initialization, $Concat$ denotes the operation of concatenation in the token length dimension, and $Split$ denotes the operation for splitting the input token along the token length dimension into two parts.
+L178: We use $\mathbf{z}_{\text{DiT}}$ in the last block as the output $\mathbf{Z}_{t}$ of the diffusion process at the time step $t$. After iterating over $T$ steps, we decode the resulting clean latent variable $\mathbf{Z}_{0}$, and finally reconstruct the restored image through the VAE decoder.
+L179: Benefiting from the zero-initialized linear transformation applied to the features output by MiM, which serve as the conditioning signal guiding the pre-trained DiT, this design ensures minimal influence of the conditioning signal at the beginning of training, thereby effectively maintaining optimization stability. During training, the model gradually learns to leverage this conditioning signal to achieve high-quality image restoration.
+L180: 【65†Image: Refer to caption】  | 【66†Image: Refer to caption】  | 【67†Image: Refer to caption】  | 【68†Image: Refer to caption】  | 【69†Image: Refer to caption】
+L181: (a) Blurred patch  | (b) GT  | (c) DA-CLIP [【45†26】]  | (d) AutoDIR [【34†12】]
+L182: 【70†Image: Refer to caption】  | 【71†Image: Refer to caption】  | 【72†Image: Refer to caption】  | 【73†Image: Refer to caption】
+L183: Blurred image  | (e) DiffUIR [【35†50】]  | (f) FoundIR [【48†17】]  | (g) DiT4SR [【33†8】]  | (h) Ours
+L184: Figure 3: Deblurred results on the FoundIR dataset [【48†17】]. The deblurred results in (c)-(g) still contain significant blur effects. In contrast, our method generates clear results.
+L185: 【74†Image: Refer to caption】  | 【75†Image: Refer to caption】  | 【76†Image: Refer to caption】  | 【77†Image: Refer to caption】  | 【78†Image: Refer to caption】
+L186: (a) Hazy patch  | (b) GT  | (c) DA-CLIP [【45†26】]  | (d) AutoDIR [【34†12】]
+L187: 【79†Image: Refer to caption】  | 【80†Image: Refer to caption】  | 【81†Image: Refer to caption】  | 【82†Image: Refer to caption】
+L188: Hazy image  | (e) DiffUIR [【35†50】]  | (f) FoundIR [【48†17】]  | (g) DiT4SR [【33†8】]  | (h) Ours
+L189: Figure 4: Dehazed results on the FoundIR dataset [【48†17】]. The results in (c) to (g) fail to fully restore the original scene content while removing haze. In contrast, our method generates clear and faithful reconstructions.
+L190: ## 5 Experiments
+L191: 
+L192: In this section, we first describe the datasets and implementation details of the proposed method. Then we evaluate our approach against state-of-the-art ones using publicly available benchmark datasets. More experimental results are included in the supplemental material.
+L193: ### 5.1 Experimental Settings
+L194: Training datasets. We train our model on the FoundIR dataset [【48†17】], which provides a large-scale collection of high-quality image pairs captured under controlled conditions. FoundIR contains diverse real-world degradation types—including motion blur, haze, rain, low-light, and noise—paired with clean references, making it particularly suitable for training diffusion-based models that require substantial high-fidelity data for stable convergence and high-quality generation.
+L195: The scale and diversity of FoundIR enable our model to learn robust degradation representations and generalize well across various restoration tasks.
+L196: Evaluation datasets. We evaluate our method on the official test set of FoundIR, as well as four public real-world benchmarks: 4KRD [【61†6】] (motion deblurring), RealRain-1K [【62†19】] (deraining), HazeRD [【63†49】] (dehazing), and UHD-LL [【64†16】] (low-light enhancement and denoising). These datasets contain challenging degraded images, allowing us to assess the generalization and robustness of our method across different degradation types and resolutions.
+L197: Notably, none of these evaluation datasets are used during training, ensuring a fair comparison and demonstrating the out-of-distribution generalization capability of our approach.
+L198: Implementation details. We use SD3.5 as the base model. We employ the Adam optimizer [【83†14】] for $2\times 10^{6}$ iterations of training. The patch size is empirically set to 512 × 512 pixels, and the batch size is set to 128. The learning rate is set to a fixed value of $5\times 10^{-5}$. During inference, we use 40 sampling steps for all tasks.
+L199: Evaluation metrics. We employ a range of reference-based and no-reference metrics to evaluate the fidelity and perceptual quality of restored images. For fidelity and perceptual quality assessment, we employ reference-based metrics, including LPIPS [【84†47】] and FID [【85†28】]. For no-reference evaluation, we include NIQE [【86†46】], LIQE [【87†48】], MUSIQ [【88†13】], and CLIPIQA [【89†39】], which assess image quality based on statistical and learning-based approaches.
+L200: This diverse set of metrics ensures a thorough analysis of both fidelity and perceptual quality.
+L201: 【90†Image: Refer to caption】  | 【91†Image: Refer to caption】  | 【92†Image: Refer to caption】  | 【93†Image: Refer to caption】  | 【94†Image: Refer to caption】
+L202: (a) Low-light patch  | (b) GT  | (c) DA-CLIP [【45†26】]  | (d) AutoDIR [【34†12】]
+L203: 【95†Image: Refer to caption】  | 【96†Image: Refer to caption】  | 【97†Image: Refer to caption】  | 【98†Image: Refer to caption】
+L204: Low-light image  | (e) DiffUIR [【35†50】]  | (f) FoundIR [【48†17】]  | (g) DiT4SR [【33†8】]  | (h) Ours
+L205: Figure 5: Low-light enhanced results on the FoundIR dataset [【48†17】]. Results from (c) to (g) suffer from color casts and detail smearing. In contrast, our method recovers accurate colors and fine structures.
+L206: ### 5.2 Comparisons with Other Methods
+L207: We compare our proposed MiM-DiT with several state-of-the-art universal image restoration methods, including AirNet [【27†15】], DGUNet [【58†29】], TransWeather [【59†37】], PromptIR [【26†34】], DiffIR [【60†40】], DiffUIR [【35†50】], DA-CLIP [【45†26】], AutoDIR [【34†12】], FoundIR [【48†17】], and DiT4SR [【33†8】]. Except for methods marked with an asterisk (*) in Table 【99†1】 and Table 【100†2】, all compared approaches are retrained on our training set for a fair comparison.
+--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://arxiv.org/html/2503.15868v1)
+citeturn81view2 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: find({"ref_id":"turn80view2","pattern":"one-step"}); Total lines: 414
+No matching text found for "one-step"--------------------------------------------------------------------------------
+Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration (https://arxiv.org/html/2605.06127v1)
+citeturn81view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn79view0","pattern":"github"}); Total lines: 513
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Back to arXiv】
+L13: 
+L14: 【1†Why HTML?†info.arxiv.org】 【2†Report Issue】 【3†Back to Abstract】 【4†Download PDF】
+L15:   1. 【5†Abstract】
+L16:   2. 【6†1 Introduction】
+L17:   3. 【7†2 Related Work】
+L18:   4. 【8†3 Method】
+L19:     1. 【9†3.1 Problem Formulation & The Mixture-of-Experts Baseline】
+L20:       1. 【10†Limitations in the restoration setting.】
+L21:     2. 【11†3.2 Continuous Expert Assembly: Generated Low-Rank Routing】
+L22:     3. 【12†3.3 Cross-Attention Hyper-Adapter】
+L23:     4. 【13†3.4 Stable Parameter Assembly and Injection】
+L24:       1. 【14†Training objective.】
+L25:   5. 【15†4 Experiments】
+L26:     1. 【16†4.1 Experiment Settings】
+L27:     2. 【17†4.2 All-in-One Restoration on Standard AIO Benchmarks】
+L28:       1. 【18†AIO-3.】
+L29:       2. 【19†AIO-5.】
+L30:     3. 【20†4.3 Compositional Degradations on CDD-11】
+L31:     4. 【21†4.4 Qualitative Evaluation】
+L32:     5. 【22†4.5 Efficiency】
+L33:     6. 【23†4.6 Controlled Analysis】
+L34:       1. 【24†Disentangling factor source and routing rule.】
+L35:   6. 【25†5 Limitations】
+L36:   7. 【26†6 Conclusion】
+L37:   8. 【27†References】
+L38:   9. 【28†A Additional Method Details】
+L39:     1. 【29†A.1 Cross-Attention Hyper-Adapter Details】
+L40:       1. 【30†Feature condensation.】
+L41:     2. 【31†A.2 RankNorm and Sequential Low-Rank Assembly】
+L42:   10. 【32†B Detailed Experimental Settings】
+L43:     1. 【33†B.1 Datasets and Protocols】
+L44:     2. 【34†B.2 Backbone and CEA Configuration】
+L45:     3. 【35†B.3 Optimization and Training Objective】
+L46:       1. 【36†Training hardware and wall-clock cost.】
+L47:       2. 【37†Inference measurement.】
+L48:   11. 【38†C Additional Quantitative Results】
+L49:     1. 【39†C.1 Full Results on AIO-3】
+L50:     2. 【40†C.2 Full Results on AIO-5】
+L51:     3. 【41†C.3 Full Per-Category Results on CDD-11】
+L52:   12. 【42†D Additional Statistical and Ablation Studies】
+L53:     1. 【43†D.1 Paired Bootstrap Analysis on AIO-3 and AIO-5】
+L54:     2. 【44†D.2 Paired Bootstrap Analysis on CDD-11】
+L55:     3. 【45†D.3 Global Conditioning vs. Spatial Query Probing】
+L56:     4. 【46†D.4 RankNorm and Rank Sensitivity】
+L57:     5. 【47†D.5 Ablation on Injection Targets】
+L58:   13. 【48†E Additional Out-of-Distribution Evaluation】
+L59:     1. 【49†E.1 Zero-Shot Underwater Enhancement on UIEB】
+L60:   14. 【50†F Additional Qualitative Results】
+L61:     1. 【51†F.1 Qualitative Comparison on AIO-3】
+L62:     2. 【52†F.2 Qualitative Comparison on AIO-5】
+L63:     3. 【53†F.3 Qualitative Comparison on CDD-11】
+L64: 【54†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L65: 
+L66: arXiv:2605.06127v1 [cs.CV] 07 May 2026
+L67: # Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration
+L68: Haisen He Affiliation: Southern University of Science and Technology    Xiangyu Zou Affiliation: Shenzhen University    SongLin Dong Affiliation: Shenzhen University of Advanced Technology    Heng Li Affiliation: Shenzhen University of Advanced Technology    Yihong Gong Affiliation: Xi’an Jiaotong University    Zhiheng Ma ^{†}^{†}thanks: Corresponding author Affiliation: Shenzhen University of Advanced Technology
+L69: ###### Abstract
+L70: Real-world image degradation is often unknown, spatially non-uniform, and compositional, requiring all-in-one restoration models to adapt a single set of weights to diverse local corruption patterns without test-time degradation labels. Existing methods typically modulate a shared backbone with global prompts or degradation descriptors, or route features through predefined expert pools.
+L71: However, compact global conditioning can bottleneck localized degradation evidence, while static expert routing may produce homogeneous updates or rely on unstable sparse assignments. We propose Continuous Expert Assembly (CEA), a token-wise dynamic parameterization framework for all-in-one image restoration. CEA employs a lightweight Cross-Attention Hyper-Adapter to probe intermediate spatial features and synthesize instance-conditioned low-rank routing bases and residual directions.
+L72: Each spatial token then assembles its own residual update via dense signed dot-product affinities over the generated rank-wise components, avoiding external prompts, static expert banks, and discrete Top-$K$ selection. The resulting assembly rule also admits a linear-attention perspective, making its dense token-wise routing behavior transparent.
+L73: Experiments on AIO-3, AIO-5, and CDD-11 show that CEA improves average restoration quality over strong prompt-, descriptor-, and expert-based baselines, with the clearest gains on spatially varying and compositional degradations, while maintaining favorable parameter, FLOP, and runtime efficiency.
+L74: ## 1 Introduction
+L75: Real-world photographs rarely suffer from one form of degradation in isolation. Low light, haze, rain, motion blur, and sensor noise often co-occur in a single image, are spatially non-uniform, and are unknown at inference time. All-in-one (AiO) image restoration [【55†27】, 【56†37】, 【57†18】] therefore requires a single model to handle multiple degradation types and their compositions without test-time knowledge of the corruption.
+L76: While Transformer-based restorers [【58†29】, 【59†47】, 【60†52】, 【61†7】] have substantially advanced single-degradation performance through long-range and multi-scale modeling, AiO introduces a distinct difficulty: one set of weights must serve heterogeneous, spatially non-uniform corruptions that often appear in composition.
+L487: Figure 【226†3】 provides representative AIO-3 examples. CEA-IR-S produces fewer residual artifacts in localized degraded regions, such as rain streaks and haze boundaries, while preserving fine structures under denoising.
+L488: ### F.2 Qualitative Comparison on AIO-5
+L489: 
+L490: 【227†Image: Refer to caption】 Figure 4: Additional qualitative comparison on the AIO-5 benchmark. We compare our method with representative baselines across dehazing, deraining, denoising, deblurring, and low-light enhancement.
+L491: 
+L492: Figure 【228†4】 shows representative AIO-5 examples. Across the five tasks, CEA reduces residual artifacts in local regions and better preserves structural details, while maintaining natural brightness and color in the low-light case.
+L493: ### F.3 Qualitative Comparison on CDD-11
+L494: 
+L495: Figures 【229†5】–【230†7】 provide additional CDD-11 comparisons. The advantage of CEA is most visible when multiple degradation operators interact, especially in haze-related compositions where both global visibility and local detail preservation are required.
+L496: 【231†Image: Refer to caption】 Figure 5: Qualitative comparison on CDD-11 single degradations. We compare OneRestore, MoCE-IR-S, and CEA-IR-S on low-light, haze, rain, and snow. 【232†Image: Refer to caption】 Figure 6: Qualitative comparison on CDD-11 double degradations. Representative examples include low-light+haze, low-light+rain, low-light+snow, haze+rain, and haze+snow. 【233†Image: Refer to caption】 Figure 7: Qualitative comparison on CDD-11 triple degradations.
+L497: We show representative examples with low-light+haze+rain and low-light+haze+snow.
+L498: Experimental support, please 【234†view the build logs】 for errors. Generated by 【235†L A T E xml†math.nist.gov】 .
+L499: ## Instructions for reporting errors
+L500: 
+L501: We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the methods listed below:
+L502: 
+L503:   * Click the "Report Issue" () button, located in the page header.
+L504: 
+L505: Tip: You can select the relevant text first, to include it in your report.
+L506: Our team has already identified 【236†the following issues†github.com】. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+L507: Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a 【237†list of packages that need conversion†github.com】, and welcome 【238†developer contributions†github.com】.
+L508: 
+L509: We gratefully acknowledge support from our major funders, 【239†member institutions†info.arxiv.org】, , and all contributors.
+L510: 【240†About†info.arxiv.org】 · 【241†Help†info.arxiv.org】 · 【242†Contact†info.arxiv.org】 · 【243†Subscribe†info.arxiv.org】 · 【244†Copyright†info.arxiv.org】 · 【245†Privacy†info.arxiv.org】 · 【246†Accessibility†info.arxiv.org】 · 【247†Operational Status (opens in new tab)†status.arxiv.org】
+L511: 
+L512: Major funding support from
+

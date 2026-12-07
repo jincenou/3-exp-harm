@@ -1,0 +1,380 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "micros": [
+        {
+          "sample_id": "new_paired_5k30k_03666:008:step30000",
+          "output_hash": "558cb88da9742902906de4b070fd8388dd05261e71f6423440552e284cadd0a6",
+          "loss": 0.13848163187503815,
+          "mse": 0.006900569424033165,
+          "lpips": 0.5804007649421692,
+          "temporal": 0.04158105328679085,
+          "computed_incoming_hash": "dcd75f21fed4da0b1208e2050950e17aee0129e3bff5e82c99c6932e42a4a546",
+          "output_vs_reference": {
+            "tensors": 1,
+            "elements": 2211840,
+            "mismatched_tensors": 0,
+            "missing_gradient_mismatches": 0,
+            "exact": true,
+            "max_abs": 0.0,
+            "l2_difference": 0.0,
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "worst_by_absolute_error": []
+          },
+          "incoming_vs_reference": {
+            "tensors": 1,
+            "elements": 2211840,
+            "mismatched_tensors": 1,
+            "missing_gradient_mismatches": 0,
+            "exact": false,
+            "max_abs": 2.2737367544323206e-13,
+            "l2_difference": 6.491921543173975e-12,
+            "relative_l2": 2.3821104768096576e-08,
+            "cosine": 1.000000000016538,
+            "worst_by_absolute_error": [
+              [
+                2.2737367544323206e-13,
+                "incoming"
+              ]
+            ]
+          },
+          "loss_difference": 0.0
+        },
+        {
+          "sample_id": "new_paired_5k30k_03552:001:step5000",
+          "output_hash": "8bf59eb6e4dd25689630fea35952c4e3ad9e27bdef7a639d44583d50759927a8",
+          "loss": 0.19660377502441406,
+          "mse": 0.018230317160487175,
+          "lpips": 0.3893859386444092,
+          "temporal": 0.08837345987558365,
+          "computed_incoming_hash": "b8a0b5ff63ddf10c9b552d056c8eddd2729e6cc401841081818bf3ed9d215540",
+          "output_vs_reference": {
+            "tensors": 1,
+            "elements": 2211840,
+            "mismatched_tensors": 0,
+            "missing_gradient_mismatches": 0,
+            "exact": true,
+            "max_abs": 0.0,
+            "l2_difference": 0.0,
+            "relative_l2": 0.0,
+            "cosine": 1.0,
+            "worst_by_absolute_error": []
+          },
+          "incoming_vs_reference": {
+            "tensors": 1,
+            "elements": 2211840,
+            "mismatched_tensors": 1,
+            "missing_gradient_mismatches": 0,
+            "exact": false,
+            "max_abs": 4.547473508864641e-13,
+            "l2_difference": 2.0718687783341548e-11,
+            "relative_l2": 2.6585833354434184e-08,
+            "cosine": 0.9999999999955095,
+            "worst_by_absolute_error": [
+              [
+                4.547473508864641e-13,
+                "incoming"
+              ]
+            ]
+          },
+          "loss_difference": 0.0
+        }
+      ],
+      "grad_norm": 3.09438157081604,
+      "gradients_vs_reference": {
+        "tensors": 601,
+        "elements": 722103987,
+        "mismatched_tensors": 433,
+        "missing_gradient_mismatches": 0,
+        "exact": false,
+        "max_abs": 3.9449892938137054e-05,
+        "l2_difference": 0.0005812279735215197,
+        "relative_l2": 0.0005812281364524842,
+        "cosine": 0.9999998320955126,
+        "worst_by_absolute_error": [
+          [
+            3.9449892938137054e-05,
+            "trainable_vae.encoder.conv1.weight"
+          ],
+          [
+            1.9725412130355835e-05,
+            "unet.dit.final_layer._checkpoint_wrapped_module.linear.weight"
+          ],
+          [
+            1.9724539015442133e-05,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn.v_proj.weight"
+          ],
+          [
+            1.9721686840057373e-05,
+            "unet.dit.t_embedder.1.linear_2.weight"
+          ],
+          [
+            9.862706065177917e-06,
+            "trainable_vae.encoder.conv1.bias"
+          ]
+        ]
+      },
+      "parameters_vs_reference": {
+        "tensors": 601,
+        "elements": 724428531,
+        "mismatched_tensors": 381,
+        "missing_gradient_mismatches": 0,
+        "exact": false,
+        "max_abs": 3.978516906499863e-05,
+        "l2_difference": 0.007041894503702013,
+        "relative_l2": 1.0953812116297225e-05,
+        "cosine": 0.999999999899125,
+        "worst_by_absolute_error": [
+          [
+            3.978516906499863e-05,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn.v_proj.weight"
+          ],
+          [
+            3.972172271460295e-05,
+            "unet.dit.blocks.1._checkpoint_wrapped_module.self_attn.v_proj.weight"
+          ],
+          [
+            3.957189619541168e-05,
+            "unet.dit.x_embedder.proj.1.weight"
+          ],
+          [
+            3.9361417293548584e-05,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn.output_proj.weight"
+          ],
+          [
+            3.911519888788462e-05,
+            "unet.dit.blocks.1._checkpoint_wrapped_module.mlp.layer1.weight"
+          ]
+        ]
+      },
+      "optimizer_vs_reference": {
+        "tensors": 1779,
+        "elements": 1444208567,
+        "mismatched_tensors": 866,
+        "missing_gradient_mismatches": 0,
+        "exact": false,
+        "max_abs": 3.94496601074934e-06,
+        "l2_difference": 5.8122805702212294e-05,
+        "relative_l2": 2.3867974319062328e-06,
+        "cosine": 0.9999999999971527,
+        "worst_by_absolute_error": [
+          [
+            3.94496601074934e-06,
+            "trainable_vae.encoder.conv1.weight/exp_avg"
+          ],
+          [
+            1.9725412130355835e-06,
+            "unet.dit.final_layer._checkpoint_wrapped_module.linear.weight/exp_avg"
+          ],
+          [
+            1.9724539015442133e-06,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn.v_proj.weight/exp_avg"
+          ],
+          [
+            1.9723083823919296e-06,
+            "unet.dit.t_embedder.1.linear_2.weight/exp_avg"
+          ],
+          [
+            9.862706065177917e-07,
+            "trainable_vae.encoder.conv1.bias/exp_avg"
+          ]
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "micros": [
+        {
+          "sample_id": "new_paired_5k30k_01986:015:step30000",
+          "output_hash": "a95af18622f98287b253eb79aafc5827196dbeb8865472094c5c034a8ba9373f",
+          "loss": 0.2540646195411682,
+          "mse": 0.03349387273192406,
+          "lpips": 0.48981809616088867,
+          "temporal": 0.13057072460651398,
+          "computed_incoming_hash": "67a06634a9be499c398c821efd2a4ff3369dae931a58b99543ea6ee88d725862",
+          "output_vs_reference": {
+            "tensors": 1,
+            "elements": 2211840,
+            "mismatched_tensors": 1,
+            "missing_gradient_mismatches": 0,
+            "exact": false,
+            "max_abs": 0.152587890625,
+            "l2_difference": 7.077172480592751,
+            "relative_l2": 0.010675257980454624,
+            "cosine": 0.99994302060834,
+            "worst_by_absolute_error": [
+              [
+                0.152587890625,
+                "output"
+              ]
+            ]
+          },
+          "incoming_vs_reference": {
+            "tensors": 1,
+            "elements": 2211840,
+            "mismatched_tensors": 1,
+            "missing_gradient_mismatches": 0,
+            "exact": false,
+            "max_abs": 2.340103947062744e-06,
+            "l2_difference": 6.30267077203734e-05,
+            "relative_l2": 0.06820346776565699,
+            "cosine": 0.9976742796028666,
+            "worst_by_absolute_error": [
+              [
+                2.340103947062744e-06,
+                "incoming"
+              ]
+            ]
+          },
+          "loss_difference": 0.00010707974433898926
+        },
+        {
+          "sample_id": "new_paired_5k30k_02001:005:step5000",
+          "output_hash": "0a055566ecf21f88ad0905becd4a5685e1b3d6522e3cc88c1736294662d23c9a",
+          "loss": 0.2056007832288742,
+          "mse": 0.020407341420650482,
+          "lpips": 0.4555266499519348,
+          "temporal": 0.09519343823194504,
+          "computed_incoming_hash": "6fa03646f028194211455e817c576993d1af6c98bbb8bb6593fc0273cb4a801d",
+          "output_vs_reference": {
+            "tensors": 1,
+            "elements": 2211840,
+            "mismatched_tensors": 1,
+            "missing_gradient_mismatches": 0,
+            "exact": false,
+            "max_abs": 0.265625,
+            "l2_difference": 9.281878183701103,
+            "relative_l2": 0.011656766971080885,
+            "cosine": 0.9999320604110615,
+            "worst_by_absolute_error": [
+              [
+                0.265625,
+                "output"
+              ]
+            ]
+          },
+          "incoming_vs_reference": {
+            "tensors": 1,
+            "elements": 2211840,
+            "mismatched_tensors": 1,
+            "missing_gradient_mismatches": 0,
+            "exact": false,
+            "max_abs": 2.402662175882142e-06,
+            "l2_difference": 7.342212958281296e-05,
+            "relative_l2": 0.08506643530978332,
+            "cosine": 0.9963816387538064,
+            "worst_by_absolute_error": [
+              [
+                2.402662175882142e-06,
+                "incoming"
+              ]
+            ]
+          },
+          "loss_difference": -7.207691669464111e-05
+        }
+      ],
+      "grad_norm": 10.324868202209473,
+      "gradients_vs_reference": {
+        "tensors": 601,
+        "elements": 722103987,
+        "mismatched_tensors": 433,
+        "missing_gradient_mismatches": 0,
+        "exact": false,
+        "max_abs": 0.0013273172080516815,
+        "l2_difference": 0.027389070559291167,
+        "relative_l2": 0.02738907355931941,
+        "cosine": 0.9996249217140484,
+        "worst_by_absolute_error": [
+          [
+            0.0013273172080516815,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn.v_proj.weight"
+          ],
+          [
+            0.0008329502306878567,
+            "unet.dit.blocks.2._checkpoint_wrapped_module.mlp.layer1.weight"
+          ],
+          [
+            0.0006384385051205754,
+            "unet.dit.blocks.4._checkpoint_wrapped_module.mlp.layer1.weight"
+          ],
+          [
+            0.0005925917066633701,
+            "unet.dit.x_embedder.proj.1.weight"
+          ],
+          [
+            0.0005541644059121609,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn.output_proj.weight"
+          ]
+        ]
+      },
+      "parameters_vs_reference": {
+        "tensors": 601,
+        "elements": 724428531,
+        "mismatched_tensors": 433,
+        "missing_gradient_mismatches": 0,
+        "exact": false,
+        "max_abs": 6.997212767601013e-05,
+        "l2_difference": 0.03629728950834131,
+        "relative_l2": 5.646122441076243e-05,
+        "cosine": 0.9999999983469514,
+        "worst_by_absolute_error": [
+          [
+            6.997212767601013e-05,
+            "unet.dit.blocks.1._checkpoint_wrapped_module.self_attn.output_proj.weight"
+          ],
+          [
+            6.965443026274443e-05,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn.v_proj.weight"
+          ],
+          [
+            6.92268367856741e-05,
+            "unet.dit.blocks.3._checkpoint_wrapped_module.self_attn.output_proj.weight"
+          ],
+          [
+            6.836594548076391e-05,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.mlp.layer2.weight"
+          ],
+          [
+            6.794324144721031e-05,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.mlp.layer1.weight"
+          ]
+        ]
+      },
+      "optimizer_vs_reference": {
+        "tensors": 1779,
+        "elements": 1444208567,
+        "mismatched_tensors": 866,
+        "missing_gradient_mismatches": 0,
+        "exact": false,
+        "max_abs": 0.00013273171498440206,
+        "l2_difference": 0.002738536696009916,
+        "relative_l2": 5.622893397721151e-05,
+        "cosine": 0.9999999984191539,
+        "worst_by_absolute_error": [
+          [
+            0.00013273171498440206,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn.v_proj.weight/exp_avg"
+          ],
+          [
+            8.329503907589242e-05,
+            "unet.dit.blocks.2._checkpoint_wrapped_module.mlp.layer1.weight/exp_avg"
+          ],
+          [
+            6.371903145918623e-05,
+            "unet.dit.blocks.4._checkpoint_wrapped_module.mlp.layer1.weight/exp_avg"
+          ],
+          [
+            5.925915320403874e-05,
+            "unet.dit.x_embedder.proj.1.weight/exp_avg"
+          ],
+          [
+            5.541644350159913e-05,
+            "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn.output_proj.weight/exp_avg"
+          ]
+        ]
+      }
+    }
+  ]
+}

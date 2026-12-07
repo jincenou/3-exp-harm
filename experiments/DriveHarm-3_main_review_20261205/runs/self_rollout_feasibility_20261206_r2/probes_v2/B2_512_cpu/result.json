@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "contract": {
+    "engineering_only": true,
+    "formal_training": false,
+    "size_wh": [
+      512,
+      288
+    ],
+    "branch": "B2",
+    "saved_tensor_storage": "cpu",
+    "full_vae_decode": true,
+    "additional_recomputation": false,
+    "parameter_dtype": "FP32",
+    "autocast": "BF16",
+    "seed": 20261203,
+    "microbatch": 1,
+    "gradient_accumulation": 2,
+    "optimizer_updates_planned": 2,
+    "history_policy": "all supervised temporal probes use full four histories; S1 no history",
+    "training_world_size": 1,
+    "capacity_only_not_formal_E32_or_DDP_validation": true,
+    "source_sha256": {
+      "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe_v2.py": "f51f8f70fc3c9de3e0534306d59ec1f722c9dc4c7c962b7d24769e3edf7b03ab",
+      "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/code/b_model.py": "5a1bcfd314267bd35f8f94dd56918849bb6403e3267cd6c447a39beb5111450a",
+      "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/configs/full_compute_candidate.json": "f1e3ded086696b1609e94c2e27b4756d01e55cac79bca07f7181ae54f3d3d144",
+      "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/windows_W9.jsonl": "2e530d59416192677ae968c5765d0675602002502de79ba732b01986e507484d"
+    },
+    "torch_version": "2.7.0a0+7c8ec84dab.nv25.03",
+    "python": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "cuda_total_bytes": 50875924480,
+    "cublas_tf32_override": "0"
+  },
+  "updates": [
+    {
+      "step": 1,
+      "micros": [
+        {
+          "sample_id": "new_paired_5k30k_03666:008:step30000",
+          "output_shape": [
+            1,
+            3,
+            5,
+            288,
+            512
+          ],
+          "output_hash": "6ce79e4557087d011e6369a42c9ee695a386fb3c022524a5a7da6e33bd04b697",
+          "loss": 0.14018285274505615,
+          "mse": 0.007633666042238474,
+          "lpips": 0.5929726362228394,
+          "temporal": 0.04254918918013573
+        },
+        {
+          "sample_id": "new_paired_5k30k_03552:001:step5000",
+          "output_shape": [
+            1,
+            3,
+            5,
+            288,
+            512
+          ],
+          "output_hash": "b8fa6167c824cd5ca08f36ccd6aa52579a41b32a2fff58a6d9991749cdffb83f",
+          "loss": 0.2164905071258545,
+          "mse": 0.02338366210460663,
+          "lpips": 0.45553773641586304,
+          "temporal": 0.10310684144496918
+        }
+      ],
+      "grad_norm": 3.4242007732391357,
+      "peak_allocated_bytes": 11969196032,
+      "peak_reserved_bytes": 13168017408,
+      "update_wall_seconds_including_audit": 40.46525545604527,
+      "max_host_rss_bytes": 30125838336
+    },
+    {
+      "step": 2,
+      "micros": [
+        {
+          "sample_id": "new_paired_5k30k_01986:015:step30000",
+          "output_shape": [
+            1,
+            3,
+            5,
+            288,
+            512
+          ],
+          "output_hash": "4f20c40df26dca7f885f53756bfebb1ae27afb76e128721ea6b21fcafff757e1",
+          "loss": 0.23738110065460205,
+          "mse": 0.02883032150566578,
+          "lpips": 0.5057773590087891,
+          "temporal": 0.11855077743530273
+        },
+        {
+          "sample_id": "new_paired_5k30k_02001:005:step5000",
+          "output_shape": [
+            1,
+            3,
+            5,
+            288,
+            512
+          ],
+          "output_hash": "151c18c59270deb7c128d55fbc876a33693e3aca8fae923ad21cfcbbc2569295",
+          "loss": 0.1864706575870514,
+          "mse": 0.015074582770466805,
+          "lpips": 0.46138525009155273,
+          "temporal": 0.08139607310295105
+        }
+      ],
+      "grad_norm": 5.389130115509033,
+      "peak_allocated_bytes": 16856836096,
+      "peak_reserved_bytes": 18331205632,
+      "update_wall_seconds_including_audit": 36.857332399114966,
+      "max_host_rss_bytes": 30267088896
+    }
+  ],
+  "elapsed_seconds": 103.6330574862659
+}

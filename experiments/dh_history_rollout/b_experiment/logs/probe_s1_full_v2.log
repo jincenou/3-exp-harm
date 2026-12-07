@@ -1,0 +1,26 @@
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[12/03/2026-04:16:15] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[12-03 04:16:17|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-03 04:16:17|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/tokenizer/tokenizer.pth
+[12-03 04:16:17|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/tokenizer/tokenizer.pth
+[12-03 04:16:17|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/model.pt
+[12-03 04:16:19|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 124.57M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+[WARNING  | py.warnings        ]: /usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+
+[WARNING  | py.warnings        ]: /usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+{"step": 1, "total_updates": 2, "loss": 0.10632342472672462, "mse": 0.016598439862718806, "lpips_unclamped": 0.44188762456178665, "temporal": 0.0, "lpips_saturated_fraction": 0.875, "history_fraction": 0.0, "grad_norm": 0.4170304536819458, "step_seconds": 33.842509016394615, "peak_allocated_bytes": 13683716096, "supervised_samples": 8, "history_forward_samples": 0, "elapsed_seconds": 41.892071379348636, "status": "running"}
+{"step": 2, "total_updates": 2, "loss": 0.10978705156594515, "mse": 0.020655046799220145, "lpips_unclamped": 0.39962639659643173, "temporal": 0.0, "lpips_saturated_fraction": 0.875, "history_fraction": 0.0, "grad_norm": 1.6147416830062866, "step_seconds": 32.06089913100004, "peak_allocated_bytes": 19512205312, "supervised_samples": 16, "history_forward_samples": 0, "elapsed_seconds": 73.96400414779782, "status": "running"}

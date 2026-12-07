@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-02T14:35:47.226411+00:00",
+  "status": "preregistered_before_new_results",
+  "source_protocol": "/home/ojc/.codex/attachments/4ee86af1-cca3-4ba0-b4ec-e0fce2d3440b/Pasted text.txt",
+  "source_protocol_sha256": "7ab68d01a8b09b5e8d470b5f7e29d089abf998a2974938c2df0a77e218cd2100",
+  "main_question": "At identical physical exposure and GT, do reconstruction versions production and 5k shift preferred timestep with stable, non-negligible exchange costs?",
+  "primary_metric": {
+    "name": "lpips",
+    "backbone": "VGG",
+    "direction": "minimize",
+    "region": "full_image"
+  },
+  "secondary_metrics": [
+    "psnr",
+    "ssim"
+  ],
+  "selection_split": "val",
+  "confirmation_split": "test",
+  "coarse_grid": [
+    50,
+    100,
+    175,
+    250,
+    350,
+    500,
+    750
+  ],
+  "tie_break": {
+    "strict_ties": "all exact minimum candidates reported",
+    "unique_policy": "closest to 250, then smaller tau"
+  },
+  "aggregation": [
+    "within physical exposure, average eligible edit variants equally",
+    "within scene, average physical exposures equally",
+    "across scenes, equal scene weight",
+    "across reconstruction versions, equal version weight"
+  ],
+  "paired_support": "Identical eligible keys/exposures and weights for both versions and every candidate; incomplete candidate coverage is an error.",
+  "experiments": {
+    "A": "unedited target as input, real gt as reference; deduplicate physical exposure and source image identities",
+    "B": "matched edited input as model input, real gt as reference; primary visible-edit cohort, zero-edit separate; recompute A on B exposure support",
+    "next50": "production input->gt only; whole-scene posthoc optimum and D_s diagnostic",
+    "longseq": "history=0; external locked tau; existing test-scene temporal extension; scene1081 is training"
+  },
+  "epsilons_lpips": [
+    0.0005,
+    0.001,
+    0.002,
+    0.005
+  ],
+  "epsilon_interpretation": "Prespecified sensitivity values in absolute LPIPS units, not validated business/practical thresholds. Report all, do not select favorable epsilon. Numerical repeatability error reported independently.",
+  "time_shift": {
+    "report": [
+      "signed b-a",
+      "absolute abs(b-a)",
+      "signed and absolute original grid index displacement",
+      "effective conditioning u=tau/(1000+tau) difference"
+    ],
+    "large_shift": "No universal large-movement threshold assumed; report magnitudes and full sensitivity rather than a posthoc yes/no label."
+  },
+  "refinement": {
+    "dev_only": true,
+    "max_rounds": 1,
+    "trigger_1": "a and b are adjacent on original coarse grid",
+    "trigger_2": "for either version, a candidate immediately adjacent to its exact best has LPIPS gap <= 0.001",
+    "intervals": "union of all intervals triggered by rules 1 and 2",
+    "insert_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "integer_rule": "round to nearest integer with Python round (ties to even), deduplicate",
+    "same_grid_for_both_versions": true,
+    "lock": "complete refined dev scans then lock a,b,c and candidate grid before confirmation result analysis; retain coarse-only tables",
+    "exact_tie_neighborhood": "Apply adjacent-gap trigger around every exact minimum, not just the unique policy tie-break."
+  },
+  "policies": {
+    "a": "argmin development production scene-equal LPIPS",
+    "b": "argmin development 5k scene-equal LPIPS",
+    "c": "argmin mean of development production and 5k LPIPS",
+    "primary_baseline": "locked best joint fixed c",
+    "secondary_baseline": 250,
+    "oracle": "per physical exposure GT-selected candidate, seven-grid ceiling reported separately; never executable selector performance"
+  },
+  "exchange": {
+    "E_prod": "L_prod,test(b)-L_prod,test(a)",
+    "E_5k": "L_5k,test(a)-L_5k,test(b)"
+  },
+  "strategy_gain": "G = 0.5*(L_prod,test(c)+L_5k,test(c)-L_prod,test(a)-L_5k,test(b))",
+  "relative_gain_denominator": "corresponding baseline loss, not oracle or selected loss",
+  "next50": {
+    "D_s": "L_s(250)-min_tau L_s(tau)",
+    "selection": "posthoc diagnostic only",
+    "counts": [
+      "exact optimum at 250",
+      "within each predeclared epsilon",
+      "outside each epsilon"
+    ],
+    "weather_claims": "Only interpret replicated independent logs; individual scenes remain cases",
+    "log_audit": "17 scenes across 8 logs; 7 logs overlap first34, only scene0041/0043 share one log fully independent; stratify diagnostics by log overlap, no 17-independent-scenes claim."
+  },
+  "uncertainty": {
+    "unit": "whole log; keep all scenes/exposures/versions/candidates paired",
+    "bootstrap_replicates": 2000,
+    "seed": 20261202,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "interval_use": "descriptive sensitivity, not robust significance evidence for few logs",
+    "scene_weighting_during_resampling": "each selected copy of a log contributes every constituent scene once; mean across contributed scenes",
+    "development": "reselect a,b,c within each whole-log resample; report selection frequencies and shift distribution",
+    "confirmation": "locked strategies fixed in each whole-log resample",
+    "leave_one_scene_out": true,
+    "leave_one_log_out": true,
+    "zero_or_one_log": "do not report bootstrap confidence intervals; raw effects and conditional diagnostics only"
+  },
+  "historical_split_audit": {
+    "source": "../dh_tau/audit/data_audit.json",
+    "train_scenes": 25,
+    "train_logs": 16,
+    "val_scenes": 4,
+    "val_logs": 3,
+    "test_scenes": 4,
+    "test_logs": 4,
+    "extra_scene_requires_audit": null,
+    "seen_status": "old test scenes previously observed; preserve identity and explicitly mark historical confirmation; no inference of independence from image count",
+    "new_paired_train_scenes": 26,
+    "new_paired_train_logs": 17,
+    "restored_scene": "scene-0019: historical raw_train, previously inspected and excluded for heading_reversed asset; retain train identity and mark known semantic issue",
+    "known_asset_sensitivity": "B reports full eligible cohort and sensitivity excluding rows tagged prior_semantic_exclusion / known_semantic_issue"
+  },
+  "causal_scope": "5k fresh training versus existing production run; identifies reconstruction-version quality response, not isolated causal effect of SplatAD iteration count.",
+  "performance_to_branch_claim": "Version-specific gains support quality conditioning; within-version per-exposure oracle is only headroom and does not prove predictability from inputs."
+}

@@ -1,0 +1,65 @@
+{
+  "method": "B0",
+  "split": "test",
+  "frames": 1635,
+  "scenes": 4,
+  "scene_equal": {
+    "lpips": 0.3228419213988447,
+    "psnr": 25.231038841688775,
+    "ssim": 0.8123965514220435,
+    "asset_lpips": 0.40832788608744863,
+    "asset_psnr": 17.180574317806986,
+    "asset_ssim": 0.5712186062509059,
+    "input_lpips": 0.38685628999001476,
+    "input_psnr": 25.594181090874567,
+    "input_ssim": 0.8201582842725372
+  },
+  "latency_median_seconds": 0.438797302544117,
+  "latency_p95_seconds": 0.49611471574753524,
+  "peak_gpu_bytes": 5978448384,
+  "timing": "VAE encode + one DiT + VAE decode; excludes disk, metrics and stats",
+  "manifest_sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0",
+  "checkpoint_sha256": null,
+  "config_sha256": "0e30fdaa97d73a0f6cb82334dccb86e43072547f66c79d42f4bea0599fa61531",
+  "initial_sha256": "f83b6b624774c7336b9c1ebef02ebc9c99c86d0fa1aaae4106d8e2019ab6f95c",
+  "checkpoint_step": null,
+  "diffusion_forward_calls": 1,
+  "checkpoint_source": "official Harmonizer pkl + optional adapter",
+  "precision": "BF16",
+  "batch": 1,
+  "resolution": [
+    576,
+    1024
+  ],
+  "history_frames": 0,
+  "gpu": "4e635188-f5de-33f9-6ecb-53555a0a7c9d",
+  "engineering_only": false,
+  "latency_context": "shared server; concurrent external GPU workloads are not controlled",
+  "memory_scope": "includes resident LPIPS evaluator and GT tensor; not model-only memory",
+  "by_edit_state": {
+    "edited": {
+      "frames": 755,
+      "scenes": 4,
+      "scene_equal": {
+        "lpips": 0.33125904263623757,
+        "psnr": 23.929086559796456,
+        "ssim": 0.8014376870170312,
+        "input_lpips": 0.39479443444502454,
+        "input_psnr": 24.280625200936107,
+        "input_ssim": 0.8096080645142034
+      }
+    },
+    "unedited": {
+      "frames": 880,
+      "scenes": 4,
+      "scene_equal": {
+        "lpips": 0.31584865755456787,
+        "psnr": 26.343373474797232,
+        "ssim": 0.8220840034715884,
+        "input_lpips": 0.3803742659062669,
+        "input_psnr": 26.713687918143776,
+        "input_ssim": 0.8294224013934207
+      }
+    }
+  }
+}

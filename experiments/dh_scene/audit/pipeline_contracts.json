@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "utc_epoch": 1796284262.971165,
+  "command": "/mnt/ojc/miniconda3/bin/python /mnt/ojc/workplace2/dh_scene/code/test_pipeline.py",
+  "execution_environment": "host CPU, matching tmux supervisor; no GPU used",
+  "tests": [
+    "BudgetRecovery.test_no_improvement_and_declared_budget_cap_stop",
+    "BudgetRecovery.test_scene_equal_budget_math_and_persisted_replay",
+    "ProcessOwnership.test_alias_job_cannot_write_live_training_run",
+    "ProcessOwnership.test_container_ownership_mismatch_is_never_stopped",
+    "ProcessOwnership.test_graceful_cancel_checkpoint_and_restart",
+    "ProcessOwnership.test_ignoring_term_is_reaped_after_bounded_grace",
+    "ProcessOwnership.test_prior_live_child_blocks_restart_without_supervisor_lock",
+    "RealLedgerContract.test_each_pair_once_per_pass_and_equal_physical_exposure_mass",
+    "RealLedgerContract.test_exact_partition_order_identity_weight_epoch",
+    "RealLedgerContract.test_extension_preserves_entire_ledger_prefix"
+  ],
+  "test_count": 10,
+  "actual_test_seconds": 5.356,
+  "exit_code": 0,
+  "hashes": {
+    "code/jobs.py": "f2751fdf4a93855fc99904014beaf6075d9430ab4f77a23a7db0e8e5bb391e7a",
+    "run.sh": "e63b2e22f9e7a6b3a070a677a99054d7de2de46de0fb21132d6ea5c38eaeb6c3",
+    "code/continue.py": "77e825fec1f6a1c600e64d90dadd0a97f7e9d4e1f2c09223650c869f814c05b2",
+    "code/prepare_ledger.py": "4502a006f8b0c5bc862516bcaa4cec61403993be184937dea5e9884d87d0adda",
+    "code/test_pipeline.py": "fa9c2d3069d0ff99293b190a338c93ebe6575fc74ef3d41acf62497aefe7e8e3",
+    "data/train.jsonl": "b6f3d48c4476280ff0d09c70cf1966593a02b38b5cccc5ac4543700948142f5e",
+    "audit/features_ready.json": "859840948230e7940e6a526d0b97cfa2a3c6b684172b098f3e0776093039ce51",
+    "features/selection_single/train_assignments.jsonl": "a1f7cd3bec58b20f9f337db0dd14c58427f18687a8fccf2afc9367fbd827360d",
+    "logs/test_pipeline.log": "3069fb7abac683ed82eeff81c7b097c762bc7855df86b6e9461444659d20e412"
+  },
+  "real_data": {
+    "pairs": 12832,
+    "exposures": 12779,
+    "expert_pairs": {
+      "0": 8487,
+      "1": 4345
+    },
+    "verified_pass_budgets": [
+      2,
+      4,
+      8
+    ],
+    "global_partition_fields": [
+      "global_position",
+      "pair_id",
+      "weight",
+      "epoch"
+    ],
+    "prefix_exact": true,
+    "uniform_updates_per_pass": 1604,
+    "bank_updates_per_pass": 1605
+  },
+  "process_tests": {
+    "real_CPU_subprocesses": true,
+    "repeated_cancel_checkpoint_and_reap": true,
+    "alias_run_lock": true,
+    "unsupervised_live_child_refused": true,
+    "owned_force_kill_after_grace": true,
+    "ownership_label_rejection": "mock Docker inspection; no live Docker container stopped"
+  },
+  "limitations": [
+    "No GPU or production process was used or cancelled.",
+    "Docker ownership rejection uses an inspection fixture.",
+    "Budget LPIPS inputs are isolated arithmetic fixtures, not model results.",
+    "Earlier manual continuation review remains in the archived receipt; this rerun reports the executable CPU contracts only."
+  ],
+  "scope": "Full CPU process, budget, and 2/4/8-pass ledger contracts rerun against canonical frozen grouping selected by audit/features_ready.json",
+  "canonical_fixture": {
+    "event": "canonical_ledger_fixture",
+    "assignments": "/mnt/ojc/workplace2/dh_scene/features/selection_single/train_assignments.jsonl",
+    "assignments_sha256": "a1f7cd3bec58b20f9f337db0dd14c58427f18687a8fccf2afc9367fbd827360d",
+    "expert_pairs": {
+      "1": 4345,
+      "0": 8487
+    },
+    "budgets": [
+      2,
+      4,
+      8
+    ]
+  },
+  "prior_receipt": {
+    "path": "/mnt/ojc/workplace2/dh_scene/archive/pipeline_precanonical/audit/pipeline_contracts.json",
+    "sha256": "c2c5cd4c4264df4b16227ceb85bc9c08ffc962260ce13af62e80ec9eb8384e77",
+    "reason": "Historical CPU check used superseded features/selection assignments; retained unchanged."
+  }
+}

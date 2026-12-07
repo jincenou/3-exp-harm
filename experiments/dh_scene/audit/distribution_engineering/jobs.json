@@ -1,0 +1,99 @@
+{
+  "name": "distribution_engineering",
+  "stages": [
+    [
+      {
+        "name": "dist_old_U",
+        "gpus": [
+          0
+        ],
+        "arguments": [
+          "code/evaluate.py",
+          "--manifest",
+          "audit/distribution_engineering/manifest.jsonl",
+          "--split",
+          "engineering",
+          "--label",
+          "dist_old_U",
+          "--assignments",
+          "features/selection_single/val_assignments.jsonl",
+          "--checkpoint",
+          "runs/G_continue/final.pt"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "dist_new_U",
+        "gpus": [
+          0
+        ],
+        "arguments": [
+          "code/evaluate_test.py",
+          "--manifest",
+          "audit/distribution_engineering/manifest.jsonl",
+          "--split",
+          "engineering",
+          "--label",
+          "dist_new_U",
+          "--assignments",
+          "features/selection_single/val_assignments.jsonl",
+          "--checkpoint",
+          "runs/G_continue/final.pt"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "dist_old_routed",
+        "gpus": [
+          0
+        ],
+        "arguments": [
+          "code/evaluate.py",
+          "--manifest",
+          "audit/distribution_engineering/manifest.jsonl",
+          "--split",
+          "engineering",
+          "--label",
+          "dist_old_routed",
+          "--assignments",
+          "features/selection_single/val_assignments.jsonl",
+          "--bank",
+          "runs/E0/final.pt",
+          "runs/E1/final.pt",
+          "--mode",
+          "routed",
+          "--router",
+          "features/selection_single/router.json"
+        ]
+      }
+    ],
+    [
+      {
+        "name": "dist_new_routed",
+        "gpus": [
+          0
+        ],
+        "arguments": [
+          "code/evaluate_test.py",
+          "--manifest",
+          "audit/distribution_engineering/manifest.jsonl",
+          "--split",
+          "engineering",
+          "--label",
+          "dist_new_routed",
+          "--assignments",
+          "features/selection_single/val_assignments.jsonl",
+          "--bank",
+          "runs/E0/final.pt",
+          "runs/E1/final.pt",
+          "--mode",
+          "routed",
+          "--router",
+          "features/selection_single/router.json"
+        ]
+      }
+    ]
+  ]
+}

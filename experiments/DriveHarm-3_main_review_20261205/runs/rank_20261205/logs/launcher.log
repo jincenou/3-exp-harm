@@ -1,0 +1,32 @@
+START train_static 2034052
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/harmonizer_rank/launch.py", line 70, in <module>
+    if __name__=='__main__':asyncio.run(main())
+                            ~~~~~~~~~~~^^^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/harmonizer_rank/launch.py", line 53, in main
+    await command('train_'+mode,args,{'DH_RANK_GPUS':'0,1,2,3,4,5,6,7','DH_RANK_JOB_NAME':'dh_rank_'+mode})
+  File "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/harmonizer_rank/launch.py", line 27, in command
+    raise RuntimeError(f'{key} exited with {code}')
+RuntimeError: train_static exited with 1
+START train_static 2037096
+DONE train_static
+START train_strength 2062589
+DONE train_strength
+START train_rank 2072095
+DONE train_rank
+REUSE_COMPLETE static
+REUSE_COMPLETE strength
+REUSE_COMPLETE rank
+START evaluation 2091615
+DONE evaluation

@@ -1,0 +1,210 @@
+Apollo World: Building Driveable Worlds at Scale (https://arxiv.org/html/2611.36445v1)
+citeturn98view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://arxiv.org/html/2611.36445v1","pattern":"four"}); Total lines: 917
+L270: ##### Evaluation protocol.
+L271: 
+L272: Trajectory accuracy is measured by average displacement error (ADE) and final displacement error (FDE) over four-second horizons. Rollout metrics include collision, occupancy-crossing, and goal-achievement. Collision pass rate is the fraction of scenes completed without collision; repair rate is the fraction of replay-collision cases made collision-free by reactive agents.
+L274: 【117†Table 2】 shows that closed-loop supervised finetuning improves response accuracy on the nominal evaluation set, reducing four-second ADE from $0.79$ m to $0.74$ m. Reinforcement finetuning lowers collision rate from $1.51\%$ to $0.60\%$ and raises goal achievement from $81.4\%$ to $83.4\%$, while ADE increases to $0.78$ m. On our evaluation set, the Waymo Open Sim Agents Challenge realism meta-metric [【118†60】] is $0.7502$, measuring distributional similarity to recorded driving.
+L331: Trajectory regularity. Fraction of agents passing four checks. No step between successive positions exceeds the $99$th percentile of recorded step lengths. The path turns by at most $120^{\circ}$ between steps, overall motion is within $90^{\circ}$ of the agent’s heading, and its current center lies no more than $5$ m outside the road corridor.
+L332: 
+L333:   * •
+L370: #### 3.1.1 Sensor-native representations
+L371: 
+L372: The sensor rig comprises six pinhole cameras, four fisheye cameras, and four LiDARs. Each generated stream preserves its sensor’s native sampling structure without being reprojected onto a common image plane.
+L373: 
+L374:   * •
+L375: 
+L376: Pinhole cameras. Pinhole cameras cover the surroundings of the ego vehicle with perspective images. Each stream is an RGB video in its own image plane, defined by its intrinsics and mounting pose on the vehicle.
+L377: 
+L378:   * •
+L379: Fisheye cameras. Fisheye cameras cover the near field around the vehicle with wide-angle images. Their strong radial distortion is kept: each stream remains an RGB video under the calibrated fisheye projection.
+L380: 
+L381:   * •
+L382: 
+L383: LiDAR. Each LiDAR uses a native range image: rows follow beam inclinations, columns follow azimuth, and cells hold range, return validity, and intensity. Calibration converts these images directly to point clouds.
+L384: All sensors are synchronized at the logging rate of 10 Hz. 【133†Figure 6】 shows our sensor setup.
+L385: 【134†Image: Refer to caption】 Figure 6: Sensor rig and a capture from a held-out scene. (a) Mounting positions and horizontal FOVs of four LiDARs (120^{∘} each, about 30^{∘} overlap between neighbors). (b) LiDAR returns from one frame merged in vehicle coordinates and colored by sensor; angular sampling is coarser in the near field (0.5–7.2 m).
+L386: (c) Mounting and horizontal FOVs of six pinhole cameras: about 70^{∘} front/rear, 100^{∘} forward-looking sides, and 120^{∘} rearward-looking sides; four fisheye cameras: about 190^{∘}. (d) All ten camera images from the same frame.
+L387: #### 3.1.2 Conditions
+L388: 
+L389: Rendered scene conditions guide the generation of sensor observations. Layout renders encode road structure and agent positions, while Gaussian renders provide geometry and appearance from a reconstructed scene. The model also uses reference observations, text prompts, sensing rays, and observation history as conditions.
+L390: 
+L391:   * •
+L392: Layout renders (Layout-conditioned mode). Lane lines, road boundaries, crosswalks, and the 3D boxes of agents are rendered into a control video for every sensor using its calibrated projection; for LiDAR, they are rendered on the range image. 【135†Figure 7】 shows the three sensor types on one frame; the 3D view in panel (d) is for illustration only and is not a model input.
+L393: Editing an agent trajectory therefore changes all sensors consistently, and editing the ego trajectory changes both the rendered controls and the sensing rays below. Each control video is encoded by a video VAE [【136†98】], passed through a zero-initialized patch embedding, and added to the target tokens at the same positions.
+L394:   * •
+L395: 
+L396: Gaussian renders (Gaussian-conditioned mode). When a Gaussian reconstruction (【55†Section 4】) is available, we place the agents’ Gaussian assets according to the agent layout and render them together with the background Gaussian asset. A ControlNet-style branch [【137†138】] encodes the render and adds zero-initialized residual conditioning features to the backbone, which is trained together with the branch (【47†Section 3.2.4】).
+L397: 
+L398:   * •
+L410: 【139†Image: Refer to caption】 Figure 7: Layout renders for one frame of a held-out scene. (a) Front pinhole and (b) front fisheye images with the control video overlaid. (c) Front LiDAR range-view control overlaid on the LiDAR range image (near bright, far dark). Returns are sparse in the lower rows due to near-field downsampling in our LiDARs. (d) A 3D visualization of the layout control on the four-LiDAR point cloud. Figure 8: Overview of Generative World architecture.
+L446: At inference, the generator uses four denoising steps for each prediction and reuses the KV cache of earlier observations within an attention window, so long sequences can be continued without recomputing the history.
+L466: Table 7: Layout-conditioned multimodal generation with the bidirectional teacher model (Stage I, 35 steps) and the causal student model (Stage III, 4 steps). Pinhole and fisheye scores are averaged over six and four cameras, respectively. Bold marks the better point estimate in each column.
+L467:  | Pinhole  | Fisheye  | LiDAR
+L468: --- | --- | --- | ---
+L469: Model  | FID $\downarrow$  | FVD $\downarrow$  | FID $\downarrow$  | FVD $\downarrow$  | FUD $\downarrow$  | Chamfer (m) $\downarrow$  | Return F1 $\uparrow$  | Intensity W1 $\downarrow$
+L470: --- | --- | --- | --- | --- | --- | --- | --- | ---
+L471: Bidirectional  | 11.0  | 38.8  | 11.4  | 48.7  | 66.74  | 0.275  | 0.951  | 4.51
+L472: Causal  | 11.2  | 45.0  | 12.4  | 43.4  | 56.96  | 0.333  | 0.947  | 4.46
+L473: Table 8: Comparison with OmniDreams, with metrics reported only for the front pinhole camera. We finetune its released single-view checkpoint on our data and distill a causal student using the released configuration. Our models jointly generate ten camera views and four LiDAR streams. Best scores are in bold.
+L474:  | Bidirectional teacher  | Causal student
+L475: --- | --- | ---
+L476: Model  | FID $\downarrow$  | FVD $\downarrow$  | FID $\downarrow$  | FVD $\downarrow$
+L477: --- | --- | --- | --- | ---
+L478: OmniDreams [【141†3】]  | 12.83  | 55.64  | 13.53  | 61.45
+L479: Ours  | 9.01  | 38.75  | 9.47  | 43.24
+L480: ##### Layout-conditioned generation.
+L481: 【152†Table 7】 compares the bidirectional teacher with the causal generator on the layout-conditioned evaluation set. Each scene is a 10-second clip conditioned on the first GT frame and text prompts. This comparison examines how distillation from a 35-step teacher into a four-step causal generator affects multimodal generation quality. The causal generator achieves lower FVD than the bidirectional teacher for fisheye cameras (43.4 versus 48.7) but higher FVD for pinhole cameras (45.0 versus 38.8).
+L482: LiDAR FUD decreases from 66.74 to 56.96 and intensity W1 from 4.51 to 4.46, while Chamfer distance increases from 0.275 to 0.333 m. Return F1 decreases from 0.951 to 0.947. We also compare with OmniDreams in 【153†Table 8】. Since only a single-view checkpoint is publicly released [【154†66】], the comparison is limited to front-camera FID and FVD. We finetune this teacher checkpoint on our data and distill a causal student following the released configuration.
+L483: Our FID/FVD scores are 9.01/38.75 and 9.47/43.24 for the bidirectional teacher and four-step causal student, respectively, compared with 12.83/55.64 and 13.53/61.45 for OmniDreams. Both our models achieve lower scores while jointly generating ten camera views and four LiDAR streams.
+L484: 【155†Image: Refer to caption】 Figure 10: Weather and lighting control. All rollouts share the layout controls and the seed. For each prompt, the upper row shows the generated front camera and the lower row the generated LiDAR at 1, 2, 3, and 4 s.
+L485: ##### Weather and lighting control.
+L486: 【156†Figure 10】 keeps the scene and its layout controls fixed and changes the text prompt between daytime, heavy rain, clear night, and snow. The pinhole cameras receive one initial reference frame consistent with the prompt, while the fisheye cameras and LiDAR receive none, so their appearance follows the prompt and the evidence exchanged with the cameras.
+L487: In rain, the road becomes reflective and distant structures fade into spray; at night, street lamps, headlights, and tail lights become the dominant light sources; in snow, the shoulders, guardrails, and branches turn white while the lanes stay wet with tire tracks. The LiDAR follows the prompt as well: in rain, the returns from the wet road surface around the vehicle become sparse and dark, as standing water reflects the beams away from the sensor.
+L488: Across all four prompts, the truck ahead, the surrounding vehicles, and the gantry signs appear at the same positions at every timestamp, because they are fixed by the shared layout controls. Text therefore changes the appearance of the scene without changing its content.
+L489: 【157†Image: Refer to caption】 Figure 11: Cross-view and cross-modal consistency over time. Panels show layout-conditioned generation for six pinhole cameras, four fisheye cameras, and four LiDARs. Matching box colors track the same vehicles across sensors and time: a white sedan overtaking on the left, a gray car overtaking on the right, and the truck ahead.
+L490: ##### Cross-view consistency over time.
+L491: 【158†Figure 11】 shows the results of joint camera and LiDAR generation during a layout-conditioned rollout on an urban street. Boxes of the same color mark the same object across views and times. Two vehicles overtake the ego vehicle. On the left, a white sedan is behind the ego vehicle in the left-rear camera at 1.2 s, alongside it in the left-rear, left fisheye, and left-front cameras at 3.0 s, and beside it in the left-front camera at 6.0 and 8.0 s.
+L492: On the right, a gray car approaches in the right-rear camera at 1.2 s, passes through the right-rear, right fisheye, and right-front cameras at 3.0 s, and stays ahead in the front camera at 6.0 and 8.0 s. Each vehicle keeps its color, shape, and lane as it moves from one view to the next, and it enters the next view as it leaves the previous one.
+L493: The box truck ahead on the left stays in the left-front and front cameras and appears in the LiDAR as a dense return cluster at the corresponding position, which moves toward the image center and shrinks as the truck pulls ahead, matching its motion in the left-front camera.
+L494: Table 9: Gaussian-conditioned camera generation on evaluation scenes with artifacts, re-inserted assets, or both. Gaussian render denotes the input render without generation. E2E FT denotes end-to-end fine-tuning (【159†Equation 17】). The final two rows compare the causal model with and without the Gram loss during fine-tuning.
+L495: Model  | Steps  | PSNR $\uparrow$  | SSIM $\uparrow$  | LPIPS $\downarrow$  | FID $\downarrow$  | FVD $\downarrow$
+L496: --- | --- | --- | --- | --- | --- | ---
+L497: Gaussian render  | –  | 25.56  | 0.872  | 0.327  | 78.3  | 579.2
+L498: Bidirectional  | 35  | 27.04  | 0.852  | 0.288  | 26.3  | 214.9
+L499: Causal  | 4  | 26.26  | 0.841  | 0.300  | 26.1  | 226.9
+L500: Causal + E2E FT (w/o Gram)  | 4  | 28.30  | 0.879  | 0.248  | 28.0  | 279.1
+L501: Causal + E2E FT (with Gram)  | 4  | 27.66  | 0.865  | 0.252  | 24.7  | 208.9
+L502: 【160†Image: Refer to caption】 Figure 12: Gaussian-conditioned generation by the final Stage-IV model on front-camera evaluation sequences: the upper two show artifact correction and the lower two show harmonization of inserted assets. Each sequence shows three frames, and rows show the Gaussian render, the generated output, and the ground truth.
+L504: 【147†Table 9】 compares the bidirectional and causal models with the Gaussian-render baseline and evaluates end-to-end fine-tuning of the causal model. We train the bidirectional and causal models at 800 pixels on the long side and fine-tune the causal model end-to-end at 1280 pixels. The causal model achieves similar FID and FVD to the bidirectional model with fewer denoising steps.
+L506: 【161†Figure 12】 shows four front-camera evaluation sequences with three frames each; rows compare Gaussian renders, generated outputs, and ground truth. The upper two show artifact correction restoring markings, signs, traffic lights, vehicles, and the ghosted bus. The lower two show harmonization of re-inserted asset renders [【148†84】], restoring truck and van details and adding the contact shadow. Corrections remain consistent across frames.
+L684: Paired camera and LiDAR observations with steering, brake, and throttle feedback illustrate closed-loop autonomy responses. 【187†Image: Refer to caption】 Figure 18: Virtual rides with front-camera and LiDAR generation. (a) Four routes share one origin; D1–D4 mark destinations and diamonds locate the displayed frames. Bars show distance progress along each route. (b) Three closed-loop runs at different densities have longitudinally matched checkpoints near P.
+L688: These trips provide a setting for evaluating sustained driving behavior and autonomy generalization to new cities and operating regions before deployment, enabling reduced reliance on on-road testing during service expansion. 【188†Figure 18】a shows four routes from Hong Kong SkyCity Marriott Hotel to Civil Aviation Department Headquarters (D1), HKIA Tower (D2), 11 SKIES Mall (D3), and Car Park (D4). Diamonds locate the paired front-camera and LiDAR frames, and bars show the fraction of each route traveled.
+--------------------------------------------------------------------------------
+FAPE-IR: Frequency-Aware Planning and Execution Framework for All-in-One Image Restoration (https://arxiv.org/html/2511.14099v3)
+citeturn98view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://arxiv.org/html/2511.14099v3","pattern":"steps"}); Total lines: 861
+L172: Optimization. We train our FAPE-IR framework using the Prodigy optimizer [【139†55】] for the main model and AdamW [【140†48】] for the discriminator head. The base learning rate for AdamW is initialized at $1e-4$ and cosine-annealed during training. All models are trained for $200\mathrm{K}$ steps with a batch size of 1 on $512\times 512$ inputs across all datasets. Training is conducted on $8\times$ NVIDIA H200 GPUs.
+L194: In low-frequency cases, such as URHI, most baselines restore only portions of the scene, while FAPE-IR more completely removes the haze veil and corrects illumination. For super-resolution, FAPE-IR maintains the highest fidelity to GT with fewer artifacts, preserving textures and text without over-sharpening. These observations are consistent with the quantitative trends. Overall, FAPE-IR suppresses artifacts robustly, maintains strong pixel anchoring, and improves the realism of fine details.
+L195: ### 4.5 Ablation Study
+L196: Under a controlled setting where we fix all hyper-parameters and train for only 10K steps, we perform a minimal ablation of the frequency-aware pipeline. As shown in Table 【155†4】, on URHI (low-frequency / haze-dominant), the baseline without Qwen, Freq-U, or Freq-G reaches only $25.03$ dB / $0.92$ SSIM.
+L197: Simply adding Qwen2.5-VL without any routing control improves performance to $27.95$ dB / $0.94$ SSIM, indicating that semantic planning is beneficial but insufficient to yield effective compute allocation. Coupling planner outputs to the MoE gate (Freq-U) further stabilizes performance at around $28.9$ dB / $0.94$–$0.95$ SSIM, showing that the model can already autonomously perceive and select frequency bands.
+L198: Injecting token-derived spectral priors into the gate (Freq-G) yields the best result of $29.71$ dB / $0.95$ SSIM, corresponding to a $+4.68$ dB PSNR gain over the no-planner baseline and noticeably more consistent behavior across configurations.
+L199: We also study the impact of LoRA–MoE capacity ($r$) and expert allocation. With no frequency priors, a balanced capacity (8/8) is the most stable. Under the Freq-G constraint, a mildly asymmetric allocation (8/16), aligned with the planner-indicated dominant band, maintains near-optimal performance ($29.60$ dB).
+L627: Summary of mechanisms for FM artifacts
+L628: 
+L629:   * •
+L630: 
+L631: Spectral bias (Theorem 【319†3】(a)): high-$\omega$ penalties are tiny $\Rightarrow$ edge softness, texture loss.
+L632: 
+L633:   * •
+L634: 
+L635: Nullspace blindness (Theorem 【319†3】(b), Prop. 【329†6】): $H$ unpenalized $\Rightarrow$ hallucinated detail in underspecified regions.
+L636: 
+L637:   * •
+L638: 
+L639: Flow amplification (Cor. 【331†3】): small drift errors near edges integrate to geometric warps/kinks.
+L640: 
+L641:   * •
+L642: Early-time leakage (Prop. 【332†7】): weak conditioning at large $\sigma_{t}$ injects prior textures $\Rightarrow$ over-generation that later steps cannot reliably remove.
+L643: 
+L644: Design implications for FM in restoration.
+L645: 
+L646:   1. 1.
+L647: 
+L648: Spectral reweighting. Modify the loss with a deconvolution factor to counter the spectral weight ($W_{t}$ globally, or $\widetilde{W}_{t}$ in the local view):
+L649:  | $$\begin{split}\tilde{\mathcal{L}}=\int_{0}^{1}w(t)\,&\mathbb{E}\,\Big\|\Lambda_{t}^{-1}\!\big(s_{\theta}-\nabla\log p_{t}\big)\Big\|^{2},\\
+L650: \widehat{\Lambda_{t}}(\omega)&\propto\|\omega\|\,e^{-\sigma_{t}^{2}\|\omega\|^{2}/2}\,\sqrt{\Xi_{t}(\omega)},\end{split}$$  |  | (44)
+L651: 
+L652: with clipping to avoid noise amplification.
+L653: 
+L654:   2. 2.
+L655: Data consistency. Interleave FM steps with projections onto $\{x:\|Hx-c\|\leq\tau\}$ or add a strong penalty $\gamma\|HG_{\theta}(c)-c\|^{2}$ during training/sampling to break nullspace blindness [【288†6】]; see also PnP/RED frameworks [【297†82】, 【296†65】, 【302†70】, 【303†23】].
+L656: 
+L657:   3. 3.
+L658: 
+L659: Edge-aware guidance. Upweight loss contributions near high $\|\nabla_{x}\Phi(x)\|$ (perceptual edges) or blend an IPM on high-pass features to prevent geometric warps.
+L660: 
+L661:   4. 4.
+L662: Time weighting. Reduce $w(t)$ for very large $\sigma_{t}$ or use schedules that spend more capacity near well-conditioned times where $c$ carries information.
+L663: ## 8 Adversarial Training: High-Fidelity Control Without Over-Generation
+L664: ### 8.1 Objective and Assumptions
+L665: 
+L666: Under Equation 【313†6】, let $G_{\theta}(c,z)$ be a generator with latent $z$, and let $d_{\mathcal{F}}$ be an Integral Probability Metric (IPM) induced by a compact function class $\mathcal{F}$ (e.g., 1-Lipschitz critics for $W_{1}$) [【299†3】]. We consider the composite objective
+L667:  | $\displaystyle\mathcal{J}(\theta)$  | $\displaystyle=\lambda\,d_{\mathcal{F}}\!\big(p,q_{\theta}\big)+\alpha\,\mathbb{E}\,\|G_{\theta}(c,z)-x\|_{2}^{2}$  |  | (45)
+L668:  |  | $\displaystyle+\beta\,\mathbb{E}\,\|\Phi(G_{\theta}(c,z))-\Phi(x)\|_{2}^{2},$  |
+L669: 
+L670: with nonnegative weights $\lambda,\alpha,\beta$. Here $q_{\theta}$ is the model law from $G_{\theta}$, and $\Phi:\mathcal{X}\!\to\!\mathbb{R}^{m}$ is a fixed perceptual map.
+L671: ###### Assumption 10 (Regularity).
+L672: 
+L673: $\mathcal{F}$ is compact and satisfies Danskin differentiability (Assumption 【333†5】); $\Phi$ is $L_{\Phi}$-Lipschitz when relating to high-frequency seminorms; $G_{\theta}$ is differentiable with bounded Jacobian $J_{G_{\theta}}$ on the support of interest; expectations are finite.
+L674: 
+L675: ### 8.2 Gradient Representation and Stationarity
+--------------------------------------------------------------------------------
+VIRAL: Visual In-Context Reasoning via Analogy in Diffusion Transformers (https://arxiv.org/html/2602.03210v1)
+citeturn98view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://arxiv.org/html/2602.03210v1","pattern":"routing"}); Total lines: 534
+L157: ### 3.5 MoE-LoRA for Heterogeneous In-context Tasks
+L158: 
+L159: To mitigate the potential gradient interference arising from diverse visual tasks, we enhance the standard LoRA with a Mixture-of-Experts (MoE) formulation (【73†Jiang et al., 2024】), selectively applying it to the DiT layers. Formally, given a frozen projection $W_{\mathrm{base}}$, we introduce $N$ LoRA experts $\{E_{i}\}_{i=1}^{N}$. The layer output $h$ is the weighted sum of the base projection and the top-$k$ active experts:
+L160:  | $$h=W_{\mathrm{base}}x+\sum_{i\in\mathcal{S}}g_{i}(x)\cdot(B_{i}A_{i}x),$$  |  | (9)
+L161: 
+L162: where $A_{i},B_{i}$ are low-rank matrices. The gating weights $g(x)$ and the active expert set $\mathcal{S}$ are determined by a differentiable router $W_{g}$. Specifically, we select the Top-$k$ active experts via the following routing mechanism::
+L163: 
+L164:  | $$g(x)=\operatorname{Softmax}(W_{g}x),\quad\mathcal{S}=\operatorname{TopK}(g(x),k).$$  |  | (10)
+L165: To prevent mode collapse and ensure uniform expert utilization, we introduce an auxiliary load-balancing loss $\mathcal{L}_{aux}$:
+L166: 
+L167:  | $$\mathcal{L}_{aux}=N\sum_{i=1}^{N}f_{i}\cdot\bar{P}_{i},$$  |  | (11)
+L168: 
+L169: where $f_{i}$ is the fraction of tokens assigned to expert $i$ in a batch, and $\bar{P}_{i}$ is the average routing probability for expert $i$.
+L170: ## 4 Visual In-Context Dataset
+L171: 
+L172: We construct a comprehensive dataset of exemplar-query quadruplets. Our construction pipeline is organized into two streams based on the nature of the transformation $\mathcal{T}$: Standard Visual Tasks, where the transformation logic is predefined and globally consistent; and Open-domain Editing, where $\mathcal{T}$ is unstructured. More details and samples of dataset are provided in Appendix 【34†A.3】 and 【44†F】
+L173: #### Standard Visual Tasks.
+L174: To establish a robust foundational corpus, we construct a large-scale self-generated dataset. Specifically, we sample diverse text prompts from DiffusionDB (【74†Wang et al., 2022】) and utilize Qwen-Image to synthesize high-fidelity source images.
+L175: We then employ an automated annotation pipeline to generate paired ground truths: ControlNetAux (【75†Face, 2024】) is applied to produce dense edge, depth, and surface normal maps, while Qwen2.5-VL-7B-Instruct is leveraged to identify salient entities, providing precise category labels and bounding box annotations. Here, any two randomly selected instances for a specific task naturally constitute a valid training quadruple, the specific input ($x$) and output ($y$) formulations are defined as follows:
+L176:   * •
+L177: Dense Prediction and Spatial Localization: We primarily leverage the self-generate dataset. For edge detection, depth estimation, and surface normal estimation, we directly utilize the paired RGB images and their corresponding ground-truth maps provided by the dataset. For object detection, we select a subset of common categories and reformulate the task as category-specific localization.
+L200: We implement VIRAL based on the pre-trained Qwen-Image-Edit-2511 (【61†Wu et al., 2025】). We inject MoE-LoRA modules ($N=4$, Top-2 routing) into the FFN layers of the DiT backbone, while standard LoRA is applied to other layers. The model is fine-tuned on our In-Context Dataset (Sec. 【17†4】) and all quantitative evaluations are conducted on a held-out test set unseen during training. During inference, we adopt a 1-shot setting by providing a single task-specific exemplar pair.
+L384: #### Model Configuration and Hybrid Adaptation.
+L385: 
+L386: The model is initialized from the official pre-trained weights. To achieve parameter-efficient adaptation while handling task heterogeneity, we target the attention mechanisms (Query, Key, Value), output projections (to_out), and Feed-Forward Networks (FFN) across all DiT blocks. We employ a hybrid adaptation strategy:
+L387: 
+L388:   * •
+L389: MoE-LoRA: Integrated exclusively at the output projection layer of the FFNs. We configure this with $N=4$ experts, a rank of $r=64$, and utilize Top-2 routing.
+L390: 
+L391:   * •
+L392: 
+L393: Standard LoRA: Applied to all other targeted layers (e.g., Attention $Q/K/V$) with a rank of $r=64$.
+L394: #### Training Dynamics.
+L395: 
+L396: Our unified multi-task training is conducted on 8 NVIDIA A800 GPUs for approximately 48 hours.
+L397: 
+L398:   * •
+L399: 
+L400: Optimization: We use the AdamW optimizer with a constant learning rate of $1\times 10^{-4}$ and a per-device batch size of 1.
+L401: 
+L402:   * •
+L403: Decoupled Task Sampling: To ensure training stability, we employ a decoupled sampling strategy. At each iteration, each GPU independently selects a task category and samples a data pair. Consequently, the effective global batch across the 8 devices is composed of a diverse mixture of tasks, preventing gradient conflict and overfitting to specific modalities.
+L404: #### Inference Protocol.
+L405: 
+L406: During inference, we denoise 40 steps, strictly following the base model’s default configuration. To rigorously evaluate In-Context Learning (ICL) performance:
+L407: 
+L408:   * •
+L409: 
+L410: Context Setup: We strictly adhere to a 1-shot setting. For standard visual tasks, the model is provided with a single visual context pair randomly selected from the held-out test set of the corresponding task.
+L411: 
+L412:   * •
+--------------------------------------------------------------------------------
+Ortho-Hydra: Orthogonalized Experts for DiT LoRA A structural fix for the MoE-LoRA cold-start deadlock (https://arxiv.org/html/2605.03252v1)
+citeturn98view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://arxiv.org/html/2605.03252v1","pattern":"initial"}); Total lines: 247
+L192: The $1\text{k}$-step jittered run in Figure 【41†2】 executes entirely inside the balance-loss warmup region (turn-on at step $11266=0.4\!\cdot\!N$), yet $\bar{H}$ moves by $<\!0.005$ over that window: shared-basis dynamics flatten the noise on their own, with no help from the load balancer.
+L193: Second, the $\sigma$-jitter window has an upper bound at the balance-loss turn-on step $\rho_{b}\!\cdot\!N$: whatever per-expert separation has accumulated by then is pulled back toward uniform by the load-balance penalty, so $\sigma$ must be aggressive enough for stable specialization to emerge from shared-basis flattening within $\rho_{b}\!\cdot\!N$ steps but not so aggressive that the random initial residual destabilises early training.
+L194: This is a fragile two-knob region $(\sigma,\rho_{b})$ where neither knob has a principled setting; both are tuned by the same criterion (router entropy) they are meant to fix. The structural fix has neither knob: cross-expert orthogonality holds at step $0$ by construction and survives every gradient step thereafter, so the balance-loss schedule and the noise scale are both irrelevant to whether the router de-uniformises.
+L195: #### Comparison with soft specialization regularizers.
+L196: 
+L197: A complementary line of work [【44†9】] attacks the specialization–uniformity tension with loss-side terms: an output-orthogonality penalty on selected experts’ per-token outputs,
+L198:  | $$\mathcal{L}_{o}=\!\!\sum_{i,j\neq k}\!\!\Bigl\lVert\frac{\langle\tilde{x}_{ij},\tilde{x}_{ik}\rangle}{\langle\tilde{x}_{ik},\tilde{x}_{ik}\rangle+\epsilon}\,\tilde{x}_{ik}\Bigr\rVert^{2}\hskip 10.00002pt\text{with}\hskip 10.00002pt\tilde{x}_{ij}=x_{i}\,\theta_{E_{j}}\,\mathbb{1}_{\{s_{ij}>0\}},$$  |
+L199: and a routing-variance term that rewards decisive gates, $\mathcal{L}_{v}=-\sum_{i,j}(s_{ij}-\bar{s}_{j})^{2}/n$. These coexist with a standard auxiliary balance loss. The motivating regime is pretrained MoE LLMs in post-training, where experts already differ non-trivially and the failure mode is regression toward uniformity under aux-loss pressure.
+L200: The cold-start regime that motivates Ortho-Hydra is different. Experts are freshly initialized ($S_{p}\!=\!0$, $\lambda\!=\!0$) and the router sits at the uniform prior, so a per-token output-orthogonality loss operates on $E$ identical (zero) expert outputs and a score-variance loss operates on $E$ identical logits. The gradients of both regularizers are themselves permutation-symmetric in the expert index $e$ at that initial condition, and a regularizer cannot break a symmetry its own gradient shares.
+L201: Structural cross-expert orthogonality is what the soft variant approximates asymptotically, made exact and runtime-free in the parameterization: $P_{\mathrm{bases}}[i]^{\!\top}P_{\mathrm{bases}}[j]=\mathbf{0}$ holds at step $0$ by construction and survives every gradient step, with no activation-memory cost for materialising per-token, per-expert pre-gate outputs $\tilde{x}_{ij}$ across the sequence.
+L202: The two ideas compose, and the order matters. Of the two soft terms, only $\mathcal{L}_{v}$ is well defined at step $0$: the score-variance gradient flows into the router weights through the logits regardless of $\lambda$. $\mathcal{L}_{o}$ operates on $\tilde{x}_{ij}=x_{i}\,\theta_{E_{j}}\!\cdot\!\mathbb{1}_{\{s_{ij}>0\}}$, which is identically zero across experts when $\lambda\!=\!0$, so it contributes no gradient signal until the residual has lifted off.
+L203: In Ortho-Hydra this liftoff happens within the first few hundred steps of de-uniformisation in Figure 【41†2】. After liftoff, both terms can ride on top of the disjoint geometry as a router-side counter-pressure to the late-training balance-loss pull-back (visible as the small entropy bump at step $11266$ in the figure, where the balance loss turns on and pulls a specialized router back toward uniform).
+

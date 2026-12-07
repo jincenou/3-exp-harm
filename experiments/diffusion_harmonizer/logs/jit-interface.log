@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/diffusion_harmonizer/cache/jit_inspect.py", line 10, in <module>
+    model=torch.jit.load(str(path),map_location='cuda:0').eval()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/jit/_serialization.py", line 168, in load
+    cpp_module = torch._C.import_ir_module(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 
+Unknown builtin op: tex_ts::rmsnorm_fwd_inf_ts.
+Could not find any similar ops to tex_ts::rmsnorm_fwd_inf_ts. This op may not exist or may not be currently supported in TorchScript.
+:
+  File "code/__torch__.py", line 470
+    in_features = ops.prim.NumToTensor(torch.numel(CONSTANTS.c105))
+    _178 = torch.view(input85, [-1, int(in_features)])
+    rmsnorm_out = ops.tex_ts.rmsnorm_fwd_inf_ts(_178, CONSTANTS.c105, 9.9999999999999995e-07, 0, False)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE
+    t_embedding_B_T_D = torch.view_as(rmsnorm_out, input85)
+    input88 = torch.silu(t_embedding_B_T_D)
+

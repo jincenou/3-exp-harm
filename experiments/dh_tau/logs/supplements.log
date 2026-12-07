@@ -1,0 +1,70 @@
+{"stage": "waiting_for_main_single_report", "time": 1796194650.5523803}
+{"event": "start", "job": "extended_report", "gpu": 0, "pid": 352314}
+{"event": "complete", "job": "extended_report", "gpu": 0}
+{"stage": "waiting_for_main_temporal_completion", "time": 1796196549.3950744}
+{"stage": "failed", "time": 1796197570.2736573, "error": "Main experiment failed; resolve before supplements"}
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_tau/code/supplements.py", line 73, in <module>
+    lock=(ROOT/'runs/supplements.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/ojc/workplace2/dh_tau/code/supplements.py", line 59, in main
+    await wait_main_complete()
+  File "/mnt/ojc/workplace2/dh_tau/code/supplements.py", line 32, in wait_main_complete
+    if queue['stage']=='failed':raise RuntimeError('Main experiment failed; resolve before supplements')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Main experiment failed; resolve before supplements
+{"stage": "waiting_for_main_single_report", "time": 1796197649.9604843}
+{"stage": "waiting_for_main_temporal_completion", "time": 1796197649.9613054}
+{"event": "start", "job": "temporal_diagnostics_report", "gpu": 0, "pid": 429062}
+{"event": "complete", "job": "temporal_diagnostics_report", "gpu": 0}
+{"stage": "controlled_val", "time": 1796198984.4865918, "jobs": 8}
+{"stage": "controlled_test", "time": 1796198985.4823554, "jobs": 8}
+{"event": "start", "job": "controlled_test_0", "gpu": 4, "pid": 433299}
+{"event": "start", "job": "controlled_test_1", "gpu": 0, "pid": 433303}
+{"event": "start", "job": "controlled_test_2", "gpu": 1, "pid": 433307}
+{"event": "start", "job": "controlled_test_3", "gpu": 3, "pid": 433313}
+{"event": "start", "job": "controlled_test_4", "gpu": 6, "pid": 433325}
+{"event": "start", "job": "controlled_test_5", "gpu": 5, "pid": 433331}
+{"event": "start", "job": "controlled_test_6", "gpu": 2, "pid": 433342}
+{"event": "start", "job": "controlled_test_7", "gpu": 7, "pid": 433351}
+{"event": "complete", "job": "controlled_test_3", "gpu": 3}
+{"event": "complete", "job": "controlled_test_0", "gpu": 4}
+{"event": "complete", "job": "controlled_test_2", "gpu": 1}
+{"event": "complete", "job": "controlled_test_6", "gpu": 2}
+{"event": "complete", "job": "controlled_test_4", "gpu": 6}
+{"event": "complete", "job": "controlled_test_7", "gpu": 7}
+{"event": "complete", "job": "controlled_test_1", "gpu": 0}
+{"event": "complete", "job": "controlled_test_5", "gpu": 5}
+{"event": "start", "job": "controlled_report", "gpu": 0, "pid": 435829}
+{"event": "complete", "job": "controlled_report", "gpu": 0}
+{"stage": "regions_test", "time": 1796199036.7403898, "jobs": 8}
+{"event": "start", "job": "regions_test_0", "gpu": 0, "pid": 436133}
+{"event": "start", "job": "regions_test_1", "gpu": 1, "pid": 436150}
+{"event": "start", "job": "regions_test_2", "gpu": 2, "pid": 436158}
+{"event": "start", "job": "regions_test_3", "gpu": 7, "pid": 436163}
+{"event": "start", "job": "regions_test_4", "gpu": 5, "pid": 436190}
+{"event": "start", "job": "regions_test_5", "gpu": 4, "pid": 436195}
+{"event": "start", "job": "regions_test_6", "gpu": 3, "pid": 436214}
+{"event": "start", "job": "regions_test_7", "gpu": 6, "pid": 436218}
+{"event": "complete", "job": "regions_test_6", "gpu": 3}
+{"event": "complete", "job": "regions_test_5", "gpu": 4}
+{"event": "complete", "job": "regions_test_0", "gpu": 0}
+{"event": "complete", "job": "regions_test_2", "gpu": 2}
+{"event": "complete", "job": "regions_test_4", "gpu": 5}
+{"event": "complete", "job": "regions_test_1", "gpu": 1}
+{"event": "complete", "job": "regions_test_7", "gpu": 6}
+{"event": "complete", "job": "regions_test_3", "gpu": 7}
+{"event": "start", "job": "regions_report", "gpu": 0, "pid": 440823}
+{"event": "complete", "job": "regions_report", "gpu": 0}
+{"event": "start", "job": "regions_visuals", "gpu": 0, "pid": 441324}
+{"event": "complete", "job": "regions_visuals", "gpu": 0}
+{"stage": "complete_pending_final_review", "time": 1796199386.3971128}

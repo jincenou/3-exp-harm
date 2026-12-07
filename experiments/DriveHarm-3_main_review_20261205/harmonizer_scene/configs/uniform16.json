@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "seed": 42,
+  "checkpoint": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+  "checkpoint_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "checkpoint_scope": "official temporal checkpoint operated without history",
+  "resolution": [
+    576,
+    1024
+  ],
+  "resize": "PIL LANCZOS whole frame for both input and gt",
+  "precision": "BF16 autocast; FP32 LoRA and AdamW states",
+  "timestep": 250,
+  "history_frames": 0,
+  "diffusion_forward_calls": 1,
+  "layers": [
+    4,
+    9,
+    14,
+    19
+  ],
+  "rank": 16,
+  "lora_alpha": 16,
+  "trainable_parameters": 409600,
+  "effective_batch": 8,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "max_grad_norm": 1.0,
+  "loss": "MSE(pred.float(),gt.float()) + 0.3 * LPIPS_VGG(pred.float(),gt.float()).clamp(0,0.3).mean()",
+  "checkpoint_every": 250,
+  "validation_every": 250,
+  "primary_metric": "scene-equal full-frame LPIPS VGG, unclamped",
+  "practical_relative_lpips_gain": 0.01,
+  "test_selection_policy": "Fixed final checkpoint; no test-based selection",
+  "authorization": "Active user goal: whole-image scene experts, 2026-12-06",
+  "routing_mode": "static",
+  "passes": 2,
+  "total_updates": 2994,
+  "samples": 23940,
+  "training_resolution_wh": [
+    1024,
+    576
+  ],
+  "initial_adapter": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/scene_20261206/training/common/final.pt",
+  "initial_adapter_sha256": null,
+  "validation_per_scene": 8
+}

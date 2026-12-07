@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-12-03T07:47:34.119608+00:00",
+  "status": "failed_cuda_out_of_memory",
+  "engineering_only": true,
+  "completed_optimizer_updates": 0,
+  "formal_training_started": false,
+  "gpu_physical_index": 7,
+  "gpu_was_idle_before_launch": true,
+  "full_upstream_vae_path": true,
+  "decode_current_only": false,
+  "vae_recompute": false,
+  "microbatch": 1,
+  "resolution": [
+    1024,
+    576
+  ],
+  "input_frames": 5,
+  "parameter_dtype": "float32",
+  "autocast_dtype": "bfloat16",
+  "failure_phase": "first supervised forward, VAE decode; before backward and optimizer update",
+  "memory_report": {
+    "device_capacity_gib": 47.38,
+    "process_usage_gib": 47.33,
+    "pytorch_allocated_gib": 46.67,
+    "reserved_unallocated_mib": 184.93,
+    "free_mib": 39.94,
+    "requested_mib": 82.0
+  },
+  "effective_sha256": "dd331d21d18709019edda724f26966015c89c0bc5b83403808f9a295eedf6987",
+  "log_sha256": "40bfce7f54df48b586c846b774142d2d66269baacb76a0f8b9870bdafe73e4e1",
+  "terminal_exit_code": 1,
+  "own_container_removed": true,
+  "decision": "Stop this configuration on OOM per user instruction; no low-memory alternatives and no formal S1/B1/B2 launch",
+  "interpretation": "Failure of this declared full-compute configuration; does not claim every possible Harmonizer configuration fails on 48 GB GPUs"
+}

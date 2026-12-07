@@ -1,0 +1,46 @@
+{
+  "baseline_repeat_max_abs": 0.0,
+  "zero_increment_max_abs": 0.0,
+  "rank16_prediction_max_abs": 0.0,
+  "rank16_matrix_max_abs": {
+    "unet.dit.blocks.14._checkpoint_wrapped_module.mlp.layer2": 0.0,
+    "unet.dit.blocks.19._checkpoint_wrapped_module.mlp.layer2": 0.0,
+    "unet.dit.blocks.4._checkpoint_wrapped_module.mlp.layer2": 0.0,
+    "unet.dit.blocks.9._checkpoint_wrapped_module.mlp.layer2": 0.0
+  },
+  "bank_0_prediction_max_abs": 0.0,
+  "bank_1_prediction_max_abs": 0.0,
+  "status": "passed",
+  "actual_forward": {
+    "sigma": 0.25,
+    "sigma_dtype": "torch.bfloat16",
+    "latent_shape": [
+      1,
+      16,
+      1,
+      72,
+      128
+    ],
+    "grad_enabled": false,
+    "denoise_calls": 1,
+    "dit_calls": 1,
+    "timestep": 250,
+    "history_frames": 0
+  },
+  "bank_gradient_norms": {
+    "0": {
+      "unet.dit.blocks.4.mlp.layer2": 0.001419240259565413,
+      "unet.dit.blocks.9.mlp.layer2": 0.0012870561331510544,
+      "unet.dit.blocks.14.mlp.layer2": 0.0008106926688924432,
+      "unet.dit.blocks.19.mlp.layer2": 0.00021062976156827062
+    },
+    "1": {
+      "unet.dit.blocks.4.mlp.layer2": 0.0014186243060976267,
+      "unet.dit.blocks.9.mlp.layer2": 0.0012868274934589863,
+      "unet.dit.blocks.14.mlp.layer2": 0.000810784287750721,
+      "unet.dit.blocks.19.mlp.layer2": 0.0002106329775415361
+    }
+  },
+  "backbone_unchanged": true,
+  "scope": "one real training input; all four real projection matrices; both whole-image routes; actual single-step forward/backward"
+}

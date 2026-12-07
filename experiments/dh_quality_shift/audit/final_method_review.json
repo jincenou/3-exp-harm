@@ -1,0 +1,174 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-03T01:14:41.039902+00:00",
+  "scope": "Independent final read-only methodological review of the regenerated full report, presentation summary, 18 verified statistical summaries and four visual receipts; no new GPU inference or changes to frozen model/manifests/rules. Full raw numerical re-evaluation is covered by the separately recorded automated integrity/analysis verification.",
+  "requirements": [
+    {
+      "requirement": "同曝光同GT A target→gt 与B input→gt，曝光内变体均值/场景等权",
+      "status": "evidenced",
+      "sources": [
+        "audit/pair_audit.json",
+        "audit/analysis_verification.json",
+        "audit/statistical_plan.json"
+      ],
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "两版完整七点曲线；开发选择与历史测试确认分开",
+      "status": "evidenced",
+      "sources": [
+        "reports/A/val_coarse_develop.json",
+        "reports/B/val_coarse_develop.json",
+        "reports/A/test_fine_report.json",
+        "reports/B/test_fine_report.json"
+      ],
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "最佳点位移、近最优集合、交叉表、vs联合固定值",
+      "status": "evidenced_with_structural_zero_interpretation",
+      "facts": "A/B均a=b=c=250，位移0，交换/策略差及对应区间为同值相减。",
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "预登记加密规则",
+      "status": "satisfied_without_additional_scan",
+      "facts": "同一argmin250；A/B所有紧邻候选gap均>0.001，无加密触发；结论仅限七点网格。",
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "稳定性与独立log分母",
+      "status": "evidenced_with_explicit_numeric_frequency_and_few_log_scope",
+      "facts": "开发3log、历史test4log；A生产250频率96.7%、5k250频率74.75%；B250频率100%。",
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "A在B同曝光子集复核",
+      "status": "evidenced",
+      "facts": "A、B确认各1093唯一曝光；A_test_fine_B_support清单显式绑定B_visible。",
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "Next50 Ds与独立性",
+      "status": "evidenced",
+      "facts": "17场景8log、7log与主集合重叠；1独立log含0041/0043两个场景；7/17的250精确最优。",
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "长序列同帧、外部锁步复核",
+      "status": "evidenced_only_for_locked250_quality",
+      "facts": "仅tau250，无七点最优/自适应比较信息；四条件共有930曝光，test695曝光中254与旧test重叠。",
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "逐图选择空间与可部署判断器区别",
+      "status": "evidenced",
+      "facts": "七点oracle主test提升A0.802%/0.669%，B0.563%/0.514%；不是部署效果。",
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "已知语义问题排除",
+      "status": "test_filter_vacuity_disclosed_and_development_sensitivity_verified",
+      "facts": "610标签为train529/val81/test0；test_semantic_clean不提供新独立敏感性证据。",
+      "review_status": "verified_after_clarifications"
+    },
+    {
+      "requirement": "可视对照",
+      "status": "fixed_examples_with_175_250_350_display_and_exact_hash_checks",
+      "facts": "a=b=c=250使所有样本策略gain为0，最大/最小收益选择退化为key排序；宜注明或另列非政策的175/350示意。",
+      "review_status": "verified_after_clarifications"
+    }
+  ],
+  "findings": [
+    {
+      "priority": "high",
+      "topic": "结构性零",
+      "recommendation": "明确说明交换代价、分版本收益及其[0,0]区间源于a=b=c=250，不能解读为不同时间步性能等价或该策略差异估计极精确。",
+      "resolution_status": "resolved",
+      "resolution": "正文、图注和摘要均解释a=b=c=250导致交换/gain/区间[0,0]为结构性零；不解释为不同时间步等价。"
+    },
+    {
+      "priority": "high",
+      "topic": "长序列仅250",
+      "recommendation": "直接报告tau250绝对质量、修复前后差和四条件同帧差；将零交换表解释为重复同一策略，不声称最优或动态收益验证。",
+      "resolution_status": "resolved",
+      "resolution": "改为实际input/250质量表，正文和摘要明确仅外部锁定250，不能证明长序列最优点。"
+    },
+    {
+      "priority": "medium",
+      "topic": "最优点稳定性",
+      "recommendation": "把A的5k重选350频率25.25%及+100位移21.95%写入正文；少log下避免强称低质量最佳点稳定不变。",
+      "resolution_status": "resolved",
+      "resolution": "正文表格和摘要列出A生产96.7%、5k74.75%/25.25%及位移频率；B100%；保留3log限制。"
+    },
+    {
+      "priority": "medium",
+      "topic": "细扫边界",
+      "recommendation": "说明原规则未触发，未评估275/300/325等内部候选，不排除谷底内更细位置差；本轮无需事后改规则追结果。",
+      "resolution_status": "resolved",
+      "resolution": "解释gap阈值0.001未触发及A相邻实际差；明确仅七点评估，未排除未测内部位置差。"
+    },
+    {
+      "priority": "medium",
+      "topic": "Next50原始输入基线",
+      "recommendation": "scene0029和0060各自事后最佳100仍逊于未修复输入，下降相对250不等同于超过原始输入。",
+      "resolution_status": "resolved",
+      "resolution": "正文和摘要明确0029/0060改100仍不及未经修复输入；Ds为场景GT事后上限。"
+    },
+    {
+      "priority": "medium",
+      "topic": "语义敏感性",
+      "recommendation": "test无已知问题标签需明示；可用纯CPU对val去81条后做描述性曲线复算，不改原锁。",
+      "resolution_status": "resolved",
+      "resolution": "明确train529/val81/test0及test筛除无增量信息；另以原指标CPU计算清洁val791变体/789曝光，仍两版250且不改锁。"
+    },
+    {
+      "priority": "medium",
+      "topic": "可视样例标签",
+      "recommendation": "现有三A case gain均0，不能将文字最大/近零/最小误读成存在改善与退化；可保留样本加说明并补邻近τ图作为展示。",
+      "resolution_status": "resolved",
+      "resolution": "说明全零gain使预定选图规则退化为ID并列选择；保留原样本补175/350展示并对原扫描RGB哈希；四例改固定示例标签。"
+    }
+  ],
+  "source_sha256": {
+    "audit/statistical_plan.json": "fb09fc723b71f66b5390739f667dd0072a599a6a2834253202c2ee977f835589",
+    "audit/refinement_A.json": "234e0be6cbb4b5996e5e7b98a30dc50e2116af2e9193e5299d075dbb2e8eda26",
+    "audit/refinement_B.json": "b9a812869d1843ac0b6e43008f65dd9ad93899a2265625641f4570a7eb49228f",
+    "audit/selection_A.json": "4debfb1448d8c5aca0fdbf204f4962e3643833c68b27dff79563c2d6c6478c45",
+    "audit/selection_B.json": "f6d1cb2a7bfbd6ed9e51e092e1f36b67fc4c0c153dec4a0309f9f9346398c22c",
+    "audit/final_integrity.json": "4d0d04f1344190ef9ad185bacb24a81fa1d0398acd7e1d619223639eabdd384d",
+    "audit/analysis_verification.json": "3e8631c38be16d3132878ce7188e434486334dcaac2ff1fdfd4f80f75b12275a",
+    "reports/A/val_coarse_develop.json": "2adc7c09d03131e048b4e4460158db6957e28c2b22d266340d04b4548a521445",
+    "reports/B/val_coarse_develop.json": "531061d93d8831a5b39b92962553e56fed192dcd7077544e3f1adf6fd948eef6",
+    "reports/A/test_fine_report.json": "cbde8dabcf65a397e058c9f9c868c97340f347c0577eace21891e24242f7d2c7",
+    "reports/B/test_fine_report.json": "6f18dd50be67e5b717a64f65b8d1532cdf3465c34bd5e51c652674347f109a47",
+    "reports/A/all_coarse_report.json": "7da90f944cf15ffa5d815547077d82f7b3affecb2dd98458ae546b2c0277297d",
+    "reports/B/all_coarse_report.json": "df39af85e064430c8be17ae1d0105b33ba43a5f88eba284107ccbc8b70979461",
+    "reports/A/test_fine_B_support_report.json": "04d483114dbece38069fc36748fa696fec319f2fa8918960631c267f6da19056",
+    "reports/B/test_fine_semantic_clean_report.json": "27b789edc3467e47e6af7ef22bb565842805ce0ea1d2e22a67b11ed25a49ceae",
+    "reports/next50/all_coarse_next50.json": "234dd10827ba124e19a6362f6fcf0844b7773cc1f0e7c5cc7b2f6f3a1f5d0951",
+    "reports/longseq/summary.json": "f93c8ea082156837a356aae8ccf3b0b4ba6b45f9ac3e082367a78bfd271186f8",
+    "reports/visual_cases/receipt.json": "c80e444087a75c1b5be6abca350bb204dc3cc456c5235194694f583e730442d5",
+    "实验结果报告.md": "81eff7e18f49e2d0e3c31378cad06fe97ae9ac77d133e279f918ba19fbdbee6f",
+    "汇报摘要.md": "0cf98a124cc590e38de7340aa02facf3ed783d912fe5a1738ba06e8099c99020",
+    "reports/B/val_coarse_semantic_clean_report.json": "edefb27b65b3efd051145f7315f30be556a2f00daea5f72130b4c8fa14e3f0bf",
+    "reports/visual_cases.md": "97058956aad91ab4eb2666f3159289c95d1a0f3f17768f605b7e825f8c170163"
+  },
+  "main_conclusion": "在已评估七点、固定全图VGG LPIPS和匹配数据上，质量版本改变未移动全局最佳点；主测试逐曝光oracle仅亚1%余量。Next50存在场景差异，但它属于单版本事后诊断，不能替代同内容质量对照或可部署选择器证据。",
+  "final_review_utc": "2026-12-03T01:23:56.307042+00:00",
+  "remaining_methodological_blockers": [],
+  "reviewed_summary": "汇报摘要.md",
+  "additional_cpu_diagnostic": {
+    "path": "reports/B/val_coarse_semantic_clean_report.json",
+    "variants": 791,
+    "physical_exposures": 789,
+    "production_min_tau": 250,
+    "5k_min_tau": 250,
+    "original_selection_locks_unchanged": true
+  },
+  "automated_statistical_verification": {
+    "status": "passed",
+    "summaries": 18,
+    "errors": []
+  }
+}

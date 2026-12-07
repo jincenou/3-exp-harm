@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "engineering_only": false,
+  "checkpoint": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/training/rank/final.pt",
+  "checkpoint_sha256": "97228579b58382370fcc88f7116a3f44fc96d0c205a4a8b6562389a49d1e723b",
+  "rule": "max(1e-12, 1e-6 * median positive measured c=1 increment norm over fixed first16 training ledger records)",
+  "sample_ids": [
+    "9f1f3c4b8a9b88a81ea8784487f5fb9e",
+    "8448c1079ea1ba51acc85a1e9fb7fb84",
+    "0085ca2ee97d2d0b6bbc10255d194a8e",
+    "6aa94e0116f277cbc37bbaa9b1b55b9d",
+    "a91fdc77aa59da80cf7c7b819c90e287",
+    "337a38275d4a9a5480927fe6c0340abb",
+    "4d775d104af6f327b14d317197ad98c0",
+    "488b4236706acd53ef3a35707e4c034d",
+    "9707d5b382a9a0497fca8b917a790113",
+    "31e689f35c5f60d854545c391f839178",
+    "4a5db442d62b377bf0e53c191f8fd3ed",
+    "cdad1a0fda7ccc44758b77e71281a8fe",
+    "f1cd8305fb973d5c7c12781c32673f41",
+    "ee0cf97d4d7896bf30c4713503b635e3",
+    "ae32db7a9665d79543c40dd986d78d8b",
+    "500a5df2048c909371bc0f4b7d36e07d"
+  ],
+  "split": "train",
+  "thresholds": {
+    "4": 0.00235614599609375,
+    "9": 0.0015163211669921874,
+    "14": 0.00460086572265625,
+    "19": 0.00557491357421875
+  },
+  "norms": {
+    "4": {
+      "tokens": 36864,
+      "median_positive_norm": 2356.14599609375,
+      "minimum_norm": 399.58905029296875
+    },
+    "9": {
+      "tokens": 36864,
+      "median_positive_norm": 1516.3211669921875,
+      "minimum_norm": 423.7198486328125
+    },
+    "14": {
+      "tokens": 36864,
+      "median_positive_norm": 4600.86572265625,
+      "minimum_norm": 1852.841552734375
+    },
+    "19": {
+      "tokens": 36864,
+      "median_positive_norm": 5574.91357421875,
+      "minimum_norm": 488.9618225097656
+    }
+  },
+  "source_sha256": {
+    "interventions.py": "32678af5924894fd3fc241469c1abae058c60f7756315da07c24feea40a89bb0",
+    "diagnostics.py": "d6c69fdb89044a2c3f0949ca8a017d1f75da23affd5712116d6173b4ed1793d4"
+  },
+  "matching_target": "Actual BF16 block output minus same-input block output with this adapter removed",
+  "matching_direction": "Measured native BF16 c=1 branch increment retaining local s; equals s*g*Bz in real arithmetic",
+  "selection_uses_validation_or_gt": false
+}

@@ -1,0 +1,240 @@
+Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration (https://arxiv.org/html/2605.06127v1)
+citeturn79view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2605.06127v1","lineno":null}); Total lines: 513
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Back to arXiv】
+L13: 
+L14: 【1†Why HTML?†info.arxiv.org】 【2†Report Issue】 【3†Back to Abstract】 【4†Download PDF】
+L15:   1. 【5†Abstract】
+L16:   2. 【6†1 Introduction】
+L17:   3. 【7†2 Related Work】
+L18:   4. 【8†3 Method】
+L19:     1. 【9†3.1 Problem Formulation & The Mixture-of-Experts Baseline】
+L20:       1. 【10†Limitations in the restoration setting.】
+L21:     2. 【11†3.2 Continuous Expert Assembly: Generated Low-Rank Routing】
+L22:     3. 【12†3.3 Cross-Attention Hyper-Adapter】
+L23:     4. 【13†3.4 Stable Parameter Assembly and Injection】
+L24:       1. 【14†Training objective.】
+L25:   5. 【15†4 Experiments】
+L26:     1. 【16†4.1 Experiment Settings】
+L27:     2. 【17†4.2 All-in-One Restoration on Standard AIO Benchmarks】
+L28:       1. 【18†AIO-3.】
+L29:       2. 【19†AIO-5.】
+L30:     3. 【20†4.3 Compositional Degradations on CDD-11】
+L31:     4. 【21†4.4 Qualitative Evaluation】
+L32:     5. 【22†4.5 Efficiency】
+L33:     6. 【23†4.6 Controlled Analysis】
+L34:       1. 【24†Disentangling factor source and routing rule.】
+L35:   6. 【25†5 Limitations】
+L36:   7. 【26†6 Conclusion】
+L37:   8. 【27†References】
+L38:   9. 【28†A Additional Method Details】
+L39:     1. 【29†A.1 Cross-Attention Hyper-Adapter Details】
+L40:       1. 【30†Feature condensation.】
+L41:     2. 【31†A.2 RankNorm and Sequential Low-Rank Assembly】
+L42:   10. 【32†B Detailed Experimental Settings】
+L43:     1. 【33†B.1 Datasets and Protocols】
+L44:     2. 【34†B.2 Backbone and CEA Configuration】
+L45:     3. 【35†B.3 Optimization and Training Objective】
+L46:       1. 【36†Training hardware and wall-clock cost.】
+L47:       2. 【37†Inference measurement.】
+L48:   11. 【38†C Additional Quantitative Results】
+L49:     1. 【39†C.1 Full Results on AIO-3】
+L50:     2. 【40†C.2 Full Results on AIO-5】
+L51:     3. 【41†C.3 Full Per-Category Results on CDD-11】
+L52:   12. 【42†D Additional Statistical and Ablation Studies】
+L53:     1. 【43†D.1 Paired Bootstrap Analysis on AIO-3 and AIO-5】
+L54:     2. 【44†D.2 Paired Bootstrap Analysis on CDD-11】
+L55:     3. 【45†D.3 Global Conditioning vs. Spatial Query Probing】
+L56:     4. 【46†D.4 RankNorm and Rank Sensitivity】
+L57:     5. 【47†D.5 Ablation on Injection Targets】
+L58:   13. 【48†E Additional Out-of-Distribution Evaluation】
+L59:     1. 【49†E.1 Zero-Shot Underwater Enhancement on UIEB】
+L60:   14. 【50†F Additional Qualitative Results】
+L61:     1. 【51†F.1 Qualitative Comparison on AIO-3】
+L62:     2. 【52†F.2 Qualitative Comparison on AIO-5】
+L63:     3. 【53†F.3 Qualitative Comparison on CDD-11】
+L64: 【54†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L65: 
+L66: arXiv:2605.06127v1 [cs.CV] 07 May 2026
+L67: # Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration
+L68: Haisen He Affiliation: Southern University of Science and Technology    Xiangyu Zou Affiliation: Shenzhen University    SongLin Dong Affiliation: Shenzhen University of Advanced Technology    Heng Li Affiliation: Shenzhen University of Advanced Technology    Yihong Gong Affiliation: Xi’an Jiaotong University    Zhiheng Ma ^{†}^{†}thanks: Corresponding author Affiliation: Shenzhen University of Advanced Technology
+L69: ###### Abstract
+L70: Real-world image degradation is often unknown, spatially non-uniform, and compositional, requiring all-in-one restoration models to adapt a single set of weights to diverse local corruption patterns without test-time degradation labels. Existing methods typically modulate a shared backbone with global prompts or degradation descriptors, or route features through predefined expert pools.
+L71: However, compact global conditioning can bottleneck localized degradation evidence, while static expert routing may produce homogeneous updates or rely on unstable sparse assignments. We propose Continuous Expert Assembly (CEA), a token-wise dynamic parameterization framework for all-in-one image restoration. CEA employs a lightweight Cross-Attention Hyper-Adapter to probe intermediate spatial features and synthesize instance-conditioned low-rank routing bases and residual directions.
+L72: Each spatial token then assembles its own residual update via dense signed dot-product affinities over the generated rank-wise components, avoiding external prompts, static expert banks, and discrete Top-$K$ selection. The resulting assembly rule also admits a linear-attention perspective, making its dense token-wise routing behavior transparent.
+L73: Experiments on AIO-3, AIO-5, and CDD-11 show that CEA improves average restoration quality over strong prompt-, descriptor-, and expert-based baselines, with the clearest gains on spatially varying and compositional degradations, while maintaining favorable parameter, FLOP, and runtime efficiency.
+L74: ## 1 Introduction
+L75: Real-world photographs rarely suffer from one form of degradation in isolation. Low light, haze, rain, motion blur, and sensor noise often co-occur in a single image, are spatially non-uniform, and are unknown at inference time. All-in-one (AiO) image restoration [【55†27】, 【56†37】, 【57†18】] therefore requires a single model to handle multiple degradation types and their compositions without test-time knowledge of the corruption.
+L76: While Transformer-based restorers [【58†29】, 【59†47】, 【60†52】, 【61†7】] have substantially advanced single-degradation performance through long-range and multi-scale modeling, AiO introduces a distinct difficulty: one set of weights must serve heterogeneous, spatially non-uniform corruptions that often appear in composition.
+L77: Existing AiO restorers commonly adapt a shared backbone in one of two ways. The first uses global conditioning signals, such as degradation representations, task priors, learned prompts, language instructions, or explicit degradation descriptors  [【55†27】, 【62†30】, 【63†54】, 【56†37】, 【64†9】, 【57†18】]. These signals are compact and effective, but they can compress spatially heterogeneous degradation evidence into an image-level representation.
+L78: The second allocates conditional capacity through expert branches or low-rank parameter bases  [【65†42】, 【66†14】, 【67†26】, 【68†38】, 【69†16】, 【70†50】, 【71†41】, 【72†1】, 【73†2】]. Such designs provide specialization, but they often rely on a fixed expert pool or sparse Top-$K$ routing, which can introduce assignment instability, capacity-handling overhead, or homogeneous updates across spatial locations.
+L79: What remains missing is a mechanism that is both input-adaptive and spatially adaptive, without collapsing the image into a global descriptor or restricting adaptation to static expert parameters.
+L80: We argue that AiO restoration requires a more flexible form of parameter adaptation. Instead of selecting from a static set of experts or modulating the network with a single global condition, the model should dynamically assemble restoration parameters conditioned on the input image and apply them at the token level.
+L81: This formulation is particularly suitable for compositional degradations, where different spatial tokens can receive different residual updates while sharing a compact and efficient input-conditioned parameter space.
+L82: 【74†Image: Refer to caption】 Figure 1: Conceptual comparison of adaptation paradigms for All-in-One Image Restoration. (a) Representative global or discrete expert adaptation. A compact image-level signal or sparse router selects or modulates a fixed set of parameters, which can become coarse when degradations vary spatially or appear in composition. (b) Continuous Expert Assembly (CEA).
+L83: A lightweight hyper-adapter probes spatial features and generates instance-conditioned low-rank routing bases $A(x)$ and residual directions $B(x)$. Each spatial token uses dense signed dot-product affinities to assemble its own residual update $\Delta Y_{n}$, enabling instance-conditioned low-rank residual assembly without discrete expert selection.
+L84: To this end, we propose Continuous Expert Assembly (CEA), a token-wise dynamic parameterization framework for all-in-one image restoration. CEA synthesizes instance-conditioned low-rank routing bases and residual directions from the current degraded image. Each spatial token then assembles its own additive residual update through dense signed dot-product affinities over these generated rank-wise components.
+L85: In this way, CEA replaces discrete selection from fixed experts with continuous assembly in an input-generated residual subspace, enabling fine-grained adaptation without static expert pools or hard routing decisions.
+L86: CEA is implemented with a lightweight Cross-Attention Hyper-Adapter. Rather than pooling intermediate features into a single global descriptor, the adapter uses learnable queries to probe condensed spatial contexts and decode them into routing bases and residual directions. The assembled residual updates are injected into the attention projections of the restoration backbone, allowing spatial feature interactions to adapt to the degradation structure of each image.
+L87: From a modeling perspective, the proposed assembly rule admits a linear-attention-style algebraic view. The token-wise residual can be written as a dot-product interaction between spatial tokens and dynamically synthesized routing bases, followed by a weighted combination of synthesized residual directions. In this form, spatial tokens serve as queries, while the generated routing bases and residual directions play roles analogous to keys and values.
+L88: This view makes the dense routing behavior of CEA transparent: each token continuously assembles its own residual update from an input-conditioned low-rank component space.
+L89: We evaluate CEA on standard AiO restoration benchmarks, including AIO-3, AIO-5, and CDD-11 compositional degradations. CEA improves average restoration quality over prompt-, descriptor-, and expert-based baselines, with the clearest gains under spatially varying and compositional degradations, while maintaining favorable parameter, FLOP, and runtime efficiency.
+L90: 
+L91: Our contributions are summarized as follows:
+L92: 
+L93:   * •
+L94: We propose Continuous Expert Assembly, a token-wise dynamic parameterization framework that synthesizes input-conditioned low-rank routing bases and residual directions for fine-grained AiO restoration.
+L95: 
+L96:   * •
+L97: 
+L98: We design a lightweight Cross-Attention Hyper-Adapter that probes spatial degradation contexts and generates dynamic low-rank factors on the fly, avoiding both global prompt bottlenecks and static expert pools.
+L99: 
+L100:   * •
+L101: We present a linear-attention-style interpretation of CEA, showing that dense token-wise residual assembly can be written as softmax-free dot-product aggregation between spatial tokens, generated routing bases, and generated residual directions.
+L102: 
+L103:   * •
+L104: 
+L105: Extensive experiments on AIO-3, AIO-5, and CDD-11 demonstrate that CEA achieves strong average restoration performance with favorable parameter count, computational cost, and runtime efficiency, especially under compositional degradations.
+L106: ## 2 Related Work
+L107: Restoration backbones. Image restoration has evolved from discriminative CNN restorers such as DnCNN [【75†55】], MPRNet [【76†51】], HINet [【77†5】], and NAFNet [【78†4】], to architectures with stronger global interaction, including IPT [【79†3】] and MAXIM [【80†45】]. Transformer-based restorers have further improved long-range dependency modeling and high-resolution restoration through efficient attention and hierarchical designs, as in SwinIR [【58†29】], Uformer [【59†47】], Restormer [【60†52】], and CAT [【61†7】].
+L108: These backbones provide strong restoration priors, but they are typically optimized for individual degradations. AiO restoration requires a single backbone to adapt its computation under unknown, spatially varying, and compositional degradations.
+L109: All-in-one restoration and conditioning. AiO restoration targets a single model that handles multiple degradation types under unknown corruption. AirNet learns degradation representations to guide a shared restorer [【55†27】]; TAPE introduces task-agnostic prior embeddings for cross-task restoration [【62†30】]; IDR formulates multi-degradation restoration through reusable degradation ingredients [【63†54】]; and TransWeather addresses unified adverse-weather restoration [【81†23】].
+L110: A related line conditions restoration with learned prompts, visual prompts, language instructions, or explicit degradation descriptors, including PromptIR [【56†37】], ProRes [【82†33】], PIP [【83†28】], InstructIR [【64†9】], and OneRestore [【57†18】]. These methods are effective when the conditioning signal captures the degradation well, but global prompts or descriptors can become coarse when degradations vary spatially or appear in composition.
+L111: CEA instead generates parameter components from spatially probed features and assembles token-specific updates.
+L112: Conditional computation and expert allocation. Mixture-of-Experts allocates capacity by routing inputs to expert modules [【65†42】]. Scalable sparse MoE systems such as Switch Transformer and GShard activate only a subset of experts and typically introduce routing decisions, capacity handling, or load-balancing objectives  [【66†14】, 【67†26】]. Vision MoE extends this idea to visual recognition [【84†40】].
+L113: In image restoration, AdaptIR uses heterogeneous expert branches for parameter-efficient adaptation [【69†16】], while MoCE-IR introduces complexity experts for all-in-one restoration [【70†50】]. Soft MoE replaces hard Top-$K$ assignment with dense differentiable mixing over a fixed expert set [【68†38】]. CEA shares the goal of avoiding hard expert assignment, but differs in the object being mixed. Sparse and soft MoE methods mix outputs or representations produced by a sample-independent expert bank.
+L114: In contrast, CEA first generates an input-conditioned low-rank residual subspace and then lets each spatial token assemble an additive update over this generated subspace. Thus, the rank-wise components are not fixed expert networks, and the routing weights are signed dot-product affinities rather than normalized probabilities over a static expert pool.
+L115: Low-rank and dynamic parameterization. Parameter-efficient adaptation methods, including Adapters [【85†20】], LoRA [【86†21】], AdaLoRA [【87†56】], and DoRA [【88†31】], show that low-rank updates can efficiently adapt large backbones. Hypernetworks and dynamic filters generate sample-conditioned parameters for adaptive computation [【89†19】, 【90†10】, 【91†49】, 【92†6】, 【93†34】].
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn79view1 [wordlim: 200] Source: open({"ref_id":"https://arxiv.org/html/2510.24711v3","lineno":null}); 
+URL https://arxiv.org/html/2510.24711v3 is not accessible via this tool.--------------------------------------------------------------------------------
+Scaling Mixture-of-Experts Image Generators with Better Representations (https://arxiv.org/html/2611.41781v1)
+citeturn79view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2611.41781v1","lineno":null}); Total lines: 685
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Work】
+L16:     1. 【6†Mixture of experts in language models.】
+L17:     2. 【7†Mixture of experts in visual generation.】
+L18:     3. 【8†Representation learning for diffusion.】
+L19:   4. 【9†3 Method】
+L20:     1. 【10†3.1 Preliminaries】
+L21:       1. 【11†Flow matching.】
+L22:       2. 【12†Mixture of experts.】
+L23:     2. 【13†3.2 Representation grounding】
+L24:       1. 【14†Representation alignment.】
+L25:       2. 【15†Semantic latents.】
+L26:     3. 【16†3.3 Architecture and optimization】
+L27:       1. 【17†MoE designs.】
+L28:       2. 【18†Optimizer.】
+L29:   5. 【19†4 Experiments】
+L30:     1. 【20†Setup.】
+L31:     2. 【21†4.1 Representation breaks the Sparsity Ceiling】
+L32:       1. 【22†Sparsity Ceiling.】
+L33:       2. 【23†Representation alignment.】
+L34:       3. 【24†Semantic latents.】
+L35:       4. 【25†Text-to-image pre-training.】
+L36:       5. 【26†Expert specialization.】
+L37:     3. 【27†4.2 Compute efficiency】
+L38:     4. 【28†4.3 System-level comparison】
+L39:       1. 【29†Class-conditional ImageNet $256{\times}256$.】
+L40:       2. 【30†Text-to-image.】
+L41:     5. 【31†4.4 Ablations】
+L42:       1. 【32†Optimizer.】
+L43:       2. 【33†MoE designs.】
+L44:   6. 【34†5 Conclusion】
+L45:   7. 【35†References】
+L46:   8. 【36†A Experimental setup】
+L47:     1. 【37†A.1 Text-to-image】
+L48:       1. 【38†Scaling study.】
+L49:       2. 【39†System-level model.】
+L50:       3. 【40†Evaluation.】
+L51:       4. 【41†Baselines.】
+L52:     2. 【42†A.2 Class-conditional】
+L53:   9. 【43†B MoE design and optimization】
+L54:     1. 【44†B.1 MoE layer parameter accounting】
+L55:     2. 【45†B.2 Optimizer and training stability】
+L56:   10. 【46†C Additional quantitative results】
+L57:     1. 【47†C.1 Representation breaks the Sparsity Ceiling】
+L58:     2. 【48†C.2 Dense scaling and equivalent compute】
+L59:     3. 【49†C.3 Compute efficiency on ImageNet】
+L60:     4. 【50†C.4 Detailed text-to-image benchmarks】
+L61:   11. 【51†D Routing and specialization analysis】
+L62:     1. 【52†D.1 Effective number of experts】
+L63:     2. 【53†D.2 Expert distinctness and class specialization】
+L64:       1. 【54†Expert distinctness.】
+L65:       2. 【55†Specialization without an alignment loss.】
+L66:     3. 【56†D.3 Concept-specialized experts in text-to-image generation】
+L67:   12. 【57†E Additional visual results】
+L68:     1. 【58†E.1 Class-conditional generation】
+L69:     2. 【59†E.2 Text-to-image generation】
+L70: 【60†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L71: 
+L72: arXiv:2611.41781v1 [cs.CV] 30 Nov 2026
+L73: # Scaling Mixture-of-Experts Image Generators with Better Representations
+L74: Junchen Liu Affiliation: NVIDIA Affiliation: University of Toronto    Wei Xiong Affiliation: NVIDIA    Ruofan Liang Affiliation: NVIDIA    Xuanchi Ren Affiliation: University of Toronto    Zian Wang Affiliation: University of Toronto    Yifan Lu Affiliation: University of Toronto    Sanja Fidler Affiliation: University of Toronto    Jialiang Wang Affiliation: NVIDIA    Shalini De Mello Affiliation: NVIDIA    Haithem Turki Affiliation: NVIDIA
+L75: ###### Abstract
+L76: Sparse mixture-of-experts (MoE) architectures let language models grow to trillions of parameters while activating only 3–10% of them per token. Visual generators have not followed: most state-of-the-art models remain dense, and when experts are added while each token activates the same number of them, the gains eventually plateau. We call this the Sparsity Ceiling.
+L77: The experts remain utilized, so routing collapse does not explain this plateau; instead, we argue that it stems from the semantically weak representations learned from reconstruction or denoising alone, which leave the experts little to specialize on. We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser’s intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-$K$ routing.
+L78: With stronger representations, Repr-MoE breaks the Sparsity Ceiling: on ImageNet $256{\times}256$, increasing the expert count from 256 to 1024 reduces unguided FID by up to 23%. Paired with multi-head latent experts and the MuonH optimizer, Repr-MoEs match the guided FID of dense models with about half the per-image FLOPs, reach the final FIDs of PixelDiT and RAE in $4.1\times$ fewer epochs, and achieve state-of-the-art FIDs of 1.32 without guidance and 0.98 with guidance after 80 epochs.
+L79: In text-to-image generation, a pixel-space Repr-MoE that activates only 10% of its 11.2B parameters outperforms strong pixel-space baselines on GenEval, DPG and Qwen-Image-Bench (QBench) at both 512 and 1024 resolution, and is comparable on GenEval and QBench to latent-space models that activate 2–18$\times$ as many parameters.
+L80: 【61†Image: [Uncaptioned image]】
+L81: 
+L82: Figure 1: Visual results of Repr-MoE on text-to-image generation. All images are generated in pixel space by a sparse MoE that activates 1.1B of its 11.2B parameters. Additional examples are provided in Appendix 【59†E.2】.
+L83: 
+L84: \abscontent
+L85: ## 1 Introduction
+L86: Diffusion transformers have become the backbone of modern visual generation, and their quality improves as model size increases [【62†87】, 【63†77】, 【64†128】, 【65†71】]. However, the training and inference costs of dense models grow with scale, as all parameters are activated at every denoising step. Language models faced the same trade-off and have largely resolved it with sparse mixture-of-experts (MoE) architectures [【66†99】, 【67†38】, 【68†54】, 【69†26】], which route each token to a small subset of experts.
+L87: As experts are added while each token activates the same number of them, these models become sparser and keep improving over a wide range of sparsity [【70†60】], and frontier MoEs now have up to trillions of parameters while activating only 3–10% of them per token [【71†27】, 【72†28】, 【70†60】, 【73†61】].
+L88: One would expect visual generators to benefit in the same way, but so far they have not. Most state-of-the-art visual generators remain dense, and prior image and video MoEs report diminishing returns from additional experts [【74†100】, 【75†78】] and smaller compute savings than in language models [【76†43】]. We observe the same pattern across class-conditional and text-to-image generation: with the number of activated experts held fixed, our MoEs first improve as experts are added but then plateau (Figs.
+L89: 【77†2】 and 【78†5】). We call this the Sparsity Ceiling.
+L90: Figure 2: A semantically strong representation breaks the Sparsity Ceiling. MiniT2I at four scales, S to XL, 0.17B to 1.1B activated parameters, trained without REPA (weak representation) and with REPA (strong representation) [【79†127】]. At each scale, the number of activated experts is fixed, and $N$ grows from 16 to 512. Bottom: dense training compute to match each MoE’s validation loss, relative to the MoE’s (extrapolated beyond the largest dense model where needed).
+L91: The experts remain utilized (Sec. 【22†4.1】), so routing collapse does not explain the plateau. Instead, we find that experts specialize poorly: tokens from different classes stay intermixed at the MoE’s input, and images of different classes share many experts (Fig. 【80†3】, left). Prior visual MoEs note this lack of specialization and add semantic router guidance [【81†117】, 【82†123】].
+L92: However, a router can only partition the features it is given, and features from reconstruction or denoising alone are semantically weak compared with self-supervised vision encoders [【79†127】, 【83†135】]. We therefore argue that the Sparsity Ceiling stems from semantically weak representations.
+L93: In this work, we introduce Repr-MoE, which lets image generators benefit from more experts without activating more of them by strengthening their visual representations (Fig. 【84†4】). We ground the generator in pretrained visual knowledge via two routes: aligning the denoiser’s intermediate features with a frozen vision encoder, as in REPA [【79†127】], or generating directly in semantic latent spaces such as FLUX.2 VAE [【85†6】] and RAE [【83†135】, 【86†103】].
+L94: Both retain standard top-$K$ routing with load balancing, without prescribing semantic groups or expert assignments.
+L95: Semantically stronger representations give experts a clearer basis for specialization. With REPA, for example, tokens cluster by class, and images of different classes are routed to largely different experts (Fig. 【80†3】, right). Most importantly, this more differentiated expert usage accompanies continued improvements as experts are added, extending gains beyond the original plateau.
+L96: On ImageNet, increasing the expert count from 256 to 1024 reduces unguided FID [【87†49】] by up to 23% across seven alignment encoders, with consistent gains across four semantic latent spaces (Fig. 【78†5】 and Table 【88†1】). These benefits extend to text-to-image pre-training: a 512-expert model matches the validation loss of a dense model trained with an estimated 3.4$\times$ its compute, compared with 2.6$\times$ without REPA (Fig. 【77†2】).
+L97: Turning this insight into effective large-scale models also requires a suitable training recipe. We therefore systematically study architectural and optimization choices for MoE diffusion transformers. Through controlled ablations in both pixel and latent space, we examine expert granularity, shared experts, multi-head latent designs [【89†121】, 【90†34】, 【91†25】], and Muon-family optimizers [【92†58】, 【93†73】, 【94†118】].
+L98: We identify which choices improve quality at matched activated compute and show that optimization substantially affects MoE’s advantage over dense models (Table 【95†3】 and Appendix 【45†B.2】). These findings establish a practical recipe combining representation grounding, multi-head latent experts, and hyperball Muon (MuonH).
+L99: The resulting models show strong performance on both ImageNet and text-to-image generation. On ImageNet, Repr-MoEs match the guided FID of dense models with about half the per-image FLOPs (Fig. 【96†6】). At scale, with about the same activated parameters as the dense models they build on, they reach the final FID of PixelDiT and RAE in $4.1\times$ fewer epochs (Fig. 【97†8】) and achieve state-of-the-art FIDs of 1.32 without guidance and 0.98 with guidance on RAEv2 latents after 80 epochs (Table 【98†2】).
+L100: In text-to-image generation, a pixel-space Repr-MoE that activates 10% of its 11.2B parameters outperforms strong pixel-space baselines on GenEval, DPG and Qwen-Image-Bench [【99†67】] (QBench) at both 512 and 1024 resolution, and is comparable on GenEval and QBench to latent-space models that activate 2–18$\times$ as many parameters (Table 【100†4】).
+L101: 【101†Image: Refer to caption】 Figure 3: A semantically strong representation lets experts specialize. PixelDiT-B/16 MoEs with $N{=}256$ without REPA (weak representation, left) and with REPA (strong representation, right), on eight randomly drawn ImageNet classes with the first eight validation images of each, at noise level $t{=}0.5$. Top: t-SNE of the tokens entering the aligned MoE layer, colored by class. Bottom: routing similarity between images.
+L102: With REPA, tokens cluster by class, and images of different classes share few experts.
+L103: Our contributions are fourfold: 1. we confirm the Sparsity Ceiling across diverse image generation settings and link it to semantically weak representations; 2. we show that grounding the generator in pretrained semantic representations breaks the Sparsity Ceiling; 3. we systematically study scalable training recipes for MoE diffusion transformers via controlled ablations and identify multi-head latent experts and MuonH as effective; and 4.
+L104: we train Repr-MoEs reaching state-of-the-art FIDs of 1.32 without and 0.98 with guidance on ImageNet $256{\times}256$ and outperforming strong pixel-space text-to-image baselines.
+L105: ## 2 Related Work
+L106: #### Mixture of experts in language models.
+L107: Sparse MoE layers [【66†99】] route each token to a few experts, decoupling capacity from per-token compute in autoregressive [【102†64】, 【67†38】, 【68†54】, 【69†26】, 【71†27】, 【72†28】, 【103†81】, 【70†60】, 【73†61】] and diffusion [【104†139】, 【105†4】, 【106†94】] language models.
+L108: Prior work studies load balancing, routing [【107†138】, 【108†89】, 【109†110】, 【110†57】, 【111†65】], and expert behavior [【112†114】, 【113†109】, 【114†10】], while scaling studies find that more, finer experts improve efficiency up to a compute-dependent optimum [【69†26】, 【115†24】, 【116†76】, 【117†1】, 【118†134】, 【119†82】, 【70†60】]. These gains have not carried over to visual generation.
+L109: #### Mixture of experts in visual generation.
+L110: Following early use in recognition [【120†95】], visual generators have applied MoEs across noise levels [【121†3】, 【122†40】, 【123†86】, 【124†108】], inside U-Nets [【125†124】], and in latent and pixel-space diffusion transformers [【126†39】, 【127†104】, 【128†75】, 【129†53】, 【130†2】, 【131†98】, 【132†21】, 【133†8】, 【134†136】, 【135†33】].
+L111: Yet adding experts brings modest compute savings [【76†43】] and diminishing returns [【74†100】, 【75†78】] while the models typically still activate 10–40% of their parameters, against 3–10% in frontier language MoEs [【71†27】, 【72†28】, 【70†60】, 【73†61】]. Several prior works explore redesigning token routing [【127†104】, 【130†2】, 【74†100】, 【136†130】, 【137†30】].
+L112: Closest to ours, ProMoE [【81†117】] and SplitMoE [【82†123】] guide the router semantically to encourage specialization, but derive this guidance from the denoiser’s own features or from VAE features rather than a pretrained vision encoder, and study at most 100 experts. In contrast, we keep a standard top-$K$ router and pair a semantically stronger representation with a multi-head latent MoE layer and the MuonH optimizer, which sustains gains up to 1024 experts.
+L113: Figure 4: Repr-MoE overview. Left: we ground the model in a frozen pretrained encoder either by (a) aligning the hidden states of one block with its features or by (b) generating in a latent space shaped by it. Pixel-space models have no autoencoder (dashed) and use (a). Middle: a transformer block with the FFN replaced by MoE. Right: the multi-head latent MoE layer, which routes each of $H$ heads to its top-$K$ of $N$ experts in a latent space and adds a shared expert.
+L114: #### Representation learning for diffusion.
+

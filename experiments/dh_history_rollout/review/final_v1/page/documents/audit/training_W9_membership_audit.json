@@ -1,0 +1,225 @@
+{
+  "scope": "new paired5k30k frozen_train_scenes; 30k source visibility evidence",
+  "window_index_sha256": "5c9c060f4bfe7bcdb258a9dea913eb568d089fb28513f89f7a9c8215f73c36d8",
+  "counts": {
+    "segments": 243,
+    "frames": 3292,
+    "frames_without_visible_insert": 2231,
+    "frames_with_some_selected_invisible": 3142,
+    "frames_with_explicit_active_instance_tokens": 0,
+    "frames_with_partial_object_occlusion": 1018,
+    "segments_with_visible_set_change": 28,
+    "within_segment_visible_set_changes": 28,
+    "within_segment_zero_nonzero_changes": 20
+  },
+  "interpretation": {
+    "selected_members": "The scene-level inserted subset in group.instance_tokens and recipe.members; shared across the group camera views.",
+    "visible_members": "Per-view object_visibility entries with visible_pixels > 0, which can change within a retained candidate segment.",
+    "active_instance_tokens": "Not a filtering field in audit_training_windows.py. Do not equate selected-members metadata with long-v1 per-frame active_instance_tokens.",
+    "history_policy": "Do not reset history for entry/exit/occlusion/zero-visible insert/member-combination change within a predefined sequence.",
+    "coverage_limit": "Current candidate list inherits publisher tracks keyed by selected instance set; it does not claim all cross-set natural-transition windows. A publisher track boundary alone is not evidence of a real asset-plan change."
+  },
+  "evidence_examples": [
+    {
+      "segment_id": "new_paired_5k30k_00021",
+      "scene": "scene-0004",
+      "camera": "CAM_BACK_RIGHT",
+      "before": {
+        "token": "cea4ed2e7d0f4ba99678dbfec73e099c",
+        "id": "c1c7d7fadb2a90da05ab4d4cbcfe3f6d",
+        "source_group_id": "bcd081e9483043d8d932dc4e0903ea8ca9b91101c5aa82e180a533d4b6ad8bcc",
+        "visible": [],
+        "selected": [
+          "6c2f6afc232e44f9bdfd1045e8a8f2be",
+          "a326c569f4a84999a361a7f1a61af12d"
+        ],
+        "time": 1531883993527893
+      },
+      "after": {
+        "token": "48220659c5bb4636bf1842be14312468",
+        "id": "4ed8a44ac88c05bd2c4880508851c6c8",
+        "source_group_id": "0f8991c737dc21cfdfce65f537ff09a833178f938949b3fd00d865dc0c0abc81",
+        "visible": [
+          "a326c569f4a84999a361a7f1a61af12d"
+        ],
+        "selected": [
+          "6c2f6afc232e44f9bdfd1045e8a8f2be",
+          "a326c569f4a84999a361a7f1a61af12d"
+        ],
+        "time": 1531883993627893
+      }
+    },
+    {
+      "segment_id": "new_paired_5k30k_00040",
+      "scene": "scene-0004",
+      "camera": "CAM_FRONT_RIGHT",
+      "before": {
+        "token": "e205fdcd905f48a4bbeb192745a8b5cc",
+        "id": "de150c7b2b72445d47ac080e8fda06a9",
+        "source_group_id": "637e8b88dfebba3f5103d5aba8a00f4c1300bb65d84da50e5542b6ab281216e0",
+        "visible": [
+          "a326c569f4a84999a361a7f1a61af12d"
+        ],
+        "selected": [
+          "6c2f6afc232e44f9bdfd1045e8a8f2be",
+          "a326c569f4a84999a361a7f1a61af12d"
+        ],
+        "time": 1531883994170339
+      },
+      "after": {
+        "token": "4c691fa5bcae4c7c94e142fb7621bfdc",
+        "id": "488b4236706acd53ef3a35707e4c034d",
+        "source_group_id": "2478e231ee64fc7e3430cc3c7024349c67dd6da4a6ead0dbd53788af75e90add",
+        "visible": [],
+        "selected": [
+          "6c2f6afc232e44f9bdfd1045e8a8f2be",
+          "a326c569f4a84999a361a7f1a61af12d"
+        ],
+        "time": 1531883994270339
+      }
+    },
+    {
+      "segment_id": "new_paired_5k30k_00231",
+      "scene": "scene-0045",
+      "camera": "CAM_FRONT_LEFT",
+      "before": {
+        "token": "3d56a3dd753e43febeb04a7f95f652eb",
+        "id": "1c3a1b69b03747d166d0a4c556ecede9",
+        "source_group_id": "e05f8ac6909f669be796306892135f999545588d3bf4292f1a6c9696f16842e5",
+        "visible": [
+          "80beab672a8c4349a6ff47aac7000d1f",
+          "db91e141f9e64d28bfbf2bf29d573f46"
+        ],
+        "selected": [
+          "80beab672a8c4349a6ff47aac7000d1f",
+          "db91e141f9e64d28bfbf2bf29d573f46"
+        ],
+        "time": 1532402005354844
+      },
+      "after": {
+        "token": "52f60971876e498090a8a5bdb342ee93",
+        "id": "c3b3ab1c718b630838dbc54558b7d489",
+        "source_group_id": "890385abfadfc0f5f27f72e2955194118a60c7945a2bc5cbb9b6425254d9f19f",
+        "visible": [
+          "80beab672a8c4349a6ff47aac7000d1f"
+        ],
+        "selected": [
+          "80beab672a8c4349a6ff47aac7000d1f",
+          "db91e141f9e64d28bfbf2bf29d573f46"
+        ],
+        "time": 1532402005404844
+      }
+    },
+    {
+      "segment_id": "new_paired_5k30k_00292",
+      "scene": "scene-0046",
+      "camera": "CAM_FRONT_LEFT",
+      "before": {
+        "token": "b06fc6ce0ff04479b88aff0be7a78c71",
+        "id": "1522380f40f7bb413840932571c20d1a",
+        "source_group_id": "da9ae341d9bb5a308af6a3d952911db72226b6a3f95f805918459f3afda78c1b",
+        "visible": [],
+        "selected": [
+          "338758411de048aaab24506035f58c39",
+          "7d50b068cd03418aba34cbd761994eb9"
+        ],
+        "time": 1532402055154844
+      },
+      "after": {
+        "token": "bd5c16e3eb404786b9cbbb9170a0389a",
+        "id": "8af805e0df1357f6b1120abd8c3470d1",
+        "source_group_id": "d6ee94948cb3292748523f2043319c06ccf90aef69397c6e0015e0c216a65aa2",
+        "visible": [
+          "7d50b068cd03418aba34cbd761994eb9"
+        ],
+        "selected": [
+          "338758411de048aaab24506035f58c39",
+          "7d50b068cd03418aba34cbd761994eb9"
+        ],
+        "time": 1532402055254844
+      }
+    },
+    {
+      "segment_id": "new_paired_5k30k_00581",
+      "scene": "scene-0061",
+      "camera": "CAM_BACK_RIGHT",
+      "before": {
+        "token": "56d3473bede74a9f936a643aa979f8bc",
+        "id": "a5280992e22193398a07b7d82e07c8aa",
+        "source_group_id": "7e55baecf87ec747f4375a43abef60fb6b543b87159c36b4c3d2135819e1bd3a",
+        "visible": [
+          "61dd7d03d7ad466d89f901ed64e2c0dd",
+          "a0049f95375044b8987fbcca8fda1e2b"
+        ],
+        "selected": [
+          "291e6cccbc254f2ab4eadfe98331dfec",
+          "61dd7d03d7ad466d89f901ed64e2c0dd",
+          "a0049f95375044b8987fbcca8fda1e2b"
+        ],
+        "time": 1532402942277893
+      },
+      "after": {
+        "token": "bcdfa861ccdb4dfea6a6a95e9163337b",
+        "id": "c931b57458392d36d0d9887828bd894d",
+        "source_group_id": "e5320619712178f3fc3cb7a3101c41773316e9e49ba821f214c2d1ed2576bc21",
+        "visible": [
+          "291e6cccbc254f2ab4eadfe98331dfec",
+          "61dd7d03d7ad466d89f901ed64e2c0dd",
+          "a0049f95375044b8987fbcca8fda1e2b"
+        ],
+        "selected": [
+          "291e6cccbc254f2ab4eadfe98331dfec",
+          "61dd7d03d7ad466d89f901ed64e2c0dd",
+          "a0049f95375044b8987fbcca8fda1e2b"
+        ],
+        "time": 1532402942377893
+      }
+    },
+    {
+      "segment_id": "new_paired_5k30k_00595",
+      "scene": "scene-0061",
+      "camera": "CAM_FRONT_RIGHT",
+      "before": {
+        "token": "2c7db8f340ca49d896ad26bd2be5cc03",
+        "id": "3ba4bd01c865f8823cedd94a06bb10a5",
+        "source_group_id": "f59b4b749dad6568420e8128610f3192cab16e313eb34edff2b4bf114761cc00",
+        "visible": [
+          "291e6cccbc254f2ab4eadfe98331dfec",
+          "61dd7d03d7ad466d89f901ed64e2c0dd"
+        ],
+        "selected": [
+          "291e6cccbc254f2ab4eadfe98331dfec",
+          "61dd7d03d7ad466d89f901ed64e2c0dd",
+          "a0049f95375044b8987fbcca8fda1e2b"
+        ],
+        "time": 1532402940920339
+      },
+      "after": {
+        "token": "4345ec42b25d4698bfe70ebbb4107b79",
+        "id": "004085bcc457b13efc23557fe4ffb88e",
+        "source_group_id": "8de73e2e9557ec8663987dd4982365f2da5d62e36105770f7342e489d099f486",
+        "visible": [
+          "291e6cccbc254f2ab4eadfe98331dfec"
+        ],
+        "selected": [
+          "291e6cccbc254f2ab4eadfe98331dfec",
+          "61dd7d03d7ad466d89f901ed64e2c0dd",
+          "a0049f95375044b8987fbcca8fda1e2b"
+        ],
+        "time": 1532402941020339
+      }
+    }
+  ],
+  "source_code_refs": [
+    "splatad_pair/tools/publish_production_dataset.py:284",
+    "splatad_pair/tools/render_object_subsets_v9.py:485",
+    "splatad_pair/temporal_subsets.py:29",
+    "dh_history_rollout/scripts/audit_training_windows.py:41"
+  ],
+  "unchanged_indexes": [
+    "data_val_short5k_frames.jsonl",
+    "data_val_matched_frames.jsonl",
+    "data_long_v1_frames.jsonl",
+    "training_W9_segments.jsonl"
+  ]
+}

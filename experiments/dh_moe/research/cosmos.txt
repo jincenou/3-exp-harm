@@ -1,0 +1,8 @@
+/usr/local/lib/python3.12/dist-packages/cosmos_predict2/models/text2image_dit.py 3c62533544d38908cae15498749bd3cc4266254d8ae39c9dd972e8d9f4458a09
+224:         torch.nn.functional.scaled_dot_product_attention(q_B_H_S_D, k_B_H_S_D, v_B_H_S_D), "b h ... l -> b ... (h l)"
+230: class Attention(nn.Module):
+1072:                 rearrange(normalized_x_B_T_H_W_D, "b t h w d -> b (t h w) d"),
+1077:             "b (t h w) d -> b t h w d",
+1095:                     rearrange(_normalized_x_B_T_H_W_D, "b t h w d -> b (t h w) d"),
+1099:                 "b (t h w) d -> b t h w d",
+1120:         result_B_T_H_W_D = self.mlp(normalized_x_B_T_H_W_D)

@@ -1,0 +1,168 @@
+{
+  "protocol_id": "dh_history_rollout_A_v1",
+  "status": "frozen_before_test_inference",
+  "created_utc": "2026-12-02T13:59:00.688756+00:00",
+  "data_root": "/mnt/ojc/workplace2/dataset/long_sequence_demos/versions/v1",
+  "manifest_sha256": "3f57465163bb70aba507f01df2652a7d67a02439e7f9e9ce4e8f7640072e21f6",
+  "official_commit": "826c1998796e024bc82c9843b3ec515c50737573",
+  "model_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "inference": {
+    "timestep": 250,
+    "width": 1024,
+    "height": 576,
+    "dtype": "bfloat16",
+    "history_offsets": [
+      -1,
+      -2,
+      -3,
+      -4
+    ],
+    "burn_in": 4,
+    "input_resize": "BILINEAR",
+    "output_resize": "BICUBIC",
+    "output_format": "PNG_RGB8",
+    "seed": 42,
+    "seed_policy": "physical_exposure_sha256",
+    "use_sched": true,
+    "vae_skip_connection": false,
+    "deterministic_algorithms": true
+  },
+  "diagnostics": {
+    "restart_fraction": 0.5,
+    "perturb_fraction": 0.3333333333333333,
+    "history_lag": 1,
+    "region_xyxy": [
+      0.4,
+      0.4,
+      0.6,
+      0.6
+    ],
+    "delta_rgb_8bit": [
+      8,
+      8,
+      8
+    ],
+    "minimum_followup_frames": 12,
+    "followup_frames": 48
+  },
+  "evaluation": {
+    "size": [
+      1024,
+      576
+    ],
+    "color_space": "RGB_sRGB",
+    "image_range": [
+      0,
+      1
+    ],
+    "resize": "BILINEAR",
+    "psnr": "RGB_MSE_data_range_1",
+    "ssim": "Gaussian_11_sigma1.5_valid",
+    "lpips": "VGG_standard_spatial_false",
+    "flow": "torchvision_RAFT_Large_C_T_SKHT_V2",
+    "flow_updates": 12,
+    "fb_consistency": "squared_norm_error <= 0.5 + 0.01*(squared_norm_forward + squared_norm_warped_backward)",
+    "twe": "valid_pixel_RGB_L1_shared_GT_motion",
+    "region_definition": "union_across_5000_30000_multi_edit_support_and_native_actor_proxy; static_background_semantics_unavailable",
+    "fvd": "N/A_insufficient_independent_videos"
+  },
+  "statistics": {
+    "independent_unit": "scene/log",
+    "primary_stage": "fifth_frame_onwards",
+    "segments": "three_equal_count_bins_after_first_four",
+    "paired_differences": [
+      "A3-A0",
+      "A3-A1",
+      "A3-A2",
+      "A3-restart"
+    ],
+    "uncertainty": "paired_scene_or_log_bootstrap_2000_seed42_descriptive_small_n",
+    "no_test_tuning": true
+  },
+  "data_roles": {
+    "test": [
+      "scene-0018",
+      "scene-0103",
+      "scene-0637"
+    ],
+    "train_demo": [
+      "scene-1081"
+    ],
+    "val_long_sequences": 0,
+    "test_use": "fixed_protocol_final_A_evaluation_only",
+    "B_gate": "val_evidence_of_feedback_related_degradation_and_verified_common_single_frame_checkpoint",
+    "val_short_sequences": "3 independent scenes, 17/18/28 matched frames, 5k/30k and none/multi; no long-val claims"
+  },
+  "branches": [
+    "A0",
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "test_evaluation_authorized": true,
+  "B": {
+    "status": "not_started_conditional",
+    "self_rollout_benefit": "unverified",
+    "single_frame_checkpoint": "not_yet_verified",
+    "init_replacement_requires_scope_confirmation": true,
+    "user_pretraining_brief_required": true
+  },
+  "storage": {
+    "minimum_free_GiB": 20,
+    "upstream_read_only": true
+  },
+  "frozen_utc": "2026-12-02T14:09:31.126539+00:00",
+  "code_sha256": {
+    "run_inference.py": "23277da6cce8a19d9f839a2e68c56480df849e4b1ec4ede698571f71920fce6e",
+    "history_protocol.py": "388d0c66c94a500d53c121f76a9ef7a95de9ec1c98fc3f7e92e67f2c5f02efa3",
+    "official_inference_pix2pix_turbo_harmonizer.py": "49e2a8bbff7db509053ef86c0749fcffb94ca4f7621c16cb9218023085521686",
+    "official_pix2pix_turbo_harmonizer.py": "14e23e3f8ec06d0241ce60a40ad953bc4bf495486d0972a9c6df87849efbb6cf"
+  },
+  "manifest_sha256_by_phase": {
+    "val": "e838f6b80500446e083d6f89d76376f64f98480c5eebfce34258b5c724906c49",
+    "long": "657655649cec7e3439b89388d9e6f89da7de33ab122106ee5ef152c0fc4b98a8"
+  },
+  "metric_protocol": {
+    "version": "dh_history_metrics_v1",
+    "size_wh": [
+      1024,
+      576
+    ],
+    "images": "PIL RGB uint8 to float32 [0,1], BILINEAR resize, no crop",
+    "psnr": "-10 log10(mean squared RGB error), data_range=1; exact equality has null psnr and psnr_is_infinite=true",
+    "ssim": "RGB channel mean, Gaussian 11x11 sigma1.5, population covariance, K1=.01 K2=.03; valid window centers only",
+    "lpips": "lpips VGG v0.1 calibrated; standard spatial=False scalar; inputs [-1,1]; no clipping of metric",
+    "lpips_spatial": "same forward, calibrated layer responses bilinearly upsampled align_corners=False and summed; regional mean has contextual receptive fields",
+    "flow": {
+      "model": "torchvision raft_large C_T_SKHT_V2",
+      "updates": 12,
+      "precision": "float32",
+      "input": "same resized GT RGB, affine [0,1] to [-1,1]",
+      "directions": "both, sequential",
+      "fb_alpha": 0.01,
+      "fb_beta": 0.5,
+      "cache_dtype": "float32",
+      "valid": "sampled backward coordinates in closed image bounds AND ||b+sample(f,b)||^2 <= .5+.01*(||b||^2+||sample(f,b)||^2)",
+      "warp": "previous image sampled using current-to-previous GT flow; bilinear align_corners=True",
+      "twe": "valid-pixel mean of mean-channel abs(current_prediction - warped_previous_prediction)",
+      "gt_residual": "same expression for GT; residual_change is L1 of prediction temporal residual minus GT temporal residual"
+    },
+    "regions": {
+      "support": "nonzero source mask -> BOX resize -> >0; union over all reconstruction stages of same physical frame, multi edit",
+      "edit_boundary_radius": 8,
+      "background_exclusion_radius": 16,
+      "outside_edit_actor_proxy": "complement of dilated union(edit_support,native_actor_alpha,unoccluded_asset_alpha,alpha); NOT validated static background",
+      "native_actor_proxy": "Gaussian ownership contribution, not GT dynamic-object semantic mask",
+      "static_background": "N/A unless reliable semantic masks are supplied",
+      "dynamic_original_objects": "N/A unless reliable semantic masks are supplied",
+      "temporal_regions": "current-frame region intersected with shared GT forward-backward validity"
+    }
+  },
+  "runtime_validation": {
+    "upstream_equivalence": "runs/upstream_equivalence_v1/equivalence.json",
+    "first_four_groups_bitwise_equal": true,
+    "dit_calls_each_frame": 1,
+    "vae_encoding_rng_consumption_observed": false,
+    "peak_inference_memory_GiB": 6.977
+  }
+}

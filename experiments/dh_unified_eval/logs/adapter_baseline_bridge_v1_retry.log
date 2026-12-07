@@ -1,0 +1,33 @@
+| 2026-12-03 12:38:58,274 | [[ natten.context ]] [ WARNING ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | natten.context     ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[12/03/2026-12:39:01] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[12-03 12:39:01|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-03 12:39:02|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 12:39:02|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 12:39:02|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-03 12:39:03|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 124.57M
+==================================================
+{"status": "failed", "comparisons": [{"scene": "scene-1081", "frame_index": 0, "same_saved_rgb": false, "reference_sha256": "3292ba668e120d7206d46fd7793aded5d1fa402fabd3ff4057aa1964893eaa12", "forward": {"seed": 685296045636132769, "input_shape": [1, 3, 1, 576, 1024], "output_shape": [1, 3, 1, 576, 1024], "original_size": [1600, 900], "seconds": 1.3646284248679876, "peak_cuda_memory_bytes": 5926815232, "dit_forward_count": 1, "vae_encode_rng": [{"cpu_rng_changed": false, "cuda_rng_changed": false, "input_shape": [1, 3, 1, 576, 1024], "latent_shape": [1, 16, 1, 72, 128]}]}}, {"scene": "scene-1081", "frame_index": 5, "same_saved_rgb": false, "reference_sha256": "70f2fe97456a8f8f6a9d9f6d5cd7ce7b719128875683113443f3ab8deb68fab6", "forward": {"seed": 53807562711652088, "input_shape": [1, 3, 1, 576, 1024], "output_shape": [1, 3, 1, 576, 1024], "original_size": [1600, 900], "seconds": 0.910553066059947, "peak_cuda_memory_bytes": 5926815232, "dit_forward_count": 1, "vae_encode_rng": [{"cpu_rng_changed": false, "cuda_rng_changed": false, "input_shape": [1, 3, 1, 576, 1024], "latent_shape": [1, 16, 1, 72, 128]}]}}, {"scene": "scene-1081", "frame_index": 234, "same_saved_rgb": false, "reference_sha256": "2ead51fba6fcd146ec22be4a74cacdd9a08532645d663d92264ddf52d30cda77", "forward": {"seed": 690632736621628661, "input_shape": [1, 3, 1, 576, 1024], "output_shape": [1, 3, 1, 576, 1024], "original_size": [1600, 900], "seconds": 1.0329749584197998, "peak_cuda_memory_bytes": 5926815232, "dit_forward_count": 1, "vae_encode_rng": [{"cpu_rng_changed": false, "cuda_rng_changed": false, "input_shape": [1, 3, 1, 576, 1024], "latent_shape": [1, 16, 1, 72, 128]}]}}]}
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_unified_eval/code/adapter_baseline_bridge.py", line 75, in <module>
+    main()
+  File "/mnt/ojc/workplace2/dh_unified_eval/code/adapter_baseline_bridge.py", line 71, in main
+    raise RuntimeError('Adapter autocast differs from shared baseline; formal adapter inference not authorized by this witness')
+RuntimeError: Adapter autocast differs from shared baseline; formal adapter inference not authorized by this witness

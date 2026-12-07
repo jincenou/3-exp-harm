@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "seed": 42,
+  "checkpoint": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+  "checkpoint_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "checkpoint_scope": "official temporal checkpoint operated without history",
+  "resolution": [
+    576,
+    1024
+  ],
+  "resize": "PIL LANCZOS whole frame for both input and gt",
+  "precision": "BF16 autocast; FP32 LoRA and AdamW states",
+  "timestep": 250,
+  "history_frames": 0,
+  "diffusion_forward_calls": 1,
+  "layers": [
+    4,
+    9,
+    14,
+    19
+  ],
+  "rank": 8,
+  "lora_alpha": 8,
+  "trainable_parameters": 204800,
+  "effective_batch": 8,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "max_grad_norm": 1.0,
+  "loss": "MSE(pred.float(),gt.float()) + 0.3 * LPIPS_VGG(pred.float(),gt.float()).clamp(0,0.3).mean()",
+  "checkpoint_every": 250,
+  "validation_every": 250,
+  "primary_metric": "scene-equal full-frame LPIPS VGG, unclamped",
+  "practical_relative_lpips_gain": 0.01,
+  "test_selection_policy": "Fixed final checkpoint; no test-based selection",
+  "authorization": "Active user goal: whole-image scene experts, 2026-12-06",
+  "routing_mode": "static",
+  "passes": 2,
+  "total_updates": 2994,
+  "samples": 23940,
+  "training_resolution_wh": [
+    1024,
+    576
+  ],
+  "initial_adapter": null,
+  "initial_adapter_sha256": "7ff590d0c7228ee8b8a11afee0b53a6db6fe81593dd031d28d259be4541459e3",
+  "validation_per_scene": 8,
+  "config_sha256": "dcbe7db3b7dc0544bee38af4a55eec8e12a51a0b5bca38de2a416e1ea0619b61",
+  "manifest_sha256": "cfd689f42b22440ba11cf587c9e67e9add1d0952dc10f44af55c612a3daa0bd6",
+  "validation_manifest_sha256": "c5b21d4a36a0801b444fd62ec3869f01c6d1ca785ab6468bed9b6f9936997a60",
+  "ledger_sha256": "9087fbf36348764fccb9eabe4678a77a316a9fe03db31b2ff6db08de418f4693",
+  "init_sha256": null,
+  "alpha": 8,
+  "run": "common",
+  "engineering": false,
+  "training_code_sha256": {
+    "train.py": "4a8d5ce4e62b49f3cf262eef5ffaf29c044ff3849e78a52b9ed4e56ed5210cd9",
+    "model.py": "f54836e3f58e8f0c54b9dca39bd5875fdae22bea1ea1695efbf6fe6da472adb5",
+    "adapters.py": "cf32a8ac3ca7adbe5f41b180b4a6e68f29e0a3f038eaca57c5fc58addd3e945d",
+    "trace.py": "5c9627f247a1cfe5a54b4ebfc26c04db9ba493143ea584aa6bc4492474899335",
+    "vendor/pix2pix_turbo_harmonizer.py": "b1fa8c47cf318543e1773ac774edd4a469b63efed8bea5fedcb3fce6265aa664"
+  },
+  "world_size": 8,
+  "manifest": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/scene_20261206/data/train.jsonl",
+  "ledger": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/scene_20261206/data/common_ledger.jsonl",
+  "init": null,
+  "sum_sample_weights": 23940.0,
+  "final_batch_samples": 2,
+  "pass_end_batch_sizes": {
+    "1": 2,
+    "2": 2
+  },
+  "frozen_sha256": "21eadf84c41449793e270ae9fbc89bd8e94d2d38a86359b553a7b21653ea0ea4",
+  "gradient_sync": "SUM all-reduce of FP32 adapter gradients; loss / actual global batch size",
+  "optimizer_reset_at_branch": true,
+  "resume_from_step": 0,
+  "ledger_extended": false,
+  "code_sha256": {
+    "train.py": "4a8d5ce4e62b49f3cf262eef5ffaf29c044ff3849e78a52b9ed4e56ed5210cd9",
+    "model.py": "f54836e3f58e8f0c54b9dca39bd5875fdae22bea1ea1695efbf6fe6da472adb5",
+    "adapters.py": "cf32a8ac3ca7adbe5f41b180b4a6e68f29e0a3f038eaca57c5fc58addd3e945d",
+    "trace.py": "5c9627f247a1cfe5a54b4ebfc26c04db9ba493143ea584aa6bc4492474899335",
+    "pix2pix_turbo_harmonizer.py": "b1fa8c47cf318543e1773ac774edd4a469b63efed8bea5fedcb3fce6265aa664"
+  },
+  "weight_policy": "globally fixed exposure weights; no per-expert renormalization"
+}

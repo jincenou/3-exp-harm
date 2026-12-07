@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_unified_eval/code/run_core_queue.py", line 134, in <module>
+    main()
+  File "/mnt/ojc/workplace2/dh_unified_eval/code/run_core_queue.py", line 41, in main
+    if checked['status'] != 'passed' or checked['protocol_sha256'] != sha(protocol):
+  File "/mnt/ojc/workplace2/dh_unified_eval/code/run_core_queue.py", line 22, in sha
+    return hashlib.file_digest(f, 'sha256').hexdigest()
+AttributeError: module 'hashlib' has no attribute 'file_digest'
+{"status": "finished", "counts": {"complete": 110}}

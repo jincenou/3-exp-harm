@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-03T07:47:34.119608+00:00",
+  "review_type": "Visual review of eight uniformly spaced input/GT pairs per sequence, not exhaustive frame review",
+  "sequences": [
+    {
+      "scene": "scene-0194",
+      "reviewed_frames": [
+        0,
+        17,
+        34,
+        51,
+        68,
+        85,
+        102,
+        119
+      ],
+      "findings": "Input and GT scene geometry and camera progression agree in sampled pairs. Reconstruction blur and missing fine structure visible; no sampled gross camera/exposure mismatch or black/corrupt image.",
+      "review_sha256": "4b1347313225c1d52f502bf027d24f2330431bc122cc799fba926a71e5f862c7"
+    },
+    {
+      "scene": "scene-1109",
+      "reviewed_frames": [
+        0,
+        15,
+        30,
+        45,
+        61,
+        76,
+        91,
+        106
+      ],
+      "findings": "Sampled scene/camera alignment agrees. Rain droplets, glare and darkness are present in GT; do not mislabel those as Harmonizer failures. Reconstruction smearing and lighting differences visible.",
+      "review_sha256": "e648ae1503a3875b7af306d56de787c268f2e47276b1f57df591eb198ac3da21"
+    }
+  ],
+  "scope": "B-only val; unedited 30k renders, 120/107 frames (~9.9/8.9s); no new test model outputs examined",
+  "remaining": "Frozen baseline history diagnosis on this new val not run; no B launch approval inferred"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "cancelled",
+  "pid": 1172113,
+  "supervisor_pid": 1125493,
+  "start_epoch": 1796278591.7453287,
+  "name": "val_B0_00",
+  "command": [
+    "/mnt/ojc/workplace2/dh_scene/run.sh",
+    "code/evaluate.py",
+    "--manifest",
+    "data/val.jsonl",
+    "--split",
+    "val",
+    "--label",
+    "B0",
+    "--shard",
+    "0",
+    "--shards",
+    "4",
+    "--assignments",
+    "/mnt/ojc/workplace2/dh_scene/features/selection_single/val_assignments.jsonl"
+  ],
+  "gpus": [
+    0
+  ],
+  "log": "/mnt/ojc/workplace2/dh_scene/logs/val_B0_00.log",
+  "resource": "job_val_B0_00",
+  "container": true,
+  "container_name": "dh-scene-val-b0-00-fb48b31bd5a1",
+  "container_token": "fb48b31bd5a1eeb4",
+  "process_start_ticks": 1545196479,
+  "boot_id": "33b410a8-cb30-4e98-8767-28533bb4b8c8",
+  "returncode": 137,
+  "end_epoch": 1796278800.8969278,
+  "elapsed_seconds": 209.15159916877747,
+  "cleanup": {
+    "verified": true,
+    "actions": [
+      "sent_SIGTERM_to_owned_child",
+      "stopped_verified_owned_container_after_grace"
+    ],
+    "returncode": 137,
+    "seconds": 136.03904006816447,
+    "container": null
+  },
+  "error_type": "CancelledError",
+  "error": ""
+}

@@ -1,0 +1,54 @@
+{"event": "pending", "records": 124, "version_records": 248, "predictions": 1736, "manifest_sha256": "e0d7beaff0e3916690c9402189dddcf7d01a304a08463502d9c3481dfdcafe8a"}
+[12-02 18:01:04|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-02 18:01:04|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-02 18:01:04|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-02 18:01:04|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-02 18:01:06|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 10, "total": 248, "predictions": 70, "seconds": 54.56364989280701, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796234524.902301}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 20, "total": 248, "predictions": 140, "seconds": 107.469309091568, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796234577.8079596}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 30, "total": 248, "predictions": 210, "seconds": 160.49448084831238, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796234630.8331313}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 40, "total": 248, "predictions": 280, "seconds": 213.5567650794983, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796234683.895413}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 50, "total": 248, "predictions": 350, "seconds": 266.4268321990967, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796234736.7654839}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 60, "total": 248, "predictions": 420, "seconds": 319.1668908596039, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796234789.505541}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 70, "total": 248, "predictions": 490, "seconds": 371.6969406604767, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796234842.0355897}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 80, "total": 248, "predictions": 560, "seconds": 424.78939938545227, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796234895.128048}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 90, "total": 248, "predictions": 630, "seconds": 477.39706659317017, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796234947.7357185}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 100, "total": 248, "predictions": 700, "seconds": 530.2415328025818, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235000.5801854}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 110, "total": 248, "predictions": 770, "seconds": 582.5994710922241, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235052.9381196}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 120, "total": 248, "predictions": 840, "seconds": 635.7214233875275, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235106.0600784}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 130, "total": 248, "predictions": 910, "seconds": 688.5344491004944, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235158.8731003}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 140, "total": 248, "predictions": 980, "seconds": 741.1191303730011, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235211.4577808}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 150, "total": 248, "predictions": 1050, "seconds": 794.569417476654, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235264.9080667}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 160, "total": 248, "predictions": 1120, "seconds": 847.3052566051483, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235317.643904}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 170, "total": 248, "predictions": 1190, "seconds": 900.2115693092346, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235370.5502183}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 180, "total": 248, "predictions": 1260, "seconds": 953.0205693244934, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235423.3592253}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 190, "total": 248, "predictions": 1330, "seconds": 1005.7064073085785, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235476.045059}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 200, "total": 248, "predictions": 1400, "seconds": 1058.5957584381104, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235528.934406}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 210, "total": 248, "predictions": 1470, "seconds": 1111.2382926940918, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235581.576942}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 220, "total": 248, "predictions": 1540, "seconds": 1164.165096282959, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235634.5037465}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 230, "total": 248, "predictions": 1610, "seconds": 1216.965226650238, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235687.3038785}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 240, "total": 248, "predictions": 1680, "seconds": 1269.712112903595, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235740.0507615}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "train", "shard": 7, "shard_count": 96, "done": 248, "total": 248, "predictions": 1736, "seconds": 1311.91428565979, "gpu_uuid": "0db9aa59-0293-a3ea-06a0-395913880fbd", "time": 1796235782.2529364}

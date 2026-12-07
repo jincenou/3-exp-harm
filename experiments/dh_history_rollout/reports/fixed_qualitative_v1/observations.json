@@ -1,0 +1,56 @@
+{
+  "scope": "Fixed middle floor(N/2) and last N-1 physical exposures; all long sequences, multi, 5k and 30k. Static 640x360 panels. Descriptive observations only; not a protocol choice or B-stage gate.",
+  "reviewed": {
+    "scene-0018_step5000_middle.png": "中点115：输入的树叶、路面有较明显颗粒和模糊，A0–A3均改善路面与树木轮廓的一致性；插入卡车的外观/位置仍不同于GT，不能把修复等同于还原GT车辆。",
+    "scene-0018_step30000_middle.png": "同曝光30k输入比5k保留较多前景卡车与路面结构。A0–A3构图接近，在此缩略图尺度未见A3特有的明显整体失真；细微优劣不据此排序。",
+    "scene-0018_step5000_last.png": "末帧230：输入本身建筑雨棚/通道结构模糊、细杆与行人不清，GT黄色路面线大部分已缺失。A0–A3均仍有结构与细节缺损；此现象不能单独归因于A3历史累积。",
+    "scene-0018_step30000_last.png": "末帧30k输入比5k保留更多建筑/行人/路面信息；各组对部分边缘有整理，但细杆、黄线与行人细节仍不完整。未见A3独有的整体崩坏。",
+    "scene-0103_step5000_middle.png": "中点114：各组将输入建筑、树木和路面整理得较平滑；插入白车/黑SUV保持编辑后形态，与GT车辆形态不同。A0–A3之间没有在此尺度可明确排序的整体差异。",
+    "scene-0103_step30000_middle.png": "同曝光30k输入路面与建筑更清楚；A0–A3均保留插入车辆，构图和轮廓接近。不能用与GT车辆外观不同判定修复失败。",
+    "scene-0103_step5000_last.png": "末帧228输入明显破碎模糊，各组恢复连续的建筑/停车轮廓。A1的近处双黄线在此样本更清晰且更接近GT；A0/A2/A3的双线较模糊，A3与A0视觉相近。该差别仅描述此固定静态样本。",
+    "scene-0103_step30000_last.png": "末帧30k：原输入仍有路边车辆和远处结构模糊，A0–A3都保持街道布局并整理部分边缘。A1近处双黄线间隔较清楚，A0/A2/A3相近；路面纹理仍比GT平滑。这里只描述固定末帧，不能单凭静态样本判断时序累积。",
+    "scene-0637_step5000_middle.png": "5k中点：输入的雨雾、道路和建筑结构较破碎，各组恢复较连续的街道轮廓。A1与A3保留部分湿路面的明暗变化，A0/A2更平滑；近处车辆形态在组间存在差异，需与编辑区域定量结果并看。",
+    "scene-0637_step30000_middle.png": "30k中点：输入已有较完整路面结构，雨水/雾斑仍明显。各组保留街道与回插车辆；A1中央湿路面的明暗变化较清楚，A0/A2/A3整体相近，均比GT更平滑。",
+    "scene-0637_step5000_last.png": "5k末帧：输入自身已有明显雨雾和几何断裂；各组恢复建筑与路口总体轮廓。A1远处车辆、杆件及湿路面局部较清楚，A0/A2/A3仍有较大模糊区域。末帧输入难度变化明显，不能据此单独归因长反馈。",
+    "scene-0637_step30000_last.png": "30k末帧：路口结构比5k输入完整，各组都保持车道与建筑布局。A1灯光反射和道路标线附近的局部边缘较清楚，A3与A0/A2总体接近；GT中的细碎湿路反射仍未完整保留。",
+    "scene-1081_step5000_middle.png": "训练域夜间5k中点：各组明显平滑输入颗粒与树丛噪声。A1较多保留车道虚线和前方灯光的明暗变化，A3路面与右侧植被更暗、更平滑。回插车辆尾灯与GT强眩光不同，不能将该外观差直接当作历史误差。",
+    "scene-1081_step30000_middle.png": "训练域夜间30k中点：主路面标线更完整，四组均压低颗粒；车下及车后色块边界仍可见。A3与其他组在阴影和植被亮度上有差别，画面平滑不能直接等同于细节保真改善。",
+    "scene-1081_step5000_last.png": "训练域夜间5k末帧：各组保持前车、护栏与道路布局，天空纹理噪声仍可见。A1保留较明显的路面尾灯红光和车道线，A3车底阴影更暗；A0较多平滑左侧路面。回插前车与GT的尾灯眩光和外观不同。",
+    "scene-1081_step30000_last.png": "训练域夜间30k末帧：各组保持道路与车辆结构，路面颗粒有所平滑。A1保留较明显的车后红光，A2局部车旁色块仍可见，A3车底深色阴影更集中。不同处理在平滑、阴影和细节之间有差异，此静态样本不支持统一优劣排序。"
+  },
+  "reviewed_source_sha256": {
+    "scene-0018_step5000_middle.png": "5f2d14023e1e2001111ce5dc2031fab56886feb24220989f9510bc6c364d40f6",
+    "scene-0018_step5000_last.png": "0d03892a143e7c205b6017ca97e6c3602b6cc0397453c9b3dbcb7a8354d99e18",
+    "scene-0018_step30000_middle.png": "4d166c8b086f9682269c92c86f8e54adf1062db2b84adb5f0eac3a5c667b0227",
+    "scene-0018_step30000_last.png": "6325ddb069d63a10268483d19b82cb577f8ecaf76a7d45acb25c9fbf48b54b3b",
+    "scene-0103_step5000_middle.png": "1171f29baa096ff15848edb0902ead25376ac009a6432896d88fb2c757775e0e",
+    "scene-0103_step5000_last.png": "24b43a8b71bd63cc5d507c9a80d6245b43b712ffd33d2e36c99f63dc4c2078f5",
+    "scene-0103_step30000_middle.png": "aeb31e7cca5f013310df8f07e80bc76d037b818a4d88bd1aa74eaf6408bc42d7",
+    "scene-0103_step30000_last.png": "84ac5cae2c375f5fa65c6fbd1acf6d03cf535c6bc76c3b414d8c861c8889a98b",
+    "scene-0637_step5000_middle.png": "c350f1a280e756540876da7eaf34b9576b36a20cc4fa380e3018303e7b885eec",
+    "scene-0637_step5000_last.png": "e3a13f0f14a1f287e654e0766a4fc959623696a1d1efb4b546b6572d0a1e62f7",
+    "scene-0637_step30000_middle.png": "9e74e604eea0f7563695808b40c3227b7e1112b055b80068d0152509720bea49",
+    "scene-0637_step30000_last.png": "57918c8e38bdc4d02e4c75be0d4740fdafd40bbb31f3f7af64f3c98b9c61dc28",
+    "scene-1081_step5000_middle.png": "9ec92accf1604e111d3a85b2b349b717c64e212105f971c6a02d8814531ef0cc",
+    "scene-1081_step5000_last.png": "f9aba61cdecc18e319557382d8bdd56b2315a5bfcb616bc6d8788b318f106b20",
+    "scene-1081_step30000_middle.png": "6bc0782f90008b3699f463cd2a13b685aedcb85b44a8189e1e8993e33a850d57",
+    "scene-1081_step30000_last.png": "84153c8f012864d14b397f11e6c3bbf0ccf065c9028a6de40b78c8490b444f99"
+  },
+  "last_review_utc": "2026-12-03T01:39:46.763758+00:00",
+  "complete": true,
+  "planned_samples": 16,
+  "reviewed_samples": 16,
+  "source_receipt_sha256": "5a9b9cb6209eb1a1a3fbe45161a21a7dc7ff2ee4f9c1d92c2e2a17cbac5b54ec",
+  "selection_sha256": "d793d0451c1cdee577b6f55320efae38ae5f4c354bce8cada6fa7c06bd606656",
+  "prior_review_transfer": {
+    "count": 8,
+    "original_directory": "/mnt/ojc/workplace2/dh_history_rollout/reports/fixed_qualitative",
+    "evidence": "prior_sample_comparison.json",
+    "basis": "All six image panels are pixel-identical; text rendering differs. Original image observations transferred to regenerated contact sheets."
+  },
+  "research_split_counts": {
+    "test": 12,
+    "train": 4
+  },
+  "asset_gt_relationship": "资产按同一物理instance关联生成，但几何、颜色、纹理不保证与实拍GT逐像素一致。"
+}

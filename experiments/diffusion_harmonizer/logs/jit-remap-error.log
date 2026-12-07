@@ -1,0 +1,58 @@
+Loaded: forward(__torch__.PlaceholderModule self, Tensor c_t) -> Tensor
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/diffusion_harmonizer/jit.py", line 42, in <module>
+    y = model(x)
+        ^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The following operation failed in the TorchScript interpreter.
+Traceback of TorchScript, serialized code (most recent call last):
+  File "code/__torch__.py", line 393, in forward
+    _147 = int(torch.mul(element42, CONSTANTS.c16))
+    result3 = torch.mul(element39, CONSTANTS.c16)
+    result4 = torch.mul_(result3, CONSTANTS.c16)
+              ~~~~~~~~~~ <--- HERE
+    result5 = torch.mul_(result4, CONSTANTS.c96)
+    _148 = int(torch.mul_(result5, CONSTANTS.c96))
+
+Traceback of TorchScript, original code (most recent call last):
+/usr/local/lib/python3.10/dist-packages/einops/einops.py(32): _product
+/usr/local/lib/python3.10/dist-packages/einops/einops.py(205): _reconstruct_from_shape_uncached
+/usr/local/lib/python3.10/dist-packages/einops/_torch_specific.py(88): apply_for_scriptable_torch
+/usr/local/lib/python3.10/dist-packages/einops/layers/torch.py(15): forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1726): _slow_forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1747): _call_impl
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1736): _wrapped_call_impl
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/container.py(250): forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1726): _slow_forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1747): _call_impl
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1736): _wrapped_call_impl
+/lustre/fs12/portfolios/nvr/users/alezhang/cosmos_dir/imaginaire4/projects/cosmos/diffusion/v2/networks/minimal_v4_dit.py(882): forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1726): _slow_forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1747): _call_impl
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1736): _wrapped_call_impl
+/lustre/fs12/portfolios/nvr/users/alezhang/cosmos_dir/imaginaire4/projects/cosmos/diffusion/v2/networks/minimal_v4_dit.py(1453): prepare_embedded_sequence
+/lustre/fs12/portfolios/nvr/users/alezhang/cosmos_dir/imaginaire4/projects/cosmos/diffusion/v2/networks/minimal_v4_dit.py(1495): forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1726): _slow_forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1747): _call_impl
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1736): _wrapped_call_impl
+/lustre/fs12/portfolios/nvr/users/alezhang/cosmos_dir/imaginaire4/projects/cosmos/diffusion/v2/models/t2v_model.py(800): denoise
+/lustre/fs12/portfolios/nvr/projects/nvr_torontoai_videogen/users/alezhang/cosmos_fixer/diffusion-fixer/src/pix2pix_turbo_nocond_cosmos_skip_tp.py(471): forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1726): _slow_forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1747): _call_impl
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1736): _wrapped_call_impl
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py(449): _fn
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1726): _slow_forward
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1747): _call_impl
+/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py(1736): _wrapped_call_impl
+/lustre/fs12/portfolios/nvr/projects/nvr_torontoai_videogen/users/alezhang/cosmos_fixer/diffusion-fixer/src/inference_paired_video_single_cond_cosmos_export_kx_notempral.py(151): inference_wrapper
+/usr/local/lib/python3.10/dist-packages/torch/jit/_trace.py(766): _trace_impl
+/usr/local/lib/python3.10/dist-packages/torch/jit/_trace.py(1002): trace
+/usr/local/lib/python3.10/dist-packages/torch/_dynamo/eval_frame.py(632): _fn
+/lustre/fs12/portfolios/nvr/projects/nvr_torontoai_videogen/users/alezhang/cosmos_fixer/diffusion-fixer/src/inference_paired_video_single_cond_cosmos_export_kx_notempral.py(319): <module>
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+

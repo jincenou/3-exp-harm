@@ -1,0 +1,33 @@
+{
+  "status": "decided",
+  "method_family": "core7",
+  "methods": [
+    "B0",
+    "G_continue",
+    "E0",
+    "E1",
+    "mean",
+    "routed",
+    "permuted"
+  ],
+  "test_used_for_selection": false,
+  "conclusion": "完整验证集2,810对/10场景/5采集log：实际条件路由LPIPS 0.26699802，高于同预算统一LoRA 0.26632084（退步0.25427%）；资产框LPIPS退步0.21133%；五个log整图均退步。专家A在两个条件组均优于B，但两者在对应组都不及统一LoRA；按条件选择没有优于验证选出的固定最佳专家A。因此没有获得条件专长/输入选择额外收益的证据。冻结当前七方法进行完整测试，所有结论限定本次预算、划分与种子。",
+  "confirmation_required": false,
+  "confirmation_completed": false,
+  "positive_claim": false,
+  "nonconfirmation_reason": "未达到预先登记的相对统一LoRA至少1% LPIPS正增益，且缺乏专家互补。因此本轮不触发随机分组、rank16与三种子确认训练；这些对照未运行，不能声称已排除其解释。新增FID/KID/FVD是用户要求的补充评价，不用于改选模型或重新训练。",
+  "sources_sha256": {
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/val/final/audit.json": "131fae5bd95040c8cf1860ad8039e85b414202ada4832c13746cec0056814afe",
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/val/final/summary.json": "0e15efddc42337284b191800607c292952430333c935af3a1d1a5642c68d78c3",
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/val/final/best_expert.json": "279bce1507f2b3aab24bf77fdf16cd215ec177e4ee26c64f06e45abf242cca61",
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/val/final/paired_summary.csv": "b2eb2100f9813e27aeba95a4541f275407a08c041c3c68500c77074b402d6dc1",
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/val/final/paired_strata.csv": "42feb25c8829d0b451fdaf1bb2cc6705bb91363eddbf7e3465063d01a6d1eca7",
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/val/final/routing_pairwise_summary.csv": "b485020bcf2e2037cb376f3f66fed223f6627c0f822aeb18840cf7f1f8ed5aba",
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/val/final/routing_pairwise_strata.csv": "bf4c2db96849ad5433ea9267771eae8a44c2b67927f6255c32fd772628bd82eb",
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/val/final/live_consistency.json": "7bdc5521ba7e5f92a6b9035ea8d3e70653fbdd4abf92505f5fa477e95dc95d78",
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/val/final/expert_group_matrix.csv": "080758ae777cfa4b8f4390eea5430758d7e54858fd6deca23808cb634b607d83",
+    "/mnt/ojc/workplace2/dh_scene/configs/decisions.json": "2386a8f7ad6f68bd90e59b29e284ea63a830a916ae73cd16b18b4d449004bf19"
+  },
+  "decided_at_utc": "2026-12-03T08:32:30.104934+00:00",
+  "additional_metrics": "Full-test FID/KID; exploratory FVD-16 on metadata-locked valid clips. These were requested after primary validation, before current test generation."
+}

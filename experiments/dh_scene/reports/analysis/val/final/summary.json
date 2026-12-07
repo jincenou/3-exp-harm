@@ -1,0 +1,1196 @@
+{
+  "status": "passed",
+  "split": "val",
+  "baseline": "G_continue",
+  "measured_methods": [
+    "B0",
+    "G_continue",
+    "E0",
+    "E1",
+    "mean",
+    "routed",
+    "permuted"
+  ],
+  "derived_methods": [
+    "derived_centroid",
+    "derived_permuted",
+    "derived_fixed_best"
+  ],
+  "aggregation": "Average retained variants within physical exposure, then equal scenes; pair, exposure and log means also reported.",
+  "roi": "Visible-asset union bounding-box crop with padding, not a pure asset mask or background semantic region.",
+  "difference_sign": "method-reference: negative LPIPS is better; positive PSNR/SSIM is better.",
+  "bootstrap": {
+    "unit": "capture log",
+    "repeats": 5000,
+    "seed": 42,
+    "scope": "Descriptive for the observed logs, not a large-population guarantee"
+  },
+  "timing": "Only actual evaluations have measured latency; derived choices do not include a live selector and have no timing result.",
+  "summary": {
+    "B0": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.28698464521203604,
+          "exposure_mean": 0.28690723132092333,
+          "scene_equal": 0.29991257648993885,
+          "log_equal": 0.2915573224563507
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 25.84797361210996,
+          "exposure_mean": 25.8513358265119,
+          "scene_equal": 25.62143274391322,
+          "log_equal": 25.72707609281366
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8137452427814864,
+          "exposure_mean": 0.813823746504015,
+          "scene_equal": 0.8038109418877617,
+          "log_equal": 0.8113794740835342
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.39822778888465316,
+          "exposure_mean": 0.3982145861629921,
+          "scene_equal": 0.39464804909472984,
+          "log_equal": 0.3998304209329057
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 15.96174162961124,
+          "exposure_mean": 15.962919006204515,
+          "scene_equal": 15.36655187186633,
+          "log_equal": 15.620691703062258
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.5381423454271274,
+          "exposure_mean": 0.5382433106203688,
+          "scene_equal": 0.535890043556372,
+          "log_equal": 0.5377355254503987
+        }
+      },
+      "timing": {
+        "measured_pairs": 2810,
+        "median_seconds": 0.23730953875929117,
+        "p95_seconds": 0.2596354502253234,
+        "peak_gpu_bytes": 5978448384
+      }
+    },
+    "G_continue": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.25547501380121157,
+          "exposure_mean": 0.25540787260580844,
+          "scene_equal": 0.2663208421970918,
+          "log_equal": 0.25932679877821807
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.860835195860403,
+          "exposure_mean": 26.864037680047726,
+          "scene_equal": 26.546929399588503,
+          "log_equal": 26.65693364731091
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.818326201939498,
+          "exposure_mean": 0.8184022725521243,
+          "scene_equal": 0.8094775080431988,
+          "log_equal": 0.8159869924787623
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.34768014151449506,
+          "exposure_mean": 0.3476437978432505,
+          "scene_equal": 0.35078488026704496,
+          "log_equal": 0.35367203647569145
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 19.732152485222407,
+          "exposure_mean": 19.735604754979345,
+          "scene_equal": 18.936856048903085,
+          "log_equal": 19.062330500338003
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.6224566660123818,
+          "exposure_mean": 0.6225798566166948,
+          "scene_equal": 0.6155678542578678,
+          "log_equal": 0.6167822261936196
+        }
+      },
+      "timing": {
+        "measured_pairs": 2810,
+        "median_seconds": 0.24021731037646532,
+        "p95_seconds": 0.24108698330819606,
+        "peak_gpu_bytes": 5979267584
+      }
+    },
+    "E0": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.2560281324375991,
+          "exposure_mean": 0.25596093898705513,
+          "scene_equal": 0.26693803978130026,
+          "log_equal": 0.2599092925396575
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.85576807714442,
+          "exposure_mean": 26.859022386403975,
+          "scene_equal": 26.530055969671185,
+          "log_equal": 26.656491490076963
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8186778777646849,
+          "exposure_mean": 0.8187540798911694,
+          "scene_equal": 0.8098332871214607,
+          "log_equal": 0.8163741530249814
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.3479643568452378,
+          "exposure_mean": 0.347926259683847,
+          "scene_equal": 0.35124617969213767,
+          "log_equal": 0.3538143917739224
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 19.698709486129133,
+          "exposure_mean": 19.702086997076897,
+          "scene_equal": 18.87143979461134,
+          "log_equal": 19.02279017861385
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.6212015792950709,
+          "exposure_mean": 0.6213241464704778,
+          "scene_equal": 0.6136827055178584,
+          "log_equal": 0.6154524560969993
+        }
+      },
+      "timing": {
+        "measured_pairs": 2810,
+        "median_seconds": 0.2385921385139227,
+        "p95_seconds": 0.2410524370148778,
+        "peak_gpu_bytes": 5979267584
+      }
+    },
+    "E1": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.2584193209736373,
+          "exposure_mean": 0.2583540784043609,
+          "scene_equal": 0.269953556342887,
+          "log_equal": 0.26240578190387676
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.741834782366226,
+          "exposure_mean": 26.744859268934004,
+          "scene_equal": 26.4521682092081,
+          "log_equal": 26.52234594487225
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8170667317202083,
+          "exposure_mean": 0.817141912505562,
+          "scene_equal": 0.8081680377953226,
+          "log_equal": 0.8146845141936101
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.35118069354626125,
+          "exposure_mean": 0.351147921794351,
+          "scene_equal": 0.3536426090385197,
+          "log_equal": 0.3566956468018068
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 19.50089378214061,
+          "exposure_mean": 19.503879416503334,
+          "scene_equal": 18.773922057155787,
+          "log_equal": 18.855648213182672
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.6201664706071218,
+          "exposure_mean": 0.6202855049781012,
+          "scene_equal": 0.6136705035276075,
+          "log_equal": 0.6143945942130145
+        }
+      },
+      "timing": {
+        "measured_pairs": 2810,
+        "median_seconds": 0.24046270828694105,
+        "p95_seconds": 0.2598402499221265,
+        "peak_gpu_bytes": 5979267584
+      }
+    },
+    "mean": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.2564490481601279,
+          "exposure_mean": 0.25638302940391694,
+          "scene_equal": 0.2676330631838722,
+          "log_equal": 0.26037058656342715
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.81357499933752,
+          "exposure_mean": 26.816723041969766,
+          "scene_equal": 26.505139398986643,
+          "log_equal": 26.605284082323443
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8179675939880656,
+          "exposure_mean": 0.8180431350959351,
+          "scene_equal": 0.8090891436955963,
+          "log_equal": 0.8156190549273223
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.34876191819763364,
+          "exposure_mean": 0.3487233318821798,
+          "scene_equal": 0.35153803962399965,
+          "log_equal": 0.3544073120377513
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 19.608353387103993,
+          "exposure_mean": 19.61154519326244,
+          "scene_equal": 18.830217665337976,
+          "log_equal": 18.947191505214
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.6210206381781271,
+          "exposure_mean": 0.6211407533226496,
+          "scene_equal": 0.614069990144595,
+          "log_equal": 0.6152534474575961
+        }
+      },
+      "timing": {
+        "measured_pairs": 2810,
+        "median_seconds": 0.2374782720580697,
+        "p95_seconds": 0.23925734376534818,
+        "peak_gpu_bytes": 5980908032
+      }
+    },
+    "routed": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.25605322748316567,
+          "exposure_mean": 0.25598608773100734,
+          "scene_equal": 0.2669980219611397,
+          "log_equal": 0.2599775222799713
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.84988151258421,
+          "exposure_mean": 26.853123225771242,
+          "scene_equal": 26.528366366775266,
+          "log_equal": 26.648576709118288
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8186173103670209,
+          "exposure_mean": 0.8186933828913706,
+          "scene_equal": 0.8097723876083511,
+          "log_equal": 0.8163060926530111
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.3482652640995685,
+          "exposure_mean": 0.34822773149212577,
+          "scene_equal": 0.35152619890475484,
+          "log_equal": 0.3541437643955601
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 19.669110583008898,
+          "exposure_mean": 19.672432561305406,
+          "scene_equal": 18.87060247984661,
+          "log_equal": 19.012468237184898
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.621114825599649,
+          "exposure_mean": 0.621237230010149,
+          "scene_equal": 0.6137726914689933,
+          "log_equal": 0.6154919864686916
+        }
+      },
+      "timing": {
+        "measured_pairs": 2810,
+        "median_seconds": 0.30312211718410254,
+        "p95_seconds": 0.3222439082339406,
+        "peak_gpu_bytes": 6969802240
+      }
+    },
+    "permuted": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.2583942259280707,
+          "exposure_mean": 0.2583289296604087,
+          "scene_equal": 0.26989357416304754,
+          "log_equal": 0.2623375521635629
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.747721346926436,
+          "exposure_mean": 26.750758429566737,
+          "scene_equal": 26.45385781210402,
+          "log_equal": 26.530260725830924
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8171272991178723,
+          "exposure_mean": 0.8172026095053608,
+          "scene_equal": 0.8082289373084324,
+          "log_equal": 0.8147525745655806
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.35087978629193056,
+          "exposure_mean": 0.35084644998607223,
+          "scene_equal": 0.3533625898259024,
+          "log_equal": 0.3563662741801691
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 19.530492685260842,
+          "exposure_mean": 19.533533852274825,
+          "scene_equal": 18.774759371920517,
+          "log_equal": 18.865970154611624
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.6202532243025437,
+          "exposure_mean": 0.6203724214384301,
+          "scene_equal": 0.6135805175764728,
+          "log_equal": 0.6143550638413222
+        }
+      },
+      "timing": {
+        "measured_pairs": 2810,
+        "median_seconds": 0.29879742953926325,
+        "p95_seconds": 0.3031053077429533,
+        "peak_gpu_bytes": 6969802240
+      }
+    },
+    "derived_centroid": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.25605322748316567,
+          "exposure_mean": 0.25598608773100734,
+          "scene_equal": 0.2669980219611397,
+          "log_equal": 0.2599775222799713
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.84988151258421,
+          "exposure_mean": 26.853123225771242,
+          "scene_equal": 26.528366366775266,
+          "log_equal": 26.648576709118288
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8186173103670209,
+          "exposure_mean": 0.8186933828913706,
+          "scene_equal": 0.8097723876083511,
+          "log_equal": 0.8163060926530111
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.3482652640995685,
+          "exposure_mean": 0.34822773149212577,
+          "scene_equal": 0.35152619890475484,
+          "log_equal": 0.3541437643955601
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 19.669110583008898,
+          "exposure_mean": 19.672432561305406,
+          "scene_equal": 18.87060247984661,
+          "log_equal": 19.012468237184898
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.621114825599649,
+          "exposure_mean": 0.621237230010149,
+          "scene_equal": 0.6137726914689933,
+          "log_equal": 0.6154919864686916
+        }
+      },
+      "timing": {
+        "measured_pairs": 0,
+        "median_seconds": null,
+        "p95_seconds": null,
+        "peak_gpu_bytes": null
+      }
+    },
+    "derived_permuted": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.2583942259280707,
+          "exposure_mean": 0.2583289296604087,
+          "scene_equal": 0.26989357416304754,
+          "log_equal": 0.2623375521635629
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.747721346926436,
+          "exposure_mean": 26.750758429566737,
+          "scene_equal": 26.45385781210402,
+          "log_equal": 26.530260725830924
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8171272991178723,
+          "exposure_mean": 0.8172026095053608,
+          "scene_equal": 0.8082289373084324,
+          "log_equal": 0.8147525745655806
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.35087978629193056,
+          "exposure_mean": 0.35084644998607223,
+          "scene_equal": 0.3533625898259024,
+          "log_equal": 0.3563662741801691
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 19.530492685260842,
+          "exposure_mean": 19.533533852274825,
+          "scene_equal": 18.774759371920517,
+          "log_equal": 18.865970154611624
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.6202532243025437,
+          "exposure_mean": 0.6203724214384301,
+          "scene_equal": 0.6135805175764728,
+          "log_equal": 0.6143550638413222
+        }
+      },
+      "timing": {
+        "measured_pairs": 0,
+        "median_seconds": null,
+        "p95_seconds": null,
+        "peak_gpu_bytes": null
+      }
+    },
+    "derived_fixed_best": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.2560281324375991,
+          "exposure_mean": 0.25596093898705513,
+          "scene_equal": 0.26693803978130026,
+          "log_equal": 0.2599092925396575
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.85576807714442,
+          "exposure_mean": 26.859022386403975,
+          "scene_equal": 26.530055969671185,
+          "log_equal": 26.656491490076963
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8186778777646849,
+          "exposure_mean": 0.8187540798911694,
+          "scene_equal": 0.8098332871214607,
+          "log_equal": 0.8163741530249814
+        },
+        "asset_lpips": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.3479643568452378,
+          "exposure_mean": 0.347926259683847,
+          "scene_equal": 0.35124617969213767,
+          "log_equal": 0.3538143917739224
+        },
+        "asset_psnr": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 19.698709486129133,
+          "exposure_mean": 19.702086997076897,
+          "scene_equal": 18.87143979461134,
+          "log_equal": 19.02279017861385
+        },
+        "asset_ssim": {
+          "pairs": 1068,
+          "exposures": 1066,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.6212015792950709,
+          "exposure_mean": 0.6213241464704778,
+          "scene_equal": 0.6136827055178584,
+          "log_equal": 0.6154524560969993
+        }
+      },
+      "timing": {
+        "measured_pairs": 0,
+        "median_seconds": null,
+        "p95_seconds": null,
+        "peak_gpu_bytes": null
+      }
+    },
+    "input": {
+      "metrics": {
+        "lpips": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.3382262597596306,
+          "exposure_mean": 0.3381222050488208,
+          "scene_equal": 0.34434836708720357,
+          "log_equal": 0.34102213750234683
+        },
+        "psnr": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 26.186672314545437,
+          "exposure_mean": 26.189912679021948,
+          "scene_equal": 26.095080896296963,
+          "log_equal": 26.054107864332337
+        },
+        "ssim": {
+          "pairs": 2810,
+          "exposures": 2804,
+          "scenes": 10,
+          "logs": 5,
+          "pair_mean": 0.8238400720192445,
+          "exposure_mean": 0.8239174052413962,
+          "scene_equal": 0.8176804722532216,
+          "log_equal": 0.8218315870289989
+        },
+        "asset_lpips": {
+          "pairs": 0,
+          "exposures": 0,
+          "scenes": 0,
+          "logs": 0,
+          "pair_mean": null,
+          "exposure_mean": null,
+          "scene_equal": null,
+          "log_equal": null
+        },
+        "asset_psnr": {
+          "pairs": 0,
+          "exposures": 0,
+          "scenes": 0,
+          "logs": 0,
+          "pair_mean": null,
+          "exposure_mean": null,
+          "scene_equal": null,
+          "log_equal": null
+        },
+        "asset_ssim": {
+          "pairs": 0,
+          "exposures": 0,
+          "scenes": 0,
+          "logs": 0,
+          "pair_mean": null,
+          "exposure_mean": null,
+          "scene_equal": null,
+          "log_equal": null
+        }
+      },
+      "timing": {
+        "measured_pairs": 0,
+        "median_seconds": null,
+        "p95_seconds": null,
+        "peak_gpu_bytes": null
+      }
+    }
+  },
+  "fixed_best_expert": {
+    "scope": "Validation-only best fixed expert, scene-equal exposure-averaged LPIPS",
+    "best_expert": "E0",
+    "expert_order": [
+      "E0",
+      "E1"
+    ],
+    "validation_manifest_sha256": "98853bd01232a348479ece5188b78db9fc90a6bd17250e1456827e9632233802",
+    "assignments_sha256": "8d84f3053c0f5a5ecbc6818a384b3757d3fa304d9d2c675ee0a7c882b91d9a7f",
+    "scores": {
+      "E0": 0.26693803978130026,
+      "E1": 0.269953556342887
+    },
+    "checkpoint_sha256": {
+      "E0": "1ec6c69493d4a8f6b69cab262032366c748bb97e360a6209559458582e5cd3a1",
+      "E1": "0eaa37fc73487ee0650f9bce7f93346088dd8e75dabcff5cd1ff863a61d2300b"
+    }
+  },
+  "live_vs_derived_max_metric_difference": {
+    "routed": {
+      "lpips": 0.0,
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "asset_lpips": 0.0,
+      "asset_psnr": 0.0,
+      "asset_ssim": 0.0
+    },
+    "permuted": {
+      "lpips": 0.0,
+      "psnr": 0.0,
+      "ssim": 0.0,
+      "asset_lpips": 0.0,
+      "asset_psnr": 0.0,
+      "asset_ssim": 0.0
+    }
+  },
+  "live_derived_absolute_tolerance": {
+    "lpips": 1e-05,
+    "psnr": 0.0001,
+    "ssim": 1e-05,
+    "asset_lpips": 1e-05,
+    "asset_psnr": 0.0001,
+    "asset_ssim": 1e-05
+  },
+  "routing_pairwise_comparisons": [
+    {
+      "method": "routed",
+      "reference": "derived_fixed_best",
+      "stratum": "all",
+      "value": "all",
+      "metric": "lpips",
+      "relative_lpips_gain_percent": -0.02247045040438015,
+      "pairs": 2810,
+      "exposures": 2804,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 2.5095045566558837e-05,
+      "exposure_mean": 2.5148743952221947e-05,
+      "scene_equal": 5.9982179839481634e-05,
+      "log_equal": 6.82297403138134e-05,
+      "scene_equal_ci95": "[-0.0001304743834527623, 0.00016253571391992066]",
+      "log_equal_ci95": "[-5.12795308925084e-05, 0.0001877390115201352]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "derived_fixed_best",
+      "stratum": "all",
+      "value": "all",
+      "metric": "psnr",
+      "relative_lpips_gain_percent": null,
+      "pairs": 2810,
+      "exposures": 2804,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": -0.005886564560208032,
+      "exposure_mean": -0.005899160632733442,
+      "scene_equal": -0.0016896028959212709,
+      "log_equal": -0.007914780958675895,
+      "scene_equal_ci95": "[-0.016790176252678996, 0.008019891633021518]",
+      "log_equal_ci95": "[-0.02517542768496838, 0.0022034795046184967]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "derived_fixed_best",
+      "stratum": "all",
+      "value": "all",
+      "metric": "ssim",
+      "relative_lpips_gain_percent": null,
+      "pairs": 2810,
+      "exposures": 2804,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": -6.056739766402601e-05,
+      "exposure_mean": -6.0696999798827776e-05,
+      "scene_equal": -6.0899513109639346e-05,
+      "log_equal": -6.80603719703935e-05,
+      "scene_equal_ci95": "[-0.00016061622697704952, 1.1671724932427707e-05]",
+      "log_equal_ci95": "[-0.00013978450764020264, 3.6637636994156244e-06]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "derived_fixed_best",
+      "stratum": "all",
+      "value": "all",
+      "metric": "asset_lpips",
+      "relative_lpips_gain_percent": -0.07972163935352848,
+      "pairs": 1068,
+      "exposures": 1066,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 0.00030090725433067436,
+      "exposure_mean": 0.00030147180827876194,
+      "scene_equal": 0.0002800192126172126,
+      "log_equal": 0.0003293726216377403,
+      "scene_equal_ci95": "[4.732793923557092e-05, 0.0004434604493398515]",
+      "log_equal_ci95": "[6.625911492979928e-05, 0.0005924861283456812]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "derived_fixed_best",
+      "stratum": "all",
+      "value": "all",
+      "metric": "asset_psnr",
+      "relative_lpips_gain_percent": null,
+      "pairs": 1068,
+      "exposures": 1066,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": -0.02959890312023377,
+      "exposure_mean": -0.029654435771491246,
+      "scene_equal": -0.0008373147647269946,
+      "log_equal": -0.010321941428949172,
+      "scene_equal_ci95": "[-0.031329661248966356, 0.024036345242432144]",
+      "log_equal_ci95": "[-0.04581442843662219, 0.018068999555861914]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "derived_fixed_best",
+      "stratum": "all",
+      "value": "all",
+      "metric": "asset_ssim",
+      "relative_lpips_gain_percent": null,
+      "pairs": 1068,
+      "exposures": 1066,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": -8.675369542189752e-05,
+      "exposure_mean": -8.691646032888043e-05,
+      "scene_equal": 8.998595113481862e-05,
+      "log_equal": 3.9530371692268045e-05,
+      "scene_equal_ci95": "[-0.0001170769166410639, 0.00029598860031953525]",
+      "log_equal_ci95": "[-0.00019212121731333073, 0.0002734778671089662]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "mean",
+      "stratum": "all",
+      "value": "all",
+      "metric": "lpips",
+      "relative_lpips_gain_percent": 0.23728055688552965,
+      "pairs": 2810,
+      "exposures": 2804,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": -0.0003958206769622518,
+      "exposure_mean": -0.0003969416729096169,
+      "scene_equal": -0.0006350412227324934,
+      "log_equal": -0.0003930642834558333,
+      "scene_equal_ci95": "[-0.001103736648308817, 0.00010303404976750132]",
+      "log_equal_ci95": "[-0.0007070566961959252, -4.3033976411413805e-05]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "mean",
+      "stratum": "all",
+      "value": "all",
+      "metric": "psnr",
+      "relative_lpips_gain_percent": null,
+      "pairs": 2810,
+      "exposures": 2804,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 0.03630651324669237,
+      "exposure_mean": 0.03640018380147414,
+      "scene_equal": 0.023226967788620895,
+      "log_equal": 0.043292626794843025,
+      "scene_equal_ci95": "[0.005652587795817399, 0.04875924806599121]",
+      "log_equal_ci95": "[0.01789570481931954, 0.07130952884603804]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "mean",
+      "stratum": "all",
+      "value": "all",
+      "metric": "ssim",
+      "relative_lpips_gain_percent": null,
+      "pairs": 2810,
+      "exposures": 2804,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 0.0006497163789552302,
+      "exposure_mean": 0.0006502477954355695,
+      "scene_equal": 0.0006832439127549708,
+      "log_equal": 0.0006870377256889078,
+      "scene_equal_ci95": "[0.0005066756207397619, 0.0009994813673529048]",
+      "log_equal_ci95": "[0.0004880182551049864, 0.0008860571962728293]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "mean",
+      "stratum": "all",
+      "value": "all",
+      "metric": "asset_lpips",
+      "relative_lpips_gain_percent": 0.0033682611581762143,
+      "pairs": 1068,
+      "exposures": 1066,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": -0.0004966540980651584,
+      "exposure_mean": -0.0004956003900540479,
+      "scene_equal": -1.1840719244869289e-05,
+      "log_equal": -0.0002635476421911669,
+      "scene_equal_ci95": "[-0.0006100499855161641, 0.0003503078906974679]",
+      "log_equal_ci95": "[-0.0007442198141500991, 0.00022206066527618437]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "mean",
+      "stratum": "all",
+      "value": "all",
+      "metric": "asset_psnr",
+      "relative_lpips_gain_percent": null,
+      "pairs": 1068,
+      "exposures": 1066,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 0.06075719590490677,
+      "exposure_mean": 0.060887368042965545,
+      "scene_equal": 0.040384814508630226,
+      "log_equal": 0.06527673197089744,
+      "scene_equal_ci95": "[0.019633220378757695, 0.08002355800603896]",
+      "log_equal_ci95": "[0.03480698181116691, 0.10451040792737092]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "mean",
+      "stratum": "all",
+      "value": "all",
+      "metric": "asset_ssim",
+      "relative_lpips_gain_percent": null,
+      "pairs": 1068,
+      "exposures": 1066,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 9.418742152189047e-05,
+      "exposure_mean": 9.647668749932725e-05,
+      "scene_equal": -0.0002972986756016377,
+      "log_equal": 0.00023853901109546365,
+      "scene_equal_ci95": "[-0.0008043260144220551, 2.966910310527811e-06]",
+      "log_equal_ci95": "[-0.0002785101550904541, 0.0007555881772813815]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "permuted",
+      "stratum": "all",
+      "value": "all",
+      "metric": "lpips",
+      "relative_lpips_gain_percent": 1.072849626334026,
+      "pairs": 2810,
+      "exposures": 2804,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": -0.0023409984449050607,
+      "exposure_mean": -0.002342841929401379,
+      "scene_equal": -0.002895552201907803,
+      "log_equal": -0.0023600298835916122,
+      "scene_equal_ci95": "[-0.003677470769286234, -0.0014519303219698702]",
+      "log_equal_ci95": "[-0.00285160861026479, -0.0018425861961912232]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "permuted",
+      "stratum": "all",
+      "value": "all",
+      "metric": "psnr",
+      "relative_lpips_gain_percent": null,
+      "pairs": 2810,
+      "exposures": 2804,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 0.10216016565777652,
+      "exposure_mean": 0.10236479620450574,
+      "scene_equal": 0.07450855467124642,
+      "log_equal": 0.1183159832873587,
+      "scene_equal_ci95": "[0.026426297888735992, 0.1489481274167507]",
+      "log_equal_ci95": "[0.05357242755635091, 0.18390040443971625]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "permuted",
+      "stratum": "all",
+      "value": "all",
+      "metric": "ssim",
+      "relative_lpips_gain_percent": null,
+      "pairs": 2810,
+      "exposures": 2804,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 0.0014900112491485487,
+      "exposure_mean": 0.0014907733860097497,
+      "scene_equal": 0.0015434502999187713,
+      "log_equal": 0.0015535180874305832,
+      "scene_equal_ci95": "[0.001150638650279316, 0.0022615192607338855]",
+      "log_equal_ci95": "[0.0011506112599318644, 0.0019564249149293016]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "permuted",
+      "stratum": "all",
+      "value": "all",
+      "metric": "asset_lpips",
+      "relative_lpips_gain_percent": 0.5196902484930108,
+      "pairs": 1068,
+      "exposures": 1066,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": -0.002614522192362096,
+      "exposure_mean": -0.0026187184939464978,
+      "scene_equal": -0.001836390921147571,
+      "log_equal": -0.0022225097846089456,
+      "scene_equal_ci95": "[-0.003123962256846088, -0.0011430832788483698]",
+      "log_equal_ci95": "[-0.0032663296001114624, -0.0011919342967998015]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "permuted",
+      "stratum": "all",
+      "value": "all",
+      "metric": "asset_psnr",
+      "relative_lpips_gain_percent": null,
+      "pairs": 1068,
+      "exposures": 1066,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 0.1386178977480542,
+      "exposure_mean": 0.1388987090305808,
+      "scene_equal": 0.09584310792609538,
+      "log_equal": 0.14649808257327562,
+      "scene_equal_ci95": "[0.04875754394684668, 0.18051345192560841]",
+      "log_equal_ci95": "[0.08934818327356867, 0.21680397678152744]",
+      "bootstrap_logs": 5
+    },
+    {
+      "method": "routed",
+      "reference": "permuted",
+      "stratum": "all",
+      "value": "all",
+      "metric": "asset_ssim",
+      "relative_lpips_gain_percent": null,
+      "pairs": 1068,
+      "exposures": 1066,
+      "scenes": 10,
+      "logs": 5,
+      "pair_mean": 0.0008616012971052962,
+      "exposure_mean": 0.0008648085717188708,
+      "scene_equal": 0.00019217389252057277,
+      "log_equal": 0.0011369226273694045,
+      "scene_equal_ci95": "[-0.0007339086518377628, 0.0010414992105170623]",
+      "log_equal_ci95": "[0.00012704539503520762, 0.0022495168406553136]",
+      "bootstrap_logs": 5
+    }
+  ],
+  "input_asset_metrics": "Not measured by this evaluator; unavailable rather than borrowed from repaired output.",
+  "data_receipt_sha256": "b2b77f704e76f38f709bda18f6fd1d930f9e9e765630e0ab3f523bdffdd1fd96",
+  "manifest_sha256": "98853bd01232a348479ece5188b78db9fc90a6bd17250e1456827e9632233802",
+  "assignments_sha256": "8d84f3053c0f5a5ecbc6818a384b3757d3fa304d9d2c675ee0a7c882b91d9a7f",
+  "analysis_code_sha256": "712098f6ed7d15e3a9a9e15411ff9745ece84033d905fe7f0d58038dc892c637",
+  "evaluator_path": "/mnt/ojc/workplace2/dh_scene/code/evaluate.py",
+  "evaluator_sha256": "fdfd0477f7ce85e01393e9a193cfaf9fae9e7943493a473301efaa44cc637f79"
+}

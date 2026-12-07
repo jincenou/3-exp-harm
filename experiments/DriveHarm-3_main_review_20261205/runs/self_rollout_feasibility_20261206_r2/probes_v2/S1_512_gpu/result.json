@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "contract": {
+    "engineering_only": true,
+    "formal_training": false,
+    "size_wh": [
+      512,
+      288
+    ],
+    "branch": "S1",
+    "saved_tensor_storage": "gpu",
+    "full_vae_decode": true,
+    "additional_recomputation": false,
+    "parameter_dtype": "FP32",
+    "autocast": "BF16",
+    "seed": 20261203,
+    "microbatch": 1,
+    "gradient_accumulation": 2,
+    "optimizer_updates_planned": 2,
+    "history_policy": "all supervised temporal probes use full four histories; S1 no history",
+    "training_world_size": 1,
+    "capacity_only_not_formal_E32_or_DDP_validation": true,
+    "source_sha256": {
+      "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe_v2.py": "f51f8f70fc3c9de3e0534306d59ec1f722c9dc4c7c962b7d24769e3edf7b03ab",
+      "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/code/b_model.py": "5a1bcfd314267bd35f8f94dd56918849bb6403e3267cd6c447a39beb5111450a",
+      "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/configs/full_compute_candidate.json": "f1e3ded086696b1609e94c2e27b4756d01e55cac79bca07f7181ae54f3d3d144",
+      "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/windows_W9.jsonl": "2e530d59416192677ae968c5765d0675602002502de79ba732b01986e507484d"
+    },
+    "torch_version": "2.7.0a0+7c8ec84dab.nv25.03",
+    "python": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "cuda_total_bytes": 47673901056,
+    "cublas_tf32_override": "0"
+  },
+  "updates": [
+    {
+      "step": 1,
+      "micros": [
+        {
+          "sample_id": "new_paired_5k30k_03666:008:step30000",
+          "output_shape": [
+            1,
+            3,
+            1,
+            288,
+            512
+          ],
+          "output_hash": "adb8a963aebc97d513e23c5ef0fc0f7f5c54d74e119ae0b5ce99f776581c52a2",
+          "loss": 0.09589134901762009,
+          "mse": 0.005891343113034964,
+          "lpips": 0.5570024847984314,
+          "temporal": 0.0
+        },
+        {
+          "sample_id": "new_paired_5k30k_03552:001:step5000",
+          "output_shape": [
+            1,
+            3,
+            1,
+            288,
+            512
+          ],
+          "output_hash": "74ea89dfce946abfc1c85aa627fa263d8d5683ef5d76e19d16c2628e8497fdd8",
+          "loss": 0.10966102033853531,
+          "mse": 0.019661016762256622,
+          "lpips": 0.3684162497520447,
+          "temporal": 0.0
+        }
+      ],
+      "grad_norm": 0.6042267084121704,
+      "peak_allocated_bytes": 13644422656,
+      "peak_reserved_bytes": 14164164608,
+      "update_wall_seconds_including_audit": 5.602675389498472,
+      "max_host_rss_bytes": 3717517312
+    },
+    {
+      "step": 2,
+      "micros": [
+        {
+          "sample_id": "new_paired_5k30k_01986:015:step30000",
+          "output_shape": [
+            1,
+            3,
+            1,
+            288,
+            512
+          ],
+          "output_hash": "47ff590e2d2b170ff4941914d11d24c8ff0eb5eb70728d495880d833879f62f8",
+          "loss": 0.12741400301456451,
+          "mse": 0.03741399571299553,
+          "lpips": 0.4600549340248108,
+          "temporal": 0.0
+        },
+        {
+          "sample_id": "new_paired_5k30k_02001:005:step5000",
+          "output_shape": [
+            1,
+            3,
+            1,
+            288,
+            512
+          ],
+          "output_hash": "5341170f113c90418988f2bfddb205d83231f2417af83a0d909b9f27bba9d255",
+          "loss": 0.11302905529737473,
+          "mse": 0.023029053583741188,
+          "lpips": 0.4107043147087097,
+          "temporal": 0.0
+        }
+      ],
+      "grad_norm": 2.5451369285583496,
+      "peak_allocated_bytes": 19495104000,
+      "peak_reserved_bytes": 20021510144,
+      "update_wall_seconds_including_audit": 4.851948782801628,
+      "max_host_rss_bytes": 3717517312
+    }
+  ],
+  "elapsed_seconds": 44.789230113849044
+}

@@ -1,0 +1,248 @@
+AdaptIR/README.md at main · csguoh/AdaptIR · GitHub (https://github.com/csguoh/AdaptIR/blob/main/README.md)
+citeturn85search0 [wordlim: 200] Crawled: last month; ## Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts ... To this end, we propose AdaptIR, a Mixture-of-Experts (MoE) with orthogonal multi-branch design to capture local spatial, global spatial, and channel representation bases, followed by adaptive base combination to obtain heterogeneous representation for different degradations. ... Our AdaptIR can adapt the pretrained models to various unseen downstream tasks, including Hybrid-Degradation (`lr4_noise30`, `lr4_jpeg30`), Image SR (`sr_2`,`sr_3`,`sr_4`), Image denoising (`denoise_30`, `denoise_50`), Image Deraining (`derainL`, `derainH`) and low-light image enhancement (`low_light`). ...       title={Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts},
+
+## Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts
+
+## [Paper]
+
+Hang Guo, Tao Dai, Yuanchao Bai, Bin Chen, Xudong Ren, Zexuan Zhu, Shu-Tao Xia
+
+> Abstract: Designing single-task image restoration models for specific degradation has seen great success in recent years. To achieve generalized image restoration, all-in-one methods have recently been proposed and shown potential for multiple restoration tasks using one single model. Despite the promising results, the existing all-in-one paradigm still suffers from high computational costs as well as limited generalization on unseen degradations. In this work, we introduce an alternative solution to improve the generalization of image restoration models. Drawing inspiration from recent advancements in Parameter Efficient Transfer Learning (PETL), we aim to tune only a small number of parameters to adapt pre-trained restoration models to various tasks. However, current PETL methods fail to generalize across varied restoration tasks due to their homogeneous representation nature. To this end, we propose AdaptIR, a Mixture-of-Experts (MoE) with orthogonal multi-branch design to capture local spatial, global spatial, and channel representation bases, followed by adaptive base combination to obtain heterogeneous representation for different degradations. Extensive experiments demonstrate that our AdaptIR achieves stable performance on single-degradation tasks, and excels in hybrid-degradation tasks, with fine-tuning only 0.6% parameters for 8 hours.
+
+⭐If this work is helpful for you, please help star this repo. Thanks!🤗
+
+## 👀Visual Results On Different Restoration Tasks
+
+## 🆕 News
+
+  * 2023-12-12: arXiv paper available.
+  * 2023-12-16: This repo is released.
+  * 2023-09-28: 😊Our AdaptIR was accepted by NeurIPS2024!
+  * 2024-10-19: 🔈The code is available now, enjoy yourself!
+  * 2025-01-13: Updated README file with detailed instruciton.
+
+## ☑️ TODO
+
+  * EDT pre-trained models download the `SRx2x3x4_EDTB_ImageNet200K.pth` with the link of the EDT repo
+
+## Training
+
+Our AdaptIR can adapt the pretrained models to various unseen downstream tasks, including Hybrid-Degradation (`lr4_noise30`, `lr4_jpeg30`), Image SR (`sr_2`,`sr_3`,`sr_4`), Image denoising (`denoise_30`, `denoise_50`), Image Deraining (`derainL`, `derainH`) and low-light image enhancement (`low_light`).
+
+One can adjust the param `de_type` in the `./options.py` file to train the specific downstream models. Note that only the very lightweight AdaptIR is tuned and thus it only consumes about 8 hours for downstream adaptation.
+
+One single 3090 with 24GB memory is enough for training.
+
+You can simply run the following command to start training, with our default params:
+    
+    `python train.py
+    `
+
+## Testing
+
+After training, the downstream weights can be found in the `./train_ckpt` path. You can load this ckpt to evaluate the performance of the downstream unseen tasks.
+    
+    `python test.py
+    `
+
+## 🥰 Citation
+
+Please cite us if our work is useful for your research.
+    
+    `@inproceedings{guoparameter,
+      title={Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts},
+      author={Guo, Hang and Dai, Tao and Bai, Yuanchao and Chen, Bin and Ren, Xudong and Zhu, Zexuan and Xia, Shu-Tao},
+      booktitle={The Thirty-eighth Annual Conference on Neural Information Processing Systems}
+    }
+    `
+
+## License
+
+This project is released under the Apache 2.0 license.
+
+## Acknowledgement
+
+This code is based on AirNet, IPT and EDT. Thanks for their awesome work.
+
+## Contact
+
+If you have any questions, feel free to approach me at cshguo@gmail.com--------------------------------------------------------------------------------
+# Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts (https://proceedings.nips.cc/paper_files/paper/2024/file/1862ea85f21ca819eed2b75af39bba60-Paper-Conference.pdf#page=1)
+citeturn85search12 [wordlim: 200] Published: 2.1 years ago; Crawled: 3 weeks ago; # Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts ... https://github.com/csquoh/AdaptIR ... Drawing inspiration from recent advancements in Parameter Efficient Transfer Learning (PETL), we aim to tune only a small number of parameters to adapt pre-trained restoration models to various tasks. ... To improve generalization ability, all-in-one image restoration methods [4, 5, 6] have recently been proposed and have attracted great research interest.
+# Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts
+
+**Hang Guo**¹  **Tao Dai**¹*²  **Yuanchao Bai**³  **Bin Chen**³  
+**Xudong Ren**¹  **Zexuan Zhu**²  **Shu-Tao Xia**¹˒⁴
+
+¹ Tsinghua University  
+² Shenzhen University  
+³ Harbin Institute of Technology  
+⁴ Peng Cheng Laboratory
+
+https://github.com/csquoh/AdaptIR
+
+## Abstract
+
+Designing single-task image restoration models for specific degradation has seen great success in recent years. To achieve generalized image restoration, all-in-one methods have recently been proposed and shown potential for multiple restoration tasks using one single model. Despite the promising results, the existing all-in-one paradigm still suffers from high computational costs as well as limited generalization on unseen degradations. In this work, we introduce an alternative solution to improve the generalization of image restoration models. Drawing inspiration from recent advancements in Parameter Efficient Transfer Learning (PETL), we aim to tune only a small number of parameters to adapt pre-trained restoration models to various tasks. --------------------------------------------------------------------------------
+Diff-MoE: Diffusion Transformer with Time-Aware and Space-Adaptive Experts (https://openreview.net/pdf?id=JCUsWrwkKw#page=8)
+citeturn85search13 [wordlim: 200] Published: 7 months ago; Diff-MoE: Diffusion Transformer with Time-Aware and Space-Adaptive Experts ... + Global Feat. ... In this paper, we presented Diff-MoE, a novel framework
+that integrates Diffusion Transformers with Mixture-of- ... token-level routing.
+5.3. Ablation Study
+In this paper, we presented Diff-MoE, a novel framework
+that integrates Diffusion Transformers with Mixture-of-
+Experts (MoE) to address the scalability and representa-
+tional limitations of existing diffusion models. Our archi-
+tecture introduces timestep-aware experts that dynamically
+adapt to denoising stages—specializing in coarse semantic
+shaping during early diffusion steps and fine-grained de-
+tail refinement in later stages—paired with space-adaptive
+experts that perform localized feature processing through
+token-level routing. A global feature recalibration mech-
+anism further enhances representational power of expert
+modules by adapting feature contributions based on their
+relevance to the input. Our framework outperforms both
+dense DiT and existing MoE-based methods, offering a
+robust solution for high-performance generative modeling.
+Basic Architecture Design. Building upon the founda-
+tion of DiT, we have made the following improvements
+to the network architecture: 1. Rotary Position Embed-
+ding (RoPE): Integrated into self-attention queries/keys to
+strengthen spatial awareness; 2. Gated Linear Unit (GLU):
+Replaces standard FFN MLP layers to enhance nonlinear
+feature learning; 3. Depthwise Convolution layers before the
+expert model: Boosting local feature extraction. We quanti-
+tatively validated the effectiveness of these modifications on
+the conditional generation task using the ImageNet dataset.
+Quantitative evaluations on ImageNet conditional genera-
+tion (Table 5) demonstrate progressive improvements: RoPE
+integration reduces FID from 43.02 to 39.80 (+7.5% im-
+provement), GLU substitution further lowers FID to 38.20
+Limitation. While our experiments empirically validate
+8--------------------------------------------------------------------------------
+Diff-MoE: Diffusion Transformer with Time-Aware and Space-Adaptive Experts (https://raw.githubusercontent.com/mlresearch/v267/main/assets/cheng25d/cheng25d.pdf#page=1)
+citeturn85search14 [wordlim: 200] Published: 1.6 years ago; In this work, we introduce Diff-MoE, a novel framework that combines Diffusion Transformers with Mixture-of-Experts to exploit both temporarily adaptability and spatial flexibility. Our design incorporates expert-specific timestep conditioning, allowing each expert to process different spatial tokens while adapting to the generative stage, to dynamically allocate resources based on both the temporal and spatial characteristics of the generative task. ... Second, DiT employs a monolithic design that processes all diffusion timesteps uniformly, assuming that the same network components can handle both the coarse-grained global structures of early diffusion stages and the fine-grained local refinements in later stages. ... While MoE models excel in language tasks by routing inputs to specialized sub-networks (“experts”), their potential in diffusion-based generative
+Diff-MoE: Diffusion Transformer with Time-Aware and Space-Adaptive Experts
+
+Kun Cheng * 1  Xiao He * 1  Lei Yu 2  Zhijun Tu 2  Mingrui Zhu 1  Nannan Wang † 1  Xinbo Gao 1  Jie Hu 2
+
+## Abstract
+
+Diffusion models have transformed generative modeling but suffer from scalability limitations due to computational overhead and inflexible architectures that process all generative stages and tokens uniformly. In this work, we introduce Diff-MoE, a novel framework that combines Diffusion Transformers with Mixture-of-Experts to exploit both temporarily adaptability and spatial flexibility. Our design incorporates expert-specific timestep conditioning, allowing each expert to process different spatial tokens while adapting to the generative stage, to dynamically allocate resources based on both the temporal and spatial characteristics of the generative task. Additionally, we propose a globally-aware feature recalibration mechanism that amplifies the representational capacity of expert modules by dynamically adjusting feature contributions based on input relevance. --------------------------------------------------------------------------------
+Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts (https://arxiv.org/abs/2312.08881)
+citeturn85academia15 [wordlim: 200] Published: 3.0 years ago; Title: Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts ... To this end, we propose AdaptIR, a Mixture-of-Experts (MoE) with orthogonal multi-branch design to capture local spatial, global spatial, and channel representation bases, followed by adaptive base combination to obtain heterogeneous representation for different degradations.
+Title: Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts
+Authors: Hang Guo, Tao Dai, Yuanchao Bai, Bin Chen, Xudong Ren, Zexuan Zhu, Shu-Tao Xia
+Date: Tue Dec 12 14:27:59 2023
+
+Designing single-task image restoration models for specific degradation has seen great success in recent years. To achieve generalized image restoration, all-in-one methods have recently been proposed and shown potential for multiple restoration tasks using one single model. Despite the promising results, the existing all-in-one paradigm still suffers from high computational costs as well as limited generalization on unseen degradations. In this work, we introduce an alternative solution to improve the generalization of image restoration models. Drawing inspiration from recent advancements in Parameter Efficient Transfer Learning (PETL), we aim to tune only a small number of parameters to adapt pre-trained restoration models to various tasks. However, current PETL methods fail to generalize across varied restoration tasks due to their homogeneous representation nature. To this end, we propose AdaptIR, a Mixture-of-Experts (MoE) with orthogonal multi-branch design to capture local spatial, global spatial, and channel representation bases, followed by adaptive base combination to obtain heterogeneous representation for different degradations. Extensive experiments demonstrate that our AdaptIR achieves stable performance on single-degradation tasks, and excels in hybrid-degradation tasks, with fine-tuning only 0.6% parameters for 8 hours.--------------------------------------------------------------------------------
+Paper-Notes-en/docs/CVPR2025/image_restoration/complexity_experts_are_task-discriminative_learners_for_any_image_restoration.md at main · zhaoyang97/Paper-Notes-en · GitHub (https://github.com/zhaoyang97/Paper-Notes-en/blob/main/docs/CVPR2025/image_restoration/complexity_experts_are_task-discriminative_learners_for_any_image_restoration.md)
+citeturn85search1 [wordlim: 200] Crawled: 3 weeks ago;   * The 11M lightweight version surpasses the 36M PromptIR, proving that efficient parameter utilization is more effective than blindly increasing parameters. ...   * Heterogeneous Expert Design opens up a new direction for the application of MoE in low-level vision tasks.
+## Key Experimental Results
+
+### Main Results
+
+Method  | Params  | Dehaze PSNR↑  | Derain PSNR↑  | Denoise σ25↑  | Average↑
+--- | --- | --- | --- | --- | ---
+AirNet  | 9M  | 27.94  | 34.90  | 31.26  | 31.20
+PromptIR  | 36M  | 30.58  | 36.37  | 31.31  | 32.06
+Art-PromptIR  | 33M  | 30.83  | 37.94  | 31.42  | 32.49
+MoCE-IR-S  | 11M  | 30.94  | 38.22  | 31.42  | 32.57
+
+The lightweight version with 11M parameters surpasses the state-of-the-art (SOTA) models with 33-36M parameters.
+
+### Ablation Study
+
+Configuration  | Average PSNR  | Description
+--- | --- | ---
+Uniform Experts + Standard Routing  | 32.19  | Traditional MoE
+Complexity Experts + Standard Routing  | 32.38  | Heterogeneous Design Only
+Complexity Experts + Complexity Routing  | 32.57  | Full Method
+
+### Key Findings
+
+  * Routing biased toward low complexity unexpectedly achieves task-discriminative allocation—denoising is assigned to the simplest expert, while dehazing is assigned to the most complex expert.
+  * The 11M lightweight version surpasses the 36M PromptIR, proving that efficient parameter utilization is more effective than blindly increasing parameters.
+  * Skipping experts during inference can further reduce FLOPs with almost no performance degradation.
+  * The complementarity between the channel attention of the shared expert and the spatial attention of the complexity experts is key to the performance.
+
+## Highlights & Insights
+
+  * "Preference for Simplicity" Enabling Task Discrimination is the most core finding—simple degradations naturally remain with simple experts, while complex degradations "overcome the spring force" and are pushed to large experts. This emergent task allocation behavior is highly elegant.
+  * Spring Force Analogy is intuitive and theoretically grounded—the complexity bias perfectly corresponds to the restoring force in physical systems.
+  * Heterogeneous Expert Design opens up a new direction for the application of MoE in low-level vision tasks.
+
+--------------------------------------------------------------------------------
+Autonomous Vehicle Simulation for AV Development | NVIDIA (https://www.nvidia.com/en-eu/use-cases/autonomous-vehicle-simulation/)
+citeturn85search2 [wordlim: 200] Crawled: 2 months ago; NVIDIA simulation technologies support every phase of the AV development lifecycle—from scene reconstruction and synthetic data generation to scenario variation and closed-loop evaluation. ...   * Extract real-world 3D assets from sparse driving-video views using Asset Harvester
+--------------------------------------------------------------------------------
+Published as a conference paper at ICLR 2026 (https://openreview.net/pdf?id=1w1jCfYM8P#page=1)
+citeturn85search16 [wordlim: 200] Published: 9 months ago; Crawled: 6 months ago; Published as a conference paper at ICLR 2026
+
+# ROUTING MATTERS IN MOE: SCALING DIFFUSION TRANSFORMERS WITH EXPLICIT ROUTING GUIDANCE ... To this end, we present **ProMoE**, an MoE framework featuring a two-step router with explicit routing guidance that promotes expert specialization. ... To scale toward larger and more capable models, the large language model (LLM) community has widely adopted the Mixture-of-Experts (MoE) paradigm (Jacobs et al., 1991; Shazeer et al., 2017) which expands model capacity while maintaining computational efficiency.
+--------------------------------------------------------------------------------
+TEAM: Temporal–Spatial Consistency Guided Expert Activation for MoE Diffusion Language Model Acceleration (https://proceedings.mlr.press/v306/wei26r.html)
+citeturn85search3 [wordlim: 200] Published: 5 months ago; Crawled: last month; # TEAM: Temporal–Spatial Consistency Guided Expert Activation for MoE Diffusion Language Model Acceleration ... Building on this paradigm, Mixture-of-Experts (MoE) dLLMs with autoregressive (AR) initialization have further demonstrated strong performance competitive with mainstream AR models. ... TEAM is motivated by the observation that expert routing decisions exhibit strong temporal consistency across denoising levels as well as spatial consistency across token positions.
+--------------------------------------------------------------------------------
+Parameter Efficient Adaptation for Image Restoration (https://papers.nips.cc/paper/2024/file/1862ea85f21ca819eed2b75af39bba60-Paper-Conference.pdf#page=9)
+citeturn85search17 [wordlim: 200] Published: 7 months ago; Method Full-ft Pretrain SSF [24] VPT [9] Adapter [17] LoRA [21] AdaptFor. ... Settings (0)Baseline (1)+w/o adaptive feature ensemble (2)+w/o depth-separable in LIM (3)+w/o depth-separable in FAM (4)+w/o CGM&w/o depth-separable | #param 697K 692K 718K 728K 743K | Set5 Set14 Urban100 26.48 24.88 22.88 24.26 24.88 22.82 25.67 24.22 22.10 25.73 24.28 22.17 24.26 23.15 21.36 --- | --- | ---Table 6: Ablation experiments of different ... In this work, we explore for the first time the potential of parameter-efficient adaptation to improve
+the generalization of image restoration models. ... observation, we propose AdaptIR, a heterogeneous Mixture-of-Experts (MoE) to learn local spatial,
+--------------------------------------------------------------------------------
+DiffMoE/README.md at main · KlingAIResearch/DiffMoE · GitHub (https://github.com/KlingAIResearch/DiffMoE/blob/main/README.md)
+citeturn85search4 [wordlim: 200] Published: 1.7 years ago; Crawled: 2 months ago; TL;DR: DiffMoE is a dynamic MoE Transformer that outperforms 3× larger dense models in diffusion tasks, using global token pool and adaptive routing while keeping 1× parameter activation. ... DiffMoE flattens tokens into a batch-level global token pool, where each expert maintains a fixed training capacity of $C^{E_i}_{train} = 1$.
+--------------------------------------------------------------------------------
+Parameter Efficient Adaptation for Image Restoration with Heterogeneous Mixture-of-Experts (https://www.proceedings.com/content/079/079017-0432open.pdf#page=16)
+citeturn85search18 [wordlim: 200] Published: 1.1 years ago; Crawled: last month; | Metric | Pretrain | UFormer [59] | RetinexNet [60] | FIDE [61] | VPT [9] | Adapter [17] | LoRA [46] | AdaptFor. ... In this section, we further include another challenging degradation type, namely the real image denoising which is unseen during the pre-training phase and is the real-world degradation type, to further demonstrate the generalization of the proposed AdaptIR. ... Assume that the hidden dimension of the pre-trained restoration model [11, 34] is \(d\) and the dimension of intrinsic space in AdaptIR is \(d'\). ... Therefore, the total parameter complexity of AdaptIR is \((\frac{2}{\gamma}+\frac{7}{4\gamma^2})d^2+\frac{17d}{2\gamma}\sim O(\frac{d^2}{\gamma})\).
+--------------------------------------------------------------------------------
+DirMoE: Dirichlet-Routed Mixture of Experts (https://proceedings.iclr.cc/paper_files/paper/2026/hash/fc0e3f908a2116ba529ad0a1530a3675-Abstract-Conference.html)
+citeturn85search5 [wordlim: 200] Crawled: last week; Bibtex Paper Supplemental ... Mixture-of-Experts (MoE) models have demonstrated exceptional performance in large-scale language models. ... This design fundamentally disentangles the core routing problems: expert selection, modeled by a Bernoulli component, and expert contribution among chosen experts, handled by a Dirichlet component.
+--------------------------------------------------------------------------------
+Tested with third-party tools: RoadData samples · RoadData.AI (https://catalog.roaddata.ai/sample-lab/?view=nvidia)
+citeturn85search6 [wordlim: 200] Crawled: yesterday; They are not in any download; Alpamayo is licensed by NVIDIA.What Alpamayo 1.5 needs from a clip ships with the public collision sample and with six of the ten Scenario Library scenarios: 16 points of our car’s past path at 10 Hz (1.6 s), the camera frames, and the path the car really drove next (50 points, 5 s) to score a plan against. ... NVIDIA NuRec26.10 · lidar-free preset  | A six-second pass of a real drive: one forward dashcam, faces and plates blurred  | Rebuilds the pass in 3D and replays it from the recorded camera path; held-out frames scored against the camera. ... Camera path structure-from-motion on the video; no lidar
+--------------------------------------------------------------------------------
+3D Gaussian Splatting for Autonomous Vehicle Simulation - YouTube (https://www.youtube.com/watch?v=IV4zYkYsu7I)
+citeturn85youtube19 [wordlim: 200] Published: 4 months ago; Crawled: last month; Published: 2026-07-29, 10715 views ... In this livestream, NVIDIA will show how open NVIDIA Omniverse NuRec tools solve this for autonomous vehicles, reconstructing real-world driving data into photorealistic, simulation-ready 3D Gaussian Splat scenes that support closed-loop simulation and scenario augmentation. ... NuRec Skills drive the full reconstruction workflow with an agent
+Asset Harvester and Harmonizer insert vehicles with matched lighting ... NVIDIA Fixer model repository (artifact correction follow-up) - URL
+--------------------------------------------------------------------------------
+The output video generated from world scenario video has poor quality and suffers from severe distortion/artifacts · Issue #175 · nvidia-cosmos/cosmos-transfer2.5 · GitHub (https://github.com/nvidia-cosmos/cosmos-transfer2.5/issues/175)
+citeturn85search7 [wordlim: 200] Published: 9 months ago; Crawled: last month; # The output video generated from world scenario video has poor quality and suffers from severe distortion/artifacts #175 ... "prompt": "Generate a continuous city street driving scene in China at noon.Use the first frame as a strict visual reference for the entire video.All cars must preserve the same geometry, proportions, and surface details as in the first frame.Vehicle shapes, sizes, colors, and textures must remain fixed across all frames.Lighting should be globally consistent and locked to the first frame.No temporal noise, no flickering, no texture crawling, no shape deformation.The environment should evolve only through camera motion and object motion, not through appearance changes.", ... "control_path": "/workspace/nvidia-cosmos/rds_hq_hz0126_out/2d23a1f4-c269-46aa-8e7d-1bb595d1e421_1759470353_1759470372/2d23a1f4-c269-46aa-8e7d-1bb595d1e421_1759470353_1759470372.camera_front_90fov.mp4",
+--------------------------------------------------------------------------------
+NuRec/README.md at main · NVIDIA/NuRec · GitHub (https://github.com/NVIDIA/NuRec/blob/main/README.md)
+citeturn85search8 [wordlim: 200] Crawled: today; Use NuRec's APIs, libraries, and containers to reconstruct and render interactive simulations from real-world data, or integrate individual components into an existing pipeline. ... The Harmonizer post-processing feature uses Cosmos-Predict2-0.6B-Text2Image and the Harmonizer checkpoints, which are licensed under the NVIDIA Open Model License. ... Asset Harvester is a model pipeline that extracts reusable Gaussian-based 3D actors and objects from driving recordings and reconstructed scenes, including limited or obstructed views. ... Scene enhancement and asset extraction are optional additions to a workflow; they are not mandatory stages for every reconstruction or rendering task. ...   * Radar Reprojection: use the CPU library or gRPC service alongside NuRec camera and LiDAR rendering.
+--------------------------------------------------------------------------------
+GitHub - NVIDIA/asset-harvester: NVIDIA Asset Harvester is a generative AI model for autonomous vehicle simulation that extracts reusable 3D Gaussian assets directly from captured driving scenes, even from partial or obstructed views. · GitHub (https://github.com/NVIDIA/asset-harvester)
+citeturn85search9 [wordlim: 200] Crawled: 2 months ago; NCore V4 Data ─► NCore Parsing ─► Multiview Diffusion + Gaussian Lifting ─► `metadata.yaml` (required for NuRec Object Insertion) ... For end-to-end asset harvesting from recorded driving sessions, see our Full End-to-End Workflow ✨ ! ...     git clone https://github.com/NVIDIA/asset-harvester.git
+--------------------------------------------------------------------------------
+Scaling Neural Reconstruction for Closed-Loop Autonomous Vehicle Simulation — NVIDIA Omniverse NuRec (https://docs.nvidia.com/nurec/archives/26.10/best-practices/scaling-neural-reconstruction.html)
+citeturn85search10 [wordlim: 200] Crawled: yesterday; Figure 6: The effect of GenAI enhanced reconstruction. ... NVIDIA Omniverse NuRec provides two components based on generative AI to enhance the novel view quality of reconstruction: Asset Harvester and Harmonizer. ... Its backbone is CosmosPredict2 0.6B, fine-tuned using a custom data curation pipeline for autonomous driving and large-scale robotics simulation. ...   * NuRec gRPC server provides API `restore_model_parameters` to restore all the assets insertion and replacement.
+--------------------------------------------------------------------------------
+Scale AV Perception Across Vehicle Platforms with NVIDIA Omniverse NuRec | NVIDIA Technical Blog (https://developer.nvidia.com/blog/scale-av-perception-across-vehicle-platforms-with-nvidia-omniverse-nurec)
+citeturn85search11 [wordlim: 200] Published: 3 months ago; Crawled: today; The Physical AI NuRec Dataset on Hugging Face includes more than 1,500 neural-reconstructed driving scenes. ... Image: A GIF showing the original view and the new view after using NuRec to re-render the video.Image: A GIF showing the original view and the new view after using NuRec to re-render the video. ...         --artifact-path="/inputs/scene/$SCENE_FILE" \ ...     test -d src/checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image
+--------------------------------------------------------------------------------
+Scaling AV Data With Omniverse and Cosmos - YouTube (https://www.youtube.com/watch?v=GsB7tGB5g-o)
+citeturn85youtube20 [wordlim: 200] Published: 1.9 years ago; Crawled: last month; Neural Reconstruction Engine (NRE) creates high-fidelity 4D simulation environments from AV sensor logs. ... As of June 6, 2025, NVIDIA Edify is no longer available as a NIM preview. ... #CES2025 #NVIDIAOmniverse #NVIDIACosmos #autonomousvehicles #autonomousdriving #AI
+--------------------------------------------------------------------------------
+LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration (https://arxiv.org/abs/2410.15385)
+citeturn85academia21 [wordlim: 200] Published: 2.1 years ago; Title: LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration ... Specifically, LoRA-IR consists of two training stages: degradation-guided pre-training and parameter-efficient fine-tuning. ... In the fine-tuning stage, we refine the pre-trained IR network through low-rank adaptation (LoRA). ... Extensive experiments demonstrate that LoRA-IR achieves SOTA performance across 14 IR tasks and 29 benchmarks, while maintaining computational efficiency. Code and pre-trained models will be available at: https://github.com/shallowdream204/LoRA-IR.
+--------------------------------------------------------------------------------
+Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation (https://arxiv.org/abs/2504.14249)
+citeturn85academia22 [wordlim: 200] Published: 1.6 years ago; Title: Any Image Restoration via Efficient Spatial-Frequency Degradation Adaptation ... In contrast, our approach, termed AnyIR, takes a unified path that leverages inherent similarity across various degradations to enable both efficient and comprehensive restoration through a joint embedding mechanism, without scaling up the model or relying on large language models.Specifically, we examine the sub-latent space of each input, identifying key components and reweighting them first in a gated manner. ... Our code will be available at our Project page (https://amazingren.github.io/AnyIR/)
+--------------------------------------------------------------------------------
+AdaIR: Exploiting Underlying Similarities of Image Restoration Tasks with Adapters (https://arxiv.org/abs/2404.11475)
+citeturn85academia23 [wordlim: 200] Published: 2.6 years ago; Title: AdaIR: Exploiting Underlying Similarities of Image Restoration Tasks with Adapters ... Existing image restoration approaches typically employ extensive networks specifically trained for designated degradations. ... Towards this goal, we propose AdaIR, a novel framework that enables low storage cost and efficient training without sacrificing performance. ... Subsequent to the pre-training phase, adapters are trained to adapt the pre-trained network to specific degradations.
+--------------------------------------------------------------------------------
+Nvidia's new Synthetic Video Detector can identify fake AI videos with up to 92% accuracy - microservice based on cutting-edge research looks to combat misinformation in broadcasts with just 22ms processing time (https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-new-synthetic-video-detector-can-identify-fake-ai-videos-with-up-to-92-percent-accuracy-microservice-based-on-cutting-edge-research-looks-to-combat-misinformation-in-broadcasts-with-just-22ms-processing-time)
+citeturn85news24 [wordlim: 100] Published: 4 months ago; Crawled: 4 months ago; Nvidia's new Synthetic Video Detector can identify fake AI videos with up to 92% accuracy — microservice based on cutting-edge research looks to combat misinformation in broadcasts with just 22ms processing time
+Date: Tue Jul 21 09:30:00 2026 UTC ... They're commonly used for image classification, image retrieval, object detection, and depth estimation.
+Nvidia's new Synthetic Video Detector can identify fake AI videos with up to 92% accuracy — microservice based on cutting-edge research looks to combat misinformation in broadcasts with just 22ms processing time
+Date: Tue Jul 21 09:30:00 2026 UTC
+
+We live in an age where artificial intelligence increasingly dominates the internet, making it harder to distinguish real content from fake news. Any picture or video you see today could be AI-generated and the traditional markers that would give it away are fading rapidly. There are tools that help identify if something has been made with AI, and Nvidia - arguably the main beneficiary of the AI race - has just released its own, called the "Synthetic Video Detector" (SVD). 
+SVD is an Nvidia Inference Microservice (NIM) part of the company's AI for Media Private Access Program, so it's not publicly available to consumers, but a demo exists. Anyhow, SVD's job is simple: detect whether a video is real or if was generated using AI. It can analyze videos at scale, breaking them down frame-by-frame to spot anomalies. It's based on cutting-edge research that won awards at computer vision conference ICCV.
+Instead of looking at the video file as a whole, SVD splits it into cropped frames, each carrying a 504x504 resolution. These frames are then passed through two powerful Vision Transformers made by Meta: DINOv2 and DINOv3. A job of a vision transformer is to learn to form patterns without needing human-labeled data. They're commonly used for image classification, image retrieval, object detection, and depth estimation.
+As such, once the frames go through these transformers, their distinct spatial features are quickly assessed, and each one is assigned a score between 0 and 1 - 0 representing a fully real image and 1 representing a completely fake image. The scores are tallied at the end to form an average, which tells the user whether the video is real or not based on a percentage score out of 100. 
+This way, news agencies, broadcasters, and media outlets can authenticate footage they receive much quicker and with better certainty. SVD is even designed to work with the reality of social media compression since videos uploaded online will have their imperfections masked. But the transformers can still detect patterns that the human eye cannot, seeing past surface-level anomalies to instead focus on intrinsic artifacts. 
+[Image 0: Nvidia Synthetic Video Detector accuracy benchmark]
+As visible in AI GVD bench above, uncompressed video still delivers the best results with SVD showing an insane 92% accuracy rate. At 15% compression, the model drops down to 87% accuracy, while a 50% compression rate still achieves a very impressive 82% accuracy in detecting AI-generated content. Since this is a microservice, it has exceptional latency as well, processing 1080p video in just 22ms on Nvidia RTX GPUs and 30ms on Nvidia's workstation models.
+[Image 1: Trying out Nvidia's Synthetic Video Detector]
+That being said, SVD requires the NVENC encoder, so datacenter cards like the B100 cannot run it natively. Nvidia said it's already working with Wowza to bring real-time synthetic video detection into livestreaming workflows. A demo version is available to try right now at build.nvidia.com but beware that it takes a long time to process since it happens in the cloud, the max file size limit is only 100MB, and it often just times out.
+

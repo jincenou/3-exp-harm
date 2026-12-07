@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "scope": "FID/KID implementation/runtime frozen before first formal feature extraction",
+  "family_path": "/mnt/ojc/workplace2/dh_scene/runs/formal_test/family.json",
+  "family_sha256": "f87baaef94c5092b8ffadc7a4d639c1c622e42865378e8bada72fee7014ca41f",
+  "test_manifest_sha256": "fcc839f9ee6d8329c2024c2f0f71de82ec5749e9bd07b056737dccc3505e05fc",
+  "protocol_sha256": "0c109eae2e9fcc35b3dd80f5a7e605932c540ef506cf98a0c64885a8385377d9",
+  "weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "code_sha256": "3650674cce0c0641f82b10a707fa046e2670f83b3165f9d244db3f7a768becf9",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+    "packages": {
+      "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+      "torchvision": "0.22.0a0",
+      "torch-fidelity": "0.4.0",
+      "numpy": "1.26.4",
+      "Pillow": "11.1.0"
+    },
+    "library_sha256": {
+      "feature_extractor_inceptionv3": "41308fd162a3571d8bf052e2dbf7b25f946daa5a74a591d1b85b76ca7ba0262f",
+      "interpolate_compat_tensorflow": "e90a965f0c4f6e13b9d216308ba34f8162296bf4a440d82988f453a935ccee11",
+      "feature_extractor_base": "0ac0ac8aa4459941889e70fb0ac6dee6ad2df48da16c8b800255e0c25e6b66cd",
+      "metric_fid": "8caf90f0969932cabc66588b919f0519a68c411c52554272840218275a1bfbb8",
+      "metric_kid": "304cc125efd0d0e7059c1ef7e0efbe4a5f0e0f5533ceaad9d444bb621463fb68"
+    }
+  },
+  "variants": [
+    "B0",
+    "G_continue",
+    "E0",
+    "E1",
+    "mean",
+    "routed",
+    "permuted",
+    "input",
+    "gt"
+  ],
+  "shards": 4,
+  "source_sha256": {
+    "/mnt/ojc/workplace2/dh_scene/code/postprocess.py": "0606a0c62bce4f7807837b6d60a64dc3c715b002248b34b31593cca98e72eed9",
+    "/mnt/ojc/workplace2/dh_scene/code/distribution.py": "3650674cce0c0641f82b10a707fa046e2670f83b3165f9d244db3f7a768becf9",
+    "/mnt/ojc/workplace2/dh_scene/code/jobs.py": "f2751fdf4a93855fc99904014beaf6075d9430ab4f77a23a7db0e8e5bb391e7a",
+    "/mnt/ojc/workplace2/dh_scene/run.sh": "e63b2e22f9e7a6b3a070a677a99054d7de2de46de0fb21132d6ea5c38eaeb6c3",
+    "/mnt/ojc/workplace2/dh_scene/audit/distribution_ready.json": "e83247e41fe20b34c386bbe022a6be61eceea90c36a405bc198ca46ea5c9d5fd",
+    "/mnt/ojc/workplace2/dh_scene/runs/formal_test/distribution_runtime.json": "2350d134a5ba8a16731a3c6d97ca035d7523ac18b232b0fccedea38ead699002",
+    "/mnt/ojc/workplace2/dh_scene/reports/analysis/test/final/audit.json": "ca5677aa219cfb32ecfc947dc5b5a125fe06318cd96b081d6e63914a7411d8a1",
+    "/mnt/ojc/workplace2/dh_scene/configs/distribution.json": "0c109eae2e9fcc35b3dd80f5a7e605932c540ef506cf98a0c64885a8385377d9",
+    "/mnt/ojc/workplace2/dh_scene/models/inception.pt": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2"
+  },
+  "no_model_selection": true,
+  "no_diffusion_inference": true
+}

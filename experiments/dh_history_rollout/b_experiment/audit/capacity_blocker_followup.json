@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-03T07:50:53.896556+00:00",
+  "blocker": "Full original temporal compute exceeds available single-GPU memory; user does not permit forcing it to fit through unverified low-memory changes",
+  "consecutive_goal_turns_with_same_blocker": 3,
+  "turns": [
+    {
+      "ordinal": 1,
+      "evidence": "full_compute_capacity_20261203.json",
+      "classification": "progress: first full-compute OOM established on initially idle GPU, plus sampling preparation completed"
+    },
+    {
+      "ordinal": 2,
+      "evidence": "Live nvidia-smi shows same eight GPUs (46068/49140 MiB); Docker inspect found no running task containers; failure log hash still matches",
+      "classification": "no_progress: same hardware limitation; no run restarted"
+    },
+    {
+      "ordinal": 3,
+      "classification": "no_progress: same verified hardware limitation, no allowed useful next execution step",
+      "evidence": "Same eight GPUs; maximum capacity 49140 MiB; no task container; OOM log hash verified; no formal weights",
+      "decision": "Mark goal blocked; no automatic retries"
+    }
+  ],
+  "formal_training_started": false,
+  "automatic_retry": false,
+  "requires_external_change": "More single-GPU memory or a separately authorized and validated execution scheme"
+}

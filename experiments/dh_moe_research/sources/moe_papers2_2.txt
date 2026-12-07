@@ -1,0 +1,855 @@
+Pixel-level and Semantic-level Adjustable Super-resolution: A Dual-LoRA Approach (https://arxiv.org/abs/2412.03017)
+citeturn83academia12 [wordlim: 200] Published: 2.0 years ago; Codes and models can be found at https://github.com/csslc/PiSA-SR.
+Title: Pixel-level and Semantic-level Adjustable Super-resolution: A Dual-LoRA Approach
+Authors: Lingchen Sun, Rongyuan Wu, Zhiyuan Ma, Shuaizheng Liu, Qiaosi Yi, Lei Zhang
+Date: Wed Dec  4 04:07:49 2024
+
+Diffusion prior-based methods have shown impressive results in real-world image super-resolution (SR). However, most existing methods entangle pixel-level and semantic-level SR objectives in the training process, struggling to balance pixel-wise fidelity and perceptual quality. Meanwhile, users have varying preferences on SR results, thus it is demanded to develop an adjustable SR model that can be tailored to different fidelity-perception preferences during inference without re-training. We present Pixel-level and Semantic-level Adjustable SR (PiSA-SR), which learns two LoRA modules upon the pre-trained stable-diffusion (SD) model to achieve improved and adjustable SR results. We first formulate the SD-based SR problem as learning the residual between the low-quality input and the high-quality output, then show that the learning objective can be decoupled into two distinct LoRA weight spaces: one is characterized by the $\ell_2$-loss for pixel-level regression, and another is characterized by the LPIPS and classifier score distillation losses to extract semantic information from pre-trained classification and SD models. In its default setting, PiSA-SR can be performed in a single diffusion step, achieving leading real-world SR results in both quality and efficiency. By introducing two adjustable guidance scales on the two LoRA modules to control the strengths of pixel-wise fidelity and semantic-level details during inference, PiSASR can offer flexible SR results according to user preference without re-training. Codes and models can be found at https://github.com/csslc/PiSA-SR.--------------------------------------------------------------------------------
+GitHub - ArcticHare105/S3Diff: Official implementation of S3Diff · GitHub (https://github.com/ArcticHare105/S3Diff)
+citeturn83search0 [wordlim: 200] Published: 2.2 years ago; Crawled: 2 months ago;     accelerate launch --num_processes=4 --gpu_ids="0,1,2,3" --main_process_port 29300 src/train_s3diff.py \ ... We enable automatic model download in our code, if you need to conduct offline inference, download the pretrained model SD-Turbo and S3Diff [HuggingFace | GoogleDrive] ...       journal   = {arxiv},
+
+ArcticHare105 / S3Diff Public
+
+  * Notifications You must be signed in to change notification settings
+  * Fork 20
+  * Star
+
+  * Code
+  * Issues 13
+  * Pull requests 0
+  * Actions
+  * Projects
+  * Security and quality 0
+  * Insights
+
+Additional navigation options
+
+main
+
+BranchesTags
+
+[Input: Go to file]
+
+Go to file
+
+Code
+
+Open more actions menu
+
+## Latest commit
+
+ 
+
+## History
+
+60 Commits
+
+## Folders and files
+
+Name  | Name  | Last commit message  | Last commit date
+--- | --- | --- | ---
+assets  | assets  |    |  
+basicsr  | basicsr  |    |  
+configs  | configs  |    |  
+src  | src  |    |  
+utils  | utils  |    |  
+LICENSE  | LICENSE  |    |  
+README.md  | README.md  |    |  
+environment.yaml  | environment.yaml  |    |  
+requirements.txt  | requirements.txt  |    |  
+run_evaluate.sh  | run_evaluate.sh  |    |  
+run_inference.sh  | run_inference.sh  |    |  
+run_training.sh  | run_training.sh  |    |  
+setup.py  | setup.py  |    |  
+
+## Degradation-Guided One-Step Image Super-Resolution with Diffusion Priors
+
+     
+
+Aiping Zhang^{1*}, Zongsheng Yue^{2,*}, Renjing Pei^{3}, Wenqi Ren^{1}, Xiaochun Cao^{1}
+
+^{1}School of Cyber Science and Technology, Shenzhen Campus of Sun Yat-sen University
+^{2}S-Lab, Nanyang Technological University
+^{3}Huawei Noah's Ark Lab
+* Equal contribution.
+
+🔥🔥🔥 We have released the code, cheers!
+
+⭐ If S3Diff is helpful for you, please help star this repo. Thanks! 🤗
+
+## 🆕 Update
+
+  * 2024.10.07: Add gradio demo 🚀
+  * 2024.09.25: The code is released 🔥
+  * 2024.09.25: This repo is released 🔥
+
+## ⌛ TODO
+
+  * [Input] Release Code 💻
+  * [Input] Release Checkpoints 🔗
+
+## 🎆 Abstract
+
+> Diffusion-based image super-resolution (SR) methods have achieved remarkable success by leveraging large pre-trained text-to-image diffusion models as priors. However, these methods still face two challenges: the requirement for dozens of sampling steps to achieve satisfactory results, which limits efficiency in real scenarios, and the neglect of degradation models, which are critical auxiliary information in solving the SR problem. In this work, we introduced a novel one-step SR model, which significantly addresses the efficiency issue of diffusion-based SR methods. Unlike existing fine-tuning strategies, we designed a degradation-guided Low-Rank Adaptation (LoRA) module specifically for SR, which corrects the model parameters based on the pre-estimated degradation information from low-resolution images. This module not only facilitates a powerful data-dependent or degradation-dependent SR model but also preserves the generative prior of the pre-trained diffusion model as much as possible.     
+    accelerate launch --num_processes=1 --gpu_ids="0," --main_process_port 29300 src/inference_s3diff.py \
+        --sd_path="path_to_checkpoints/sd-turbo" \
+        --de_net_path="assets/mm-realsr/de_net.pth" \
+        --pretrained_path="path_to_checkpoints/s3diff.pkl" \
+        --output_dir="./output" \
+        --ref_path="path_to_ground_truth_folder" \
+        --align_method="wavelet"
+
+#### Gradio Demo
+
+Please install Gradio first
+    
+    pip install gradio
+
+Please run the following command to interact with the gradio website, have fun. 🤗
+    
+    `python src/gradio_s3diff.py 
+    `
+
+## 😃 Citation
+
+Please cite us if our work is useful for your research.
+    
+    `@article{2024s3diff,
+      author    = {Aiping Zhang, Zongsheng Yue, Renjing Pei, Wenqi Ren, Xiaochun Cao},
+      title     = {Degradation-Guided One-Step Image Super-Resolution with Diffusion Priors},
+      journal   = {arxiv},
+      year      = {2024},
+    }
+    `
+
+## 📓 License
+
+This project is released under the Apache 2.0 license.
+
+## ✉️ Contact
+
+If you have any questions, please feel free to contact zhangaip7@mail2.sysu.edu.cn.
+
+## About
+
+Official implementation of S3Diff
+
+### Resources
+
+Readme
+
+Apache-2.0 license
+
+Activity
+
+### Stars
+
+225 stars
+
+### Watchers
+
+3 watching
+
+### Forks
+
+20 forks--------------------------------------------------------------------------------
+GitHub - zhangXJ147/S3Diff: S3diff: Semantic Fusion and Structure-Guided Global Generation from a Single Image with Diffusion Models · GitHub (https://github.com/zhangXJ147/S3Diff)
+citeturn83search1 [wordlim: 200] Crawled: 4 weeks ago; S3diff: Semantic Fusion and Structure-Guided Global Generation from a Single Image with Diffusion Models ... This is the official implementation for S^{3}Diff: Semantic Fusion and Structure-Guided Global Generation from a Single Image with Diffusion Models.
+
+# S^{3}Diff
+
+This is the official implementation for S^{3}Diff: Semantic Fusion and Structure-Guided Global Generation from a Single Image with Diffusion Models.
+
+## Training
+    
+    `$ bash scripts/train_arbitray_image.sh
+    `
+
+## Testing
+    
+    `$ bash scripts/test.sh
+    `
+
+## References
+
+If you find this repository helpful, please cite as:
+    
+    `@article{Zhang20253953,
+    author = {Zhang, Xianjie and Zhang, Yusen and He, Yujie and Li, Min},
+    doi = {10.2478/jaiscr-2026-0002},
+    url = {https://doi.org/10.2478/jaiscr-2026-0002},
+    title = {S3diff: Semantic Fusion and Structure-Guided Global Generation from a Single Image with Diffusion Models},
+    journal = {Journal of Artificial Intelligence and Soft Computing Research},
+    number = {1},
+    volume = {16},
+    year = {2025},
+    pages = {39--53}
+    }
+    `
+
+This implementation is based on SinFusion.--------------------------------------------------------------------------------
+GitHub - JeMing-creater/S3Diff: S3Diff · GitHub (https://github.com/JeMing-creater/S3Diff)
+citeturn83search2 [wordlim: 200] Crawled: last month; # S3-Diff: Structural Semantic Synergy Diffusion Model
+
+Official implementation of S3-Diff, a latent-diffusion framework for x4 pathology image super-resolution. ...     pip install git+https://github.com/facebookresearch/segment-anything.git
+
+  1. JeMing-creater
+  2. S3Diff
+
+S3Diff
+
+Public
+
+  * NotificationsYou must be signed in to change notification settings
+  * Fork0 (0)
+  * Star0 (0)You must be signed in to star a repository
+
+## About
+
+S3Diff
+
+Readme
+
+MIT license
+
+## Latest commit
+
+ 
+
+## History
+
+2 Commits
+
+## Folders and files
+
+Name  | Name  | Last commit message  | Last commit date
+--- | --- | --- | ---
+assets  | assets  |    |  
+configs  | configs  |    |  
+docs  | docs  |    |  
+s3diff  | s3diff  |    |  
+scripts  | scripts  |    |  
+tests  | tests  |    |  
+third_party  | third_party  |    |  
+weights  | weights  |    |  
+.gitignore  | .gitignore  |    |  
+CITATION.cff  | CITATION.cff  |    |  
+LICENSE  | LICENSE  |    |  
+README.md  | README.md  |    |  
+environment.yml  | environment.yml  |    |  
+pyproject.toml  | pyproject.toml  |    |  
+requirements-wsi.txt  | requirements-wsi.txt  |    |  
+requirements.txt  | requirements.txt  |    |  
+
+# S3-Diff: Structural Semantic Synergy Diffusion Model
+
+Official implementation of S3-Diff, a latent-diffusion framework for x4 pathology image super-resolution. The release combines prognosis-aware SAM structural anchoring, partially adapted DINOv3 semantic control, a trainable ControlNet, and bounded LR-anchored high-frequency reconstruction.
+
+## Released pipeline
+
+The repository fixes the default path to the best verified configuration:
+
+  1. Offline SSA uses a frozen SAM ViT-B and optional survival metadata to build structural reference maps from HR patches.
+  2. SSFT converts DINOv3 ViT-B/16 patch features into a semantic energy map and concatenates it with LR-derived edge and grayscale cues.
+      --checkpoint outputs/s3diff_tcga/checkpoints/best
+
+Use `--dry-run` first to record slide and pair coverage without loading any model. During external inference, only SurGen LR patches enter S3-Diff; HR patches are opened after generation solely for metric computation.
+
+## Reference configuration
+
+The released cascade-clip configuration was checked on a fixed 150-patch validation subset containing 50 patches from each TCGA cohort:
+
+Method  | PSNR  | SSIM  | LPIPS  | Grad-L1
+--- | --- | --- | --- | ---
+Bicubic  | 26.2233  | 0.7329  | 0.3105  | 0.033788
+S3-Diff  | 25.2219  | 0.7395  | 0.1619  | 0.007953
+
+These values document the release checkpoint-selection setting rather than a replacement for the complete paper evaluation. Exact optimization and inference settings are listed in docs/REPRODUCTION.md.
+
+## License and upstream models
+
+Project code is released under the MIT License. Stable Diffusion v1.5, DINOv3, SAM, CLAM, and their checkpoints retain their original licenses. No patient data or pretrained checkpoints are included in this repository.--------------------------------------------------------------------------------
+Paper-Notes-en/docs/AAAI2026/image_generation/mixture_of_ranks_with_degradation-aware_routing_for_one-step_real-world_image_su.md at main · zhaoyang97/Paper-Notes-en · GitHub (https://github.com/zhaoyang97/Paper-Notes-en/blob/main/docs/AAAI2026/image_generation/mixture_of_ranks_with_degradation-aware_routing_for_one-step_real-world_image_su.md)
+citeturn83search3 [wordlim: 200] Published: 7 months ago; Crawled: last month; MoR-DASR is built upon Stable Diffusion 2.1 and alternates between two training stages:
+## Method
+
+### Overall Architecture
+
+MoR-DASR is built upon Stable Diffusion 2.1 and alternates between two training stages:
+
+  1. Optimizing the variational score network $\epsilon_\psi$ to fit the generated sample distribution (diffusion loss $\mathcal{L}_{diff}$)
+  2. Fine-tuning the diffusion model $\epsilon_\theta$ with MoR modules and encoder $Enc_\theta$ (via reconstruction loss $\mathcal{L}{rec}$, VSD loss $\mathcal{L}{VSD}$, and GAN loss $\mathcal{L}_{GAN}$)
+
+At inference, the LR image is directly fed into the encoder and passes through a single forward pass of the diffusion network to produce the HR output.
+
+### Key Designs
+
+#### 1. Mixture-of-Ranks (MoR) Architecture
+
+Function: Treats each rank in LoRA as an independent expert, enabling fine-grained expert segmentation and knowledge recombination.
+
+Mechanism: Conventional LoRA MoE treats a complete LoRA module ($A \in \mathbb{R}^{d \times r}$, $B \in \mathbb{R}^{r \times d}$) as a single expert unit—a coarse-grained strategy that limits flexible decomposition and recombination of knowledge. --------------------------------------------------------------------------------
+PiSA-SR/pisasr.py at main · csslc/PiSA-SR · GitHub (https://github.com/csslc/PiSA-SR/blob/main/pisasr.py)
+citeturn83search4 [wordlim: 200] Crawled: 2 months ago; csslc / PiSA-SR Public
+
+csslc / PiSA-SR Public
+
+## Files
+
+main
+
+Search this repository(forward slash)` forward slash/`
+
+[Input: Go to file]
+
+  * .idea
+
+  * figs
+
+  * ram
+
+  * scripts
+
+  * src
+
+  * README.md
+
+  * pisasr.py
+
+  * requirements.txt
+
+  * test_pisasr.py
+
+  * train_pisasr.py
+
+# pisasr.py
+
+Copy path
+
+Blame More file actions
+
+Blame More file actions
+
+## Latest commit
+
+ Cannot retrieve latest commit at this time.
+
+## History
+
+History
+
+## Breadcrumbs
+
+  1. PiSA-SR
+
+/
+
+# pisasr.py
+
+Copy path
+
+Top
+
+## File metadata and controls
+
+  * Code
+
+  * Blame
+
+634 lines (520 loc) · 30.8 KB
+
+Raw
+
+Copy raw file
+
+Download raw file
+
+Open symbols panel
+
+Edit and raw actions
+
+
+import os
+
+import sys
+
+import time
+
+import random
+
+import copy
+
+from types import SimpleNamespace
+
+import torch
+
+import torch.nn as nn
+
+import torch.nn.functional as F
+
+from tqdm import tqdm
+
+from transformers import AutoTokenizer, CLIPTextModel
+
+from diffusers import DDPMScheduler
+
+from diffusers.utils.peft_utils import set_weights_and_activate_adapters
+
+from diffusers.utils.import_utils import is_xformers_available
+
+from peft import LoraConfig
+
+from peft.tuners.tuners_utils import onload_layer
+
+from peft.utils import _get_submodules, ModulesToSaveWrapper
+
+from peft.utils.other import transpose
+
+sys.path.append(os.getcwd())
+
+from src.models.autoencoder_kl import AutoencoderKL
+
+from src.models.unet_2d_condition import UNet2DConditionModel
+
+from src.my_utils.vaehook import VAEHook
+
+import glob
+
+def find_filepath(directory, filename):
+
+matches = glob.glob(f"{directory}/**/{filename}", recursive=True)
+
+return matches[0] if matches else None
+
+import yaml
+
+def read_yaml(file_path):
+
+with open(file_path, 'r') as file:
+
+data = yaml.safe_load(file)
+
+return data
+
+def initialize_unet(rank_pix, rank_sem, return_lora_module_names=False, pretrained_model_path=None):
+
+unet = UNet2DConditionModel.from_pretrained(pretrained_model_path, subfolder="unet")
+
+unet.requires_grad_(False)
+
+
+if is_xformers_available():
+
+self.unet_fix.enable_xformers_memory_efficient_attention()
+
+else:
+
+raise ValueError("xformers is not available, please install it by running `pip install xformers`")
+
+self.unet_fix.to(accelerator.device, dtype=weight_dtype)
+
+self.unet_fix.requires_grad_(False)
+
+self.unet_fix.eval()
+
+def forward_latent(self, model, latents, timestep, prompt_embeds):
+
+noise_pred = model(
+
+latents,
+
+timestep=timestep,
+
+encoder_hidden_states=prompt_embeds,
+
+).sample
+
+return noise_pred
+
+def eps_to_mu(self, scheduler, model_output, sample, timesteps):
+
+alphas_cumprod = scheduler.alphas_cumprod.to(device=sample.device, dtype=sample.dtype)
+
+alpha_prod_t = alphas_cumprod[timesteps]
+
+while len(alpha_prod_t.shape) < len(sample.shape):
+
+alpha_prod_t = alpha_prod_t.unsqueeze(-1)
+
+beta_prod_t = 1 - alpha_prod_t
+
+pred_original_sample = (sample - beta_prod_t ** (0.5) * model_output) / alpha_prod_t ** (0.5)
+
+return pred_original_sample
+
+def cal_csd(
+
+self,
+
+latents,
+
+prompt_embeds,
+
+negative_prompt_embeds,
+
+args,
+
+):
+
+bsz = latents.shape[0]
+
+
+pred_fake_latents = self.eps_to_mu(self.sched, noise_pred_uncond, noisy_latents, timestep)
+
+weighting_factor = torch.abs(latents - pred_real_latents).mean(dim=[1, 2, 3], keepdim=True)
+
+grad = (pred_fake_latents - pred_real_latents) / weighting_factor
+
+loss = F.mse_loss(latents, self.stopgrad(latents - grad))
+
+return loss
+
+def stopgrad(self, x):
+
+return x.detach()
+
+class PiSASR(torch.nn.Module):
+
+def __init__(self, args):
+
+super().__init__()
+
+self.tokenizer = AutoTokenizer.from_pretrained(args.pretrained_model_path, subfolder="tokenizer")
+
+self.text_encoder = CLIPTextModel.from_pretrained(args.pretrained_model_path, subfolder="text_encoder").cuda()
+
+self.args = args
+
+if args.resume_ckpt is None:
+
+self.unet, lora_unet_modules_encoder_pix, lora_unet_modules_decoder_pix, lora_unet_others_pix, \
+
+lora_unet_modules_encoder_sem, lora_unet_modules_decoder_sem, lora_unet_others_sem, =\
+
+initialize_unet(rank_pix=args.lora_rank_unet_pix, rank_sem=args.lora_rank_unet_sem, pretrained_model_path=args.pretrained_model_path, return_lora_module_names=True)
+
+# unet.enable_xformers_memory_efficient_attention()
+
+self.unet.to("cuda")
+
+self.vae_fix = AutoencoderKL.from_pretrained(args.pretrained_model_path, subfolder="vae")
+
+self.vae_fix.to('cuda')
+
+self.timesteps1 = torch.tensor([args.timesteps1], device="cuda").long()
+
+self.text_encoder.requires_grad_(False)
+
+self.text_encoder.eval()
+
+self.vae_fix.requires_grad_(False)
+
+self.vae_fix.eval()
+
+def set_train_pix(self):
+
+self.unet.train()
+
+for n, _p in self.unet.named_parameters():
+
+if "pix" in n:
+
+_p.requires_grad = True
+
+if "sem" in n:
+
+_p.requires_grad = False
+
+def set_train_sem(self):
+
+self.unet.train()
+
+for n, _p in self.unet.named_parameters():
+
+if "sem" in n:
+
+_p.requires_grad = True
+
+if "pix" in n:
+
+_p.requires_grad = False
+
+def load_ckpt_from_state_dict(self, sd):
+
+# load unet lora
+
+self.lora_conf_encoder_pix = LoraConfig(r=sd["lora_rank_unet_pix"], init_lora_weights="gaussian", target_modules=sd["unet_lora_encoder_modules_pix"])
+
+self.lora_conf_decoder_pix = LoraConfig(r=sd["lora_rank_unet_pix"], init_lora_weights="gaussian", target_modules=sd["unet_lora_decoder_modules_pix"])
+# Initialize components
+
+self.tokenizer = AutoTokenizer.from_pretrained(args.pretrained_model_path, subfolder="tokenizer")
+
+self.text_encoder = CLIPTextModel.from_pretrained(args.pretrained_model_path, subfolder="text_encoder").to(self.device)
+
+self.sched = DDPMScheduler.from_pretrained(args.pretrained_model_path, subfolder="scheduler")
+
+self.vae = AutoencoderKL.from_pretrained(args.pretrained_model_path, subfolder="vae")
+
+self.unet = UNet2DConditionModel.from_pretrained(args.pretrained_model_path, subfolder="unet")
+
+# Load pretrained weights
+
+self._load_pretrained_weights(args.pretrained_path)
+
+# Initialize VAE tiling
+
+self._init_tiled_vae(
+
+encoder_tile_size=args.vae_encoder_tiled_size,
+
+decoder_tile_size=args.vae_decoder_tiled_size
+
+)
+
+# Prepare LoRA adapters
+
+if not args.default:
+
+self._prepare_lora_deltas(["default_encoder_sem", "default_decoder_sem", "default_others_sem"])
+
+set_weights_and_activate_adapters(self.unet, ["default_encoder_sem", "default_decoder_sem", "default_others_sem"], [1.0, 1.0, 1.0])
+
+"""Predict on the entire latent without tiling."""
+
+if default:
+
+return self.unet(encoded_control, self.timesteps1, encoder_hidden_states=prompt_embeds).sample
+
+model_pred_sem = self.unet(encoded_control, self.timesteps1, encoder_hidden_states=prompt_embeds).sample
+
+self._apply_ori_weight()
+
+model_pred_pix = self.unet(encoded_control, self.timesteps1, encoder_hidden_states=prompt_embeds).sample
+
+self._apply_lora_delta()
+
+model_pred_sem -= model_pred_pix
+
+return self.lambda_pix * model_pred_pix + self.lambda_sem * model_pred_sem
+
+def _predict_with_tiling(self, encoded_control, prompt_embeds, default, tile_size, tile_overlap):
+
+"""Predict on the latent with tiling."""
+
+_, _, h, w = encoded_control.size()
+
+tile_weights = self._gaussian_weights(tile_size, tile_size, 1)
+
+tile_size = min(tile_size, min(h, w))
+
+grid_rows = 0
+
+cur_x = 0
+
+while cur_x < encoded_control.size(-1):
+
+cur_x = max(grid_rows * tile_size-tile_overlap * grid_rows, 0)+tile_size
+
+grid_rows += 1
+
+grid_cols = 0
+
+cur_y = 0
+
+while cur_y < encoded_control.size(-2):
+
+cur_y = max(grid_cols * tile_size-tile_overlap * grid_cols, 0)+tile_size
+
+grid_cols += 1
+
+input_list = []
+
+noise_preds = []
+
+for row in range(grid_rows):
+
+noise_preds_row = []
+
+for col in range(grid_cols):
+
+if col < grid_cols-1 or row < grid_rows-1:
+
+# Average overlapping areas with more than 1 contributor
+
+noise_pred /= contributors
+
+model_pred = noise_pred
+
+return model_pred
+
+def _gaussian_weights(self, tile_width, tile_height, nbatches):
+
+"""Generate a Gaussian mask for tile contributions."""
+
+from numpy import pi, exp, sqrt
+
+import numpy as np
+
+midpoint_x = (tile_width - 1) / 2
+
+midpoint_y = (tile_height - 1) / 2
+
+x_probs = [exp(-(x - midpoint_x) ** 2 / (2 * (tile_width ** 2) * 0.01)) / sqrt(2 * pi * 0.01) for x in range(tile_width)]
+
+y_probs = [exp(-(y - midpoint_y) ** 2 / (2 * (tile_height ** 2) * 0.01)) / sqrt(2 * pi * 0.01) for y in range(tile_height)]
+
+weights = np.outer(y_probs, x_probs)
+
+return torch.tensor(weights, device=self.device).repeat(nbatches, self.unet.config.in_channels, 1, 1)
+
+def _init_tiled_vae(self, encoder_tile_size=256, decoder_tile_size=256, fast_decoder=False, fast_encoder=False, color_fix=False, vae_to_gpu=True):
+
+"""Initialize VAE with tiled encoding/decoding."""
+
+encoder, decoder = self.vae.encoder, self.vae.decoder
+
+if not hasattr(encoder, 'original_forward'):
+
+encoder.original_forward = encoder.forward
+
+if not hasattr(decoder, 'original_forward'):
+
+decoder.original_forward = decoder.forward
+
+encoder.forward = VAEHook(encoder, encoder_tile_size, is_decoder=False, fast_decoder=fast_decoder, fast_encoder=fast_encoder, color_fix=color_fix, to_gpu=vae_to_gpu)
+
+decoder.forward = VAEHook(decoder, decoder_tile_size, is_decoder=True, fast_decoder=fast_decoder, fast_encoder=fast_encoder, color_fix=color_fix, to_gpu=vae_to_gpu)
+--------------------------------------------------------------------------------
+zhangap/S3Diff at main (https://huggingface.co/zhangap/S3Diff/tree/main)
+citeturn83search5 [wordlim: 200] Crawled: last month; S3Diff ... arxiv: 2409.17058
+
+# 
+
+zhangap
+
+/
+
+S3Diff
+
+Like [Button: 7]
+
+Image-to-Image
+
+arxiv: 2409.17058
+
+License: apache-2.0
+
+Model card Files xet Community
+
+main
+
+S3Diff
+
+148 MB
+
+1 contributor History: 6 commits
+
+Image: zhangap's picture
+
+zhangap
+
+Update README.md
+
+41b5e9b verified
+
+  * .gitattributes
+
+Safe
+
+1.52 kB
+  * README.md
+
+Safe
+
+2.93 kB
+  * de_net.pth
+
+Safe
+
+#### Detected Pickle imports (3)
+
+    * "collections.OrderedDict",
+    * "torch.FloatStorage",
+    * "torch._utils._rebuild_tensor_v2"
+
+What is a pickle import?
+
+9.42 MB xet
+  * s3diff.pkl
+
+#### Detected Pickle imports (4)
+
+    * "collections.OrderedDict",
+    * "torch._utils._rebuild_parameter",
+    * "torch._utils._rebuild_tensor_v2",
+    * "torch.FloatStorage"
+
+How to fix it?
+
+138 MB xet--------------------------------------------------------------------------------
+PiSA-SR: Pixel-level and Semantic-level Adjustable Super-resolution (Paper Explanation) CVPR 2025 - YouTube (https://www.youtube.com/watch?v=SpqY6TIcl0k)
+citeturn83youtube13 [wordlim: 200] Published: last year; Crawled: last month; # PiSA-SR: Pixel-level and Semantic-level Adjustable Super-resolution (Paper Explanation) CVPR 2025 ... 📄 Paper & Code:Code (GitHub): URL
+
+Paper (arXiv): URL
+# PiSA-SR: Pixel-level and Semantic-level Adjustable Super-resolution (Paper Explanation) CVPR 2025
+By: Deepraj Majumdar
+Published: 2025-11-18, 29 views, 2 likes
+
+## Description
+In this video, I present a paper "Pixel-level and Semantic-level Adjustable Super-resolution: A Dual-LoRA Approach" (PiSA-SR). The suthors introduce a novel method to solve the trade off between image fidelity and perceptual quality in Super Resolution (SR) tasks. Most diffusion based SR methods entangle pixel wise restoration with semantic generation, leading to fixed output styles. PiSA SR decouples these objectives using a Dual LoRA architecture, allowing users to adjust the balance between denoising and texture generation in real time without retraining.
+
+📄 Paper & Code:Code (GitHub): URL
+
+Paper (arXiv): URL
+
+👥 Authors:Lingchen Sun, Rongyuan Wu, Zhiyuan Ma, Shuaizheng Liu, Qiaosi Yi, Lei Zhang.(The Hong Kong Polytechnic University / OPPO Research Institute) 
+
+#superresolution  #stablediffusion  #computervision  #ai  #machinelearning  #LoRA #imagerestoration #CVPR2025
+--------------------------------------------------------------------------------
+Pixel-level and Semantic-level Adjustable Super-resolution: A Dual-LoRA Approach (https://openaccess.thecvf.com.cn/content/CVPR2025/html/Sun_Pixel-level_and_Semantic-level_Adjustable_Super-resolution_A_Dual-LoRA_Approach_CVPR_2025_paper.html)
+citeturn83search6 [wordlim: 200] Crawled: 3 months ago; 我们的方法的源代码可以在 https://github.com/csslc/PiSA-SR 找到。
+--------------------------------------------------------------------------------
+Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution (https://ojs.aaai.org/index.php/AAAI/article/download/42469/46430#page=3)
+citeturn83search14 [wordlim: 200] Published: 8 months ago; 𝐸𝑛𝑐𝜃 Encoder | --- | ---Figure 2: The training framework of MoR-DASR.
+--------------------------------------------------------------------------------
+S3Diff/src/s3diff_cfg.py at main · ArcticHare105/S3Diff · GitHub (https://github.com/ArcticHare105/S3Diff/blob/main/src/s3diff_cfg.py)
+citeturn83search7 [wordlim: 200] Crawled: last month; self.text_encoder.requires_grad_(False) ... def set_eval(self): ... pos_caption_tokens = self.tokenizer(pos_prompt, max_length=self.tokenizer.model_max_length, ... deg_proj = torch.cat([torch.sin(deg_proj), torch.cos(deg_proj)], dim=-1) ... vae_embeds = self.vae_fuse_mlp(torch.cat([vae_de_c_embed.unsqueeze(1).repeat(1, vae_block_c_embeds.shape[0], 1), \
+--------------------------------------------------------------------------------
+[Paper Note] Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration (https://en.papernotes.org/NeurIPS2026/image_restoration/continuous_expert_assembly_instance-conditioned_low-rank_residuals_for_all-in-on/)
+citeturn83search8 [wordlim: 200] Crawled: 2 weeks ago; [Paper Note] Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration ...   * Paradigm Shift from Expert Selection to Subspace Assembly: Instead of gating across a discrete, sample-invariant expert dictionary, CEA synthesizes an instance-tailored residual subspace and empowers individual spatial tokens to assemble continuous parameter updates.
+--------------------------------------------------------------------------------
+Mixture-of-Experts: Powering the Next Wave of Adaptive and Efficient AI (https://scipapermill.com/2025/11/30/mixture-of-experts-powering-the-next-wave-of-adaptive-and-efficient-ai/)
+citeturn83search9 [wordlim: 200] Published: last year; Crawled: 2 months ago; Code available at [https://github.com/LuyangFang/UniMoE]. ...   * MoR-DASR (Xidian University, Huawei Noah’s Ark Lab): A Mixture-of-Ranks architecture for real-world image super-resolution, utilizing CLIP embeddings for degradation-aware routing.
+--------------------------------------------------------------------------------
+Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration (https://scixplorer.org/abs/2026arXiv260506127H/abstract)
+citeturn83search10 [wordlim: 200] Published: 7 months ago; Crawled: last month; ## Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration
+--------------------------------------------------------------------------------
+30 Related Open-Source Projects for BlindDiff (https://awesome-repositories.com/repository/lifengcs-blinddiff/alternatives)
+citeturn83search11 [wordlim: 200] Crawled: last month; View on GitHub↗212 ... * arctichare105/s3diff Image: ArcticHare105 avatar
+--------------------------------------------------------------------------------
+Efficient One-Step Diffusion Restoration Model with Compact Token Compression and Linear Attention (https://sex8x8.com/__proxy/arxiv.org/pdf/2605.23451#page=7)
+citeturn83search15 [wordlim: 200] Crawled: 4 weeks ago; | S3Diff [51] | ArXiv’24 | 25.03 | 0.7321 | 0.6263 | 67.89 | 0.6722 | **0.2699** (best) | **0.1996** (second-best) | 5.3311 |
+--------------------------------------------------------------------------------
+When No-Reference Image Quality Models Meet MAP Estimation in Diffusion Latents (https://arxiv.cnoctave.top/pdf/2403.06406#page=11)
+citeturn83search16 [wordlim: 200] Crawled: 2 weeks ago; Super-resolution (SR), wrought-iron railing | (b) Initial (SR) | (f) PiSA-SR | (j) PiSA-SR + Ours |
+--------------------------------------------------------------------------------
+Bridging the Perception Gap in Image Super-Resolution Evaluation (https://openaccess.thecvf.com/content/CVPR2026/supplemental/Su_Bridging_the_Perception_CVPR_2026_supplemental.pdf#page=5)
+citeturn83search17 [wordlim: 200] Published: 8 months ago; For PiSA-SR, we adopt the same two-stage strategy as in the original paper: we first
+--------------------------------------------------------------------------------
+DAP-MR: Degradation-Aware Prompt-Magnitude Routing for Real-World Ultrasound Super-Resolution (https://arxiv.cnoctave.top/pdf/2611.22331#page=6)
+citeturn83search18 [wordlim: 200] Published: 2 weeks ago; Crawled: last week; - Left to right: LR, GT, PiSA-SR, TVT, StableSR, SeeSR. ... - The four SR method columns (PiSA-SR, TVT, StableSR, SeeSR) each show two vertically arranged images:
+--------------------------------------------------------------------------------
+RefReward-SR: LR-Conditioned Reward Modeling for Preference-Aligned Super-Resolution (https://sex8x8.com/__proxy/arxiv.org/pdf/2603.24198#page=32)
+citeturn83search19 [wordlim: 200] Crawled: last month; | Top row, column 2 | PiSA-SR |
+

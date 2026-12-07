@@ -1,0 +1,103 @@
+{
+  "recorded_utc": "2026-12-06T12:55:21.235996+00:00",
+  "classification": "progress",
+  "completed": "r6 B1/B2 fixed-VJP model outputs, gradients, parameters, AdamW states all exact; r9 small storage and gradient checks passed",
+  "current_jobs": [
+    {
+      "run": "self_rollout_fullres_storage_audit_20261206_r7",
+      "branch": "B1",
+      "gpu": 2,
+      "container_id": "dec7ae7ffdb803acd5c4788061244369c5fdaa2cac01b9c4418225a97a517e4a",
+      "actual_state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 2463173,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-06T12:41:56.782758235Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "phase": "update2.micro1.forward"
+    },
+    {
+      "run": "self_rollout_fullres_storage_audit_20261206_r7",
+      "branch": "B2",
+      "gpu": 4,
+      "container_id": "9d244fe40794da1667d22eadcfe5e5939417e32b3d30b0a04c20cdec9ec23a67",
+      "actual_state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 2463658,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-06T12:42:05.043639333Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "phase": "update2.micro1.forward"
+    },
+    {
+      "run": "self_rollout_broadcast_storage_20261206_r9",
+      "branch": "B1",
+      "gpu": 3,
+      "container_id": "c877a0c58b77ed7f63967d510a64770abfc9edeedc9c3f6342d813acb949e10e",
+      "actual_state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 2478331,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-06T12:53:48.224639169Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "phase": "gpu_natural.update2.optimizer"
+    },
+    {
+      "run": "self_rollout_broadcast_storage_20261206_r9",
+      "branch": "B2",
+      "gpu": 5,
+      "container_id": "5541674dc0428c10c6275d64755289e00b0f9ec3bcca4bacda40642a6fd4abeb",
+      "actual_state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 2478509,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-06T12:53:52.307860244Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "phase": "gpu_natural.update2.optimizer"
+    }
+  ],
+  "not_formal_training": true,
+  "formal_resolution": [
+    1024,
+    576
+  ],
+  "original_decoder_history_losses_unchanged": true,
+  "new_evidence": "standard CPU storage materializes zero-stride broadcasts; r7 first microbatch 1337 pack checks and 1336 actual backward restores per branch, no value mismatch; 122 stride changes recorded",
+  "next_actions": [
+    "collect r7 full-resolution audit and r9 full-model broadcast storage comparison",
+    "if broadcast storage passes, measure its original-resolution memory before selecting DDP storage implementation",
+    "run E32 original-ledger DDP execution witness; r8 entry prepared but not launched",
+    "finalize shared S1 and validation launch gates; do not substitute existing temporal checkpoint",
+    "confirm checkpoint storage headroom before formal training"
+  ],
+  "pending_user_information": "alternate result directory or freeing /mnt space; approximately 76 GiB checkpoint peak raw estimate versus 36 GiB free",
+  "full_goal_complete": false
+}

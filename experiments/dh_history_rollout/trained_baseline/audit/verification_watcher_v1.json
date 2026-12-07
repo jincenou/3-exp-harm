@@ -1,0 +1,29 @@
+{
+  "started_utc": "2026-12-03T12:13:55.634328+00:00",
+  "launcher_pid": 1332116,
+  "command": [
+    "/mnt/ojc/workplace2/dh_history_rollout/run.sh",
+    "scripts/verify_completed_run.py",
+    "--manifest",
+    "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/data/accepted_long_frames_v1.jsonl",
+    "--protocol",
+    "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/configs/inference_v1.json",
+    "--predictions",
+    "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/runs/long_v1",
+    "--queue",
+    "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/configs/long_queue_v1.json",
+    "--output",
+    "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/audit/long_inference_verification_v1.json",
+    "--status",
+    "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/audit/long_inference_verification_status_v1.json",
+    "--expect-forward-count",
+    "19052",
+    "--wait",
+    "--max-wait-hours",
+    "6",
+    "--inference-only"
+  ],
+  "log": "/mnt/ojc/workplace2/dh_history_rollout/logs/trained_baseline_long_v1/verification.log",
+  "scope": "CPU-only inference provenance verifier in existing Python container; no torch or CUDA model imported",
+  "does_not_restart_jobs": true
+}

@@ -1,0 +1,30 @@
+{
+  "checked_utc": "2026-12-05T11:18:44.928023+00:00",
+  "sources": {
+    "vendor/existing_moe/experts.py": "874e684986cf29f791da6485d9671fccfeb01a000ebdf12dd7a01c42f68b2dc2",
+    "/mnt/ojc/workplace2/dh_moe/config.json": "0e30fdaa97d73a0f6cb82334dccb86e43072547f66c79d42f4bea0599fa61531",
+    "/mnt/ojc/workplace2/dh_moe/code/train.py": "ac681e2a2346acbd213fc9e4f2c917bd269d15e5108b20e6a284c57812073342"
+  },
+  "B1": "g1=g2=0.5",
+  "B2": "s=sigmoid(Linear(h)); g1=g2=(s[...,0]+s[...,1])/2 per local position",
+  "B3": "s=sigmoid(Linear(h)); g1=s[...,0],g2=s[...,1], not normalized",
+  "both_experts_execute": true,
+  "layers": [
+    4,
+    9,
+    14,
+    19
+  ],
+  "location": "MLP layer2 input (5120) -> output (1280)",
+  "training_resolution_wh": [
+    1024,
+    576
+  ],
+  "training_steps": 1500,
+  "selection": "final1500 fixed before training; validation diagnostic only",
+  "shared_eval_resolution_wh": [
+    512,
+    288
+  ],
+  "training_loss": "RGB MSE + 0.3*clamped LPIPS-VGG; differs from trained3000 paper-loss recipe"
+}

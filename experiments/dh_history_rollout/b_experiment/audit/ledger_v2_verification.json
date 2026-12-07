@@ -1,0 +1,50 @@
+{
+  "recorded_utc": "2026-12-03T07:47:34.119608+00:00",
+  "status": "passed",
+  "checks": [
+    {
+      "ledger": "data/ledger_single_seed20261203_steps10000_E32_v2.jsonl",
+      "sha256": "eb9f8be3d23a3b56d8e7e7c36599872048acebba45f36649a7d52ac334a0561d",
+      "samples": 320000,
+      "status": "passed",
+      "checks": [
+        "entry indexes and contiguous update/slot",
+        "stage index consistency",
+        "exact 1:1 stage ratio each update",
+        "declared history dropout",
+        "homogeneous V1/V5 per microbatch on formal four/eight-rank layout"
+      ]
+    },
+    {
+      "ledger": "data/ledger_temporal_seed20261203_steps1500_E32_v2.jsonl",
+      "sha256": "46ee582df6bf813344f8c00a91213dc05691dceeab881853380c08ad63da376a",
+      "samples": 48000,
+      "status": "passed",
+      "checks": [
+        "entry indexes and contiguous update/slot",
+        "stage index consistency",
+        "exact 1:1 stage ratio each update",
+        "declared history dropout",
+        "homogeneous V1/V5 per microbatch on formal four/eight-rank layout"
+      ]
+    },
+    {
+      "ledger": "data/ledger_temporal_seed20261203_steps2_E8_v2.jsonl",
+      "sha256": "f73c10659d33d18957a06b683aea3b40156ff923ea962ed6919f8520240e8d20",
+      "samples": 16,
+      "status": "passed",
+      "checks": [
+        "entry indexes and contiguous update/slot",
+        "stage index consistency",
+        "exact 1:1 stage ratio each update",
+        "declared history dropout",
+        "homogeneous V1/V5 per microbatch on formal four/eight-rank layout"
+      ]
+    }
+  ],
+  "single_source_variant_count": 11500,
+  "single_physical_exposures": 11463,
+  "sampling_fix": "Select physical exposure uniformly before selecting its asset variant, preserving both 5k/30k alternatives; original v1 ledgers retained for provenance",
+  "new_holdout_train_log_overlap": [],
+  "training_started": false
+}

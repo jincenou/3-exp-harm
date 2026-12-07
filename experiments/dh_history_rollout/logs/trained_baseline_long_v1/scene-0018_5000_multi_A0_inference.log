@@ -1,0 +1,257 @@
+| 2026-12-03 12:38:28,552 | [[ natten.context ]] [ WARNING ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | natten.context     ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[12/03/2026-12:38:31] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[12-03 12:38:31|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-03 12:38:32|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 12:38:32|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 12:38:32|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-03 12:38:33|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl
+  unet load: 0 missing, 0 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 124.57M
+==================================================
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 0, "total": 231, "seconds": 0.6356654483824968}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 1, "total": 231, "seconds": 0.23263544589281082}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 2, "total": 231, "seconds": 0.23391138948500156}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 3, "total": 231, "seconds": 0.22783260978758335}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 4, "total": 231, "seconds": 0.22710208967328072}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 5, "total": 231, "seconds": 0.3711035195738077}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 6, "total": 231, "seconds": 0.41856380365788937}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 7, "total": 231, "seconds": 0.41710391640663147}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 8, "total": 231, "seconds": 0.4772394485771656}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 9, "total": 231, "seconds": 0.45384868048131466}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 10, "total": 231, "seconds": 0.45318832248449326}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 11, "total": 231, "seconds": 0.4751088246703148}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 12, "total": 231, "seconds": 0.45847792737185955}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 13, "total": 231, "seconds": 0.4662706144154072}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 14, "total": 231, "seconds": 0.45854829996824265}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 15, "total": 231, "seconds": 0.4470280222594738}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 16, "total": 231, "seconds": 0.446249108761549}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 17, "total": 231, "seconds": 0.4781102668493986}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 18, "total": 231, "seconds": 0.4445329178124666}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 19, "total": 231, "seconds": 0.44850227795541286}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 20, "total": 231, "seconds": 0.45092587545514107}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 21, "total": 231, "seconds": 0.415546040982008}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 22, "total": 231, "seconds": 0.40738438069820404}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 23, "total": 231, "seconds": 0.4284992888569832}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 24, "total": 231, "seconds": 0.45720765739679337}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 25, "total": 231, "seconds": 0.4292213749140501}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 26, "total": 231, "seconds": 0.4222061466425657}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 27, "total": 231, "seconds": 0.40754601545631886}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 28, "total": 231, "seconds": 0.38393617048859596}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 29, "total": 231, "seconds": 0.41093751415610313}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 30, "total": 231, "seconds": 0.4064210522919893}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 31, "total": 231, "seconds": 0.4000308830291033}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 32, "total": 231, "seconds": 0.397075729444623}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 33, "total": 231, "seconds": 0.39748923294246197}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 34, "total": 231, "seconds": 0.3973309397697449}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 35, "total": 231, "seconds": 0.394107460975647}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 36, "total": 231, "seconds": 0.38226191885769367}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 37, "total": 231, "seconds": 0.37188104167580605}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 38, "total": 231, "seconds": 0.3898155987262726}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 39, "total": 231, "seconds": 0.3887929469347}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 40, "total": 231, "seconds": 0.36252134293317795}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 41, "total": 231, "seconds": 0.38889214769005775}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 42, "total": 231, "seconds": 0.3791295047849417}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 43, "total": 231, "seconds": 0.37826632894575596}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 44, "total": 231, "seconds": 0.3757355250418186}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 45, "total": 231, "seconds": 0.35065375082194805}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 46, "total": 231, "seconds": 0.37424086779356003}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 47, "total": 231, "seconds": 0.37158712558448315}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 48, "total": 231, "seconds": 0.37293999269604683}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 49, "total": 231, "seconds": 0.35166400857269764}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 50, "total": 231, "seconds": 0.3704599644988775}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 51, "total": 231, "seconds": 0.3687283843755722}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 52, "total": 231, "seconds": 0.36185120791196823}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 53, "total": 231, "seconds": 0.3551216423511505}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 54, "total": 231, "seconds": 0.3786677662283182}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 55, "total": 231, "seconds": 0.38640001602470875}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 56, "total": 231, "seconds": 0.39269887655973434}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 57, "total": 231, "seconds": 0.4053293354809284}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 58, "total": 231, "seconds": 0.4117289502173662}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 59, "total": 231, "seconds": 0.4440489523112774}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 60, "total": 231, "seconds": 0.42341903783380985}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 61, "total": 231, "seconds": 0.4279659613966942}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 62, "total": 231, "seconds": 0.4201585166156292}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 63, "total": 231, "seconds": 0.4082794114947319}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 64, "total": 231, "seconds": 0.41584042832255363}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 65, "total": 231, "seconds": 0.4519824739545584}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 66, "total": 231, "seconds": 0.4686107337474823}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 67, "total": 231, "seconds": 0.4465809166431427}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 68, "total": 231, "seconds": 0.42573159001767635}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 69, "total": 231, "seconds": 0.422850513830781}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 70, "total": 231, "seconds": 0.443262567743659}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 71, "total": 231, "seconds": 0.4248959310352802}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 72, "total": 231, "seconds": 0.41939164884388447}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 73, "total": 231, "seconds": 0.41943478025496006}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 74, "total": 231, "seconds": 0.4451736956834793}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 75, "total": 231, "seconds": 0.41761738806962967}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 76, "total": 231, "seconds": 0.42368333600461483}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 77, "total": 231, "seconds": 0.43721698224544525}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 78, "total": 231, "seconds": 0.45921819657087326}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 79, "total": 231, "seconds": 0.44257622957229614}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 80, "total": 231, "seconds": 0.44346318393945694}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 81, "total": 231, "seconds": 0.47878718562424183}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 82, "total": 231, "seconds": 0.4579887315630913}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 83, "total": 231, "seconds": 0.46552586555480957}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 84, "total": 231, "seconds": 0.4400560576468706}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 85, "total": 231, "seconds": 0.4330249596387148}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 86, "total": 231, "seconds": 0.4454889055341482}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 87, "total": 231, "seconds": 0.4293068367987871}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 88, "total": 231, "seconds": 0.4365256167948246}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 89, "total": 231, "seconds": 0.45813354663550854}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 90, "total": 231, "seconds": 0.42470195330679417}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 91, "total": 231, "seconds": 0.4412658419460058}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 92, "total": 231, "seconds": 0.4154644887894392}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 93, "total": 231, "seconds": 0.45207701437175274}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 94, "total": 231, "seconds": 0.42473905347287655}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 95, "total": 231, "seconds": 0.4334318283945322}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 96, "total": 231, "seconds": 0.45336381159722805}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 97, "total": 231, "seconds": 0.4200971107929945}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 98, "total": 231, "seconds": 0.42142630368471146}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 99, "total": 231, "seconds": 0.46094520576298237}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 100, "total": 231, "seconds": 0.4771001972258091}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 101, "total": 231, "seconds": 0.47378104738891125}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 102, "total": 231, "seconds": 0.4795556142926216}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 103, "total": 231, "seconds": 0.43682211078703403}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 104, "total": 231, "seconds": 0.41292917914688587}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 105, "total": 231, "seconds": 0.38990965858101845}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 106, "total": 231, "seconds": 0.37928367033600807}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 107, "total": 231, "seconds": 0.38206728361546993}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 108, "total": 231, "seconds": 0.3958438988775015}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 109, "total": 231, "seconds": 0.4055183120071888}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 110, "total": 231, "seconds": 0.38156898505985737}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 111, "total": 231, "seconds": 0.38725705817341805}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 112, "total": 231, "seconds": 0.4206074047833681}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 113, "total": 231, "seconds": 0.42171603441238403}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 114, "total": 231, "seconds": 0.4306427799165249}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 115, "total": 231, "seconds": 0.4536944702267647}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 116, "total": 231, "seconds": 0.4681678283959627}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 117, "total": 231, "seconds": 0.5150723811239004}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 118, "total": 231, "seconds": 0.5168430879712105}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 119, "total": 231, "seconds": 0.5169589053839445}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 120, "total": 231, "seconds": 0.48646400682628155}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 121, "total": 231, "seconds": 0.47787499986588955}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 122, "total": 231, "seconds": 0.4487214256078005}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 123, "total": 231, "seconds": 0.4079830050468445}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 124, "total": 231, "seconds": 0.40869508124887943}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 125, "total": 231, "seconds": 0.45710265822708607}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 126, "total": 231, "seconds": 0.4397341664880514}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 127, "total": 231, "seconds": 0.40768912248313427}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 128, "total": 231, "seconds": 0.41142551973462105}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 129, "total": 231, "seconds": 0.4529307559132576}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 130, "total": 231, "seconds": 0.4557117372751236}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 131, "total": 231, "seconds": 0.4291882421821356}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 132, "total": 231, "seconds": 0.4076718892902136}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 133, "total": 231, "seconds": 0.38646770641207695}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 134, "total": 231, "seconds": 0.40542928501963615}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 135, "total": 231, "seconds": 0.41209229826927185}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 136, "total": 231, "seconds": 0.40764557011425495}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 137, "total": 231, "seconds": 0.3962959311902523}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 138, "total": 231, "seconds": 0.4244774151593447}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 139, "total": 231, "seconds": 0.4345970768481493}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 140, "total": 231, "seconds": 0.4757892731577158}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 141, "total": 231, "seconds": 0.4778233151882887}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 142, "total": 231, "seconds": 0.5001049507409334}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 143, "total": 231, "seconds": 0.5086067672818899}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 144, "total": 231, "seconds": 0.5055693816393614}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 145, "total": 231, "seconds": 0.5244782269001007}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 146, "total": 231, "seconds": 0.485005060210824}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 147, "total": 231, "seconds": 0.5044103041291237}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 148, "total": 231, "seconds": 0.46577549912035465}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 149, "total": 231, "seconds": 0.47834646329283714}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 150, "total": 231, "seconds": 0.46122726798057556}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 151, "total": 231, "seconds": 0.47268892638385296}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 152, "total": 231, "seconds": 0.45823260210454464}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 153, "total": 231, "seconds": 0.40962729416787624}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 154, "total": 231, "seconds": 0.38993638940155506}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 155, "total": 231, "seconds": 0.3487522602081299}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 156, "total": 231, "seconds": 0.3493112362921238}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 157, "total": 231, "seconds": 0.364596638828516}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 158, "total": 231, "seconds": 0.3612759839743376}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 159, "total": 231, "seconds": 0.3657222129404545}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 160, "total": 231, "seconds": 0.3796859681606293}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 161, "total": 231, "seconds": 0.39617531187832355}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 162, "total": 231, "seconds": 0.41296823136508465}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 163, "total": 231, "seconds": 0.42245491221547127}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 164, "total": 231, "seconds": 0.42176138050854206}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 165, "total": 231, "seconds": 0.43177057802677155}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 166, "total": 231, "seconds": 0.44581080600619316}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 167, "total": 231, "seconds": 0.443633945658803}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 168, "total": 231, "seconds": 0.4444544967263937}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 169, "total": 231, "seconds": 0.45732702128589153}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 170, "total": 231, "seconds": 0.49537925608456135}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 171, "total": 231, "seconds": 0.4988941829651594}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 172, "total": 231, "seconds": 0.5142938327044249}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 173, "total": 231, "seconds": 0.5031143054366112}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 174, "total": 231, "seconds": 0.4541135411709547}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 175, "total": 231, "seconds": 0.41353261284530163}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 176, "total": 231, "seconds": 0.37952836230397224}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 177, "total": 231, "seconds": 0.3452941868454218}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 178, "total": 231, "seconds": 0.3613510262221098}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 179, "total": 231, "seconds": 0.3487756550312042}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 180, "total": 231, "seconds": 0.36350472643971443}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 181, "total": 231, "seconds": 0.3616477381438017}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 182, "total": 231, "seconds": 0.36210221238434315}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 183, "total": 231, "seconds": 0.38432126492261887}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 184, "total": 231, "seconds": 0.3751364164054394}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 185, "total": 231, "seconds": 0.37436648085713387}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 186, "total": 231, "seconds": 0.3641437701880932}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 187, "total": 231, "seconds": 0.34268489852547646}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 188, "total": 231, "seconds": 0.32407569885253906}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 189, "total": 231, "seconds": 0.33152877911925316}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 190, "total": 231, "seconds": 0.3245330546051264}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 191, "total": 231, "seconds": 0.3200665656477213}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 192, "total": 231, "seconds": 0.3367015887051821}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 193, "total": 231, "seconds": 0.3466046042740345}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 194, "total": 231, "seconds": 0.34009676054120064}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 195, "total": 231, "seconds": 0.3622466381639242}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 196, "total": 231, "seconds": 0.3700149729847908}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 197, "total": 231, "seconds": 0.36940488778054714}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 198, "total": 231, "seconds": 0.37736815214157104}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 199, "total": 231, "seconds": 0.3789844512939453}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 200, "total": 231, "seconds": 0.3842303939163685}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 201, "total": 231, "seconds": 0.38399602845311165}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 202, "total": 231, "seconds": 0.3637013826519251}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 203, "total": 231, "seconds": 0.38842593505978584}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 204, "total": 231, "seconds": 0.3539431430399418}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 205, "total": 231, "seconds": 0.3824391309171915}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 206, "total": 231, "seconds": 0.37649549171328545}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 207, "total": 231, "seconds": 0.3684530723839998}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 208, "total": 231, "seconds": 0.3852366451174021}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 209, "total": 231, "seconds": 0.3710137475281954}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 210, "total": 231, "seconds": 0.39104041643440723}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 211, "total": 231, "seconds": 0.3682884704321623}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 212, "total": 231, "seconds": 0.3058068510144949}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 213, "total": 231, "seconds": 0.29703676886856556}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 214, "total": 231, "seconds": 0.29196453653275967}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 215, "total": 231, "seconds": 0.2845888938754797}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 216, "total": 231, "seconds": 0.27701603062450886}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 217, "total": 231, "seconds": 0.2723968755453825}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 218, "total": 231, "seconds": 0.27257483266294}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 219, "total": 231, "seconds": 0.3116739448159933}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 220, "total": 231, "seconds": 0.2848287671804428}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 221, "total": 231, "seconds": 0.2931568082422018}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 222, "total": 231, "seconds": 0.2827225085347891}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 223, "total": 231, "seconds": 0.2828833442181349}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 224, "total": 231, "seconds": 0.27639068849384785}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 225, "total": 231, "seconds": 0.2511986158788204}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 226, "total": 231, "seconds": 0.24106495641171932}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 227, "total": 231, "seconds": 0.24410407431423664}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 228, "total": 231, "seconds": 0.24370639398694038}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 229, "total": 231, "seconds": 0.23858004249632359}
+{"key": ["scene-0018_CAM_FRONT_1531885792013053_1531885811412468", 5000, "multi"], "branch": "A0", "position": 230, "total": 231, "seconds": 0.2398302834481001}

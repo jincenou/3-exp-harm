@@ -1,0 +1,473 @@
+UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling (https://arxiv.org/abs/2611.06042)
+citeturn88academia12 [wordlim: 200] Published: 4 weeks ago; Title: UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling
+Title: UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling
+Authors: Jingbo Lin, Zhilu Zhang, Fan Li, Renjing Pei, Wenbo Li, Hang Xu, Hongzhi Zhang, Wangmeng Zuo
+Date: Wed Nov  4 06:46:47 2026
+
+Universal image restoration aims to handle diverse degradations within a single model, but a reliable scaling strategy remains underexplored. Increasing backbone depth and width can lead to performance saturation, while degradation-aware specialization depends on accurate degradation estimation and is vulnerable to errors on out-of-distribution and real-world inputs. We propose UniRestorer++, a scalable framework based on multi-granularity degradation modeling. It progressively refines degradation groups and introduces group-specific experts, coupling capacity growth with specialization. Degradation-estimation-based routing selects a root-to-leaf path, while granularity-estimation-based routing chooses a level along that path to balance specialization and robustness. Spatially dense degradation representation maps further enable region-aware routing for spatially non-uniform corruptions. We develop CDD-50, a benchmark covering 50 degradation categories from single to penta-degradation. Experiments show approximately log-linear PSNR trends over the evaluated model-size range and stronger scaling gains on out-of-distribution and real-world data than vanilla MoE scaling. UniRestorer++ achieves state-of-the-art performance across benchmarks and demonstrates zero-shot generalization and few-shot transfer on real-world images. Code: https://github.com/mrluin/UniRestorer_plusplus--------------------------------------------------------------------------------
+UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling (https://arxiv.cnoctave.top/pdf/2611.06042#page=1)
+citeturn88search13 [wordlim: 200] Crawled: 3 weeks ago; # UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling ... arXiv:2611.06042v1 [cs.CV] — 4 Nov 2026 ... As degradations diversified and neural architectures advanced, research expanded from task-specific methods to task-agnostic restoration backbones, including MPRNet [8], SwinIR [9], Restormer [10], NAFNet [11], and X-Restormer [12].
+# UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling
+
+**Authors:** Jingbo Lin, Zhilu Zhang, Fan Li, Renjing Pei, Wenbo Li, Hang Xu, Hongzhi Zhang, and Wangmeng Zuo
+
+arXiv:2611.06042v1 [cs.CV] — 4 Nov 2026
+
+## Abstract
+
+**Abstract—**Universal image restoration aims to handle diverse degradations within a single model. Despite rapid progress, a reliable scaling strategy remains underexplored. The conventional strategy of simply increasing backbone depth and width can exhibit performance saturation, with optimization conflicts across restoration objectives remaining a potential bottleneck. Degradation-aware methods allocate specialized capacity, but finer specialization requires more accurate degradation estimation and becomes vulnerable to estimation errors, especially on out-of-distribution and real-world inputs. To this end, we propose UniRestorer++, a scalable universal image restoration framework driven by multi-granularity degradation modeling. Specifically, we construct a degradation hierarchy for model scaling by progressively refining the degradation group and introducing group-specific restoration experts, thereby coupling capacity growth with degradation-specific specialization. To ensure reliable scaling, degradation-estimation-based routing selects a root-to-leaf path within the hierarchy, while granularity-estimation-based routing selects an appropriate level along that path, balancing fine-grained specialization with robustness against degradation-estimation errors. Furthermore, spatially dense degradation representation maps enable region-aware expert routing to adaptively handle spatially non-uniform corruptions. We develop the CDD-50 benchmark, encompassing 50 degradation categories ranging from single-degradation to penta-degradation. Extensive experiments show approximately log-linear PSNR trends over the evaluated model-size range, with stronger scaling gains on out-of-distribution and real-world data than vanilla MoE scaling. UniRestorer++ achieves state-of-the-art performance across comprehensive benchmarks. It also demonstrates zero-shot generalization and few-shot transfer capability on real-world images. The code and pre-trained models will be publicly available at https://github.com/mrluin/UniRestorer_plusplus.
+
+## Figure 1. Representative universal image restoration frameworks
+
+<visual_element id="e1">
+
+**Four framework diagrams, arranged as three smaller panels on the left and one larger panel on the right:**
+
+**(a) Degradation-agnostic framework**
+- Vertical Encoder → Decoder architecture.
+- No explicit degradation conditioning or expert specialization is shown.
+
+**(b) Conditioning-based framework**
+- Encoder → Decoder backbone.
+- Prompts are provided to the model.
+- Adapters are incorporated into the architecture.
+- Labels: Encoder, Decoder, Prompts, Adapters.
+
+**(c) Expert-based framework**
+- Encoder → Decoder architecture.
+- Expert Filters are introduced.
+- Degradation representations labeled `Deg.` guide expert processing.
+- An alternative expert mechanism is labeled `LoRA`.
+- Labels: Encoder, Decoder, Expert Filters, Deg., LoRA.
+
+**(d) Our framework**
+- A hierarchical clustering of degradation representations is used.
+- `All inputs` are processed through a degradation estimator labeled `Deg.`.
+- The degradation estimator feeds a **Degradation & granularity-based router**.
+
+</visual_element>
+
+**Fig. 1.** Representative universal image restoration frameworks. (a) Degradation-agnostic methods use a shared backbone without explicit degradation conditioning. Degradation-aware methods guide restoration through conditioning (b) or expert-based processing (c) that routes features toward degradation-specific experts. These representative methods typically use a fixed degradation granularity, which can make them sensitive to degradation-estimation errors. (d) UniRestorer++ proposes multi-granularity degradation modeling, expanding model capacity by introducing finer degradation-specific restoration experts. Degradation-estimation-based routing determines a hierarchical path, while granularity-estimation-based routing selects an expert level along that path, balancing degradation-specific specialization with robustness to degradation-estimation errors.
+
+## I. INTRODUCTION
+
+IMAGE restoration aims to recover high-quality visual content from degraded observations, supporting applications in computational photography [1], medical imaging [2], remote sensing [3], autonomous driving [4], and security surveillance [5]. Early methods were typically tailored to individual degradations, *e.g.*, DnCNN [6] for denoising and SRCNN [7] for super-resolution. As degradations diversified and neural architectures advanced, research expanded from task-specific methods to task-agnostic restoration backbones, including MPRNet [8], SwinIR [9], Restormer [10], NAFNet [11], and X-Restormer [12]. More recently, *universal image restoration* has emerged to address multiple restoration tasks and diverse degradation types within a single unified model.
+
+Existing universal restoration methods can be broadly categorized into degradation-agnostic and degradation-aware methods. Degradation-agnostic methods jointly train a shared backbone on data across all tasks (see Fig. 1(a)), but conflicting restoration objectives (such as denoising and deblurring) can hinder restoration quality. Degradation-aware methods use degradation information to guide restoration and can be further divided into conditioning-based and expert-based approaches. Conditioning-based methods use learnable prompts [13]–[16], degradation representations [17], [18], or adapters [19] to modulate a shared restoration backbone (see Fig. 1(b)). Expert-based methods allocate degradation-specific capacity through specialist models [20], [21], selective filters [22], [23], low-rank adaptation (LoRA) experts [24], routing features toward specialized pathways (see Fig. 1(c)).
+
+Despite rapid progress in universal restoration, existing methods still exhibit a noticeable performance gap compared to specialist models, particularly when confronted with an expanding and diverse degradation space. Drawing inspiration from advances in large language models [25], [26] and large-scale vision models [27]–[29], scaling up the capacity of universal restoration models represents a promising direction to close this gap and potentially surpass specialist models. However, simply increasing the depth and width of a dense restoration network yields limited gains in our experiments (see the
+
+-----------------------------------------------------------------------------------
+Paper page - UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling (https://huggingface.co/papers/2611.06042)
+citeturn88search0 [wordlim: 200] Published: last month; Crawled: 4 weeks ago; arxiv:2611.06042 ... # UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling
+
+Papers
+
+arxiv:2611.06042
+
+Copy markdown
+
+# UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling
+
+Published on Nov 4
+
+· Submitted by Zhilu Zhang on Nov 5
+
+  *   * Authors:
+
+[Button: Jingbo Lin] ,
+
+Image Zhilu Zhang ,
+
+[Button: Fan Li] ,
+
+[Button: Renjing Pei] ,
+
+[Button: Wenbo Li] ,
+
+[Button: Hang Xu] ,
+
+[Button: Hongzhi Zhang] ,
+
+[Button: Wangmeng Zuo]
+
+## Abstract
+
+UniRestorer++ scales universal image restoration via multi-granularity degradation modeling and adaptive routing, achieving stronger scaling and generalization across diverse degradations.
+
+Generated by thinkingmachines/Inkling-Small
+
+Universal image restoration aims to handle diverse degradations within a single model, but a reliable scaling strategy remains underexplored. Increasing backbone depth and width can lead to performance saturation, while degradation-aware specialization depends on accurate degradation estimation and is vulnerable to errors on out-of-distribution and real-world inputs. We propose UniRestorer++, a scalable framework based on multi-granularity degradation modeling. It progressively refines degradation groups and introduces group-specific experts, coupling capacity growth with specialization. Degradation-estimation-based routing selects a root-to-leaf path, while granularity-estimation-based routing chooses a level along that path to balance specialization and robustness. Spatially dense degradation representation maps further enable region-aware routing for spatially non-uniform corruptions. We develop CDD-50, a benchmark covering 50 degradation categories from single to penta-degradation. Experiments show approximately log-linear PSNR trends over the evaluated model-size range and stronger scaling gains on out-of-distribution and real-world data than vanilla MoE scaling. UniRestorer++ achieves state-of-the-art performance across benchmarks and demonstrates zero-shot generalization and few-shot transfer on real-world images. Code: https://github.com/mrluin/UniRestorer_plusplus
+
+View arXiv page View PDF GitHub 2 Add to collection
+
+  * Image
+
+### Community
+
+Image
+
+cszhilu1998
+
+Paper author Paper submitter about 2 hours ago
+
+The proposed hierarchical model scaling strategy exhibits approximately log-linear PSNR trends over the evaluated model-size range, with steeper fitted slopes than vanilla mixture-of-experts (MoE) scaling on out-of-distribution CDD-50 and FoundIR
+--------------------------------------------------------------------------------
+DiffMoE/README.md at main · KlingAIResearch/DiffMoE · GitHub (https://github.com/KlingAIResearch/DiffMoE/blob/main/README.md)
+citeturn88search1 [wordlim: 200] Published: 1.7 years ago; Crawled: 2 months ago;     `git clone https://github.com/KwaiVGI/DiffMoE.git
+
+# README.md
+
+
+# DiffMoE: Dynamic Token Selection for Scalable Diffusion Transformers
+
+### [arXiv] [Project Page] [Code]
+
+Minglei Shi^{1*}, Ziyang Yuan^{1*}, Haotian Yang^{2}, Xintao Wang^{2‡}, Mingwu Zheng^{2}, Xin Tao^{2}, Wenliang Zhao^{1}, Wenzhao Zheng^{1}, Jie Zhou^{1},Jiwen Lu^{1‡}, Pengfei Wan^{2}, Di Zhang^{2}, Kun Gai^{2}
+(*equal contribution, †corresponding author.)
+
+^{1}Tsinghua University, ^{2}Kuaishou Technology.
+
+## 🔥 Updates
+
+  * [2025.3.20]: Release the code of DiffMoE
+  * [2025.3.19]: Release the project page of DiffMoE
+
+## 📖 Introduction
+
+TL;DR: DiffMoE is a dynamic MoE Transformer that outperforms 3× larger dense models in diffusion tasks, using global token pool and adaptive routing while keeping 1× parameter activation.
+
+This repo contains:
+
+  * 🪐 A simple PyTorch implementation of Dense-DiT, EC-DiT, TC-DiT, DifffMoE
+
+  * 🛸 An DiffMoE training and evaluation script using PyTorch DDP
+
+
+## ✨ Key Points
+
+Token Accessibility and Dynamic Computation. (a) Token accessibility levels from token isolation to crosssample interaction. Colors represent tokens in different samples, ti indicates noise levels. (b) Performance-accessibility analysis across architectures. (c) Computational dynamics during diffusion sampling, showing adaptive computation from noise to image. (d) Class-wise computation allocation from hard (technical diagrams) to easy (natural photos) tasks. Results from DiffMoE-L-E16-Flow (700K).
+
+DiffMoE Architecture Overview. DiffMoE flattens tokens into a batch-level global token pool, where each expert maintains a fixed training capacity of $C^{E_i}_{train} = 1$. During inference, a dynamic capacity predictor adaptively routes tokens across different sampling steps and conditions. Different colors denote tokens from distinct samples, while ti represents corresponding noise levels.
+
+## Preparation
+
+### Dataset
+
+Download ImageNet dataset, and place it in your `IMAGENET_PATH`.
+
+### Installation
+
+Download the code:
+    
+    `git clone https://github.com/KwaiVGI/DiffMoE.git 
+    cd DiffMoE
+    `
+
+A suitable conda environment named `diffmoe` can be created and activated with:
+    
+    `conda env create -f environment.yaml
+    conda activate diffmoe
+    `
+
+Pre-trained models are Coming soon, stay tuned !
+
+Model Name  | # Avg. Act. Params  | Training Step  | CFG  | FID-50K↓  | Inception Score↑
+--- | --- | --- | --- | --- | ---
+TC-DiT-L-E16-Flow  | 458M  | 700K  | 1.0  | 19.06  | 73.49
+EC-DiT-L-E16-Flow  | 458M  | 700K  | 1.0  | 16.12  | 82.37
+Dense-DiT-L-Flow  | 458M  | 700K  | 1.0  | 17.01  | 78.17
+Dense-DiT-XL-Flow  | 675M  | 700K  | 1.0  | 14.77  | 86.82
+DiffMoE-L-E16-Flow  | 454M  | 700K  | 1.0  | 14.41  | 88.19
+Dense-DiT-XL-Flow  | 458M  | 7000K  | 1.0  | 9.47  | 115.58
+DiffMoE-L-E8-Flow  | 458M  | 7000K  | 1.0  | 9.60  | 131.45
+Dense-DiT-XL-DDPM  | 458M  | 7000K  | 1.0  | 9.62  | 123.19
+DiffMoE-L-E8-DDPM  | 458M  | 7000K  | 1.0  | 9.17  | 131.10
+
+## Usage
+
+### Training
+
+Script for the default setting:
+    
+    `CUDA_VISIBLE_DEVICES=0,1,2,3 \
+    torchrun --nproc_per_node=4 --nnodes=1 --node_rank=0 \
+    train.py --config ./config/000_DiffMoE_S_E16_Flow.yaml
+    `
+
+### Evaluation (ImageNet 256x256)
+
+Evaluate DiffMoE:
+    
+    `CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
+    torchrun --nnodes=1 --nproc_per_node=8 \
+    sample_ddp_feature.py --image-size 256 \
+        --per-proc-batch-size 125 --num-fid-samples 50000 --cfg-scale 1.0 --num-sampling-steps 250 --sample-dir samples \
+        --ckpt exps/EXPNAME/checkpoints/xxxxxx.pt
+    `
+
+## Acknowledgements
+
+We thank Zihan, Qiu for helpful discussion. A large portion of codes in this repo is based on MAR, DiT, DeepSeekMoE
+
+## 🌟 Citation
+    
+    `@misc{shi2025diffmoedynamictokenselection,
+          title={DiffMoE: Dynamic Token Selection for Scalable Diffusion Transformers}, 
+          author={Minglei Shi and Ziyang Yuan and Haotian Yang and Xintao Wang and Mingwu Zheng and Xin Tao and Wenliang Zhao and Wenzhao Zheng and Jie Zhou and Jiwen Lu and Pengfei Wan and Di Zhang and Kun Gai},
+          year={2025},
+          eprint={2503.14487},
+          archivePrefix={arXiv},
+          primaryClass={cs.CV},
+          url={https://arxiv.org/abs/2503.14487}, 
+    }
+    `--------------------------------------------------------------------------------
+UniRestorer: Universal Image Restoration via Adaptively Estimating Image Degradation at Proper Granularity (https://arxiv.org/abs/2412.20157)
+citeturn88academia14 [wordlim: 200] Published: 1.9 years ago; Title: UniRestorer: Universal Image Restoration via Adaptively Estimating Image Degradation at Proper Granularity
+Title: UniRestorer: Universal Image Restoration via Adaptively Estimating Image Degradation at Proper Granularity
+Authors: Jingbo Lin, Zhilu Zhang, Wenbo Li, Renjing Pei, Hang Xu, Hongzhi Zhang, Wangmeng Zuo
+Date: Sat Dec 28 14:09:08 2024
+
+Recently, considerable progress has been made in allin-one image restoration. Generally, existing methods can be degradation-agnostic or degradation-aware. However, the former are limited in leveraging degradation-specific restoration, and the latter suffer from the inevitable error in degradation estimation. Consequently, the performance of existing methods has a large gap compared to specific single-task models. In this work, we make a step forward in this topic, and present our UniRestorer with improved restoration performance. Specifically, we perform hierarchical clustering on degradation space, and train a multi-granularity mixture-of-experts (MoE) restoration model. Then, UniRestorer adopts both degradation and granularity estimation to adaptively select an appropriate expert for image restoration. In contrast to existing degradation-agnostic and -aware methods, UniRestorer can leverage degradation estimation to benefit degradationspecific restoration, and use granularity estimation to make the model robust to degradation estimation error. Experimental results show that our UniRestorer outperforms stateof-the-art all-in-one methods by a large margin, and is promising in closing the performance gap to specific single task models. The code and pre-trained models will be publicly available at https://github.com/mrluin/UniRestorer.--------------------------------------------------------------------------------
+LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One... (https://arxivlens.com/paperview/details/lora-ir-taming-low-rank-experts-for-efficient-all-in-one-image-restoration-5354-499208e1)
+citeturn88search2 [wordlim: 200] Published: 2.1 years ago; Crawled: 2 months ago; @article{huang2024lora, title = {LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration}, author = {Huang, Huaibo and He, Ran and Ai, Yuang}, year = {2024}, eprint = {2410.15385}, archivePrefix = {arXiv}, primaryClass = {cs.CV}, }
+
+Back ArXiv cs.CV LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration
+
+ArXiv cs.CV
+
+# LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration
+
+Huaibo Huang, Ran He, Yuang Ai
+
+2410.15385 Published Oct 20, 2024
+
+Chat with paper Cite 中文 View PDF Share
+
+### Publication
+
+Published: Oct 20, 2024
+
+Categories: cs.CV
+
+### Metrics
+
+Source: ArXiv
+
+### AI Quick Summary
+
+LoRA-IR proposes a framework for efficient all-in-one image restoration using low-rank experts integrated through a dynamic Mixture-of-Experts architecture. The method involves degradation-guided pre-training and parameter-efficient fine-tuning, achieving state-of-the-art results across multiple image restoration tasks.
+
+### Paper Preview
+
+### Abstract
+
+Prompt-based all-in-one image restoration (IR) frameworks have achieved remarkable performance by incorporating degradation-specific information into prompt modules. Nevertheless, handling the complex and diverse degradations encountered in real-world scenarios remains a significant challenge. To address this challenge, we propose LoRA-IR, a flexible framework that dynamically leverages compact low-rank experts to facilitate efficient all-in-one image restoration. Specifically, LoRA-IR consists of two training stages: degradation-guided pre-training and parameter-efficient fine-tuning. In the pre-training stage, we enhance the pre-trained CLIP model by introducing a simple mechanism that scales it to higher resolutions, allowing us to extract robust degradation representations that adaptively guide the IR network. In the fine-tuning stage, we refine the pre-trained IR network using low-rank adaptation (LoRA). Built upon a Mixture-of-Experts (MoE) architecture, LoRA-IR dynamically integrates multiple low-rank restoration experts through a degradation-guided router. This dynamic integration mechanism significantly enhances our model's adaptability to diverse and unknown degradations in complex real-world scenarios. Extensive experiments demonstrate that LoRA-IR achieves state-of-the-art performance across 14 image restoration tasks and 29 benchmarks. Code and pre-trained models will be available at: https://github.com/shallowdream204/LoRA-IR.
+
+### Paper Details
+
+Paper ID: 2410.15385
+
+Categories:
+
+cs.CV
+
+View on arXiv Download PDF
+
+### How to Cite This Paper
+
+[Button: BibTeX] [Button: APA] [Button: MLA] [Button: Chicago] [Button: IEEE]
+
+@article{huang2024lora, title = {LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration}, author = {Huang, Huaibo and He, Ran and Ai, Yuang}, year = {2024}, eprint = {2410.15385}, archivePrefix = {arXiv}, primaryClass = {cs.CV}, }
+
+### Authors
+
+HH Huaibo Huang 1 papers RH Ran He 23 papers YA Yuang Ai 10 papers--------------------------------------------------------------------------------
+LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration — HypePaper analysis (https://hypepaper.app/analyses/db88f21b-d8be-451d-bd20-94b1379c07de)
+citeturn88search3 [wordlim: 200] Published: 2.1 years ago; Crawled: 2 months ago; Yuang Ai, Huaibo Huang, Ran He · 2024 · arXiv:2410.15385 ... The paper situates LoRA-IR in three main research areas: image restoration, vision-language models, and parameter-efficient fine-tuning.
+# LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration
+
+Yuang Ai, Huaibo Huang, Ran He · 2024 · arXiv:2410.15385
+
+## HypePaper analysis — preview
+
+How this analysis was made: a language model wrote it on August 7, 2026, working from the paper’s own text. Check anything you plan to rely on against the paper.
+
+### What problem does this paper attempt to solve?
+
+The paper addresses all-in-one image restoration (IR): recovering high-quality images from low-quality inputs affected by multiple possible degradations using a single restoration model.
+
+#### Core problem
+
+Images captured in real-world environments may simultaneously suffer from degradations such as:
+
+  * haze,
+  * rain,
+  * snow,
+  * low-light conditions,
+  * motion blur,
+  * noise,
+  * raindrops,
+  * JPEG artifacts,
+  * shadows, and
+  * missing or corrupted regions.
+
+Task-specific restoration networks can perform well for a known degradation, but they often generalize poorly when the degradation is unknown, mixed, or substantially different from the training distribution. --------------------------------------------------------------------------------
+UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling (https://arxiv.cnoctave.top/pdf/2611.06042#page=12)
+citeturn88search15 [wordlim: 200] Crawled: 3 weeks ago; In this paper, we presented UniRestorer++, a universal image restoration framework that scales capacity through hierarchical degradation-specific experts.
+## VI. CONCLUSION AND LIMITATIONS
+
+In this paper, we presented UniRestorer++, a universal image restoration framework that scales capacity through hierarchical degradation-specific experts. Dense degradation representations and multi-granularity routing enable spatially adaptive expert selection while reducing sensitivity to degradation-estimation errors. We constructed CDD-50 and evaluated six variants from 154M to 2.9B parameters, observing approximately log-linear PSNR trends within this range. Our method outperforms the compared universal restoration methods and demonstrates zero-shot generalization and few-shot transfer, surpassing the compared specialist models on 14 of 17 test sets after five-shot fine-tuning. These results support hierarchical capacity expansion as a promising approach to scalable universal restoration.
+
+A limitation is that our degradation hierarchy and expert pool are constructed offline and remain fixed during inference. Inspired by recent work on self-improving agents [91], a future direction is to extend this modular framework toward a recursively self-improving (RSI) restoration agent. --------------------------------------------------------------------------------
+Issues · KlingAIResearch/DiffMoE · GitHub (https://github.com/KlingAIResearch/DiffMoE/issues)
+citeturn88search4 [wordlim: 200] Crawled: 3 months ago; KlingAIResearch / DiffMoE Public
+
+KlingAIResearch / DiffMoE Public
+
+  * Notifications You must be signed in to change notification settings
+  * Fork 6
+  * Star
+
+  * Code
+  * Issues 2
+  * Pull requests 0
+  * Actions
+
+# All issues
+
+New issue Issue creation is restricted in this repository
+
+## Issues
+
+Search Issues
+
+is:issue state:open
+
+is:issue state:open
+
+[Input: Search Issues]
+
+Search
+
+## Search results
+
+  * ### Training error
+
+Status: Open.
+
+#5 In KlingAIResearch/DiffMoE;
+
+· IceIce1ce opened on Oct 29, 2025
+
+  * ### Release DiffMoE model checkpoints on Hugging Face
+
+Status: Open.
+
+#1 In KlingAIResearch/DiffMoE;
+
+· NielsRogge opened on Mar 22, 2025
+--------------------------------------------------------------------------------
+LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration :: Library Catalog (https://info.umar.mx/Record/%0Aarxiv_https___arxiv_org_abs_2410_15385/Similar)
+citeturn88search5 [wordlim: 200] Published: 2.9 years ago; Crawled: 2 months ago; # LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration
+
+Fuente: arXiv
+
+# LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration
+
+Fuente: arXiv
+
+Saved in:
+
+Bibliographic Details
+Main Authors:  | Ai, Yuang, Huang, Huaibo, He, Ran
+Format:  | Preprint
+Published:  | 2024
+Subjects:  | Computer Vision and Pattern Recognition
+Online Access:  | Acceder al recurso
+Tags:  | Add Tag No Tags, Be the first to tag this record!
+
+## Similar Items
+
+Multimodal Prompt Perceiver: Empower Adaptiveness, Generalizability and Fidelity for All-in-One Image Restoration by: Ai, Yuang, et al. Published: (2023)
+Breaking Complexity Barriers: High-Resolution Image Restoration with Rank Enhanced Linear Attention by: Ai, Yuang, et al. Published: (2025)
+Random Wins All: Rethinking Grouping Strategies for Vision Tokens by: Fan, Qihang, et al. Published: (2026)
+Diffusion Once and Done: Degradation-Aware LoRA for Efficient All-in-One Image Restoration by: Tang, Ni, et al. Published: (2025)
+--------------------------------------------------------------------------------
+KlingAIResearch repositories · GitHub (https://github.com/orgs/KlingAIResearch/repositories)
+citeturn88search6 [wordlim: 200] Crawled: today; •1 1 fork in KlingAIResearch/PixelMoE•8 8 stars in KlingAIResearch/PixelMoE•1 1 issue in KlingAIResearch/PixelMoE•0 0 pull requests in KlingAIResearch/PixelMoE•Updated Oct 29, 2026 Oct 29, 2026 ... Metric implementation and raw data of "Diffusing in the Right Space: A Systematic Study of Latent Diffusability"
+--------------------------------------------------------------------------------
+UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling: Analysis, Review & Summary | Paperium (https://paperium.net/article/article/26809/unirestorer-scalable-universal-image-restoration-with-multi-granularitydegradation-modeling)
+citeturn88search7 [wordlim: 200] Published: last month; Crawled: 3 weeks ago; Across benchmarks, UniRestorer++ is reported to outperform prior universal restoration methods, including in zero-shot and few-shot settings. ... The reported cost figures are acceptable for a research system, but they remind us that scalable restoration is not free. ... ### What is multi-granularity degradation modeling in UniRestorer++ and why used? ... Original Publication: https://arxiv.org/pdf/2611.06042
+--------------------------------------------------------------------------------
+UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling (https://pith.science/paper/2611.06042)
+citeturn88search8 [wordlim: 200] Published: last month; Crawled: 2 days ago; In the abstract and the first page of the introduction, the URL is given as 'https://github.com/mrluin/UniRestorer plusplus' – there should be no space. ... This paper extends the authors' UniRestorer (ICLR 2026) into a scaling study for universal image restoration.
+--------------------------------------------------------------------------------
+UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling · ModelScope (https://www.modelscope.cn/papers/2611.06042)
+citeturn88search9 [wordlim: 200] Published: last month; Crawled: 2 weeks ago; UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling ... arXiv 2611.06042
+--------------------------------------------------------------------------------
+UniRestorer (https://mrluin.github.io/)
+citeturn88search10 [wordlim: 200] Crawled: today; 
+
+## Image Deraining
+
+Evaluation on Rain100L dataset, under All-in-One image restoration single-degradation setting.
+
+Comparisons with single-task models, evaluation on Rain200L, Rain200H, DID-data, and DDN-data.
+
+## Image Dehazing
+
+Evaluation on SOTS-outdoor dataset, under All-in-One image restoration single-degradation setting.
+
+Comparisons with single-task models, evaluation on SOTS-outdoor.
+
+## Image Desnowing
+
+Evaluation on Snow100K-test dataset, under All-in-One image restoration single-degradation setting.
+
+Comparisons with single-task models, evaluation on Snow100K-L, Snow100K-M, and Snow100K-S.
+
+## Gaussian Image Denoising
+
+Evaluation on BSD68 dataset, under All-in-One image restoration single degradation setting.
+
+Comparisons with single-task models, evaluation on Urban100 with σ=15, σ=25, and σ=50.
+
+## Motion Deblurring
+
+Evaluation on GoPro dataset, under All-in-One image restoration single degradation setting.
+
+Comparisons with single-task models, evaluation on GoPro.
+
+## Lowlight Enhancement
+
+Evaluation on LOLv1 dataset, under All-in-One image restoration single degradation setting.
+
+## Compression Artifacts Removal
+
+Evaluation on LIVE1 dataset, under All-in-One image restoration single degradation setting.
+
+## Multiple Mixed Degradation
+
+Evaluation on Div2k-val dataset with synthetic multiple mixed degradations.
+--------------------------------------------------------------------------------
+GitHub - KlingAIResearch/PixelMoE: Official PyTorch implementation of the paper "PixelMoE: Scaling Pixel-Space Diffusion with LLM-Style Mixture-of-Experts" · GitHub (https://github.com/KlingAIResearch/PixelMoE)
+citeturn88search11 [wordlim: 200] Crawled: 2 weeks ago;     git clone https://github.com/KlingAIResearch/PixelMoE.git
+--------------------------------------------------------------------------------
+UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling (https://arxiv.cnoctave.top/pdf/2611.06042#page=4)
+citeturn88search16 [wordlim: 200] Crawled: 3 weeks ago; Overview of UniRestorer++.
+--------------------------------------------------------------------------------
+UniRestorer++: Scalable Universal Image Restoration with Multi-Granularity Degradation Modeling (https://arxiv.cnoctave.top/pdf/2611.06042#page=11)
+citeturn88search17 [wordlim: 200] Crawled: 3 weeks ago; Visual comparison of zero-shot and five-shot UniRestorer++ against specialist models.
+--------------------------------------------------------------------------------
+References
+
+[1] Yuang Ai, Huaibo Huang, and Ran He (https://openreview.net/pdf/53ef16b4f97243bad2d81e4aeeba95d981be7013.pdf#page=11)
+citeturn88search18 [wordlim: 200] Published: 1.1 years ago; Lora-ir: Taming low-rank experts for efficient all-in-one image restoration. arXiv preprint arXiv:2410.15385, 2024.
+--------------------------------------------------------------------------------
+# References (https://storage.googleapis.com/lacuna-pdfs-lunar-airport-385023/pdfs/6e/1e/6e1e36f9fd6945c6cc3d4c81749e7ddd8847aafa720cc15c663b1c683abe9a4d.pdf#page=11)
+citeturn88search19 [wordlim: 200] Published: 2.1 years ago; Crawled: 2 weeks ago; Lora-ir: Taming low-rank experts for efficient all-in-one image restoration. *arXiv preprint arXiv:2410.15385*, 2024.
+--------------------------------------------------------------------------------
+Apollo World: Building Driveable Worlds at Scale (https://arxiv.org/abs/2611.36445)
+citeturn88academia20 [wordlim: 200] Published: last week; Apollo World builds an Agentic World in which traffic participants are modeled as interacting AI-driven agents.
+

@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-02T09:15:31.847335+00:00",
+  "full_metadata_counts": {
+    "single": 1635,
+    "temporal": 48,
+    "controlled": 24
+  },
+  "selected_examples": {
+    "single": 6,
+    "temporal": 4,
+    "controlled": 3
+  },
+  "main_scene_counts": {
+    "scene-0018": 444,
+    "scene-0103": 607,
+    "scene-0345": 220,
+    "scene-0637": 364
+  },
+  "main_scene_equal_summary": {
+    "policies": [
+      {
+        "key": "input",
+        "label": "未经修复的输入",
+        "lpips": 0.38685628999001476,
+        "psnr": 25.594181090874567,
+        "ssim": 0.8201582842725372,
+        "inferenceKnown": true
+      },
+      {
+        "key": "default_250",
+        "label": "默认固定 250",
+        "lpips": 0.32284192139884466,
+        "psnr": 25.231038841688775,
+        "ssim": 0.8123965514220435,
+        "inferenceKnown": true
+      },
+      {
+        "key": "global_fixed",
+        "label": "验证集最佳全局固定",
+        "lpips": 0.32284192139884466,
+        "psnr": 25.231038841688775,
+        "ssim": 0.8123965514220435,
+        "inferenceKnown": true
+      },
+      {
+        "key": "gt_group_fixed",
+        "label": "GT离线质量组固定（诊断）",
+        "lpips": 0.32284192139884466,
+        "psnr": 25.231038841688775,
+        "ssim": 0.8123965514220435,
+        "inferenceKnown": false
+      },
+      {
+        "key": "frame_oracle",
+        "label": "逐帧 GT 事后选择上限",
+        "lpips": 0.3207350329621669,
+        "psnr": 25.214527758204753,
+        "ssim": 0.8119626581951522,
+        "inferenceKnown": false
+      }
+    ],
+    "curves": [
+      {
+        "split": "val",
+        "tau": 50,
+        "lpips": 0.36310107624835986,
+        "psnr": 24.950870210120264,
+        "ssim": 0.7969949948278738
+      },
+      {
+        "split": "val",
+        "tau": 100,
+        "lpips": 0.3445724713014561,
+        "psnr": 25.001770753383337,
+        "ssim": 0.7978560434715843
+      },
+      {
+        "split": "val",
+        "tau": 175,
+        "lpips": 0.3202261447569845,
+        "psnr": 24.965862642476367,
+        "ssim": 0.7960007576669388
+      },
+      {
+        "split": "val",
+        "tau": 250,
+        "lpips": 0.3125040671142873,
+        "psnr": 24.76891768474089,
+        "ssim": 0.7899380996587417
+      },
+      {
+        "split": "val",
+        "tau": 350,
+        "lpips": 0.31555386100282423,
+        "psnr": 24.43925255577668,
+        "ssim": 0.7795168080025174
+      },
+      {
+        "split": "val",
+        "tau": 500,
+        "lpips": 0.3286446485154353,
+        "psnr": 23.947730221514476,
+        "ssim": 0.7623028590265805
+      },
+      {
+        "split": "val",
+        "tau": 750,
+        "lpips": 0.3490995954994396,
+        "psnr": 23.444492658811434,
+        "ssim": 0.7439990615207177
+      },
+      {
+        "split": "test",
+        "tau": 50,
+        "lpips": 0.37753411369022355,
+        "psnr": 25.602231255177113,
+        "ssim": 0.8200344095279292
+      },
+      {
+        "split": "test",
+        "tau": 100,
+        "lpips": 0.3560414220484623,
+        "psnr": 25.626624289079366,
+        "ssim": 0.8208350203704637
+      },
+      {
+        "split": "test",
+        "tau": 175,
+        "lpips": 0.3300931624748731,
+        "psnr": 25.507500753784644,
+        "ssim": 0.818480174151575
+      },
+      {
+        "split": "test",
+        "tau": 250,
+        "lpips": 0.32284192139884466,
+        "psnr": 25.231038841688775,
+        "ssim": 0.8123965514220435
+      },
+      {
+        "split": "test",
+        "tau": 350,
+        "lpips": 0.3267236312185777,
+        "psnr": 24.82193474836483,
+        "ssim": 0.8024399385537333
+      },
+      {
+        "split": "test",
+        "tau": 500,
+        "lpips": 0.3397961508305443,
+        "psnr": 24.314187482888467,
+        "ssim": 0.787438642256092
+      },
+      {
+        "split": "test",
+        "tau": 750,
+        "lpips": 0.3609648190337944,
+        "psnr": 23.863410262805193,
+        "ssim": 0.7721796827634935
+      }
+    ],
+    "oracleGain": 0.0021068884366777785,
+    "oracleGainPercent": 0.6526068323310749,
+    "groupGain": 0.0,
+    "rGroup": 0.0,
+    "winnerCounts": {
+      "50": 0,
+      "100": 0,
+      "175": 243,
+      "250": 1016,
+      "350": 295,
+      "500": 78,
+      "750": 3
+    },
+    "sceneBootstrap": {
+      "default_250_lpips": {
+        "point": 0.32284192139884466,
+        "lower_95": 0.2809025219186495,
+        "upper_95": 0.3618986606653221,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "global_fixed_lpips": {
+        "point": 0.32284192139884466,
+        "lower_95": 0.2809025219186495,
+        "upper_95": 0.3618986606653221,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "gt_group_fixed_lpips": {
+        "point": 0.32284192139884466,
+        "lower_95": 0.2809025219186495,
+        "upper_95": 0.3618986606653221,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "frame_oracle_lpips": {
+        "point": 0.3207350329621669,
+        "lower_95": 0.2793089194502249,
+        "upper_95": 0.35862914756484054,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "global_gain_vs_default": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "global_gain_vs_default_percent": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "group_gain_vs_global": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "group_gain_vs_global_percent": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "oracle_gain_vs_global": {
+        "point": 0.0021068884366777785,
+        "lower_95": 0.0007816898875553369,
+        "upper_95": 0.003506504427523316,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "oracle_gain_vs_global_percent": {
+        "point": 0.6526068323310749,
+        "lower_95": 0.266935219669414,
+        "upper_95": 1.0084592727595547,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "oracle_gain_vs_group": {
+        "point": 0.0021068884366777785,
+        "lower_95": 0.0007816898875553369,
+        "upper_95": 0.003506504427523316,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "oracle_gain_vs_group_percent": {
+        "point": 0.6526068323310749,
+        "lower_95": 0.266935219669414,
+        "upper_95": 1.0084592727595547,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      },
+      "r_group": {
+        "point": 0.0,
+        "lower_95": 0.0,
+        "upper_95": 0.0,
+        "replicates": 256,
+        "undefined_replicates": 0,
+        "status": "descriptive_percentile_interval"
+      }
+    },
+    "qualityGroupTau": {
+      "high_input_lpips": 250,
+      "low_input_lpips": 250,
+      "middle_input_lpips": 250
+    }
+  },
+  "supplement_status": {
+    "temporal": "complete",
+    "controlled": "complete",
+    "region": "complete"
+  },
+  "media_files": 318,
+  "media_bytes": 186019262,
+  "unique_referenced_media": 318,
+  "fid": {
+    "status": "complete",
+    "protocolLabel": "torch-fidelity 0.4.0 · Inception 2048D",
+    "featureDims": 2048,
+    "scope": "pooled",
+    "coverage": {
+      "val": 1705,
+      "test": 1635
+    },
+    "selection": {
+      "tau": 175,
+      "criterion": "val_pooled_fid",
+      "locked": true
+    },
+    "curves": [
+      {
+        "split": "val",
+        "tau": 50,
+        "fid": 37.45847975621973
+      },
+      {
+        "split": "val",
+        "tau": 100,
+        "fid": 34.687800845308345
+      },
+      {
+        "split": "val",
+        "tau": 175,
+        "fid": 32.75081240256043
+      },
+      {
+        "split": "val",
+        "tau": 250,
+        "fid": 33.45835035658669
+      },
+      {
+        "split": "val",
+        "tau": 350,
+        "fid": 35.4273791457434
+      },
+      {
+        "split": "val",
+        "tau": 500,
+        "fid": 38.50032876598246
+      },
+      {
+        "split": "val",
+        "tau": 750,
+        "fid": 42.47919870198089
+      },
+      {
+        "split": "test",
+        "tau": 50,
+        "fid": 37.333846930056666
+      },
+      {
+        "split": "test",
+        "tau": 100,
+        "fid": 33.98446248029063
+      },
+      {
+        "split": "test",
+        "tau": 175,
+        "fid": 32.33483717277517
+      },
+      {
+        "split": "test",
+        "tau": 250,
+        "fid": 33.826570441435365
+      },
+      {
+        "split": "test",
+        "tau": 350,
+        "fid": 36.290773968428425
+      },
+      {
+        "split": "test",
+        "tau": 500,
+        "fid": 39.67710487861473
+      },
+      {
+        "split": "test",
+        "tau": 750,
+        "fid": 43.60589944548741
+      }
+    ],
+    "policies": [
+      {
+        "key": "input",
+        "label": "未经修复的输入",
+        "tau": null,
+        "fid": 39.755961409000804,
+        "lpips": 0.38685628999001476,
+        "psnr": 25.594181090874567,
+        "ssim": 0.8201582842725372
+      },
+      {
+        "key": "default_250",
+        "label": "默认固定250",
+        "tau": 250,
+        "fid": 33.826570441435365,
+        "lpips": 0.32284192139884466,
+        "psnr": 25.231038841688775,
+        "ssim": 0.8123965514220435
+      },
+      {
+        "key": "lpips_global",
+        "label": "原LPIPS验证全局固定",
+        "tau": 250,
+        "fid": 33.826570441435365,
+        "lpips": 0.32284192139884466,
+        "psnr": 25.231038841688775,
+        "ssim": 0.8123965514220435
+      },
+      {
+        "key": "lpips_group",
+        "label": "GT质量分组诊断（LPIPS选τ）",
+        "tau": 250,
+        "fid": 33.826570441435365,
+        "lpips": 0.32284192139884466,
+        "psnr": 25.231038841688775,
+        "ssim": 0.8123965514220435
+      },
+      {
+        "key": "lpips_frame_oracle",
+        "label": "LPIPS逐帧GT选择策略的FID（非FID上限）",
+        "tau": null,
+        "fid": 33.40050545498883,
+        "lpips": 0.3207350329621669,
+        "psnr": 25.214527758204753,
+        "ssim": 0.8119626581951522
+      },
+      {
+        "key": "fid_val_fixed",
+        "label": "FID验证集选择的全局固定τ",
+        "tau": 175,
+        "fid": 32.33483717277517,
+        "lpips": 0.3300931624748731,
+        "psnr": 25.507500753784644,
+        "ssim": 0.818480174151575
+      }
+    ],
+    "tradeoffs": [
+      {
+        "group": "all",
+        "frames": 1635,
+        "scenes": 4,
+        "input_lpips": 0.38685628999001476,
+        "output_lpips": 0.32284192139884466,
+        "output_minus_input_lpips": -0.0640143685911701,
+        "input_psnr": 25.594181090874567,
+        "output_psnr": 25.231038841688775,
+        "output_minus_input_psnr": -0.36314224918579185,
+        "input_ssim": 0.8201582842725372,
+        "output_ssim": 0.8123965514220435,
+        "output_minus_input_ssim": -0.007761732850493752,
+        "fraction_frames_psnr_increased": 0.14250764525993884,
+        "fraction_frames_lpips_decreased": 1.0
+      },
+      {
+        "group": "False",
+        "frames": 880,
+        "scenes": 4,
+        "input_lpips": 0.3803742659062669,
+        "output_lpips": 0.31584865755456787,
+        "output_minus_input_lpips": -0.06452560835169902,
+        "input_psnr": 26.713687918143776,
+        "output_psnr": 26.343373474797232,
+        "output_minus_input_psnr": -0.37031444334654395,
+        "input_ssim": 0.8294224013934208,
+        "output_ssim": 0.8220840034715883,
+        "output_minus_input_ssim": -0.007338397921832551,
+        "fraction_frames_psnr_increased": 0.16477272727272727,
+        "fraction_frames_lpips_decreased": 1.0
+      },
+      {
+        "group": "True",
+        "frames": 755,
+        "scenes": 4,
+        "input_lpips": 0.39479443444502454,
+        "output_lpips": 0.33125904263623757,
+        "output_minus_input_lpips": -0.06353539180878698,
+        "input_psnr": 24.280625200936107,
+        "output_psnr": 23.929086559796456,
+        "output_minus_input_psnr": -0.3515386411396513,
+        "input_ssim": 0.8096080645142034,
+        "output_ssim": 0.8014376870170312,
+        "output_minus_input_ssim": -0.008170377497172199,
+        "fraction_frames_psnr_increased": 0.11655629139072848,
+        "fraction_frames_lpips_decreased": 1.0
+      }
+    ]
+  },
+  "fid_curve_rows": 14,
+  "fid_policy_rows": 6,
+  "acceptance": {
+    "browser_checks": 51,
+    "static_http_checks": 6,
+    "console_errors": 0,
+    "page_errors": 0,
+    "pass": true
+  }
+}

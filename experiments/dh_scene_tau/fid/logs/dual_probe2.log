@@ -1,0 +1,33 @@
+[12-03 08:48:28|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-03 08:48:29|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 08:48:29|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 08:48:29|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-03 08:48:31|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+{"status": "running", "name": "dual_probe2", "chunk": 1488, "chunk_groups": 32, "chunk_seconds": 91.70751813985407, "completed_new_groups": 32, "seconds": 92.17642966285348, "stats": {"replayed": 156, "saved_png": 0, "reused_feature": 12, "new_features": 212}}
+{"status": "running", "name": "dual_probe2", "chunk": 1480, "chunk_groups": 32, "chunk_seconds": 81.96161671541631, "completed_new_groups": 64, "seconds": 174.138383327052, "stats": {"replayed": 308, "saved_png": 0, "reused_feature": 26, "new_features": 422}}
+{"status": "running", "name": "dual_probe2", "chunk": 1472, "chunk_groups": 32, "chunk_seconds": 82.2560335919261, "completed_new_groups": 96, "seconds": 256.3948692250997, "stats": {"replayed": 464, "saved_png": 0, "reused_feature": 40, "new_features": 632}}
+{"status": "running", "name": "dual_probe2", "chunk": 1464, "chunk_groups": 32, "chunk_seconds": 80.71142767183483, "completed_new_groups": 128, "seconds": 337.10674882121384, "stats": {"replayed": 616, "saved_png": 0, "reused_feature": 56, "new_features": 840}}
+{"status": "complete", "name": "dual_probe2", "completed_new_groups": 128, "new_chunks": 4, "busy_chunks_skipped": 0, "seconds": 337.10710679739714, "stats": {"replayed": 616, "saved_png": 0, "reused_feature": 56, "new_features": 840}}

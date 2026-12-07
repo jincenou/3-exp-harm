@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "fields": {
+    "id": "Unique exposure_id for edited variant, equal to pair_id; not the physical exposure key",
+    "pair_id": "Unique pair variant ID",
+    "exposure_key": "nuScenes sample_data_token for a physical camera exposure",
+    "split": "train/val/test assigned by capture log",
+    "input": "Absolute PNG path; only model image input",
+    "gt": "Absolute PNG path; RGB supervision",
+    "target": "Absolute unedited reconstruction PNG path; not training target",
+    "mask": "Absolute L-mode visible asset alpha PNG path",
+    "scene": "nuScenes scene name; audit/split only, never router input",
+    "log": "nuScenes acquisition log token; independent split/statistical unit",
+    "camera": "Camera channel; provenance/audit only",
+    "source_version": "Immutable production release basename",
+    "files": "Original relative paths and declared SHA256 retained",
+    "paths": "Absolute input/target/gt/mask map",
+    "group_ids": "All group references for a unique pair; repeated references do not duplicate the pair",
+    "edited": "Source input differs from unedited target; can be true with an empty visible asset mask",
+    "asset_visible": "Whether stored 8-bit asset alpha has any nonzero pixel",
+    "bbox": "PIL getbbox [left,top,right,bottom] in original 1600x900; right/bottom exclusive; null when empty",
+    "nonzero_mask_pixels": "Number of nonzero pixels in stored alpha mask",
+    "exposure_variants": "Number of retained pair variants sharing a physical exposure",
+    "exposure_weight": "Raw 1/exposure_variants; training ledger may multiply by N_pairs/N_unique_exposures globally to mean one",
+    "condition_label": "Provisional descriptive scene stratum, not learned expert assignment",
+    "light_label": "One representative image per scene evidence, not exhaustive frame labels",
+    "rain_label": "Explicit original scene description; absence means unknown",
+    "location": "Capture location for confound audit only"
+  },
+  "consumption": "Training must require audit/data_receipt.json passed and verify matching manifest SHA256. Preliminary files contain identical membership but do not constitute a training gate."
+}

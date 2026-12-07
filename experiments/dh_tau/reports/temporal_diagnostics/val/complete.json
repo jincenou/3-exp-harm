@@ -1,0 +1,187 @@
+{
+  "status": "complete",
+  "split": "val",
+  "diagnostic_only": true,
+  "used_for_tau_selection": false,
+  "code_sha256": "046194cd666d7fe08222f49cebab598acde22dd3f8ffd05a1a2b79f696a9df11",
+  "sequence_sha256": "224d59e977079f9aee63da428101d3414cf6816bd07584e9fbed5b88c1442947",
+  "flow_index_sha256": "92965f5f721545c4b671e176af8419078a054ec8cc5ab8d0d3cda77e49b2ee7a",
+  "review_masks_sha256": "1d1eb3ffb47b2ea77b92a1c3c208beda633b567f61f62da44973a14407f7f46e",
+  "full_A_B_coverage": [
+    {
+      "split": "val",
+      "protocol": "A",
+      "tau": 50,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "A",
+      "tau": 100,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "A",
+      "tau": 175,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "A",
+      "tau": 250,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "A",
+      "tau": 350,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "A",
+      "tau": 500,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "A",
+      "tau": 750,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "B",
+      "tau": 50,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "B",
+      "tau": 100,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "B",
+      "tau": 175,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "B",
+      "tau": 250,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "B",
+      "tau": 350,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "B",
+      "tau": 500,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    },
+    {
+      "split": "val",
+      "protocol": "B",
+      "tau": 750,
+      "sequences": 102,
+      "expected_sequences": 102,
+      "frame_references": 576,
+      "expected_frame_references": 576,
+      "fifth_and_later": 168,
+      "unique_exposures": 558
+    }
+  ],
+  "unique_pair_count": 474,
+  "pair_reference_count": 474,
+  "sequence_count": 102,
+  "flow_resolution": [
+    512,
+    288
+  ],
+  "definition": "mean abs[(P_t-W(P_t-1))-(G_t-W(G_t-1))] over RGB and stated valid pixels",
+  "warping_aggregation": "pair mean within clip, clip mean within scene, scene equal mean",
+  "spatial_clip_aggregation": "frame mean within complete B clip, clip mean within scene, scene equal mean",
+  "profile_aggregation": "sequence frame references within scene, then scene equal; coverage varies at later indices",
+  "interpretation": [
+    "Classical GT flow is approximate and can fail despite forward-backward consistency.",
+    "GT motion may not match inserted assets; outside audited edit-support mask reduces this confound without proving unchanged background.",
+    "Residual change measures change in GT-relative error after motion compensation. Low values can hide persistent bias, oversmoothing, or semantic errors.",
+    "Raw prediction and GT warp errors are separately reported, not interpreted alone as flicker.",
+    "Per-second normalization is descriptive and cadence-dependent; exposure dt is recorded.",
+    "Saved uint8 predictions and half-resolution diagnostics differ from main FP32 pre-quantization spatial metrics.",
+    "B-minus-A controls current tau while changing history policy; differences may be beneficial or harmful and are not automatically accumulating error.",
+    "Only 5-7 frame clips are available, so long-horizon error accumulation cannot be inferred."
+  ]
+}

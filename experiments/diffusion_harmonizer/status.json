@@ -1,0 +1,541 @@
+{
+  "inference_acceptance": "passed",
+  "upstream": {
+    "url": "https://github.com/NVIDIA/harmonizer",
+    "commit": "826c1998796e024bc82c9843b3ec515c50737573",
+    "path": "/mnt/ojc/workplace2/diffusion_harmonizer/official"
+  },
+  "host": {
+    "name": "0q8unbpy7hsxps",
+    "user": "ojc",
+    "mount": "/mnt",
+    "device": "/dev/nvme0n1",
+    "filesystem": "ext4",
+    "free_preflight_GiB_approx": 193,
+    "conda": "/mnt/ojc/miniconda3/bin/conda",
+    "conda_version": "26.3.2",
+    "gpu_preflight": [
+      {
+        "index": 0,
+        "uuid": "GPU-0db9aa59-0293-a3ea-06a0-395913880fbd",
+        "name": "NVIDIA GeForce RTX 4090",
+        "used_MiB": 1,
+        "total_MiB": 46068,
+        "utilization_pct": 0
+      },
+      {
+        "index": 1,
+        "uuid": "GPU-4e635188-f5de-33f9-6ecb-53555a0a7c9d",
+        "name": "NVIDIA GeForce RTX 4090",
+        "used_MiB": 1,
+        "total_MiB": 49140,
+        "utilization_pct": 0
+      },
+      {
+        "index": 2,
+        "uuid": "GPU-e3be373d-e235-e8d2-76bf-3559bea96b58",
+        "name": "NVIDIA GeForce RTX 4090",
+        "used_MiB": 1,
+        "total_MiB": 49140,
+        "utilization_pct": 0
+      },
+      {
+        "index": 3,
+        "uuid": "GPU-16387ea4-8329-06c9-0c83-c18c0e71310c",
+        "name": "NVIDIA GeForce RTX 4090",
+        "used_MiB": 1,
+        "total_MiB": 49140,
+        "utilization_pct": 0
+      },
+      {
+        "index": 4,
+        "uuid": "GPU-f9cfc0e8-a5ac-7168-2700-4b52fee1e21d",
+        "name": "NVIDIA GeForce RTX 4090",
+        "used_MiB": 1,
+        "total_MiB": 49140,
+        "utilization_pct": 0
+      },
+      {
+        "index": 5,
+        "uuid": "GPU-85bb9093-960d-9196-9cf8-cdecf8fd0765",
+        "name": "NVIDIA GeForce RTX 4090",
+        "used_MiB": 1,
+        "total_MiB": 49140,
+        "utilization_pct": 0
+      },
+      {
+        "index": 6,
+        "uuid": "GPU-cd4b2342-fba4-2b42-beb9-60b698debc2d",
+        "name": "NVIDIA GeForce RTX 4090",
+        "used_MiB": 1,
+        "total_MiB": 49140,
+        "utilization_pct": 0
+      },
+      {
+        "index": 7,
+        "uuid": "GPU-32040e1a-df6d-0776-5420-fae47bc11248",
+        "name": "NVIDIA GeForce RTX 4090",
+        "used_MiB": 1,
+        "total_MiB": 49140,
+        "utilization_pct": 0
+      }
+    ],
+    "inference_gpu_index": 1
+  },
+  "runtime": {
+    "type": "existing Docker image",
+    "image": "harmonizer-cosmos-env:cuda128",
+    "id": "sha256:42825c44f15e6b2b425b09a0e1053e5c7d02b2a3952356b8b07b44ddc3245624",
+    "python": "/usr/bin/python",
+    "python_scope": "inside the pinned image",
+    "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+    "cuda": "12.8",
+    "cosmos_predict2": "1.0.9",
+    "probe": "/mnt/ojc/workplace2/diffusion_harmonizer/logs/env.log",
+    "patches": {
+      "tokenizer.patch": "verified by reverse dry-run",
+      "text2image_dit.patch": "verified by reverse dry-run",
+      "log": "/mnt/ojc/workplace2/diffusion_harmonizer/logs/patches.log"
+    },
+    "conda_candidate": "/mnt/ojc/miniconda3/envs/harmonizer/bin/python",
+    "conda_candidate_result": "Missing cosmos-predict2, diffusers and accelerate. Used archived working container image, no conda modifications."
+  },
+  "weights": [
+    {
+      "repo": "nvidia/Harmonizer",
+      "revision": "20ca33d4612b1e98e0526b3a7ee604af5b289f58",
+      "file": "diffusion_harmonizer.pkl",
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+      "size": 5042242222,
+      "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+      "source": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl",
+      "verified": true
+    },
+    {
+      "repo": "nvidia/Cosmos-Predict2-0.6B-Text2Image",
+      "revision": "dd55b6858b22ad569976bff207880b8fea839da7",
+      "file": "model.pt",
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt",
+      "size": 1195209249,
+      "sha256": "566cf8b4eb8409a645cffc1f550974608170cc7ba2f5ba7a05a85adeb379029d",
+      "source": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/model.pt",
+      "verified": true
+    },
+    {
+      "repo": "nvidia/Cosmos-Predict2-0.6B-Text2Image",
+      "revision": "dd55b6858b22ad569976bff207880b8fea839da7",
+      "file": "tokenizer/tokenizer.pth",
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth",
+      "size": 507609880,
+      "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+      "source": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/tokenizer/tokenizer.pth",
+      "verified": true
+    },
+    {
+      "repo": "nvidia/Harmonizer",
+      "revision": "20ca33d4612b1e98e0526b3a7ee604af5b289f58",
+      "file": "harmonizer_nontemporal.pt",
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/harmonizer_nontemporal.pt",
+      "size": 1448843112,
+      "sha256": "ece8e2daa914e8c2a027a2da94e0eb2064491d5b3fd8514009fae9a442e06e90",
+      "source": "Hugging Face Hub",
+      "verified": true
+    }
+  ],
+  "partial_files_excluded": [
+    "/mnt/ojc/workplace2/diffusion_harmonizer/models/.cache/huggingface/download/sLUNB7FHVRcz-3Ojs5zqe3BCrUU=.6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524.a4f3c23c.incomplete",
+    "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl.partial"
+  ],
+  "historical_finetunes": {
+    "examples": [
+      "O1 step 3500",
+      "O2 step 2500"
+    ],
+    "classification": "project finetunes; retired in archive; excluded from inference",
+    "source": "/mnt/ojc/workplace2/harmonization/ARCHIVE_README.md"
+  },
+  "private_sequence": {
+    "dataset": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a",
+    "sequence_manifest": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/temporal_sequences.json",
+    "records_manifest": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/records.jsonl",
+    "sequence_id": "scene-0928__CAM_BACK_RIGHT__b87a5196e0b34463ac3785e21e104241",
+    "scene": "scene-0928",
+    "camera": "CAM_BACK_RIGHT",
+    "split": "val",
+    "frames": [
+      {
+        "frame_index": 135,
+        "timestamp_us": 1538985001627893,
+        "sample_data_token": "3bba8658469b4533b1a42cced0396828",
+        "asset_id": "HN0024",
+        "sample_id": "scene-0928__CAM_BACK_RIGHT__1538985001627893__7b3f16825c87",
+        "changed_pixels": 3397,
+        "layer_path": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/layers/scene-0928__CAM_BACK_RIGHT__1538985001627893__7b3f16825c87.npz",
+        "source": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/val/input/scene-0928__CAM_BACK_RIGHT__1538985001627893__7b3f16825c87.png",
+        "sha256": "99e24119d534da6466a9009554d474be9a6d2eb26615bfc40ba695e833dffc09",
+        "filename": "000135.png"
+      },
+      {
+        "frame_index": 136,
+        "timestamp_us": 1538985001677893,
+        "sample_data_token": "1d6f65462d064fa59f8a5a39d7635028",
+        "asset_id": "HN0024",
+        "sample_id": "scene-0928__CAM_BACK_RIGHT__1538985001677893__81dd7d81f349",
+        "changed_pixels": 3583,
+        "layer_path": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/layers/scene-0928__CAM_BACK_RIGHT__1538985001677893__81dd7d81f349.npz",
+        "source": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/val/input/scene-0928__CAM_BACK_RIGHT__1538985001677893__81dd7d81f349.png",
+        "sha256": "ba660c5f2b5e512836563b0e751388a9f4b573574ba7207aecb4448f86e5318e",
+        "filename": "000136.png"
+      },
+      {
+        "frame_index": 137,
+        "timestamp_us": 1538985001777893,
+        "sample_data_token": "b3955756ce104ace86d448f71d9eda92",
+        "asset_id": "HN0024",
+        "sample_id": "scene-0928__CAM_BACK_RIGHT__1538985001777893__ba5b13eb78dc",
+        "changed_pixels": 3557,
+        "layer_path": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/layers/scene-0928__CAM_BACK_RIGHT__1538985001777893__ba5b13eb78dc.npz",
+        "source": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/val/input/scene-0928__CAM_BACK_RIGHT__1538985001777893__ba5b13eb78dc.png",
+        "sha256": "de3d2b39160417f3bc4d339fc2230248c08683d28633d128a6e36fd72e050e17",
+        "filename": "000137.png"
+      },
+      {
+        "frame_index": 138,
+        "timestamp_us": 1538985001877893,
+        "sample_data_token": "24c7fa0e3a044082945b9bc1d3ad4332",
+        "asset_id": "HN0024",
+        "sample_id": "scene-0928__CAM_BACK_RIGHT__1538985001877893__a728f11f17eb",
+        "changed_pixels": 3669,
+        "layer_path": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/layers/scene-0928__CAM_BACK_RIGHT__1538985001877893__a728f11f17eb.npz",
+        "source": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/val/input/scene-0928__CAM_BACK_RIGHT__1538985001877893__a728f11f17eb.png",
+        "sha256": "4d7bddf9c1c1fd18286aa6e2dfa146183ea2ff7dc0ddfeb19e5f70e9d0538ea6",
+        "filename": "000138.png"
+      },
+      {
+        "frame_index": 139,
+        "timestamp_us": 1538985001927893,
+        "sample_data_token": "e0ea098107f24b6cbb345f8e238415e8",
+        "asset_id": "HN0024",
+        "sample_id": "scene-0928__CAM_BACK_RIGHT__1538985001927893__730dd8dda3d4",
+        "changed_pixels": 3484,
+        "layer_path": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/layers/scene-0928__CAM_BACK_RIGHT__1538985001927893__730dd8dda3d4.npz",
+        "source": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/val/input/scene-0928__CAM_BACK_RIGHT__1538985001927893__730dd8dda3d4.png",
+        "sha256": "dc5c6eead64ffb1dd86b735344782a123ec989fc5226610665353434beca4a6d",
+        "filename": "000139.png"
+      },
+      {
+        "frame_index": 140,
+        "timestamp_us": 1538985002027893,
+        "sample_data_token": "eed7729492ef487ca04e0b926b9bb0e5",
+        "asset_id": "HN0024",
+        "sample_id": "scene-0928__CAM_BACK_RIGHT__1538985002027893__984c830d353b",
+        "changed_pixels": 3699,
+        "layer_path": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/layers/scene-0928__CAM_BACK_RIGHT__1538985002027893__984c830d353b.npz",
+        "source": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/val/input/scene-0928__CAM_BACK_RIGHT__1538985002027893__984c830d353b.png",
+        "sha256": "90788b0b13cbe4eef97a07087da734acab8b54eacd4a736ec89af6f58a3ac889",
+        "filename": "000140.png"
+      },
+      {
+        "frame_index": 141,
+        "timestamp_us": 1538985002127893,
+        "sample_data_token": "1fa9ead658ad4cfc9a6a0169641a29a6",
+        "asset_id": "HN0024",
+        "sample_id": "scene-0928__CAM_BACK_RIGHT__1538985002127893__05906ca23168",
+        "changed_pixels": 3859,
+        "layer_path": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/layers/scene-0928__CAM_BACK_RIGHT__1538985002127893__05906ca23168.npz",
+        "source": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/val/input/scene-0928__CAM_BACK_RIGHT__1538985002127893__05906ca23168.png",
+        "sha256": "57191a2fc97a9cae411dd4ba64124eecc53f1bd1b3cd288fe46d108d900141a7",
+        "filename": "000141.png"
+      },
+      {
+        "frame_index": 142,
+        "timestamp_us": 1538985002177907,
+        "sample_data_token": "c562552600674776aa1baa976bf6fd0a",
+        "asset_id": "HN0024",
+        "sample_id": "scene-0928__CAM_BACK_RIGHT__1538985002177907__8c891838a3f1",
+        "changed_pixels": 3734,
+        "layer_path": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/metadata/layers/scene-0928__CAM_BACK_RIGHT__1538985002177907__8c891838a3f1.npz",
+        "source": "/mnt/ojc/workplace2/human_pair/dataset/versions/8855c548c19d3a7a/val/input/scene-0928__CAM_BACK_RIGHT__1538985002177907__8c891838a3f1.png",
+        "sha256": "95c1eda30edb9a03d956c4bb6cd1b1ed6b2be74bd3f4d0eb490bf3b84b6bc184",
+        "filename": "000142.png"
+      }
+    ]
+  },
+  "tests": {
+    "official_sample_nontemporal": {
+      "status": "passed",
+      "entrypoint": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/inference_pix2pix_turbo_harmonizer.py",
+      "argv": [
+        "--input_image",
+        "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/nontemporal_CO7UhgvW/input",
+        "--model_path",
+        "/mnt/ojc/workplace2/diffusion_harmonizer/official/models/diffusion_harmonizer.pkl",
+        "--model_identifier",
+        "enhanced",
+        "--timestep",
+        "250",
+        "--resolution",
+        "1024",
+        "--use_sched",
+        "--nontemporal"
+      ],
+      "cwd": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src",
+      "python": "/usr/bin/python",
+      "cuda": "12.8",
+      "gpu_uuid": "4e635188-f5de-33f9-6ecb-53555a0a7c9d",
+      "nontemporal": true,
+      "seed": 42,
+      "decoded_outputs": 3,
+      "sizes": [
+        [
+          1024,
+          576
+        ],
+        [
+          1024,
+          576
+        ],
+        [
+          1024,
+          576
+        ]
+      ],
+      "preprocessing": [
+        1024,
+        576
+      ],
+      "history": "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/nontemporal_CO7UhgvW/history.jsonl",
+      "outputs": "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/nontemporal_CO7UhgvW/input_enhanced",
+      "log": "/mnt/ojc/workplace2/diffusion_harmonizer/logs/nontemporal_CO7UhgvW.log",
+      "source": "/mnt/ojc/workplace2/diffusion_harmonizer/official/examples",
+      "model_views": [
+        1,
+        1,
+        1
+      ]
+    },
+    "private_temporal": {
+      "status": "passed",
+      "entrypoint": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/inference_pix2pix_turbo_harmonizer.py",
+      "argv": [
+        "--input_image",
+        "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx/input",
+        "--model_path",
+        "/mnt/ojc/workplace2/diffusion_harmonizer/official/models/diffusion_harmonizer.pkl",
+        "--model_identifier",
+        "enhanced",
+        "--timestep",
+        "250",
+        "--resolution",
+        "1024",
+        "--use_sched"
+      ],
+      "cwd": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src",
+      "python": "/usr/bin/python",
+      "cuda": "12.8",
+      "gpu_uuid": "4e635188-f5de-33f9-6ecb-53555a0a7c9d",
+      "nontemporal": false,
+      "seed": 42,
+      "decoded_outputs": 8,
+      "sizes": [
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ]
+      ],
+      "preprocessing": [
+        1024,
+        576
+      ],
+      "history": "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx/history.jsonl",
+      "outputs": "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx/input_enhanced",
+      "log": "/mnt/ojc/workplace2/diffusion_harmonizer/logs/temporal_HAosK0wx.log",
+      "source": "/mnt/ojc/workplace2/diffusion_harmonizer/inputs/private",
+      "model_views": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "private_nontemporal": {
+      "status": "passed",
+      "entrypoint": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/inference_pix2pix_turbo_harmonizer.py",
+      "argv": [
+        "--input_image",
+        "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/nontemporal_ux746OvC/input",
+        "--model_path",
+        "/mnt/ojc/workplace2/diffusion_harmonizer/official/models/diffusion_harmonizer.pkl",
+        "--model_identifier",
+        "enhanced",
+        "--timestep",
+        "250",
+        "--resolution",
+        "1024",
+        "--use_sched",
+        "--nontemporal"
+      ],
+      "cwd": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src",
+      "python": "/usr/bin/python",
+      "cuda": "12.8",
+      "gpu_uuid": "4e635188-f5de-33f9-6ecb-53555a0a7c9d",
+      "nontemporal": true,
+      "seed": 42,
+      "decoded_outputs": 8,
+      "sizes": [
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ],
+        [
+          512,
+          288
+        ]
+      ],
+      "preprocessing": [
+        1024,
+        576
+      ],
+      "history": "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/nontemporal_ux746OvC/history.jsonl",
+      "outputs": "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/nontemporal_ux746OvC/input_enhanced",
+      "log": "/mnt/ojc/workplace2/diffusion_harmonizer/logs/nontemporal_ux746OvC.log",
+      "source": "/mnt/ojc/workplace2/diffusion_harmonizer/inputs/private",
+      "model_views": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "torchscript": {
+      "status": "passed",
+      "loaded": true,
+      "forward_verified": true,
+      "schema": "forward(__torch__.PlaceholderModule self, Tensor c_t) -> Tensor",
+      "python": "/usr/bin/python",
+      "input": "/mnt/ojc/workplace2/diffusion_harmonizer/official/examples/0.png",
+      "input_shape": [
+        1,
+        3,
+        1,
+        576,
+        1024
+      ],
+      "output_shape": [
+        1,
+        3,
+        1,
+        576,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "output": "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/torchscript_ppziz09v/0.png",
+      "device": "cuda:0",
+      "gpu_uuid": "4e635188-f5de-33f9-6ecb-53555a0a7c9d",
+      "cuda_rmsnorm_calls": 81,
+      "operator": "tex_ts::rmsnorm_fwd_inf_ts",
+      "binding": "Process-local TorchScript signature bound to NVIDIA transformer_engine_torch.rmsnorm_fwd",
+      "reference": "NVIDIA/TransformerEngine@e5edd6cc3d5a868bb3fe4e81088d22aab505a30d",
+      "prebinding_error": "Unknown builtin op: tex_ts::rmsnorm_fwd_inf_ts"
+    }
+  },
+  "temporal_pipeline_passed": true,
+  "private_temporal_passed": true,
+  "first_full_history": {
+    "ordinal": 5,
+    "frame": "000139.png",
+    "offsets": [
+      -1,
+      -2,
+      -3,
+      -4
+    ],
+    "temporal_branch": true,
+    "decoded_output_references": [
+      "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx/input_enhanced/000138.png",
+      "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx/input_enhanced/000137.png",
+      "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx/input_enhanced/000136.png",
+      "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx/input_enhanced/000135.png"
+    ],
+    "input_shape": [
+      1,
+      3,
+      5,
+      576,
+      1024
+    ],
+    "device": "cuda:0",
+    "output_shape": [
+      1,
+      3,
+      5,
+      576,
+      1024
+    ]
+  },
+  "comparison": "/mnt/ojc/workplace2/diffusion_harmonizer/outputs/comparison.png",
+  "training": {
+    "started": false,
+    "official_eight_gpu_recipe": "/mnt/ojc/workplace2/diffusion_harmonizer/official/README.md#2-multiple-gpu-training-command"
+  }
+}

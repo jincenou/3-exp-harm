@@ -1,0 +1,50 @@
+{
+  "status": "cancelled",
+  "pid": 1172132,
+  "supervisor_pid": 1125493,
+  "start_epoch": 1796278591.747712,
+  "name": "val_G_continue_03",
+  "command": [
+    "/mnt/ojc/workplace2/dh_scene/run.sh",
+    "code/evaluate.py",
+    "--manifest",
+    "data/val.jsonl",
+    "--split",
+    "val",
+    "--label",
+    "G_continue",
+    "--shard",
+    "3",
+    "--shards",
+    "4",
+    "--assignments",
+    "/mnt/ojc/workplace2/dh_scene/features/selection_single/val_assignments.jsonl",
+    "--checkpoint",
+    "runs/G_continue/final.pt"
+  ],
+  "gpus": [
+    7
+  ],
+  "log": "/mnt/ojc/workplace2/dh_scene/logs/val_G_continue_03.log",
+  "resource": "job_val_G_continue_03",
+  "container": true,
+  "container_name": "dh-scene-val-g-continue-03-82da2da325b3",
+  "container_token": "82da2da325b3e189",
+  "process_start_ticks": 1545196480,
+  "boot_id": "33b410a8-cb30-4e98-8767-28533bb4b8c8",
+  "returncode": 137,
+  "end_epoch": 1796278800.895805,
+  "elapsed_seconds": 209.14809322357178,
+  "cleanup": {
+    "verified": true,
+    "actions": [
+      "sent_SIGTERM_to_owned_child",
+      "stopped_verified_owned_container_after_grace"
+    ],
+    "returncode": 137,
+    "seconds": 136.03887892328203,
+    "container": null
+  },
+  "error_type": "CancelledError",
+  "error": ""
+}

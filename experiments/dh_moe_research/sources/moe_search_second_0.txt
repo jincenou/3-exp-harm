@@ -1,0 +1,236 @@
+Scaling Mixture-of-Experts Image Generators with Better Representations (https://arxiv.org/abs/2611.41781)
+citeturn78academia12 [wordlim: 200] Published: 3 days ago; Title: Scaling Mixture-of-Experts Image Generators with Better Representations ... We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser's intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-K routing. With stronger representations, Repr-MoE breaks the Sparsity Ceiling: on ImageNet 256x256, increasing the expert count from 256 to 1024 reduces unguided FID by up to 23%.
+Title: Scaling Mixture-of-Experts Image Generators with Better Representations
+Authors: Junchen Liu, Wei Xiong, Ruofan Liang, Xuanchi Ren, Zian Wang, Yifan Lu, Sanja Fidler, Jialiang Wang, Shalini De Mello, Haithem Turki
+Date: Mon Nov 30 18:14:03 2026
+
+Sparse mixture-of-experts (MoE) architectures let language models grow to trillions of parameters while activating only 3-10% of them per token. Visual generators have not followed: most state-of-the-art models remain dense, and when experts are added while each token activates the same number of them, the gains eventually plateau. We call this the Sparsity Ceiling. The experts remain utilized, so routing collapse does not explain this plateau; instead, we argue that it stems from the semantically weak representations learned from reconstruction or denoising alone, which leave the experts little to specialize on. We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser's intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-K routing. With stronger representations, Repr-MoE breaks the Sparsity Ceiling: on ImageNet 256x256, increasing the expert count from 256 to 1024 reduces unguided FID by up to 23%. Paired with multi-head latent experts and the MuonH optimizer, Repr-MoEs match the guided FID of dense models with about half the per-image FLOPs, reach the final FIDs of PixelDiT and RAE in 4.1x fewer epochs, and achieve state-of-the-art FIDs of 1.32 without guidance and 0.98 with guidance after 80 epochs. In text-to-image generation, a pixel-space Repr-MoE that activates only 10% of its 11.2B parameters outperforms strong pixel-space baselines on GenEval, DPG and Qwen-Image-Bench (QBench) at both 512 and 1024 resolution, and is comparable on GenEval and QBench to latent-space models that activate 2-18x as many parameters.--------------------------------------------------------------------------------
+Scaling Mixture-of-Experts Image Generators with Better Representations (https://research.nvidia.com/labs/amri/projects/repr-moe/)
+citeturn78search0 [wordlim: 200] Crawled: yesterday;       title={Scaling Mixture-of-Experts Image Generators with Better Representations},
+### Compute efficiency
+
+Image: Guided FID against GFLOPs per image for dense models and Repr-MoE at three sizes. Image: FID against training epochs for Repr-MoE compared with PixelDiT in pixel space and RAE in latent space.
+
+Top: SiT on FLUX.1 latents with REPA, ImageNet 256×256. Arrows mark the dense GFLOPs at equal FID. Bottom: FID-50K on ImageNet 256×256. Arrows mark where Repr-MoE reaches the final FID of PixelDiT and RAE.
+
+Repr-MoE (a SiT with REPA on FLUX.1 latents) matches the guided FID of a dense SiT with about 1.9× its FLOPs per image at the S and B sizes, and 2.0× at L. Our larger models reach the 800-epoch FID of PixelDiT and of RAE in 4.1× fewer epochs.
+
+### Class-conditional ImageNet 256×256
+
+Image: Class-conditional ImageNet samples from Repr-MoE in pixel space and on RAEv2 latents: a tiger, a flamingo, an orange, a daisy, a red panda, a frog, a butterfly, a clownfish, an iguana and a macaw. ImageNet 256×256 samples after 320 epochs (PixelDiT) and 80 epochs (RAEv2).
+
+Our large models activate only 9–13% of their 6.8B–9.2B parameters, about as many as the dense models they build on. In pixel space, Repr-MoE reaches a guided FID of 1.58 after 160 epochs, below the 1.61 that PixelDiT-XL reaches after 320, and 1.44 after 320. On RAEv2 latents after 80 epochs, it reaches 0.98 with guidance and 1.32 without, against 1.06 and 1.65 for dense RAEv2. Baseline numbers are taken from each paper.
+
+Method  | Act.  | Total  | Epochs  | w/o guidance  | w/ guidance
+--- | --- | --- | --- | --- | ---
+FID↓  | IS↑  | Pre.↑  | Rec.↑  | FDr^{6}↓  | FID↓  | IS↑  | Pre.↑  | Rec.↑  | FDr^{6}↓
+
+### Text-to-image generation
+
+Our text-to-image model, an XL MoE built on MiniT2I, activates 1.1B of its 11.2B parameters. At 512×512, it scores highest in the table on GenEval, DPG and Qwen-Image-Bench (QBench). At 1024×1024, its GenEval of 0.93 is the highest in the table, only Qwen-Image-2.1 exceeds its QBench of 56.1, and its DPG of 87.87 is the best among pixel-space models in the table.
+
+Method  | Space  | Act.  | Total  | GenEval↑  | DPG↑  | QBench↑
+--- | --- | --- | --- | --- | --- | ---
+512×512
+---
+PixArt-α  | Latent  | 0.6  | 0.6  | 0.48  | 71.6  | 38.1
+PixArt-Σ  | Latent  | 0.6  | 0.6  | 0.52  | 79.5  | 40.2
+PixelFlow  | Pixel  | 0.9  | 0.9  | 0.60  | 77.9  | 39.9
+PixNerd  | Pixel  | 1.2  | 1.2  | 0.73  | 80.9  | 33.9
+DeCo  | Pixel  | 1.1  | 1.1  | 0.86  | 81.4  | 36.8
+PixelDiT-T2I  | Pixel  | 1.3  | 1.3  | 0.78  | 83.7  | 37.5
+MiniT2I-B/16  | Pixel  | 0.25  | 0.25  | 0.87  | 84.2  | 40.1
+MiniT2I-L/16  | Pixel  | 0.91  | 0.91  | 0.88  | 85.9  | 41.1
+Repr-MoE (ours)  | Pixel  | 1.1  | 11.2  | 0.91  | 88.15  | 49.1
+1024×1024
+---
+GPT Image 1 [High]  | –  | –  | –  | 0.84  | 85.15  | –
+Seedream 3.0  | –  | –  | –  | 0.84  | 88.27  | –
+FLUX.1 [Dev]  | Latent  | 12  | 12  | 0.66  | 83.84  | 43.8
+SD3 Medium  | Latent  | 2  | 2  | 0.62  | 84.08  | 41.3
+BAGEL  | Latent  | 7  | 14  | 0.88^{†}  | 85.44  | 42.8
+HiDream-I1-Full  | Latent  | –  | 17  | 0.83  | 85.89  | 46.8
+Lumina-Image 2.0  | Latent  | 3  | 3  | 0.73  | 87.20  | 41.2
+Z-Image  | Latent  | 6  | 6  | 0.84  | 88.14  | 48.4
+Qwen-Image  | Latent  | 20  | 20  | 0.87  | 88.32  | 49.1
+Qwen-Image-2.1^{‡}  | Latent  | 7  | 7  | 0.81  | 84.81  | 59.2
+BLIP3o-NEXT-G-G  | Latent  | 3  | 3  | 0.91  | 81.93  | 41.3
+i1^{‡}  | Latent  | 3  | 3  | 0.84  | 86.73  | 47.1
+L2P  | Pixel  | 6  | 6  | 0.76  | 86.00  | 46.6
+AsymFLUX.2 klein  | Pixel  | 9  | 9  | 0.82  | 86.8  | 46.2
+Iris-3B  | Pixel  | 3  | 3  | 0.80  | 86.52  | 46.7
+Z-Image-Pixel  | Pixel  | 6  | 6  | 0.76  | 87.60  | –
+Repr-MoE (ours)  | Pixel  | 1.1  | 11.2  | 0.93  | 87.87  | 56.1
+
+System-level comparison on text-to-image generation. Act. and Total: activated and total parameters, in billions. ^{†}With the official prompt rewriter. The best and second best in each block are in bold and underlined.
+
+The experts of this model also specialize in concrete visual concepts. Masking the experts most enriched on text or portrait prompts garbles rendered words (OCR word accuracy 0.81 → 0.08) and distorts faces, especially the eyes, while masking random experts changes little (0.76–0.79).
+
+cite60†Image: Text and portrait generations from the original model, with concept-specialized experts masked, and with random experts masked. Masking specialized experts garbles the rendered words and distorts facial features, especially the eyes; masking random experts changes little. 1024×1024 generations from the 11.2B text-to-image model, with the same prompt and initial noise in each column (portraits cropped to the face). Rows: the original model, the top 10% (text) or 5% (portraits) of concept-specialized experts masked in blocks 4–20, and random experts masked. Hover an image for its prompt, and click it to see the three versions of that prompt side by side.
+
+## Citation
+    
+    `@misc{liu2026reprmoe,
+      title={Scaling Mixture-of-Experts Image Generators with Better Representations},
+      author={Liu, Junchen and Xiong, Wei and Liang, Ruofan and Ren, Xuanchi and Wang, Zian and
+              Lu, Yifan and Fidler, Sanja and Wang, Jialiang and De Mello, Shalini and Turki, Haithem},
+      year={2026},
+      eprint={2611.41781},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2611.41781}
+    }`--------------------------------------------------------------------------------
+Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution (https://arxiv.org/abs/2511.16024)
+citeturn78academia13 [wordlim: 200] Published: last year; Title: Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution ... We introduce a fine-grained expert partitioning strategy that treats each rank in LoRA as an independent expert.
+Title: Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+Authors: Xiao He, Zhijun Tu, Kun Cheng, Mingrui Zhu, Jie Hu, Nannan Wang, Xinbo Gao
+Date: Thu Nov 20 04:11:44 2025
+
+The demonstrated success of sparsely-gated Mixture-of-Experts (MoE) architectures, exemplified by models such as DeepSeek and Grok, has motivated researchers to investigate their adaptation to diverse domains. In real-world image super-resolution (Real-ISR), existing approaches mainly rely on fine-tuning pre-trained diffusion models through Low-Rank Adaptation (LoRA) module to reconstruct high-resolution (HR) images. However, these dense Real-ISR models are limited in their ability to adaptively capture the heterogeneous characteristics of complex real-world degraded samples or enable knowledge sharing between inputs under equivalent computational budgets. To address this, we investigate the integration of sparse MoE into Real-ISR and propose a Mixture-of-Ranks (MoR) architecture for single-step image super-resolution. We introduce a fine-grained expert partitioning strategy that treats each rank in LoRA as an independent expert. This design enables flexible knowledge recombination while isolating fixed-position ranks as shared experts to preserve common-sense features and minimize routing redundancy. Furthermore, we develop a degradation estimation module leveraging CLIP embeddings and predefined positive-negative text pairs to compute relative degradation scores, dynamically guiding expert activation. To better accommodate varying sample complexities, we incorporate zero-expert slots and propose a degradation-aware load-balancing loss, which dynamically adjusts the number of active experts based on degradation severity, ensuring optimal computational resource allocation. Comprehensive experiments validate our framework's effectiveness and state-of-the-art performance.--------------------------------------------------------------------------------
+Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution (https://doi.org/10.48550/arXiv.2511.16024)
+citeturn78search1 [wordlim: 200] Published: last year; Crawled: 2 months ago; # Title:Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution ... View a PDF of the paper titled Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution, by Xiao He and 6 other authors
+
+# Computer Science > Computer Vision and Pattern Recognition
+
+[Submitted on 20 Nov 2025 (v1), last revised 2 Dec 2025 (this version, v3)]
+
+# Title:Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+
+Authors:Xiao He, Zhijun Tu, Kun Cheng, Mingrui Zhu, Jie Hu, Nannan Wang, Xinbo Gao
+
+View a PDF of the paper titled Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution, by Xiao He and 6 other authors
+
+View PDF HTML (experimental)
+
+> Abstract:The demonstrated success of sparsely-gated Mixture-of-Experts (MoE) architectures, exemplified by models such as DeepSeek and Grok, has motivated researchers to investigate their adaptation to diverse domains. In real-world image super-resolution (Real-ISR), existing approaches mainly rely on fine-tuning pre-trained diffusion models through Low-Rank Adaptation (LoRA) module to reconstruct high-resolution (HR) images. However, these dense Real-ISR models are limited in their ability to adaptively capture the heterogeneous characteristics of complex real-world degraded samples or enable knowledge sharing between inputs under equivalent computational budgets. To address this, we investigate the integration of sparse MoE into Real-ISR and propose a Mixture-of-Ranks (MoR) architecture for single-step image super-resolution. We introduce a fine-grained expert partitioning strategy that treats each rank in LoRA as an independent expert. This design enables flexible knowledge recombination while isolating fixed-position ranks as shared experts to preserve common-sense features and minimize routing redundancy. Furthermore, we develop a degradation estimation module leveraging CLIP embeddings and predefined positive-negative text pairs to compute relative degradation scores, dynamically guiding expert activation. To better accommodate varying sample complexities, we incorporate zero-expert slots and propose a degradation-aware load-balancing loss, which dynamically adjusts the number of active experts based on degradation severity, ensuring optimal computational resource allocation. Comprehensive experiments validate our framework's effectiveness and state-of-the-art performance.
+
+Comments:  | 16 pages, Accepted by AAAI 2026, v2: corrected typos
+Subjects:  | Computer Vision and Pattern Recognition (cs.CV)
+Cite as:  | arXiv:2511.16024 [cs.CV]
+   | (or arXiv:2511.16024v3 [cs.CV] for this version)
+   | https://doi.org/10.48550/arXiv.2511.16024 arXiv-issued DOI via DataCite
+
+From: Xiao He [view email]
+[v1] Thu, 20 Nov 2025 04:11:44 UTC (1,966 KB)
+[v2] Mon, 1 Dec 2025 09:15:21 UTC (1,966 KB)
+[v3] Tue, 2 Dec 2025 02:51:17 UTC (1,966 KB)--------------------------------------------------------------------------------
+Paper-Notes-en/docs/AAAI2026/image_generation/mixture_of_ranks_with_degradation-aware_routing_for_one-step_real-world_image_su.md at main · zhaoyang97/Paper-Notes-en · GitHub (https://github.com/zhaoyang97/Paper-Notes-en/blob/main/docs/AAAI2026/image_generation/mixture_of_ranks_with_degradation-aware_routing_for_one-step_real-world_image_su.md)
+citeturn78search2 [wordlim: 200] Published: 7 months ago; Crawled: last month; title  | [Paper Note] Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+description  | [AAAI 2026][Image Generation][Image Super-Resolution] This paper introduces the sparse Mixture-of-Experts (MoE) paradigm into real-world image super-resolution, proposing a Mixture-of-Ranks (MoR) architecture that treats each LoRA rank as an independent expert.
+
+title  | [Paper Note] Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+description  | [AAAI 2026][Image Generation][Image Super-Resolution] This paper introduces the sparse Mixture-of-Experts (MoE) paradigm into real-world image super-resolution, proposing a Mixture-of-Ranks (MoR) architecture that treats each LoRA rank as an independent expert. Combined with a CLIP-driven degradation estimation module and a degradation-aware load balancing loss, the method achieves one-step high-fidelity super-resolution reconstruction.
+tags  | 
+AAAI 2026 Image Generation Image Super-Resolution Mixture of Experts LoRA Degradation-Aware One-Step Diffusion
+date  | 2026-05-08
+content_hash  | 22b9dced8792c296
+
+# Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+
+Conference: AAAI 2026 arXiv: 2511.16024
+Code: None
+Area: Image Generation / Image Super-Resolution Keywords: Image Super-Resolution, Mixture of Experts, LoRA, Degradation-Aware, One-Step Diffusion
+
+## TL;DR
+
+This paper introduces the sparse Mixture-of-Experts (MoE) paradigm into real-world image super-resolution, proposing a Mixture-of-Ranks (MoR) architecture that treats each LoRA rank as an independent expert. Combined with a CLIP-driven degradation estimation module and a degradation-aware load balancing loss, the method achieves one-step high-fidelity super-resolution reconstruction.
+
+## Background & Motivation
+
+### State of the Field
+
+Real-world image super-resolution (Real-ISR) is a fundamental task in computer vision, requiring the recovery of high-resolution details from low-resolution images corrupted by complex degradations such as blur and noise. Diffusion models have become the dominant approach for Real-ISR owing to their powerful generative priors; however, their iterative multi-step sampling incurs substantial computational latency. Recent one-step methods (e.g., OSEDiff, S3Diff) accelerate inference via distillation or LoRA fine-tuning of pretrained diffusion models, yet still face fundamental limitations.
+Degradation Estimation Module
+
+Function: Leverages CLIP's cross-modal alignment capability to compute a degradation severity score for the input image, which guides expert selection in the router.
+
+Mechanism: Positive/negative text prompt pairs are defined across multiple dimensions (overall quality, blurriness, noise, resolution, edge sharpness, detail, etc.; 7 dimensions in total). The CLIP image and text encoders compute cosine similarities between the LR image and each prompt pair, which are normalized to produce a degradation score:
+
+$$s_i = \frac{\exp(d^{(i,n)})}{\exp(d^{(i,p)}) + \exp(d^{(i,n)})}$$
+
+where $d^{(i,p)}$ and $d^{(i,n)}$ are the cosine distances between the image and the positive/negative prompts of dimension $i$, respectively. A higher $s_i$ indicates more severe degradation.
+
+Design Motivation: Semantic-feature-driven data partitioning is unsuitable for Real-ISR (prior work has shown that degradation characteristics are more critical). Severely degraded images require more computation for reconstruction, while mildly degraded images do not; degradation severity is therefore the most appropriate basis for dynamic computation allocation.
+
+#### 3. Zero-Expert and Degradation-Aware Load Balancing Loss
+
+Function: Introduces "zero experts" (virtual experts with zero output) and an improved load balancing loss to dynamically adjust the number of activated experts based on degradation severity.
+
+Mechanism: Several zero-expert slots are added among the 32 routed experts. The conventional load balancing loss treats zero experts and real experts identically, assigning zero experts a fixed activation probability of approximately $k/N$. The improved degradation-aware load balancing loss is:
+
+$$\mathcal{L}_{balance} = N \sum_{i=1}^{N} \alpha_i f_i p_i$$
+
+where: $$\alpha_i = \begin{cases} \alpha & \text{if } i \leq n \text{ (real experts)} \ s \cdot \alpha & \text{if } i > n \text{ (zero experts)} \end{cases}$$
+
+When the degradation score $s$ is large (severe degradation), the penalty weight on zero experts increases, encouraging the model to activate more real experts; when $s$ is small, the penalty on zero experts decreases, allowing the model to activate more zero experts and conserve computation.
+
+Design Motivation: Addresses two issues: (1) samples with different degradation severities require different computational budgets; (2) the optimal LoRA rank may differ across network layers. Zero experts enable adaptive computation allocation.
+
+### Loss & Training
+
+Total loss function: $$\mathcal{L}\theta = \mathcal{L}{rec} + \lambda_1 \mathcal{L}{VSD} + \lambda_2 \mathcal{L}{GAN} + \mathcal{L}_{balance}$$
+
+  * $\mathcal{L}_{rec}$: L2 + LPIPS reconstruction loss
+  * $\mathcal{L}_{VSD}$: Variational score distillation loss (aligning with the high-quality prior of the pretrained diffusion model)
+  * $\mathcal{L}_{GAN}$: Multi-scale discriminator loss utilizing features from the pretrained diffusion model
+  * $\mathcal{L}_{balance}$: Degradation-aware load balancing loss
+
+Training details: LSDIR + 10k FFHQ face images, Real-ESRGAN degradation pipeline, batch size 16, learning rate 5e-5, 25,000 iterations.
+
+--------------------------------------------------------------------------------
+Scaling Mixture-of-Experts Image Generators with Better Representations (https://rt.cindy.cat/index.php?q=aHR0cHM6Ly9hcnhpdi5vcmcvaHRtbC8yNjExLjQxNzgxdjE)
+citeturn78search3 [wordlim: 200] Published: 4 days ago; Crawled: yesterday; With REPA, validation loss keeps improving up to 512 experts at scales M to XL, where the models activate only 8–10% of their parameters. Averaged across S–XL, a 512-expert MoE matches the validation loss of a dense model trained with an estimated $3.4\times$ its compute when both use REPA, up from $2.6\times$ when neither does. ... Scaling studies of dense text-to-image diffusion transformers also find that the loss follows a power law in compute over several orders of magnitude [71, 22].
+#### Text-to-image pre-training.
+
+REPA also breaks it in text-to-image pre-training (Fig. 2). With REPA, validation loss keeps improving up to 512 experts at scales M to XL, where the models activate only 8–10% of their parameters. Averaged across S–XL, a 512-expert MoE matches the validation loss of a dense model trained with an estimated $3.4\times$ its compute when both use REPA, up from $2.6\times$ when neither does.
+
+#### Expert specialization.
+
+We find that REPA makes experts specialize (Fig. 3). Without REPA, different classes share many experts: in PixelDiT’s aligned block, routing similarity (Sec. 3.1) between two images is 0.53 within a class and 0.31 across classes. With REPA, it is 0.58 and 0.08, so different classes share far fewer experts. Experts also specialize by class on RAE and RAEv2 latents without an alignment loss (see Appendix D.2).
+
+### 4.2 Compute efficiency
+
+Sec. 4.1 compares models at matched activated parameters. We now ask how large a dense model Repr-MoE can match. Repr-MoE, here SiT with REPA on FLUX.1 latents, matches a dense model’s guided FID with about half the per-image FLOPs (Fig. 6). Following DiT [87] and SiT [77], we measure single-pass FLOPs. We train dense SiTs and Repr-MoEs of increasing size on FLUX.1 latents with REPA for 400K steps, evaluate each at its best guidance scale, and interpolate between dense models to find equal-FID FLOPs. Repr-MoE matches a dense model with about 1.9$\times$ its FLOPs at SiT-S and SiT-B, and 2.0$\times$ at SiT-L (see Appendix C.3).
+--------------------------------------------------------------------------------
+Scaling Mixture-of-Experts Image Generators with Better Representations · ArXivSignals (https://arxivsignals.io/papers/2611.41781)
+citeturn78search4 [wordlim: 200] Published: 3 days ago; Crawled: 2 days ago; # Scaling Mixture-of-Experts Image Generators with Better Representations ... cs.AI cs.CV cs.LG new-method diffusion-models image-generation mixture-of-experts representation-learning nvidia_research toronto ... We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser's intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-K routing.
+      author        = {Junchen Liu and Wei Xiong and Ruofan Liang and Xuanchi Ren and Zian Wang and Yifan Lu and Sanja Fidler and Jialiang Wang and Shalini De Mello and Haithem Turki},
+      year          = {2026},
+      eprint        = {2611.41781},
+      archivePrefix = {arXiv},
+      url           = {https://arxiv.org/abs/2611.41781}
+    }
+
+Abstract
+
+Sparse mixture-of-experts (MoE) architectures let language models grow to trillions of parameters while activating only 3-10% of them per token. Visual generators have not followed: most state-of-the-art models remain dense, and when experts are added while each token activates the same number of them, the gains eventually plateau. We call this the Sparsity Ceiling. The experts remain utilized, so routing collapse does not explain this plateau; instead, we argue that it stems from the semantically weak representations learned from reconstruction or denoising alone, which leave the experts little to specialize on. We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser's intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-K routing. With stronger representations, Repr-MoE breaks the Sparsity Ceiling: on ImageNet 256x256, increasing the expert count from 256 to 1024 reduces unguided FID by up to 23%. Paired with multi-head latent experts and the MuonH optimizer, Repr-MoEs match the guided FID of dense models with about half the per-image FLOPs, reach the final FIDs of PixelDiT and RAE in 4.1x fewer epochs, and achieve state-of-the-art FIDs of 1.32 without guidance and 0.98 with guidance after 80 epochs. In text-to-image generation, a pixel-space Repr-MoE that activates only 10% of its 11.2B parameters outperforms strong pixel-space baselines on GenEval, DPG and Qwen-Image-Bench (QBench) at both 512 and 1024 resolution, and is comparable on GenEval and QBench to latent-space models that activate 2-18x as many parameters.--------------------------------------------------------------------------------
+GitHub - kkkls/MIM-DiT: MiM-DiT: MoE in MoE with Diffusion Transformers for All-in-One Image Restoration · GitHub (https://github.com/kkkls/MIM-DiT)
+citeturn78search5 [wordlim: 200] Crawled: 3 months ago; kkkls / MIM-DiT Public
+--------------------------------------------------------------------------------
+dblp: Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution. (https://dblp.org/rec/conf/aaai/HeTCZHWG26.html)
+citeturn78search6 [wordlim: 200] Crawled: 2 weeks ago; # "Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World ..."
+--------------------------------------------------------------------------------
+Scaling Mixture-of-Experts Image Generators with Better Representations (https://borowiecki.dev/pdf/2611.41781#page=3)
+citeturn78search14 [wordlim: 200] Crawled: yesterday; Scaling Mixture-of-Experts Image Generators with Better Representations ... Our contributions are fourfold: 1. we confirm the Sparsity Ceiling across diverse image generation settings and link it to semantically weak representations; 2. we show that grounding the generator in pretrained semantic representations breaks the Sparsity Ceiling; 3. we systematically study scalable training recipes for MoE diffusion transformers via controlled ablations and identify multi-head latent experts and MuonH as effective; and 4. we train Repr-MoEs reaching state-of-the-art FIDs of 1.32 without and 0.98 with guidance on ImageNet 256×256 and outperforming strong pixel-space text-to-image baselines. ... ** PixelDiT-B/16 MoEs with N=256 without REPA (weak representation, left) and with REPA (strong representation, right), on eight randomly drawn ImageNet classes with the first eight validation images of each, at noise level t=0.5. ... Prior work studies load balancing, routing [57, 65, 89, 110, 138], and expert behavior [10, 109, 114], while scaling studies find that more, finer experts improve efficiency up to a compute-dependent optimum [1, 24, 26, 60, 76, 82, 134].
+--------------------------------------------------------------------------------
+Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution (https://ojs.aaai.org/index.php/AAAI/article/download/42469/46430#page=5)
+citeturn78search15 [wordlim: 200] Published: 8 months ago; rank of the LoRA module. ... Specifically, the degradation score s of input LR ... To enable single-step high-quality image reconstruction, we
+--------------------------------------------------------------------------------
+Zhengpeng Duan (https://www.catalyzex.com/author/Zhengpeng%20Duan)
+citeturn78search7 [wordlim: 200] Published: 9 months ago; Crawled: last month; * Project website: https://github.com/kkkls/MIM-DiT
+--------------------------------------------------------------------------------
+Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration | NeurIPS 2026 (https://jalammar.github.io/neurips_2026/p/149532/)
+citeturn78search8 [wordlim: 200] Crawled: yesterday; # Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration
+--------------------------------------------------------------------------------
+Mixture of Ranks with Degradation-Aware Routing for One-Step… (https://lacuna.tiptreesystems.com/work/mixture-of-ranks-with-degradation-aware-routing)
+citeturn78search9 [wordlim: 200] Crawled: last month; # Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution ... By decomposing Low-Rank Adaptation (LoRA) modules into individual rank-based experts and employing a CLIP-powered degradation-aware router, the model adaptively allocates computational resources based on image quality.
+--------------------------------------------------------------------------------
+Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution (https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202502216457187393)
+citeturn78search10 [wordlim: 200] Published: last year; Crawled: last month; # Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+--------------------------------------------------------------------------------
+awesome-multimodal-large-language-models-in-low-level-vision/README.md at main · ChunmingHe/awesome-multimodal-large-language-models-in-low-level-vision · GitHub (https://github.com/ChunmingHe/awesome-multimodal-large-language-models-in-low-level-vision/blob/main/README.md)
+citeturn78search11 [wordlim: 200] Crawled: last month;  | arXiv  | 2025-03  | Github ... Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+--------------------------------------------------------------------------------
+Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration (https://accelresearching.com/accel-zinc-picolinate-50mg/?_=%2Fpdf%2F2605.06127%23nLw79nwZb1b3uPkZUsgpm5M%3D#page=5)
+citeturn78search16 [wordlim: 200] Crawled: 2 weeks ago; ### 3.2 Continuous Expert Assembly: Generated Low-Rank Routing
+

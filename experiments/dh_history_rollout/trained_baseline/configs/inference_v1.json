@@ -1,0 +1,126 @@
+{
+  "protocol_id": "dh_user_trained_baseline_history_inference_v1",
+  "status": "inference_frozen_metrics_pending_unified_protocol",
+  "created_utc": "2026-12-02T13:59:00.688756+00:00",
+  "data_root": "/mnt/ojc/workplace2/dataset/long_sequence_demos/versions/v1",
+  "manifest_sha256": "657655649cec7e3439b89388d9e6f89da7de33ab122106ee5ef152c0fc4b98a8",
+  "official_commit": "826c1998796e024bc82c9843b3ec515c50737573",
+  "model_sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c",
+  "inference": {
+    "timestep": 250,
+    "width": 1024,
+    "height": 576,
+    "dtype": "bfloat16",
+    "history_offsets": [
+      -1,
+      -2,
+      -3,
+      -4
+    ],
+    "burn_in": 4,
+    "input_resize": "BILINEAR",
+    "output_resize": "BICUBIC",
+    "output_format": "PNG_RGB8",
+    "seed": 42,
+    "seed_policy": "physical_exposure_sha256",
+    "use_sched": true,
+    "vae_skip_connection": false,
+    "deterministic_algorithms": true
+  },
+  "diagnostics": {
+    "restart_fraction": 0.5,
+    "perturb_fraction": 0.3333333333333333,
+    "history_lag": 1,
+    "region_xyxy": [
+      0.4,
+      0.4,
+      0.6,
+      0.6
+    ],
+    "delta_rgb_8bit": [
+      8,
+      8,
+      8
+    ],
+    "minimum_followup_frames": 12,
+    "followup_frames": 48
+  },
+  "evaluation": {
+    "status": "pending_unified_seven_metric_protocol",
+    "execute_metrics": false,
+    "allowed_metrics": [
+      "FID",
+      "FVD",
+      "FID-A*",
+      "LPIPS",
+      "DINO",
+      "Temporal",
+      "Geometry"
+    ]
+  },
+  "statistics": {
+    "no_test_tuning": true,
+    "primary_stage": "fifth_frame_onward",
+    "aggregation": "pending_unified_protocol"
+  },
+  "data_roles": {
+    "test_scenes": [
+      "scene-0018",
+      "scene-0103",
+      "scene-0637"
+    ],
+    "display_only_scene": "scene-1081",
+    "exclude_from_independent_validation": [
+      "scene-0194",
+      "scene-1109"
+    ],
+    "split_audit": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/user_baseline_split_audit_20261203.json",
+    "scope": "Previously inspected phenomenon test set, not a newly sealed B generalization set"
+  },
+  "branches": [
+    "A0",
+    "A1",
+    "A2",
+    "A3"
+  ],
+  "test_evaluation_authorized": true,
+  "B": {
+    "status": "not_started_conditional",
+    "self_rollout_benefit": "unverified",
+    "single_frame_checkpoint": "not_yet_verified",
+    "init_replacement_requires_scope_confirmation": true,
+    "user_pretraining_brief_required": true
+  },
+  "storage": {
+    "minimum_free_GiB": 20,
+    "upstream_read_only": true
+  },
+  "frozen_utc": "2026-12-03T11:59:40.843786+00:00",
+  "code_sha256": {
+    "run_inference.py": "23277da6cce8a19d9f839a2e68c56480df849e4b1ec4ede698571f71920fce6e",
+    "history_protocol.py": "388d0c66c94a500d53c121f76a9ef7a95de9ec1c98fc3f7e92e67f2c5f02efa3",
+    "official_inference_pix2pix_turbo_harmonizer.py": "49e2a8bbff7db509053ef86c0749fcffb94ca4f7621c16cb9218023085521686",
+    "official_pix2pix_turbo_harmonizer.py": "14e23e3f8ec06d0241ce60a40ad953bc4bf495486d0972a9c6df87849efbb6cf"
+  },
+  "metric_protocol": {
+    "status": "unresolved_no_formula_substitution",
+    "metrics_executed": []
+  },
+  "model_path": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+  "checkpoint_provenance": {
+    "training_resolution_wh": [
+      512,
+      288
+    ],
+    "training_domains": [
+      "STORM",
+      "SplatAD"
+    ],
+    "initialization": "official_released_temporal_model",
+    "completed_updates": 3000,
+    "strict_single_frame_initializer": false,
+    "our_baseline": true,
+    "H1_identity_required": false
+  },
+  "inference_resolution_rationale": "Keep existing frozen A protocol and common inference size 1024x576. Training size 512x288 is recorded separately. No resolution reduction for memory."
+}

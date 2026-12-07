@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "contract": {
+    "engineering_only": true,
+    "formal_training": false,
+    "size_wh": [
+      1024,
+      576
+    ],
+    "branch": "B1",
+    "saved_tensor_storage": "cpu",
+    "full_vae_decode": true,
+    "additional_recomputation": false,
+    "parameter_dtype": "FP32",
+    "autocast": "BF16",
+    "seed": 20261203,
+    "microbatch": 1,
+    "gradient_accumulation": 2,
+    "optimizer_updates_planned": 2,
+    "history_policy": "all supervised temporal probes use full four histories; S1 no history",
+    "training_world_size": 1,
+    "capacity_only_not_formal_E32_or_DDP_validation": true,
+    "source_sha256": {
+      "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_feasibility_20261206_r2/code/probe_v2.py": "f51f8f70fc3c9de3e0534306d59ec1f722c9dc4c7c962b7d24769e3edf7b03ab",
+      "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/code/b_model.py": "5a1bcfd314267bd35f8f94dd56918849bb6403e3267cd6c447a39beb5111450a",
+      "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/configs/full_compute_candidate.json": "f1e3ded086696b1609e94c2e27b4756d01e55cac79bca07f7181ae54f3d3d144",
+      "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/windows_W9.jsonl": "2e530d59416192677ae968c5765d0675602002502de79ba732b01986e507484d"
+    },
+    "torch_version": "2.7.0a0+7c8ec84dab.nv25.03",
+    "python": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "cuda_total_bytes": 50875924480,
+    "cublas_tf32_override": "0"
+  },
+  "updates": [
+    {
+      "step": 1,
+      "micros": [
+        {
+          "sample_id": "new_paired_5k30k_03666:008:step30000",
+          "output_shape": [
+            1,
+            3,
+            5,
+            576,
+            1024
+          ],
+          "output_hash": "30fde65f2d8ef1a34fac53af1fa0ba16dc201a5fb24afe5b9f4f6574bfe067a9",
+          "loss": 0.15075507760047913,
+          "mse": 0.008339278399944305,
+          "lpips": 0.6198388338088989,
+          "temporal": 0.052415795624256134
+        },
+        {
+          "sample_id": "new_paired_5k30k_03552:001:step5000",
+          "output_shape": [
+            1,
+            3,
+            5,
+            576,
+            1024
+          ],
+          "output_hash": "77bd3cc75c6ed87e207db4784b9350a6620144bc481aed748e3ea105a6efd682",
+          "loss": 0.1911075860261917,
+          "mse": 0.01747754029929638,
+          "lpips": 0.43672165274620056,
+          "temporal": 0.0836300402879715
+        }
+      ],
+      "grad_norm": 2.651074171066284,
+      "peak_allocated_bytes": 24021498880,
+      "peak_reserved_bytes": 28477227008,
+      "update_wall_seconds_including_audit": 146.17886698059738,
+      "max_host_rss_bytes": 109695594496
+    },
+    {
+      "step": 2,
+      "micros": [
+        {
+          "sample_id": "new_paired_5k30k_01986:015:step30000",
+          "output_shape": [
+            1,
+            3,
+            5,
+            576,
+            1024
+          ],
+          "output_hash": "313c1253b75ff076307a5a5110834e4f815566d1e50f4b529123ed4db621f89d",
+          "loss": 0.23321297764778137,
+          "mse": 0.02677837200462818,
+          "lpips": 0.5380200147628784,
+          "temporal": 0.11643460392951965
+        },
+        {
+          "sample_id": "new_paired_5k30k_02001:005:step5000",
+          "output_shape": [
+            1,
+            3,
+            5,
+            576,
+            1024
+          ],
+          "output_hash": "d6a157120beed96d91e5836190c9b7ac6a929bcd8fc484878aee97136fbb63de",
+          "loss": 0.19624769687652588,
+          "mse": 0.016973741352558136,
+          "lpips": 0.5273537635803223,
+          "temporal": 0.08927395194768906
+        }
+      ],
+      "grad_norm": 8.974339485168457,
+      "peak_allocated_bytes": 29817724416,
+      "peak_reserved_bytes": 35754344448,
+      "update_wall_seconds_including_audit": 128.50922447256744,
+      "max_host_rss_bytes": 109766795264
+    }
+  ],
+  "elapsed_seconds": 301.0619607772678
+}

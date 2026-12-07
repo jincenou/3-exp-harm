@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "implementation": {
+    "analysis_sha256": "f9c29ea588094b7aeaeaf41c04e01005de9b0262007b3085c92ea10c8667fc32",
+    "standard_metric_file": "/usr/local/lib/python3.12/dist-packages/torch_fidelity/metric_fid.py",
+    "standard_metric_sha256": "8caf90f0969932cabc66588b919f0519a68c411c52554272840218275a1bfbb8",
+    "torch_fidelity_version": "0.4.0",
+    "numpy_version": "1.26.4",
+    "torch_version": "2.7.0a0+7c8ec84dab.nv25.03",
+    "threads": 4,
+    "mean_covariance_dtype": "float64",
+    "covariance_ddof": 1,
+    "numerical_atol": 0.001,
+    "epsilon_added": 0.0,
+    "negative_fid_policy": "retain raw; clamp only [-1e-3,0) to zero; fail below -1e-3",
+    "pooled_method": "torch_fidelity.metric_fid.fid_statistics_to_metric",
+    "per_scene_method": "cross_Gram_SVD_nuclear_norm_equivalent"
+  },
+  "comparisons": [
+    {
+      "label": "synthetic n=37,m=41,d=8",
+      "absolute_error": 1.7763568394002505e-15,
+      "atol": 0.001,
+      "left_raw": 1.8128038086021814,
+      "right_raw": 1.8128038086021796
+    },
+    {
+      "label": "synthetic n=7,m=7,d=32",
+      "absolute_error": 9.051347191757486e-07,
+      "atol": 0.001,
+      "left_raw": 44.303961149089616,
+      "right_raw": 44.303962054224336
+    },
+    {
+      "label": "synthetic n=20,m=12,d=48",
+      "absolute_error": 1.5034646096978577e-06,
+      "atol": 0.001,
+      "left_raw": 58.058645946497435,
+      "right_raw": 58.058647449962045
+    }
+  ],
+  "analytic_diagonal_expected": 6.0,
+  "analytic_diagonal_actual": 6.0
+}

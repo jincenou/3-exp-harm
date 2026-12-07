@@ -1,0 +1,226 @@
+{
+  "as_of": "2026-12-04 UTC",
+  "window": "2024-12-04—2026-12-04；期刊/会议落窗而首稿更早者单独标明",
+  "papers": [
+    {
+      "n": "FreqOrtho-SR",
+      "date": "2026-06；ECCV 2026",
+      "paper": "https://arxiv.org/html/2606.28745v1",
+      "code": "https://github.com/sonhm3029/FreqOrtho-SR",
+      "type": "单步 SD2.1 UNet 超分；像素 LoRA 专家＋语义分支",
+      "route": "位置特征＋全图频率；4 专家、Top-2；正交梯度处理分支冲突",
+      "state": "官方整模型单步与真实专家层已在本机验证；本轮复读层代码",
+      "fit": "直接单步依据。可迁移低秩残差路由；频率、语义目标和正交投影应分别验证。"
+    },
+    {
+      "n": "MoR-DASR",
+      "date": "2025-11；AAAI 2026",
+      "paper": "https://arxiv.org/html/2511.16024v1",
+      "code": null,
+      "type": "单步扩散超分；每个 LoRA rank 为一个分量",
+      "route": "CLIP 质量描述驱动图像级 rank 选择；共享 rank、Top-k、零专家",
+      "state": "论文方法已读；本次未定位作者可运行代码",
+      "fit": "本轮最直接的细粒度低秩机制来源；论文训练还含 VSD、GAN 和可训练编码器，不能整套照搬。"
+    },
+    {
+      "n": "PiSA-SR",
+      "date": "2024-12；CVPR 2025",
+      "paper": "https://arxiv.org/abs/2412.03017",
+      "code": "https://github.com/csslc/PiSA-SR",
+      "type": "单步 SD2.1 超分；像素/语义双 LoRA",
+      "route": "不同训练目标形成分工，推理用可调组合系数",
+      "state": "作者 README 已核实；本机 FreqOrtho 工程继承相关结构",
+      "fit": "说明分支差异可以来自监督；两条 LoRA 本身不是输入自适应多专家。"
+    },
+    {
+      "n": "MoCE-IR",
+      "date": "2024-11 首稿；CVPR 2025",
+      "paper": "https://openaccess.thecvf.com/content/CVPR2025/papers/Zamfir_Complexity_Experts_are_Task-Discriminative_Learners_for_Any_Image_Restoration_CVPR_2025_paper.pdf",
+      "code": "https://github.com/eduardzamfir/MoCE-IR",
+      "type": "非扩散通用恢复；不同容量/感受野专家＋共享分支",
+      "route": "每个解码块整图 Top-1；复杂度偏置与利用率辅助项",
+      "state": "本机已有核心源码核验；训练整个恢复网络；门控评估噪声需注意",
+      "fit": "适合借鉴异构结构和强制专家交叉评价；不证明任意天气分组有效。"
+    },
+    {
+      "n": "UniRestorer",
+      "date": "2024-12 首稿；ICLR 2026",
+      "paper": "https://arxiv.org/abs/2412.20157",
+      "code": "https://github.com/mrluin/UniRestorer",
+      "type": "非扩散恢复；多粒度退化簇对应整模型专家",
+      "route": "DA-CLIP 退化和粒度选择；发布推理 1+7+17 个专家",
+      "state": "已有网络/推理源码核验；公开训练说明不完整",
+      "fit": "是旧整图路线的文献背景；其多粒度选择不能缩写成简单 K=2 聚类。"
+    },
+    {
+      "n": "UniRestorer++",
+      "date": "2026-11 预印本",
+      "paper": "https://arxiv.org/html/2611.06042v1",
+      "code": "https://github.com/mrluin/UniRestorer_plusplus",
+      "type": "非扩散恢复；层次专家与稠密退化图",
+      "route": "在网络层和空间位置上联合决定退化类别与粒度",
+      "state": "已读论文；本机先前核对发现 README 与训练源码发布状态不一致，CUDA 完整训练未复现",
+      "fit": "值得研究区域及不确定性处理；不应因旧整图二簇失败而排除此类机制。"
+    },
+    {
+      "n": "CEA",
+      "date": "2026-05 预印本",
+      "paper": "https://arxiv.org/html/2605.06127v1",
+      "code": null,
+      "type": "U 形 Transformer 恢复；超网络生成低秩 A(x)、B(x)",
+      "route": "交叉注意力生成实例相关基；位置级有符号内积组装，无静态 Top-k 专家库",
+      "state": "论文方法与公式已读；本次未定位作者实现",
+      "fit": "适合作为动态参数化备选；与固定 A/B 的 rank 门控不同，不能把本轮模块称作 CEA 复现。"
+    },
+    {
+      "n": "Diff-MoE",
+      "date": "ICML 2025",
+      "paper": "https://proceedings.mlr.press/v267/cheng25d.html",
+      "code": "https://github.com/kunncheng/Diff-MoE",
+      "type": "DiT 生成；时刻相关专家＋空间 token 专家",
+      "route": "专家时间条件、空间路由、全局特征重标定",
+      "state": "已读论文及 PMLR 官方代码链接；未运行",
+      "fit": "DiT 内部专家的结构参照；固定 τ 下时间选择不能提供随图像变化的分工。"
+    },
+    {
+      "n": "DiffMoE",
+      "date": "2025-03 预印本",
+      "paper": "https://arxiv.org/html/2503.14487v1",
+      "code": "https://github.com/KlingAIResearch/DiffMoE",
+      "type": "DiT/流匹配生成；稀疏 FFN",
+      "route": "批次全局 token 池训练；推理动态容量预测",
+      "state": "论文及官方 README 已读",
+      "fit": "容量调度与 batch 依赖值得警惕；与 ICML 的 Diff-MoE 是两篇不同工作。"
+    },
+    {
+      "n": "Expert Race / Race-DiT",
+      "date": "2025-03 预印本",
+      "paper": "https://arxiv.org/html/2503.16057v1",
+      "code": null,
+      "type": "DiT 生成；灵活的专家-token 分配",
+      "route": "放松每 token 固定 k、每专家固定容量，按总体预算分配",
+      "state": "论文已查；未运行作者代码",
+      "fit": "支持研究路由分配规则；不应丢弃像素的原始冻结主干路径。"
+    },
+    {
+      "n": "ProMoE",
+      "date": "2025-10 首稿；ICLR 2026",
+      "paper": "https://arxiv.org/html/2510.24711v2",
+      "code": "https://github.com/ali-vilab/ProMoE",
+      "type": "DiT 生成；条件/无条件专家＋原型专家",
+      "route": "CFG 条件状态划分、原型路由、路由对比学习",
+      "state": "已核验官方 TC 核心代码；代码及 HF/ModelScope 权重已发布，未下载运行",
+      "fit": "显式指导专家分工有参考价值；条件/无条件指 CFG，不是资产/背景。"
+    },
+    {
+      "n": "Dense2MoE（DiT）",
+      "date": "ICCV 2025",
+      "paper": "https://openaccess.thecvf.com/content/ICCV2025/papers/Zheng_Dense2MoE_Restructuring_Diffusion_Transformer_to_MoE_for_Efficient_Text-to-Image_Generation_ICCV_2025_paper.pdf",
+      "code": null,
+      "type": "FLUX 稠密网络转稀疏专家与块",
+      "route": "权重重组、初始化及蒸馏以降低活跃计算",
+      "state": "CVF 论文已查；本次未定位配套完整可运行仓库",
+      "fit": "主要目标是压缩；不属于冻结 Harmonizer 后增添轻量残差。勿与同名 LLM 论文混淆。"
+    },
+    {
+      "n": "TimeStep Master",
+      "date": "ICML 2025",
+      "paper": "https://proceedings.mlr.press/v267/zhuang25a.html",
+      "code": null,
+      "type": "多步扩散 LoRA；时间区间专家",
+      "route": "核心窄时间专家＋上下文宽时间专家的非对称组合",
+      "state": "PMLR 论文已查；未复现",
+      "fit": "时间维分工与固定单 τ 任务不匹配；暂不迁移。"
+    },
+    {
+      "n": "InstructMoLE",
+      "date": "2025-12 首稿；阅读 v2",
+      "paper": "https://arxiv.org/html/2512.21788v2",
+      "code": "https://github.com/yanq095/InstructMoLE",
+      "type": "FLUX 多条件生成；低秩专家",
+      "route": "共享全局指令表示输入各层门控；所选权重广播给该图 token",
+      "state": "已核验 lora_moe.py、controller 和 README；未运行",
+      "fit": "冻结 DiT＋LoRA 的直接结构近邻；其全局指令路由优于若干 token 路由，说明局部并非普遍更好。"
+    },
+    {
+      "n": "VIRAL",
+      "date": "2026-02 预印本",
+      "paper": "https://arxiv.org/html/2602.03210v1",
+      "code": "https://anonymous.4open.science/r/VIRAL-744A",
+      "type": "Qwen-Image-Edit DiT；示例条件多任务",
+      "route": "FFN 输出投影 4 个 rank-64 专家、Top-2；其余投影普通 LoRA",
+      "state": "论文主文与配置已核实；匿名代码未运行",
+      "fit": "与本地 FFN layer2 的接入点尤其接近；需要示例对、混合任务，不是已证明单次 Harmonizer 修复。"
+    },
+    {
+      "n": "MiM-DiT",
+      "date": "2026-03 预印本",
+      "paper": "https://arxiv.org/html/2603.02710v1",
+      "code": "https://github.com/kkkls/MIM-DiT",
+      "type": "扩散 Transformer 通用恢复；异构注意力嵌套专家",
+      "route": "空间/通道/Swin/SE 分组，稠密组间＋稀疏组内，低质条件 token 注入",
+      "state": "论文已读；当前仓库仅 91 字节 README，无模型实现",
+      "fit": "结构相似但不是可直接复用工程；论文包含多次去噪，未核实单次前向版本。"
+    },
+    {
+      "n": "UniCoRN",
+      "date": "2025-03 首稿；WACV 2026",
+      "paper": "https://arxiv.org/html/2503.15868v1",
+      "code": "https://codejaeger.github.io/unicorn-gh",
+      "type": "潜扩散通用恢复；多头条件控制",
+      "route": "专家组合低层控制线索，课程训练覆盖单一与复合退化",
+      "state": "论文已读；项目页本次未能访问；精确推理 NFE 未核实",
+      "fit": "适合条件融合/复合退化参照；不能写成已验证单步 MoE。"
+    },
+    {
+      "n": "FAPE-IR",
+      "date": "2025-11 首稿；阅读 2026-03 v3",
+      "paper": "https://arxiv.org/html/2511.14099v3",
+      "code": null,
+      "type": "MLLM 规划＋扩散恢复执行器",
+      "route": "Qwen2.5-VL 规划、频率条件、LoRA-MoE 高低频专家",
+      "state": "论文方法已查；完整 NFE/发布推理未核验",
+      "fit": "在线大模型与额外损失成本较高；先不接入。它的先验高低频分工也不同于自由学习功能。"
+    },
+    {
+      "n": "Ortho-Hydra",
+      "date": "2026-05 预印本",
+      "paper": "https://arxiv.org/html/2605.03252v1",
+      "code": null,
+      "type": "DiT LoRA 专家；共享下投影与多个上投影",
+      "route": "针对对称初始化与专家退化使用结构/正交处理",
+      "state": "预印本已查；未独立复现",
+      "fit": "提醒审查初始化与梯度；不能推导出所有零 B 初始化都会永久失去分工。"
+    },
+    {
+      "n": "PixelMoE",
+      "date": "2026-10 预印本",
+      "paper": "https://arxiv.org/html/2610.18857v1",
+      "code": "https://github.com/KlingAIResearch/PixelMoE",
+      "type": "像素空间 DiT 生成；LLM 式 FFN 专家",
+      "route": "每 token 32 选 4＋共享专家、偏置负载均衡",
+      "state": "官方 README 与论文已核实；未运行",
+      "fit": "说明空间扩散 MoE 不限于潜空间；大规模生成的容量收益不能外推为少量 LoRA 修复收益。"
+    },
+    {
+      "n": "Repr-MoE",
+      "date": "2026-11-30 预印本",
+      "paper": "https://arxiv.org/html/2611.41781v1",
+      "code": null,
+      "type": "像素/潜空间图像生成；表示学习辅助 MoE 扩容",
+      "route": "REPA 或语义潜变量改善表示，研究大量专家的容量收益",
+      "state": "截至 12 月 4 日的新预印本；未运行作者模型",
+      "fit": "均衡利用率不等于有效专业化；重点借鉴诊断，不直接引入大规模扩容训练。"
+    },
+    {
+      "n": "DeepSeek-V3",
+      "date": "2024-12 技术报告",
+      "paper": "https://arxiv.org/abs/2412.19437",
+      "code": "https://github.com/deepseek-ai/DeepSeek-V3",
+      "type": "语言模型；细粒度共享/路由专家",
+      "route": "专家选择与负载调节，主干级稀疏计算",
+      "state": "原始技术报告已查；非视觉实验",
+      "fit": "提供机制分类背景；语言 token 的扩容规律不能证明驾驶图像修复有效。"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "status": "completed_with_documented_external_weight_unavailability",
+  "requirements": [
+    {
+      "requirement": "Existing pairs, real GT, independent acquisition logs, supported classes",
+      "verified": true,
+      "finding": "No cross-log split; one night log excluded; unchanged byte-verified input/GT/mask files.",
+      "evidence_sha256": {
+        "runs/scene_20261206/protocol.json": "02b338269ad63e78e8c2c86516826663cc1282046b5fd5dacfa8e7cc004aa513",
+        "runs/scene_20261206/audit/data_files.json": "41e900ab28a6f9be5bb7f59c27e4e152de1d5ee28943934ba30f0f3de2ccfbe3"
+      }
+    },
+    {
+      "requirement": "Compare semantic/degradation features and freeze input-only router before test",
+      "verified": true,
+      "finding": "Combined representation selected on validation; online batch=1 assignments used for repair evaluation.",
+      "evidence_sha256": {
+        "runs/scene_20261206/routing/lock.json": "f1b6d2a3b3caa111ecd4e70e4e22c374a52f82880ffcf1a8a01a5a6f21a3776b",
+        "runs/scene_20261206/routing/development_report.json": "c8d7c2ed75e63a6d4e9b7ef4b7902657524d8272f5e0ba16362f50ac7027ae02",
+        "runs/scene_20261206/routing/test_report.json": "0113468bcf8b0539861a7cd61a6518606be3151c0f182795acd800e71496b28a"
+      }
+    },
+    {
+      "requirement": "Keep frozen source and numeric protocol unchanged",
+      "verified": true,
+      "finding": "All 33 sealed source files still match.",
+      "evidence_sha256": {
+        "runs/scene_20261206/evaluation_plan.json": "ff5dbf634cf58434e4589cea6399390f5e987f54e1b03cd9d67d7781a6a03e47",
+        "runs/scene_20261206/audit/source_recheck.json": "f1e126877ca4face1061b69f62b4ff771d9e4ad8cd30838f7a9917ad7ed53516"
+      }
+    },
+    {
+      "requirement": "Official initialization, frozen backbone, full eight-GPU budgets and capacity controls",
+      "verified": true,
+      "finding": "Common, U8, U16 and bank complete; BF16 rank-16 initialization discrepancy explicitly retained.",
+      "evidence_sha256": {
+        "runs/scene_20261206/audit/computation_complete.json": "c06404bbbeac93a317bee9208029b22c5aeebfe2290e7edba6e06faf44f0de9a",
+        "runs/scene_20261206/audit/training_complete.json": "f8c4b9a4bdb29af0eba2c72420b9c04e9836402d13d480da6194c1a063e66eef",
+        "runs/scene_20261206/audit/formal_initialization.json": "7aa5b4dedcfe502d62f7c6f4f8530a1d39169c0dfa246f9da2c3e71ac519ead7"
+      }
+    },
+    {
+      "requirement": "One whole-image choice, all adapter layers, single denoising pass",
+      "verified": true,
+      "finding": "12 actual routed forwards exactly equal selected-expert pixels; all 13900 new shared forwards have tau250/h0/NFE1.",
+      "evidence_sha256": {
+        "runs/scene_20261206/audit/routing_execution.json": "07a489440c6e19a3baa2962770ad77a8ff77c76ab3f2a4b52b0f26a152303a18",
+        "runs/scene_20261206/audit/shared_forward_counts.json": "f366aff0c36308c43e57b815d6541bca8ffa1ad4a413b05cb70df35ed70c3c9d",
+        "runs/scene_20261206/audit/equivalence.json": "ae1f267d82e8cc226066dd254829277195987d60e67301ae93aa6ef85740e32b"
+      }
+    },
+    {
+      "requirement": "All experts on both environments; known/predicted/swapped routing on complete native sets",
+      "verified": true,
+      "finding": "Complete 3395-pair validation and 2750-pair test, scene/log/environment strata; four-log test uncertainty retained.",
+      "evidence_sha256": {
+        "runs/scene_20261206/reports/native.json": "617db7227465b919eaa08e7a17051e3eefdc0b584d857d083d076785127555a1",
+        "runs/scene_20261206/reports/val_specialization.json": "8e35eff0ddbec0d511ab000b41e0a9e30442ebbec8749cf740d231951ccc86f2",
+        "runs/scene_20261206/reports/test_specialization.json": "b69a9b96493b63425ed8e79324791da4060971bdb9ec9d771e5a86a96cb4c9a9"
+      }
+    },
+    {
+      "requirement": "Identical seven metrics, fixed shared members and four conditions",
+      "verified": true,
+      "finding": "Nine new method registrations, all conditions; original metric definitions/weights/aggregation retained.",
+      "evidence_sha256": {
+        "runs/scene_20261206/seven/evaluation/protocol.yaml": "78274129a9dc19f64780b37bb5f10d566093b2feedd84d5e83208c65c6d4f663",
+        "runs/scene_20261206/seven/evaluation/metrics_summary.json": "b0075676b672f9b264b5fb82e40f1b75c61eabd94c88716432679f3a1b32812e",
+        "runs/scene_20261206/seven/evaluation/metric_deltas.json": "e92bd4edd4298e4d4f533bc025b3e31a88101f47f64ab58f3179a728692b1790"
+      }
+    },
+    {
+      "requirement": "Reproduce standard A0 before scoring new methods",
+      "verified": true,
+      "finding": "Every applicable A0 metric matches parent full precision exactly.",
+      "evidence_sha256": {
+        "runs/scene_20261206/seven/evaluation/reference_check.json": "a5382f02c8f7bd4f7c69128a4b76bbacaad7ee826c2fdbb153f885cacafcc485",
+        "runs/scene_20261206/seven/evaluation/standard_recheck.json": "7392119028e52cb0cd573a9e9fe89e53ac6c86d0e67eccf2a6d2a5cdeb0f8d73"
+      }
+    },
+    {
+      "requirement": "Inspect fixed examples plus both improvements and regressions",
+      "verified": true,
+      "finding": "13 actual visual sheets reviewed; post-hoc selection and native visual subset stated explicitly.",
+      "evidence_sha256": {
+        "runs/scene_20261206/reports/fixed_visual_review.json": "5fb4aa36b9a83cc8173d3c66df9486eb60bd2c6e9bf0bcf96218aa132c1ce2ef",
+        "runs/scene_20261206/reports/diagnostic_visual_review.json": "21f0d053f39ac5d0e837fecfebe15a5b833e98ca0be8bdf863beb54ddf1484a4",
+        "runs/scene_20261206/reports/native_visual_review.json": "2e16e3ac22318655691adc150bff5da2c59d793918507d6c729a0230397ae246"
+      }
+    },
+    {
+      "requirement": "Check availability of author UniRestorer weights and report actual verification depth",
+      "verified": true,
+      "finding": "Availability investigation complete: two author download paths yielded login HTML. Full model execution NOT verified, no external score claimed.",
+      "evidence_sha256": {
+        "runs/scene_20261206/external/status.json": "27580d57a90aec53bfc378727059977ceee9115c31f1baadc05093a80b4ea6bb",
+        "runs/scene_20261206/external/acquisition.json": "ff347682d6b4ce9dd18e1d0e7132b97f828e3f89f7ca4c2452aa8cbb2ce21183",
+        "runs/scene_20261206/external/second_attempt.json": "358194c10972afc664d6e053526ea66f610b69b1b35df7603c6170db2f091cf4"
+      }
+    },
+    {
+      "requirement": "Deliver complete experiment narrative, seven-metric tables, deltas, limits and reproducible entrypoints",
+      "verified": true,
+      "finding": "Actual results distinguish ordinary adaptation, capacity and scene routing; all local report links resolve.",
+      "evidence_sha256": {
+        "runs/scene_20261206/reports/实验结论.md": "95470c541692e781e0779554076d13c9736293729aaf93700a1ab55724aacad9",
+        "场景专家运行指南.md": "dfb62f99b04927975adf78280088a40d2b162857fc4c44b83f5bff1eb48bd4c8",
+        "runs/scene_20261206/seven/evaluation/evaluation_report.md": "093083911a72c8a95307d1b7beeaf8be0f7f37828c717894a71671f5dde93e45",
+        "runs/scene_20261206/seven/evaluation/all_conditions_full_precision.csv": "947c47fe57079c086effff96514256152f31b01da3937958ff74d5196f781569"
+      }
+    },
+    {
+      "requirement": "Complete authorized computation without silently omitted queued work",
+      "verified": true,
+      "finding": "All 112 registered jobs ended successfully.",
+      "evidence_sha256": {
+        "runs/scene_20261206/queue.json": "716f3069e3d5c7df4d30cc39d3e93ff42a3159d43a60da336e4645445144ffb8",
+        "runs/scene_20261206/logs/evaluation.log": "3d44483300370ddc6d3429c7e62d797928102e96255fd83bcd1056be0980b111"
+      }
+    }
+  ],
+  "scientific_outcome": "No stable overall advantage of this supervised two-environment scene router over uniform adaptation; quality-dependent tradeoffs retained.",
+  "unverified": [
+    "UniRestorer released full-model inference",
+    "night-domain generalization",
+    "multiple-seed variance",
+    "four-or-more-expert designs"
+  ],
+  "scope": "Current authorized two-environment scene study; unverified follow-up designs are not claimed as executed."
+}

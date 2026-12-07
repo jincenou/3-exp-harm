@@ -1,0 +1,66 @@
+{
+  "checked_utc": "2026-12-05T06:55:43.627559+00:00",
+  "main_six_timestep": "complete_audited",
+  "main_records": 48700,
+  "main_dit_calls": 292200,
+  "merged_dataset": "merged_20261205_v2_ready",
+  "merged_records": 19831,
+  "shared_score_parity": "passed_44_records",
+  "long_queue": {
+    "stage": "running",
+    "protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+    "launcher_sha256": "d5edc8451c4d5ab5305e966bffe46e5098f388e9340572afb966d208f3602551",
+    "gpu_lanes": [
+      0,
+      1
+    ],
+    "scope": "eight 512x288 frozen checkpoint/history methods; shared FID/DINO scoring",
+    "remaining_extensions": [
+      "LPIPS",
+      "FVD",
+      "cross-method comparisons and final audit"
+    ],
+    "methods": {
+      "official_A0": {
+        "stage": "inference",
+        "gpu": 0,
+        "log": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A0/inference.log"
+      },
+      "official_A1": {
+        "stage": "inference",
+        "gpu": 1,
+        "log": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A1/inference.log"
+      },
+      "official_A2": {
+        "stage": "pending"
+      },
+      "official_A3": {
+        "stage": "pending"
+      },
+      "trained3000_A0": {
+        "stage": "pending"
+      },
+      "trained3000_A1": {
+        "stage": "pending"
+      },
+      "trained3000_A2": {
+        "stage": "pending"
+      },
+      "trained3000_A3": {
+        "stage": "pending"
+      }
+    },
+    "updated_utc": "2026-12-05T06:54:39.264598+00:00"
+  },
+  "unfinished": [
+    "scene-type label review and exclusive log split",
+    "MoE 512 prediction adapter",
+    "LPIPS and FVD shared extensions",
+    "long and trained3000 benchmark completion and comparison",
+    "final unified handoff MD"
+  ],
+  "long_saved_receipts": {
+    "official_A1": 127,
+    "official_A0": 228
+  }
+}

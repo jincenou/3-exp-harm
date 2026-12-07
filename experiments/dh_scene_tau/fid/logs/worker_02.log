@@ -1,0 +1,78 @@
+[12-03 08:22:37|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-03 08:22:38|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 08:22:38|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 08:22:38|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-03 08:22:40|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+{"status": "running", "worker": 2, "completed_groups": 32, "chunk": 2, "seconds": 47.17781869135797, "stats": {"replayed": 160, "saved_png": 0, "reused_feature": 0, "new_features": 224}}
+{"status": "running", "worker": 2, "completed_groups": 64, "chunk": 10, "seconds": 85.24084331654012, "stats": {"replayed": 320, "saved_png": 0, "reused_feature": 0, "new_features": 448}}
+{"status": "running", "worker": 2, "completed_groups": 96, "chunk": 18, "seconds": 123.21840637922287, "stats": {"replayed": 480, "saved_png": 0, "reused_feature": 0, "new_features": 672}}
+{"status": "running", "worker": 2, "completed_groups": 128, "chunk": 26, "seconds": 161.2984417732805, "stats": {"replayed": 640, "saved_png": 0, "reused_feature": 0, "new_features": 896}}
+{"status": "running", "worker": 2, "completed_groups": 160, "chunk": 34, "seconds": 199.29081954061985, "stats": {"replayed": 800, "saved_png": 0, "reused_feature": 0, "new_features": 1120}}
+{"status": "running", "worker": 2, "completed_groups": 192, "chunk": 42, "seconds": 237.37317953258753, "stats": {"replayed": 960, "saved_png": 0, "reused_feature": 0, "new_features": 1344}}
+{"status": "running", "worker": 2, "completed_groups": 224, "chunk": 50, "seconds": 274.66466568410397, "stats": {"replayed": 1116, "saved_png": 4, "reused_feature": 0, "new_features": 1568}}
+{"status": "running", "worker": 2, "completed_groups": 256, "chunk": 58, "seconds": 312.66785191372037, "stats": {"replayed": 1276, "saved_png": 4, "reused_feature": 0, "new_features": 1792}}
+{"status": "running", "worker": 2, "completed_groups": 288, "chunk": 66, "seconds": 350.6789234485477, "stats": {"replayed": 1436, "saved_png": 4, "reused_feature": 0, "new_features": 2016}}
+{"status": "running", "worker": 2, "completed_groups": 320, "chunk": 74, "seconds": 388.7276215720922, "stats": {"replayed": 1596, "saved_png": 4, "reused_feature": 0, "new_features": 2240}}
+{"status": "running", "worker": 2, "completed_groups": 352, "chunk": 82, "seconds": 426.75063261017203, "stats": {"replayed": 1756, "saved_png": 4, "reused_feature": 0, "new_features": 2464}}
+{"status": "running", "worker": 2, "completed_groups": 384, "chunk": 90, "seconds": 464.8239874187857, "stats": {"replayed": 1916, "saved_png": 4, "reused_feature": 0, "new_features": 2688}}
+{"status": "running", "worker": 2, "completed_groups": 416, "chunk": 98, "seconds": 502.93411418423057, "stats": {"replayed": 2076, "saved_png": 4, "reused_feature": 0, "new_features": 2912}}
+{"status": "running", "worker": 2, "completed_groups": 448, "chunk": 106, "seconds": 541.0469868388027, "stats": {"replayed": 2236, "saved_png": 4, "reused_feature": 0, "new_features": 3136}}
+{"status": "running", "worker": 2, "completed_groups": 480, "chunk": 114, "seconds": 579.1751708239317, "stats": {"replayed": 2396, "saved_png": 4, "reused_feature": 0, "new_features": 3360}}
+{"status": "running", "worker": 2, "completed_groups": 512, "chunk": 122, "seconds": 614.6612937245518, "stats": {"replayed": 2544, "saved_png": 4, "reused_feature": 23, "new_features": 3561}}
+{"status": "running", "worker": 2, "completed_groups": 544, "chunk": 130, "seconds": 650.8149977568537, "stats": {"replayed": 2696, "saved_png": 4, "reused_feature": 37, "new_features": 3771}}
+{"status": "running", "worker": 2, "completed_groups": 576, "chunk": 138, "seconds": 688.0789037123322, "stats": {"replayed": 2852, "saved_png": 8, "reused_feature": 38, "new_features": 3994}}
+{"status": "running", "worker": 2, "completed_groups": 608, "chunk": 146, "seconds": 723.9465568549931, "stats": {"replayed": 3000, "saved_png": 8, "reused_feature": 57, "new_features": 4199}}
+{"status": "running", "worker": 2, "completed_groups": 640, "chunk": 154, "seconds": 759.1744125783443, "stats": {"replayed": 3148, "saved_png": 8, "reused_feature": 79, "new_features": 4401}}
+{"status": "running", "worker": 2, "completed_groups": 672, "chunk": 162, "seconds": 791.6754402965307, "stats": {"replayed": 3284, "saved_png": 8, "reused_feature": 122, "new_features": 4582}}
+{"status": "running", "worker": 2, "completed_groups": 704, "chunk": 170, "seconds": 826.0894681923091, "stats": {"replayed": 3428, "saved_png": 8, "reused_feature": 149, "new_features": 4779}}
+{"status": "running", "worker": 2, "completed_groups": 736, "chunk": 178, "seconds": 861.202876124531, "stats": {"replayed": 3576, "saved_png": 8, "reused_feature": 173, "new_features": 4979}}
+{"status": "running", "worker": 2, "completed_groups": 768, "chunk": 186, "seconds": 896.6108708642423, "stats": {"replayed": 3724, "saved_png": 8, "reused_feature": 193, "new_features": 5183}}
+{"status": "running", "worker": 2, "completed_groups": 800, "chunk": 194, "seconds": 931.8287226874381, "stats": {"replayed": 3872, "saved_png": 8, "reused_feature": 216, "new_features": 5384}}
+{"status": "running", "worker": 2, "completed_groups": 832, "chunk": 202, "seconds": 966.1786831151694, "stats": {"replayed": 4016, "saved_png": 8, "reused_feature": 244, "new_features": 5580}}
+{"status": "running", "worker": 2, "completed_groups": 864, "chunk": 210, "seconds": 1003.0558459125459, "stats": {"replayed": 4172, "saved_png": 8, "reused_feature": 256, "new_features": 5792}}
+{"status": "running", "worker": 2, "completed_groups": 896, "chunk": 218, "seconds": 1036.8576657827944, "stats": {"replayed": 4312, "saved_png": 8, "reused_feature": 287, "new_features": 5985}}
+{"status": "running", "worker": 2, "completed_groups": 928, "chunk": 226, "seconds": 1069.5495587550104, "stats": {"replayed": 4448, "saved_png": 8, "reused_feature": 327, "new_features": 6169}}
+{"status": "running", "worker": 2, "completed_groups": 960, "chunk": 234, "seconds": 1106.9983861278743, "stats": {"replayed": 4600, "saved_png": 8, "reused_feature": 343, "new_features": 6377}}
+{"status": "running", "worker": 2, "completed_groups": 992, "chunk": 242, "seconds": 1151.309686087072, "stats": {"replayed": 4748, "saved_png": 8, "reused_feature": 366, "new_features": 6578}}
+{"status": "running", "worker": 2, "completed_groups": 1024, "chunk": 250, "seconds": 1195.4571678433567, "stats": {"replayed": 4896, "saved_png": 8, "reused_feature": 384, "new_features": 6784}}
+{"status": "running", "worker": 2, "completed_groups": 1056, "chunk": 258, "seconds": 1240.7201087772846, "stats": {"replayed": 5048, "saved_png": 8, "reused_feature": 400, "new_features": 6992}}
+{"status": "running", "worker": 2, "completed_groups": 1088, "chunk": 266, "seconds": 1281.6624311562628, "stats": {"replayed": 5184, "saved_png": 8, "reused_feature": 440, "new_features": 7176}}
+{"status": "running", "worker": 2, "completed_groups": 1120, "chunk": 274, "seconds": 1325.3855705764145, "stats": {"replayed": 5332, "saved_png": 8, "reused_feature": 464, "new_features": 7376}}
+{"status": "running", "worker": 2, "completed_groups": 1152, "chunk": 282, "seconds": 1367.3135907556862, "stats": {"replayed": 5475, "saved_png": 9, "reused_feature": 491, "new_features": 7573}}
+{"status": "running", "worker": 2, "completed_groups": 1184, "chunk": 290, "seconds": 1409.8399337548763, "stats": {"replayed": 5619, "saved_png": 13, "reused_feature": 515, "new_features": 7773}}
+{"status": "running", "worker": 2, "completed_groups": 1216, "chunk": 298, "seconds": 1451.3961538150907, "stats": {"replayed": 5759, "saved_png": 13, "reused_feature": 553, "new_features": 7959}}
+{"status": "running", "worker": 2, "completed_groups": 1248, "chunk": 306, "seconds": 1496.076268851757, "stats": {"replayed": 5911, "saved_png": 13, "reused_feature": 570, "new_features": 8166}}
+{"status": "running", "worker": 2, "completed_groups": 1280, "chunk": 314, "seconds": 1546.0598358530551, "stats": {"replayed": 6063, "saved_png": 13, "reused_feature": 582, "new_features": 8378}}
+{"status": "running", "worker": 2, "completed_groups": 1312, "chunk": 322, "seconds": 1592.5571262631565, "stats": {"replayed": 6219, "saved_png": 13, "reused_feature": 589, "new_features": 8595}}
+{"status": "running", "worker": 2, "completed_groups": 1344, "chunk": 330, "seconds": 1635.7431759685278, "stats": {"replayed": 6367, "saved_png": 13, "reused_feature": 611, "new_features": 8797}}
+{"status": "running", "worker": 2, "completed_groups": 1376, "chunk": 338, "seconds": 1678.7465807627887, "stats": {"replayed": 6511, "saved_png": 13, "reused_feature": 639, "new_features": 8993}}
+{"status": "running", "worker": 2, "completed_groups": 1408, "chunk": 346, "seconds": 1720.2961423397064, "stats": {"replayed": 6647, "saved_png": 13, "reused_feature": 678, "new_features": 9178}}
+{"status": "running", "worker": 2, "completed_groups": 1440, "chunk": 354, "seconds": 1762.0799482930452, "stats": {"replayed": 6787, "saved_png": 13, "reused_feature": 710, "new_features": 9370}}
+{"status": "running", "worker": 2, "completed_groups": 1472, "chunk": 362, "seconds": 1802.9393458403647, "stats": {"replayed": 6927, "saved_png": 13, "reused_feature": 744, "new_features": 9560}}
+{"status": "running", "worker": 2, "completed_groups": 1504, "chunk": 370, "seconds": 1846.6726560723037, "stats": {"replayed": 7075, "saved_png": 13, "reused_feature": 764, "new_features": 9764}}
+{"status": "running", "worker": 2, "completed_groups": 1536, "chunk": 378, "seconds": 1886.5731573384255, "stats": {"replayed": 7211, "saved_png": 13, "reused_feature": 804, "new_features": 9948}}
+{"status": "running", "worker": 2, "completed_groups": 1568, "chunk": 386, "seconds": 1930.481918297708, "stats": {"replayed": 7359, "saved_png": 13, "reused_feature": 826, "new_features": 10150}}
+{"status": "running", "worker": 2, "completed_groups": 1600, "chunk": 394, "seconds": 1969.522730115801, "stats": {"replayed": 7491, "saved_png": 13, "reused_feature": 872, "new_features": 10328}}

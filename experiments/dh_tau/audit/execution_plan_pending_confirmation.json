@@ -1,0 +1,65 @@
+{
+  "state": "awaiting_user_plan_confirmation",
+  "prepared_utc": "2026-12-02T06:41:06.989484+00:00",
+  "authorization": {
+    "gpu_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "sharing_with_other_tasks": true,
+    "execution_approved": false,
+    "instruction": "用户要求说明方案，确认后开始；自动目标续接不视为确认。"
+  },
+  "candidate_grid": [
+    50,
+    100,
+    175,
+    250,
+    350,
+    500,
+    750
+  ],
+  "dataset_version": "production_fd16d868f91f8388",
+  "validation_frames": 1705,
+  "test_frames": 1635,
+  "total_single_records": 23380,
+  "preserved_validated_single_records": 2355,
+  "remaining_single_records": 21025,
+  "parallel_policy": {
+    "model_instances_per_gpu": 1,
+    "batch": 1,
+    "independent_gpu_jobs": "asyncio",
+    "sequence_order": "strictly sequential within each video",
+    "resource_check": "free memory plus headroom; no idle-only restriction after confirmation",
+    "stop_other_jobs": false
+  },
+  "phase_order": [
+    "single_val",
+    "lock_single_selection",
+    "single_test",
+    "single_report",
+    "temporal_smoke_equivalence",
+    "temporal_val_A_B",
+    "lock_temporal_selection",
+    "temporal_test_A_B",
+    "temporal_report",
+    "review_and_final_conclusion"
+  ],
+  "quality_group_policy": "GT input-LPIPS diagnostic only; validation thresholds and per-group tau; separate from deployable policies",
+  "primary_metric": "full-image unclipped VGG LPIPS, equal-scene mean",
+  "immutable_identity": {
+    "audit/protocol.json": "75aabbf551fc09a503ed3488839b56f7ea7c3af995cb16c467b02d1affddc7f1",
+    "audit/val.jsonl": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+    "audit/test.jsonl": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0",
+    "code/core.py": "47fa4e2bc9706784f7d11810f657b5a070d4200c3a463f49cafd787f242d13fe",
+    "code/scan.py": "c2d087fab311d7cc0126e99d1fc26e6611798310ff463426c3cef9f91ca7885a",
+    "code/temporal.py": "cbd3fb410ff3069c6a375a899f14867cdd2b92575c58849b0d1349c5d406ec07"
+  },
+  "activation": "No scheduler started; apply 8-GPU sharing policy only after explicit user confirmation."
+}

@@ -1,0 +1,238 @@
+{
+  "name": "self_rollout_independent_validation_shared512_v1",
+  "status": "reference_and_scoring_contract_frozen_before_trained_model_predictions",
+  "created_utc": "2026-12-06T13:00:36.584425+00:00",
+  "purpose": "Independent fixed-checkpoint curves using the existing common 512 inference and seven metric definitions",
+  "formal_training_started": false,
+  "training_resolution_unchanged_wh": [
+    1024,
+    576
+  ],
+  "inference": {
+    "size_wh": [
+      512,
+      288
+    ],
+    "timestep": 250,
+    "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+    "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+    "output_quantization": "clamp_0_1_times255_truncate_uint8",
+    "prediction_format": "RGB_uint8_PNG",
+    "history_order": "current slot0 then newest to oldest",
+    "history_length": 4,
+    "cold_start": "first four frames of every source sequence use no history",
+    "history_max_gap_us": 200000,
+    "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+    "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+    "seed": 42,
+    "dtype": "BF16",
+    "dit_calls_per_prediction": 1,
+    "frozen": true
+  },
+  "metric_contract_source": {
+    "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/seven_metrics_512x288_20261206/evaluation/protocol.yaml",
+    "sha256": "e2a0c43f3c7022987edb89792505d3d0150bd538af4dff8609f80ed85169bfb2"
+  },
+  "inference_contract_source": {
+    "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/protocol.json",
+    "sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836"
+  },
+  "metric_weights": {
+    "/mnt/ojc/models/torch_cache/hub/checkpoints/vgg16-397923af.pth": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/models/metrics/lpips_v0.1_vgg.pth": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868",
+    "/mnt/ojc/workplace2/dh_scene/models/i3d_torchscript.pt": "bec6519f66ea534e953026b4ae2c65553c17bf105611c746d904657e5860a5e2",
+    "/mnt/ojc/workplace2/dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/models/metrics/dinov2_vitb14_pretrain.pth": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/models/metrics/fasterrcnn_resnet50_fpn_v2_coco-dd69338a.pth": "dd69338a24b8d7381807e247652bdc356325bcbaf1cd3e092e00e0a1a58706bf"
+  },
+  "metric_software": {
+    "python": "3.10.20",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1",
+    "numpy": "1.26.4",
+    "Pillow": "11.1.0",
+    "container": "sha256:42825c44f15e6b2b425b09a0e1053e5c7d02b2a3952356b8b07b44ddc3245624",
+    "dinov2_source_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8"
+  },
+  "metrics": {
+    "fid": {
+      "source": "features from these validation pixels; no test-cache substitution",
+      "backbone": "fixed Inception-v3 Pool3",
+      "dimension": 2048,
+      "preprocess": "RGB/255, FP32 bilinear299 align_corners=False, internal mapping[-1,1]",
+      "aggregation": "pooled set per quality/edit, FP64 mean/unbiased N-1 covariance; no averaging GPU or scene FIDs"
+    },
+    "fvd": {
+      "detector": "author StyleGAN-V TorchScript conversion of Kinetics-400 FVD I3D",
+      "features": 400,
+      "input": "B,C,T,H,W float0..255, T16; internal rescale[-1,1],224x224 bilinear align_cornersFalse",
+      "detector_kwargs": {
+        "rescale": true,
+        "resize": true,
+        "return_features": true
+      },
+      "output": "pre-softmax temporal-mean logits",
+      "precision": "FP32, TF32 off, eval, frozen",
+      "script_optimized_execution": false,
+      "batch_size": 1,
+      "frames": 16,
+      "clips_per_condition": 12,
+      "total_condition_clips": 12,
+      "frames_covered_per_condition": 192,
+      "max_gap_us": 125000,
+      "padding": false,
+      "temporal_interpolation": false,
+      "covariance": "FP64 unbiased N-1; same shared Frechet implementation",
+      "aggregation": "set-level per quality/edit condition; never average individual clip FVD",
+      "source": "features from the frozen validation clips",
+      "fps": "native timestamps approximately12fps"
+    },
+    "fid_a": {
+      "label": "FID-A*",
+      "star": "our individual-asset common-quality mask crop protocol, not a reconstruction of historical star",
+      "mask_threshold": 128,
+      "padding_fraction_each_side": 0.15,
+      "geometry": "per instance, union of 5k and30k native mask boxes",
+      "min_unpadded_side_eval_pixels": 4,
+      "min_alpha_area_eval_pixels": 16,
+      "min_visible_fraction_both_qualities": 0.1,
+      "eligibility": "active vehicle in both qualities; same scene/instance, native trajectory; no output-dependent filters",
+      "rounding": "native clipped padded box times0.32; floor left/top, ceil right/bottom",
+      "reference": "paired real same-exposure crops; no masking fill; exact same ROI for all methods",
+      "features": "same fixed2048-D Inception as FID, batch16",
+      "aggregation": "pooled crop set per quality; none=N/A"
+    },
+    "lpips": {
+      "source": "paired validation prediction/GT pixels",
+      "backbone": "VGG16",
+      "calibration": "v0.1",
+      "distribution": "0.1.4",
+      "input": "RGB[-1,1] followed by original scaling layer",
+      "precision": "FP32",
+      "clamp": false,
+      "aggregation": "equal mean of the two per-scene frame means"
+    },
+    "dino": {
+      "source": "official DINOv2 local SHA-pinned Python source",
+      "backbone": "ViT-B/14 LVD142M no registers",
+      "feature": "final x_norm_clstoken768, L2 normalized",
+      "preprocess": "Pillow/torchvision bicubic fullframe224x224, ImageNet mean/std",
+      "reference": "same-frame unrepaired input",
+      "formula": "cosine between normalized CLS vectors",
+      "aggregation": "equal mean of the two per-scene frame means",
+      "precision": "FP32 TF32off, xformers disabled",
+      "batch": 8
+    },
+    "temporal": {
+      "source": "VBench raw adjacent-pixel MAD score formula",
+      "formula": "1-mean(abs(uint8[t]-uint8[t-1]))/255; int16 subtraction, FP64 mean",
+      "clips": "same12 fixed16-frame validation FVD clips,15 adjacent pairs per clip",
+      "aggregation": "equal clip mean",
+      "caveat": "normal ego/object motion and blur affect score; not isolated flicker"
+    },
+    "geometry": {
+      "scope": "only selected reinserted native vehicles; none=N/A; not all background geometry",
+      "model": "torchvision fasterrcnn_resnet50_fpn_v2 COCO_V1",
+      "classes": {
+        "car": 3,
+        "bus": 6,
+        "truck": 8
+      },
+      "confidence": 0.5,
+      "nms": 0.5,
+      "detections_per_image": 100,
+      "resize": "internal min800 max1333",
+      "batch": 1,
+      "precision": "FP32 TF32off",
+      "reference": "world_from_box=world_from_asset@inverse(box_from_asset); camera CV projection of native wlh box",
+      "near_plane_m": 0.5,
+      "image_clipping": true,
+      "padding": 0,
+      "min_visible_fraction_both_qualities": 0.5,
+      "min_side_eval_pixels": 4,
+      "eligibility": "FID-A eligible and projected box valid in both qualities; coordinates agree within0.05pixel",
+      "matching": "exact Hungarian max total IoU within class; positive overlap only; zero-cost dummy detections",
+      "missed_reference_iou": 0,
+      "formula": "100*(1-mean IoU over every eligible reference instance-frame)",
+      "aggregation": "pooled eligible instance-frames; false positives without reference are not penalized",
+      "caveat": "fixed detector sensitivity and amodal3D/projected versus visible2D box convention affect absolute values"
+    }
+  },
+  "dataset_specific_overrides": {
+    "scenes": [
+      "scene-0194",
+      "scene-1109"
+    ],
+    "logs": [
+      "b5622d4dcb0d4549b813b3ffb96fbdc9",
+      "f93e8d66ce4b4fbea7062d19b1fe29fb"
+    ],
+    "real_frames": 227,
+    "scored_frames": 219,
+    "scored_frames_per_scene": {
+      "scene-0194": 116,
+      "scene-1109": 103
+    },
+    "condition": "30k none only",
+    "clips_per_condition": 12,
+    "clip_frames": 16,
+    "aggregation": "FID/FVD pool complete validation set; LPIPS/DINO equal mean of the two per-scene means; Temporal equal clip mean",
+    "FID-A*": {
+      "value": null,
+      "reason": "No inserted assets"
+    },
+    "Geometry": {
+      "value": null,
+      "reason": "Protocol is restricted to inserted vehicles, absent in these data"
+    },
+    "source_cache_policy": "No test-set feature cache is substituted; reuse requires same actual validation pixels and metric identities"
+  },
+  "checkpoint_policy": {
+    "S1_main": 10000,
+    "S1_recorded_steps": [
+      0,
+      250,
+      500,
+      1000,
+      1500,
+      2500,
+      5000,
+      7500,
+      10000
+    ],
+    "S1_inference": [
+      "A0"
+    ],
+    "B_main": 1500,
+    "B_recorded_steps": [
+      0,
+      250,
+      500,
+      1000,
+      1500
+    ],
+    "B_inference": [
+      "A0",
+      "A3"
+    ],
+    "B_step0": "same qualified pure S1 checkpoint for both branches",
+    "test_used_for_checkpoint_selection": false,
+    "best_validation_checkpoint_substituted_for_main": false
+  },
+  "scope": "Two independent logs with 9.9 and 8.9 seconds; no inserted assets or 5k coverage. Validation values are not test scores.",
+  "old_1024_protocol": "Preserved separately; resized 1024 predictions cannot serve as native 512 predictions",
+  "source_files": {
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_equivalence_20261206_r3/validation_manifest.jsonl": "98905064d9dc8baf39f73458c52740bf0f607aa3a727cc0db42acd296551c454",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_equivalence_20261206_r3/validation_audit.json": "02bb6509fdfd5e3efca395623f151ecee6f44b386e4435762a675fd43ea786c0",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_equivalence_20261206_r3/validation_clip_candidates.jsonl": "37d07c4b5b9ef85cb905f7e8527df2475a6ee7c60c22511b9e2ce0ee12c7d072",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_validation_512x288_20261206_v1/code/prepare.py": "491f599bed307f80f7e17acf176c56f2cada48c8b1ef229cd3f0cdf5a61e9e03"
+  },
+  "files": {
+    "evaluation/assets.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evaluation/clips.jsonl": "b5540743622fce4c33e62b30682b1d0a9aadbadbd4e4fe66c157ff09c092585b",
+    "evaluation/inference_records.jsonl": "ef9659f6b441b706fa9dd8a45824009c402deb4f12853aa63c7552905b776549",
+    "evaluation/reference_manifest.jsonl": "f027882c2aaec24fda3f18b30056b26afa37cac4350b6aa1dba78a14ad3aceef"
+  },
+  "predictions_available": false,
+  "runtime_scoring_adapter_validated": false
+}

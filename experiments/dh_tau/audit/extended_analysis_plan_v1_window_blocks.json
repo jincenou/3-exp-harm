@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "purpose": "Postprocessing only; original scan and validation-selection rules unchanged",
+  "candidate_grid": [
+    50,
+    100,
+    175,
+    250,
+    350,
+    500,
+    750
+  ],
+  "selection_source": "audit/selection.json; never refit global or GT-group tau using test",
+  "primary_metric": "full-frame LPIPS mean of scene means",
+  "gt_quality_proxy": "input-to-GT LPIPS; not subjective quality or verified degradation severity",
+  "gt_group_thresholds": "use existing validation-fitted tertiles unchanged",
+  "r_group": "(global-group)/(global-oracle); report absolute gains; never clip ratio",
+  "near_zero_absolute_lpips": 0.0001,
+  "ratio_interval_rule": "omit if any bootstrap denominator <= near-zero threshold; do not discard unstable replicates",
+  "primary_uncertainty": "exact ordered whole-scene paired percentile bootstrap, n^n resamples, equal scene weights",
+  "conditional_uncertainty": "paired source-window connected-component bootstrap within each fixed scene; all cameras and adjacent frames kept together",
+  "conditional_estimand": "mean of scene frame means; cluster-size weighted within each bootstrap scene",
+  "conditional_replicates": 5000,
+  "random_seed": 42,
+  "confidence_level": 0.95,
+  "percentile_definition": "linear interpolation of empirical 0.025 and 0.975 quantiles",
+  "uncertainty_scope": "four scenes limit population inference; within-scene clip intervals condition on observed scenes; no frame independence",
+  "correlations": [
+    "overall Spearman",
+    "within scene",
+    "within camera",
+    "within scene and camera",
+    "pooled within-scene ranks",
+    "pooled within-scene-and-camera ranks"
+  ],
+  "correlation_ties": "average tied ranks; undefined if either variable constant",
+  "stable_winner_sensitivity": {
+    "minimum_best_second_lpips_gap": 0.001,
+    "not_used_for_main_gains": true
+  },
+  "edited_state_sensitivity": "Use unchanged main global tau; default/global/LPIPS oracle per edit state and scene; no per-state tau fitting",
+  "no_correlation_p_values": true,
+  "uncontrolled_confounders": [
+    "degradation type unknown",
+    "content and GT asset appearance differences",
+    "other within-scene covariates"
+  ],
+  "cluster_mapping_sha256": "ea05ecf7505cc7f0a08aab94309dbba07ed31e05a450bbe10924a626da4ebc91",
+  "val_manifest_sha256": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+  "test_manifest_sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0",
+  "protocol_sha256": "75aabbf551fc09a503ed3488839b56f7ea7c3af995cb16c467b02d1affddc7f1",
+  "frozen_at_utc": "2026-12-02T06:51:55.687004+00:00",
+  "script_sha256_at_freeze": "b38c0c2c8da704e28012f5335d5880ce82e253222babbb20ff5d8cbbb0943aa1",
+  "disclosure": "Plan and source clustering fixed without reading actual test outcomes"
+}

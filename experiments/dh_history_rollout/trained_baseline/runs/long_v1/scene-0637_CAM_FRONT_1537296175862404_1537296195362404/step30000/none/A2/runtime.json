@@ -1,0 +1,98 @@
+{
+  "created_utc": "2026-12-03T12:32:09.594654+00:00",
+  "python": "3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]",
+  "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+  "numpy": "1.26.4",
+  "pillow": "11.1.0",
+  "cuda": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248",
+  "parameter_count": 597536000,
+  "trainable_parameters": 0,
+  "all_modules_eval": true,
+  "load_audit": [
+    {
+      "module": "cosmos_predict2.tokenizers.tokenizer.VAE_",
+      "missing": [],
+      "unexpected": [],
+      "missing_parameters": [],
+      "parameter_count": 126892531,
+      "loaded_tensor_count": 194
+    },
+    {
+      "module": "cosmos_predict2.models.text2image_dit.MiniTrainDIT",
+      "missing": [],
+      "unexpected": [
+        "blocks.0._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.1._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.2._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.3._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.4._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.5._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.6._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.7._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.8._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.9._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.10._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.11._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.12._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.13._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.14._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.15._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.16._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.17._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.18._checkpoint_wrapped_module.cross_attn.attn_op._extra_state",
+        "blocks.19._checkpoint_wrapped_module.cross_attn.attn_op._extra_state"
+      ],
+      "missing_parameters": [],
+      "parameter_count": 597536000,
+      "loaded_tensor_count": 515
+    },
+    {
+      "module": "cosmos_predict2.pipelines.text2image.Text2ImagePipeline",
+      "missing": [],
+      "unexpected": [],
+      "missing_parameters": [],
+      "parameter_count": 597536000,
+      "loaded_tensor_count": 495
+    },
+    {
+      "module": "cosmos_predict2.tokenizers.tokenizer.VAE_",
+      "missing": [],
+      "unexpected": [],
+      "missing_parameters": [],
+      "parameter_count": 126892531,
+      "loaded_tensor_count": 194
+    }
+  ],
+  "explicit_eval_overrides": [
+    {
+      "name": "unet.conditioner.embedders.fps",
+      "class": "ReMapkey",
+      "instance_train_source": "def disabled_train(self: Any, mode: bool = True) -> Any:\n    \"\"\"Overwrite model.train with this function to make sure train/eval mode\n    does not change anymore.\"\"\"\n    return self\n"
+    },
+    {
+      "name": "unet.conditioner.embedders.padding_mask",
+      "class": "ReMapkey",
+      "instance_train_source": "def disabled_train(self: Any, mode: bool = True) -> Any:\n    \"\"\"Overwrite model.train with this function to make sure train/eval mode\n    does not change anymore.\"\"\"\n    return self\n"
+    },
+    {
+      "name": "unet.conditioner.embedders.text",
+      "class": "TextAttr",
+      "instance_train_source": "def disabled_train(self: Any, mode: bool = True) -> Any:\n    \"\"\"Overwrite model.train with this function to make sure train/eval mode\n    does not change anymore.\"\"\"\n    return self\n"
+    }
+  ],
+  "tokenizer_class": "cosmos_predict2.tokenizers.tokenizer.TokenizerInterface",
+  "tokenizer_encode_source": "    def encode(self, state: torch.Tensor) -> torch.Tensor:\n        latents = self.model.encode(state)\n        num_frames = latents.shape[2]\n        if num_frames == 1:\n            return (latents - self.model.img_mean.type_as(latents)) / self.model.img_std.type_as(latents)\n        else:\n            return (latents - self.model.video_mean[:, :, :num_frames].type_as(latents)) / self.model.video_std[\n                :, :, :num_frames\n            ].type_as(latents)\n",
+  "upstream_model_source_sha256": "14e23e3f8ec06d0241ce60a40ad953bc4bf495486d0972a9c6df87849efbb6cf",
+  "deterministic_algorithms": true,
+  "allow_tf32": false,
+  "seed_policy": "physical_exposure_sha256",
+  "official_commit": "826c1998796e024bc82c9843b3ec515c50737573",
+  "code_sha256": {
+    "run_inference.py": "23277da6cce8a19d9f839a2e68c56480df849e4b1ec4ede698571f71920fce6e",
+    "history_protocol.py": "388d0c66c94a500d53c121f76a9ef7a95de9ec1c98fc3f7e92e67f2c5f02efa3",
+    "official_inference_pix2pix_turbo_harmonizer.py": "49e2a8bbff7db509053ef86c0749fcffb94ca4f7621c16cb9218023085521686",
+    "official_pix2pix_turbo_harmonizer.py": "14e23e3f8ec06d0241ce60a40ad953bc4bf495486d0972a9c6df87849efbb6cf"
+  }
+}

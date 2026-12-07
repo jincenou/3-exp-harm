@@ -1,0 +1,42 @@
+{
+  "status": "process_succeeded",
+  "pid": 1106891,
+  "supervisor_pid": 1106889,
+  "start_epoch": 1796269214.0279717,
+  "name": "train_G",
+  "command": [
+    "/mnt/ojc/workplace2/dh_scene/run.sh",
+    "-m",
+    "torch.distributed.run",
+    "--nnodes=1",
+    "--master_addr=127.0.0.1",
+    "--master_port=29571",
+    "--nproc_per_node=8",
+    "--",
+    "code/train.py",
+    "--config",
+    "configs/base.json",
+    "--manifest",
+    "data/train.jsonl",
+    "--ledger",
+    "data/ledger_common.jsonl",
+    "--trial",
+    "G",
+    "--val-manifest",
+    "data/val.jsonl"
+  ],
+  "gpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "log": "/mnt/ojc/workplace2/dh_scene/logs/train_G.log",
+  "returncode": 0,
+  "end_epoch": 1796272665.6997187,
+  "elapsed_seconds": 3451.67174744606
+}

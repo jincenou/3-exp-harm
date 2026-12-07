@@ -1,0 +1,61 @@
+[12-01 17:55:58|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-01 17:55:58|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-01 17:55:58|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-01 17:55:58|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-01 17:56:00|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+{"method": "B0", "split": "test", "done": 50, "total": 1635}
+{"method": "B0", "split": "test", "done": 100, "total": 1635}
+{"method": "B0", "split": "test", "done": 150, "total": 1635}
+{"method": "B0", "split": "test", "done": 200, "total": 1635}
+{"method": "B0", "split": "test", "done": 250, "total": 1635}
+{"method": "B0", "split": "test", "done": 300, "total": 1635}
+{"method": "B0", "split": "test", "done": 350, "total": 1635}
+{"method": "B0", "split": "test", "done": 400, "total": 1635}
+{"method": "B0", "split": "test", "done": 450, "total": 1635}
+{"method": "B0", "split": "test", "done": 500, "total": 1635}
+{"method": "B0", "split": "test", "done": 550, "total": 1635}
+{"method": "B0", "split": "test", "done": 600, "total": 1635}
+{"method": "B0", "split": "test", "done": 650, "total": 1635}
+{"method": "B0", "split": "test", "done": 700, "total": 1635}
+{"method": "B0", "split": "test", "done": 750, "total": 1635}
+{"method": "B0", "split": "test", "done": 800, "total": 1635}
+{"method": "B0", "split": "test", "done": 850, "total": 1635}
+{"method": "B0", "split": "test", "done": 900, "total": 1635}
+{"method": "B0", "split": "test", "done": 950, "total": 1635}
+{"method": "B0", "split": "test", "done": 1000, "total": 1635}
+{"method": "B0", "split": "test", "done": 1050, "total": 1635}
+{"method": "B0", "split": "test", "done": 1100, "total": 1635}
+{"method": "B0", "split": "test", "done": 1150, "total": 1635}
+{"method": "B0", "split": "test", "done": 1200, "total": 1635}
+{"method": "B0", "split": "test", "done": 1250, "total": 1635}
+{"method": "B0", "split": "test", "done": 1300, "total": 1635}
+{"method": "B0", "split": "test", "done": 1350, "total": 1635}
+{"method": "B0", "split": "test", "done": 1400, "total": 1635}
+{"method": "B0", "split": "test", "done": 1450, "total": 1635}
+{"method": "B0", "split": "test", "done": 1500, "total": 1635}
+{"method": "B0", "split": "test", "done": 1550, "total": 1635}
+{"method": "B0", "split": "test", "done": 1600, "total": 1635}
+{"method": "B0", "split": "test", "frames": 1635, "scenes": 4, "scene_equal": {"lpips": 0.3228419213988447, "psnr": 25.231038841688775, "ssim": 0.8123965514220435, "asset_lpips": 0.40832788608744863, "asset_psnr": 17.180574317806986, "asset_ssim": 0.5712186062509059, "input_lpips": 0.38685628999001476, "input_psnr": 25.594181090874567, "input_ssim": 0.8201582842725372}, "latency_median_seconds": 0.438797302544117, "latency_p95_seconds": 0.49611471574753524, "peak_gpu_bytes": 5978448384, "timing": "VAE encode + one DiT + VAE decode; excludes disk, metrics and stats", "manifest_sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0", "checkpoint_sha256": null, "config_sha256": "0e30fdaa97d73a0f6cb82334dccb86e43072547f66c79d42f4bea0599fa61531", "initial_sha256": "f83b6b624774c7336b9c1ebef02ebc9c99c86d0fa1aaae4106d8e2019ab6f95c", "checkpoint_step": null, "diffusion_forward_calls": 1, "checkpoint_source": "official Harmonizer pkl + optional adapter", "precision": "BF16", "batch": 1, "resolution": [576, 1024], "history_frames": 0, "gpu": "4e635188-f5de-33f9-6ecb-53555a0a7c9d", "engineering_only": false, "latency_context": "shared server; concurrent external GPU workloads are not controlled", "memory_scope": "includes resident LPIPS evaluator and GT tensor; not model-only memory", "by_edit_state": {"edited": {"frames": 755, "scenes": 4, "scene_equal": {"lpips": 0.33125904263623757, "psnr": 23.929086559796456, "ssim": 0.8014376870170312, "input_lpips": 0.39479443444502454, "input_psnr": 24.280625200936107, "input_ssim": 0.8096080645142034}}, "unedited": {"frames": 880, "scenes": 4, "scene_equal": {"lpips": 0.31584865755456787, "psnr": 26.343373474797232, "ssim": 0.8220840034715884, "input_lpips": 0.3803742659062669, "input_psnr": 26.713687918143776, "input_ssim": 0.8294224013934207}}}}

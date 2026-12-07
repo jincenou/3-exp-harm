@@ -1,0 +1,98 @@
+{
+  "status": "complete",
+  "completed_utc": "2026-12-03T07:59:42.257763+00:00",
+  "goal": "Scene-type timestep experiment on frozen DiffusionHarmonizer, candidates 100/175/250/350/400",
+  "coverage": {
+    "scenes": 51,
+    "logs": 25,
+    "new400_predictions": 48700,
+    "reused_candidate_scores": 194800,
+    "total_candidate_scores": 243500
+  },
+  "requirements": {
+    "frozen_model_single_forward": "audit/protocol.json; audit/smoke.json; per-record numerical identity",
+    "all_five_candidates_complete": "audit/table_verification.json",
+    "different_scene_types_and_within_type_variation": "reports/type_curves.csv; reports/per_scene_best.csv",
+    "leave_one_log_out_global_vs_type": "reports/cv_folds.csv; reports/cv_scene_scores.csv",
+    "quality_version_shift_and_swap_cost": "reports/paired_group_version_shifts.csv; reports/paired_scene_version_shifts.csv",
+    "night_rain_same_exposure_edit_and_independence_sensitivities": "reports/sensitivity/",
+    "real_arithmetic_independent_check": "audit/real_results_verification.json",
+    "few_white_visual_examples_and_charts": "audit/visual_review.json; review/selected/; reports/figures/",
+    "teacher_readout_and_downloadable_package": "汇报摘要.md; 实验汇报_教师版.md; delivery/receipt.json"
+  },
+  "evidence": [
+    {
+      "path": "audit/protocol.json",
+      "sha256": "6faf79f76d9de5130efa03804a81cce77b589adc4fa2c4fdad9b4f4795fcc4ee"
+    },
+    {
+      "path": "audit/table_verification.json",
+      "sha256": "e9c489edeaca1a881c5a9f8353baeb25a25a6a1eadcc36d05650d42692555064"
+    },
+    {
+      "path": "audit/real_results_verification.json",
+      "sha256": "39f6ca63553ddb8a3fdb95caf9667d09a33c59a1e9f0d232a9333bfc0cc661ac"
+    },
+    {
+      "path": "audit/visual_review.json",
+      "sha256": "d478ddfa813f87deb8de1ba89bc382944e283a1c087bd7fab3f679668fbf5f2a"
+    },
+    {
+      "path": "audit/execution_lock.json",
+      "sha256": "c5c787cbd8a9d672c7d5658d985a809e0d81c55eaec06d0af85acc6ba206e522"
+    },
+    {
+      "path": "reports/summary.json",
+      "sha256": "55f47f8f1863ab199d2ec8cab042b3bdfadd5f51ee23e277b1bbd7ca3d8b8471"
+    },
+    {
+      "path": "reports/type_curves.csv",
+      "sha256": "70f910cf6d235a0f6647fcacd12f142f3e05bd8f4e735635349df78bebb104d0"
+    },
+    {
+      "path": "reports/per_scene_best.csv",
+      "sha256": "1672d6b3b892a03d0e3210bc5fe156e4775a0d97eedef2cbeace57d37e54000d"
+    },
+    {
+      "path": "reports/cv_folds.csv",
+      "sha256": "ab8dec05736a1c5fa1e4af0e748ce31072a0b690741d7db9ed8d9d1a3f639f6d"
+    },
+    {
+      "path": "reports/paired_group_version_shifts.csv",
+      "sha256": "cf2de7be979c4066564b5f8caff329e8148747223e2e8f2afbf231692dcb3af9"
+    },
+    {
+      "path": "review/selected/receipt.json",
+      "sha256": "f6ec2c8ddde2366e3e72c38dde295a3a383abba5cd2178d4dc3468fb05034d9f"
+    },
+    {
+      "path": "汇报摘要.md",
+      "sha256": "95e159e7e1ca906094e413ea95615326cdf5eeed53ab3d12b37b6ae02bd0ccf7"
+    },
+    {
+      "path": "实验汇报_教师版.md",
+      "sha256": "8a3c44483126aa7c52fb2eaf1b021d0edf52a46e5213b0b3dd9f31a98255852c"
+    },
+    {
+      "path": "delivery/receipt.json",
+      "sha256": "39bc2b4dd4272b16f1b28ff2898886885370377044a7fa3182ae4d40e00c3b50"
+    }
+  ],
+  "archive": {
+    "status": "archive_verified",
+    "created_utc": "2026-12-03T07:58:54.385795+00:00",
+    "archive": "/mnt/ojc/workplace2/dh_scene_tau/delivery/scene_tau_100_400_results_20261203.zip",
+    "bytes": 55794034,
+    "sha256": "a139f2b0d750bbfd92b89abf8359b5a5865e49aaab93d8f7556227080e90b2df",
+    "files": 119,
+    "physical_scenes": 4,
+    "overview_panels": 4,
+    "statistical_figures": 3,
+    "original_size_images": 70,
+    "report_sha256": "55f47f8f1863ab199d2ec8cab042b3bdfadd5f51ee23e277b1bbd7ca3d8b8471",
+    "verification": "ZIP CRC and every payload SHA256 matched source; no network/runtime needed to view."
+  },
+  "archive_local_markdown_links": "all_resolve",
+  "outstanding_required_work": [],
+  "scientific_limit": "探索性结果；类型收益较小且不一致；唯一夜雨 log 不支持跨 log 泛化；400 是候选区间边界；未训练选择器。"
+}

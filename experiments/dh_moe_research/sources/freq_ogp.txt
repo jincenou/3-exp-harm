@@ -1,0 +1,182 @@
+FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution (https://arxiv.org/html/2606.28745v1)
+citeturn103view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://arxiv.org/html/2606.28745v1","pattern":"projection"}); Total lines: 743
+L48:     4. 【38†9 Experiments on Adjustable SR】
+L49:     5. 【39†10 Distinction from Continual-Learning Orthogonal Projection】
+L50:     6. 【40†11 More Ablation Studies】
+L51:       1. 【41†11.1 Effect of SVD Energy Threshold (Projection Ratio)】
+L52:       2. 【42†11.2 Effect of Number of Experts and Top-$k$】
+L53:       3. 【43†11.3 Effect of FreqMoE on Expert Routing】
+L54:       4. 【44†11.4 Effect of Number of Frequency Bands ($K$)】
+L55:       5. 【45†11.5 Effect of OGP Projection Target】
+L56:       6. 【46†11.6 Effect of Applying FreqMoE to Both Branches】
+L111: For example, blur suppresses high frequencies [【92†30】, 【93†43】], Gaussian noise elevates all frequencies uniformly [【94†4】, 【95†18】], JPEG compression introduces artifacts in 8$\times$8 blocks that are visible in the frequency spectrum [【96†40】], and downsampling creates distinct aliasing patterns [【97†3】]. These observations have been utilized for various tasks such as blur detection [【98†17】, 【99†57】], noise estimation [【100†38】, 【101†46】], and quality assessment [【102†42】, 【103†51】].
+L112: Recent methods have incorporated frequency information through spectral losses [【104†24】] and frequency-domain adversarial training [【105†14】]. However, frequency features have not been systematically applied to routing in mixture of experts (MoE) architectures, which remains a significant challenge for effective routing.
+L113: Traditional gating based on spatial features may suffer from training instability and load imbalance [【106†50】, 【107†16】], leading some experts to dominate routing while others remain underutilized. Additionally, learned spatial representations may struggle to capture underlying degradation patterns without explicit structural priors [【108†82】, 【109†45】]. We address this gap by integrating explicit frequency-based degradation features into the gating mechanism.
+L114: ### 2.3 Continual Learning and Gradient Projection
+L115: Continual learning aims to acquire sequential tasks without forgetting previously acquired knowledge [【110†41】, 【111†19】]. One prominent method is Gradient Projection Memory (GPM) [【112†49】], which preserves task-specific knowledge by constraining gradient updates via subspace projection.
+L116: After learning task A, GPM extracts important parameter directions using Singular Value Decomposition (SVD) [【112†49】] and projects the gradients of subsequent tasks into the null space of this subspace to prevent interference [【113†77】, 【114†6】]. Related methods include Orthogonal Weights Modification [【113†77】] and Gradient Episodic Memory [【115†39】], both of which constrain gradient updates to preserve prior knowledge.
+L117: While these methods are widely used in classification [【114†6】, 【112†49】] and reinforcement learning [【116†67】], they have not yet been explored in ISR. Therefore, we propose orthogonal projection to real-world ISR, treating pixel-level fidelity and semantic-level enhancement as sequential learning tasks. By extracting pixel-level LoRA subspaces via SVD and projecting semantic gradients into the null space, we remove pixel-subspace gradient components that would otherwise drive redundant semantic updates.
+L118: This enables semantic LoRA to learn in an independent subspace, thereby improving perceptual quality while maintaining competitive fidelity.
+L119: ## 3 Methodology
+L120: This section first formulates the SD-based SR as a residual learning model. It then introduces our proposed FreqOrtho-SR, a novel framework designed for true subspace disentanglement and adaptive restoration in real-world ISR, aiming to achieve a better balance between fidelity and perceptual quality. In this study, we denote the low-resolution (LR) and high-resolution (HR) images as $x_{L}$ and $x_{H}$.
+L121: Their corresponding latent codes are represented as $z_{L}=\mathcal{E}(x_{L})$ and $z_{H}=\mathcal{E}(x_{H})$. We can approximate that $x_{L}\approx\mathcal{D}(z_{L})$ and $x_{H}\approx\mathcal{D}(z_{H})$, where $\mathcal{E}$ and $\mathcal{D}$ are the encoder and decoder of a pre-trained Variational Autoencoder (VAE).
+L122: 【117†Image: Refer to caption】 Figure 2: Overall architecture of our FreqOrtho-SR. The FreqMoE and Semantic LoRA modules are optimized for pixel-level and semantic-level enhancements, respectively.
+L123: FreqMoE utilizes the power of Mixture of LoRA Experts to adaptively handle diverse degradation types via FFT-based gating, while Orthogonal Gradient Projection ensures the semantic LoRA learns in a subspace orthogonal to the pixel-level representations, reducing subspace interference between fidelity and perceptual objectives.
+L124: ### 3.1 Model Formulation
+L125: Multi-step DM-based SR methods [【68†36】, 【69†59】, 【70†69】] perform $T$-step denoising to transform Gaussian noise $z_{T}$ into the HR latent $z_{H}$, conditioned on $x_{L}$. This iterative process is computationally expensive and causes instability from random noise sampling.
+L134: Second, beyond simply freezing $\Delta\theta_{pix}$ during semantic training, we additionally employ Orthogonal Gradient Projection (Sec. 【14†3.3】) to constrain semantic gradients to the null space of the pixel-level subspace, providing a mathematically stronger guarantee against fidelity degradation.
+L175: For routing, we select the top-$k$ experts per token. The gating weights are obtained by applying softmax over the selected logits:
+L176: 
+L177:  | $$g_{i}(\mathbf{x},\mathbf{f})=\begin{cases}\frac{\exp(\ell_{i})}{\sum_{j\in\text{Top-}k}\exp(\ell_{j})},&\text{if }i\in\text{Top-}k(\boldsymbol{\ell})\\
+L178: 0,&\text{otherwise}\end{cases}$$  |  | (6)
+L179: $\text{Top-}k(\boldsymbol{\ell})$ returns the indices of $k$ largest logits. This sparse routing lowers computation over dense mixtures while still enabling complementary expert collaboration when useful. For stable training, we initialize $\mathbf{W}_{g}$ with small random values ($\sigma{=}0.01$) and set the output layer of $\phi$ to zero, so the gating starts from near-uniform routing and gradually learns degradation-specific specialization.
+L180: To address expert collapse in MoE frameworks [【107†16】, 【125†37】, 【126†11】], we employ the Load Balancing Loss (LBL) [【107†16】], which encourages uniform expert utilization by linking the frequency of expert selection to the routing weights each expert receives. Let $f_{i}$ be the fraction of tokens directed to expert $i$, $P_{i}$ denote the average routing probability for expert $i$, and $N$ be the total number of experts.
+L181: The LBL is defined as: $\mathcal{L}_{lbl}=\alpha\cdot N\cdot\sum_{i=1}^{N}f_{i}\cdot P_{i}.$
+L182: ### 3.3 Orthogonal Gradient Projection
+L183: #### Problem formulation.
+L184: 
+L185: A core challenge in decoupled real-world ISR is ensuring that distinct adapters capture truly independent features. We have identified a fundamental phenomenon in subspace interference: when a semantic-level adapter is trained on top of an existing fidelity-level module, the optimization process often collapses into the subspace already covered by the fidelity weights.
+L186: Formally, consider the joint inference state $\theta_{full}=\{\theta_{sd},\Delta\theta_{pix},\Delta\theta_{sem}\}$. While $\Delta\theta_{pix}$ is optimized for structural alignment, the subsequent optimization of $\Delta\theta_{sem}$ lacks a mechanism to prevent it from re-learning structural features that are already encoded in $\Delta\theta_{pix}$.
+L187: If the update directions of the semantic LoRA are not constrained to be orthogonal to the fidelity subspace, the model suffers from representational redundancy. This redundancy wastes the model’s limited rank capacity on repetitive structural information instead of capturing novel perceptual textures. This prevents the model from reaching the optimal or near-optimal boundary of the perception-fidelity trade-off, irrespective of the parameter budget.
+L188: To address this issue, we propose explicitly isolating these objectives by projecting semantic updates into the null space of the fidelity manifold.
+L189: #### Subspace extraction via SVD.
+L190: 
+L191: After the first phase, we extract the pixel-level subspace for each layer using Singular Value Decomposition (SVD) [【112†49】]. For a layer with weight $W$, the pixel LoRA introduces a change $\Delta W_{pix}=B_{pix}A_{pix}\in\mathbb{R}^{d_{out}\times d_{in}}$. In a MoE framework with $N$ experts, we concatenate all expert weight changes to capture the union of their subspaces:
+L192:  | $$\Delta W_{all}=[\Delta W_{1}\mid\Delta W_{2}\mid\dots\mid\Delta W_{N}]\in\mathbb{R}^{d_{out}\times(N\cdot d_{in})}$$  |
+L193: 
+L194: We then perform SVD on $\Delta W_{all}=U\Sigma V^{T}$ and retain the top $\tilde{k}$ singular vectors that account for 95% of the energy:
+L195: 
+L196:  | $$\tilde{k}=\text{arg min}_{\tilde{k}}\left\{\frac{\sum_{i=1}^{\tilde{k}}\sigma_{i}^{2}}{\sum_{j}\sigma_{j}^{2}}\geq 0.95\right\}$$  |
+L197: The truncated left singular matrix $U_{\tilde{k}}\in\mathbb{R}^{d_{out}\times\tilde{k}}$ defines the essential pixel subspace preserved for Phase 2. This SVD is performed only once offline between training phases, not per iteration, and operates on relatively small matrices. On our hardware, the entire SVD extraction across all layers completes in under 5 seconds, introducing negligible overhead relative to the total training time.
+L198: Ablations on the SVD energy threshold are provided in Sec. 11 of the supplementary materials.
+L199: #### Gradient projection during semantic LoRA training.
+L200: 
+L201: During the second phase, we register backward hooks on all semantic LoRA $B$ weight matrices. When gradients are computed, the hook projects them into the null space of $U_{\tilde{k}}$:
+L202: 
+L203:  | $$G_{ortho}=G-U_{\tilde{k}}(U_{\tilde{k}}^{T}G),$$  |  | (7)
+L204: where $G\in\mathbb{R}^{d_{out}\times r}$ is the original gradient of the LoRA $B$ weight. Since $U_{\tilde{k}}$ has orthonormal columns ($U_{\tilde{k}}^{T}U_{\tilde{k}}=I$), it follows that $U_{\tilde{k}}^{T}G_{ortho}=0$, ensuring that the semantic gradient has zero component along the pixel-level subspace directions and removing pixel-subspace gradient interference.
+L205: As a result, the semantic LoRA is guided to learn in a subspace independent of the pixel-level representations, enabling more effective perceptual enhancement. The projection is computationally efficient with negligible overhead. The projection target choice is further justified and ablated in Sec. 11 of the supplementary materials.
+L206: ### 3.4 Training Strategy
+L207: 
+L208: The loss design in both phases builds upon the combination of $\mathcal{L}_{2}$, $\mathcal{L}_{lpips}$, and $\mathcal{L}_{csd}$ losses, which has been shown effective for balancing pixel-level fidelity and semantic enhancement in diffusion-based SR [【76†68】, 【73†52】]. We further use an intermediate SVD extraction step to enable orthogonal gradient projection.
+L209: Phase 1 - FreqMoE Training. In the first phase, we train the FreqMoE module using the $\mathcal{L}_{2}$ loss to measure pixel-level fidelity between the predicted HQ image and ground truth, combined with the load balancing loss $\mathcal{L}_{lbl}$ (Sec. 【11†3.2】) to encourage balanced expert utilization. All FreqMoE parameters $\Delta\theta_{pix}$ are updated in this phase while the pre-trained SD parameters $(\theta_{sd})$ remain frozen.
+L210: SVD-based subspace extraction. Between the two training phases, we extract the pixel-level subspace from the learned FreqMoE weights via SVD as described in Sec. 【14†3.3】. The resulting orthogonal bases $U_{\tilde{k}}$ are stored and used to construct the projection operators for Phase 2.
+L211: Phase 2 - Semantic LoRA Training with OGP. In this phase, we train the semantic-level LoRA $\{\Delta\theta_{sem}\}$ while keeping both the pre-trained SD $\theta_{sd}$ and the pixel-level FreqMoE $(\Delta\theta_{pix})$ frozen.
+L212: The training objective combines three complementary losses: $\mathcal{L}_{2}$ loss to maintain pixel-level consistency, $\mathcal{L}_{lpips}$ loss to align high-level features with a pre-trained VGG for perceptual quality, and $\mathcal{L}_{csd}$ loss to leverage semantic priors from the pre-trained SD for detail enhancement. Detailed loss configurations are provided in Sec. 6 of the supplementary materials.
+L213: Critically, during backpropagation, we employ the orthogonal gradient projection (Sec. 【14†3.3】) to all gradients flowing into the semantic LoRA $B$ matrices, ensuring the semantic LoRA learns in a subspace orthogonal to the pixel-level representations.
+L311: #### Subspace orthogonality analysis.
+L312: 
+L313: 【147†Image: Refer to caption】 Figure 5: Per-layer projection energy ratio onto the pixel-level subspace.
+L413: Sec. 【35†6】: Implementation details including training configurations, hardware setup, and hyperparameters.
+L414: 
+L415:   * •
+L416: 
+L417: Sec. 【36†7】, 【37†8】: Extended comparisons with GAN-based and multi-step DM-based methods.
+L418: 
+L419:   * •
+L420: 
+L421: Sec. 【38†9】: Experiments on adjustable SR with pixel-semantic guidance scales.
+L422: 
+L423:   * •
+L424: 
+L425: Sec. 【39†10】: Distinction between our orthogonal gradient projection and continual-learning orthogonal projection methods.
+L426: 
+L427:   * •
+L428: Sec. 【40†11】: Additional ablation studies on SVD energy threshold, number of experts and top-$k$, FreqMoE expert routing, number of frequency bands, OGP projection target, and effect of applying FreqMoE to both branches.
+L429: 
+L534: ## 10 Distinction from Continual-Learning Orthogonal Projection
+L535: 
+L536: Orthogonal gradient projection is a well-established technique in continual learning [【113†77】, 【186†15】, 【112†49】, 【187†60】], where it is used to prevent catastrophic forgetting: the subspace of previous tasks is identified from input activations or accumulated gradient directions, and new-task gradients are projected into the null space of that subspace so that previously learned knowledge is preserved.
+L537: 
+L538: While the projection formula,
+L542: (i) Subspace from weight deltas of MoE experts, not from activations or gradients. Continual-learning methods typically construct the protected subspace from input activations [【113†77】] or gradient outer products [【186†15】] accumulated over training. These proxies characterize what the network has seen, not what the network has learned to do. In contrast, we first concatenate the weight deltas across all $N$ FreqMoE experts and then perform SVD to extract the pixel-level subspace:
+L543:  | $$\Delta W_{all}=[\Delta W_{1}\mid\cdots\mid\Delta W_{N}]\in\mathbb{R}^{d_{out}\times(N\cdot d_{in})},\quad\Delta W_{all}=U\Sigma V^{T},$$  |  | (12)
+L544: where the top $\tilde{k}$ left singular vectors $U_{\tilde{k}}\in\mathbb{R}^{d_{out}\times\tilde{k}}$ capture the output directions that the pixel-level module has learned to modify, providing a direct characterization of the fidelity subspace and serving as the projection basis $U_{\tilde{k}}$ in Eq. (【188†11】). Moreover, concatenation naturally accounts for the union of all expert subspaces, which is specific to our MoE architecture and has no counterpart in standard continual-learning formulations.
+L545: (ii) LoRA-aware projection: $B$-only sufficiency. Because our adapters use the LoRA parameterization $\Delta W=BA$, orthogonality of the full weight change,
+L546: 
+L547:  | $$U_{\tilde{k}}^{T}\Delta W_{sem}=U_{\tilde{k}}^{T}(B_{sem}A_{sem})=(U_{\tilde{k}}^{T}B_{sem})\,A_{sem}=\mathbf{0},$$  |  | (13)
+L548: is guaranteed by projecting only the $B$ matrix gradients, regardless of $A$ (see Sec. 【45†11.5】 for the formal argument and ablation). This structural insight, arising from the low-rank factorization, is absent in continual-learning methods that operate on full-rank weight matrices.
+L549: (iii) Objective: specialization, not forgetting prevention. Taken together, the above technical choices reflect a fundamentally different objective. In continual learning, projection protects previously learned tasks from being overwritten. In our setting, the pixel-level FreqMoE and the semantic LoRA are co-existing branches that operate simultaneously at inference.
+L550: The projection enforces that these two branches capture complementary information rather than collapsing into the same subspace, directly addressing the representational redundancy problem identified in Sec. 3.3 of the main paper.
+L551: ## 11 More Ablation Studies
+L552: ### 11.1 Effect of SVD Energy Threshold (Projection Ratio)
+L553: The SVD energy threshold $\tau$ controls how many singular vectors define the pixel-level subspace $U_{\tilde{k}}$, where $\tilde{k}$ denotes the average number of retained singular vectors across all LoRA layers. A higher $\tau$ retains more singular vectors (larger $\tilde{k}$), yielding a more complete description of the pixel-level subspace and thus a stricter orthogonal constraint on semantic LoRA updates. Results on the RealSR dataset are shown in Table 【189†8】.
+L554: Table 8: Ablation study on SVD energy threshold (projection ratio) of the OGP module on the RealSR dataset. The threshold $\tau$ controls the fraction of singular value energy retained for the pixel-level subspace. The best results are highlighted in red.
+L555: $\tau$  | $\tilde{k}$ (avg.)  | PSNR$\uparrow$  | SSIM$\uparrow$  | LPIPS$\downarrow$  | DISTS$\downarrow$  | FID$\downarrow$  | NIQE$\downarrow$  | CLIPIQA$\uparrow$  | MUSIQ$\uparrow$  | MANIQA$\uparrow$
+L556: --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+L557: 0.80  | 5.78  | 26.34  | 0.7517  | 0.2526  | 0.1950  | 112.93  | 5.49  | 0.6556  | 68.72  | 0.6529
+L558: 0.85  | 6.68  | 26.25  | 0.7515  | 0.2540  | 0.1971  | 113.17  | 5.49  | 0.6594  | 68.86  | 0.6548
+L559: 0.90  | 7.79  | 26.35  | 0.7508  | 0.2620  | 0.2003  | 115.52  | 5.70  | 0.6621  | 68.76  | 0.6507
+L560: 0.95  | 9.20  | 26.27  | 0.7481  | 0.2537  | 0.1951  | 108.91  | 5.32  | 0.6630  | 69.39  | 0.6586
+L561: 0.99  | 11.48  | 26.55  | 0.7579  | 0.2545  | 0.1975  | 114.22  | 5.57  | 0.6496  | 68.62  | 0.6500
+L562: The results reveal a clear and systematic trade-off controlled by $\tau$. Lower thresholds ($\tau{=}0.80$, $\tilde{k}{\approx}5.78$) impose a looser orthogonal constraint, allowing the semantic LoRA to partially overlap with the pixel-level subspace; this preserves slightly better fidelity metrics (best LPIPS and DISTS) but limits perceptual improvement.
+L563: As $\tau$ increases, the constraint becomes stricter and the semantic LoRA is forced to learn in a truly independent subspace, progressively improving perceptual quality. At $\tau{=}0.95$ ($\tilde{k}{\approx}9.20$), the model achieves the best FID (108.91), NIQE (5.32), and all no-reference scores (CLIPIQA, MUSIQ, MANIQA), while the fidelity degradation remains marginal compared to the best.
+L564: Interestingly, pushing the threshold further to $\tau{=}0.99$ ($\tilde{k}{\approx}11.48$) yields the highest PSNR (26.55 dB) and SSIM (0.7579), but at the cost of notably degraded perceptual metrics across the board. This suggests that an overly strict constraint leaves too little room for the semantic LoRA to learn meaningful perceptual improvements, effectively over-preserving the pixel-level subspace.
+L565: This controlled trade-off validates the OGP design: the orthogonal projection effectively decouples the two learning objectives, and $\tau{=}0.95$ provides the best overall perception-fidelity balance, which we adopt as the default setting.
+L566: ### 11.2 Effect of Number of Experts and Top-$k$
+L567: 
+L568: We study the impact of the number of LoRA experts $N$ and the top-$k$ routing parameter on FreqMoE performance. Table 【190†9】 evaluates different configurations on the RealSR dataset. Our default setting uses $N{=}4$ experts with top-$k{=}2$ routing.
+L569: 
+L570: Table 9: Ablation study on the number of experts ($N$) and top-$k$ routing in FreqMoE on the RealSR dataset. The best results are highlighted in red and the second best in blue.
+L607: ### 11.5 Effect of OGP Projection Target
+L608: 
+L609: By default, OGP projects gradients only on the semantic LoRA $B$ matrices (up-projection, $B_{sem}\in\mathbb{R}^{d_{out}\times r}$). We first provide a theoretical justification for this choice, then validate it empirically.
+L614: Conversely, projecting only $A_{sem}$ gradients using the right singular vectors $V_{\tilde{k}}$ does not provide the same guarantee. Even if $A_{sem}$ lies in the null space of $V_{\tilde{k}}^{T}$, the product $U_{\tilde{k}}^{T}B_{sem}A_{sem}$ can still be nonzero whenever $B_{sem}$ has components along $U_{\tilde{k}}$. Hence, $B$-only projection is both necessary and sufficient for output-space orthogonality, while $A$-only projection is neither.
+L616: Table 11: Ablation study on OGP projection target on RealSR. “$B$ only” (default) projects semantic gradients onto the null space of $U_{\tilde{k}}$ for $B$ matrices. “Both $A$ and $B$” additionally projects $A$ matrix gradients onto the null space of $V_{\tilde{k}}$. The best results are highlighted in red.
+L622: These results are consistent with the theoretical analysis above. Projecting $B$ alone already provides a complete orthogonality guarantee (Eq. (【196†14】)), so the additional $A$-projection does not further reduce subspace interference but instead over-constrains the semantic LoRA’s learning capacity.
+L645: Future works. Our results demonstrate that orthogonal gradient projection is a promising principle for mitigating subspace interference between pixel-fidelity and semantic-enhancement objectives in real-world SR. While null-space projection has been extensively studied in continual learning [【112†49】, 【113†77】, 【115†39】], its application to multi-objective image super-resolution remains largely unexplored, and we believe there is significant room for further investigation.
+--------------------------------------------------------------------------------
+FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution (https://arxiv.org/html/2606.28745v1)
+citeturn103view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://arxiv.org/html/2606.28745v1","pattern":"Table 4"}); Total lines: 743
+L302: FreqMoE with spatial-only gating (i.e., without frequency features) in the second row already improves fidelity (PSNR $+0.87$ dB, SSIM $+0.015$), showing the benefit of multi-expert capacity. Adding frequency-guided routing (first row) further improves LPIPS and FID, confirming that FFT-based degradation signatures provide a more discriminative routing signal than spatial features alone. OGP (third row) also independently reduces FID, even without multi-expert routing.
+L303: The complete FreqOrtho-SR (last row), which combines FreqMoE and OGP, achieves the best DISTS, FID, NIQE, and MANIQA scores among all variants, with a slight PSNR trade-off as OGP constrains the semantic LoRA to an independent subspace. The significant FID improvement confirms better output distribution, validating that OGP effectively mitigates subspace-level redundancy.
+L304: Table 4: Ablations on the RealSR dataset. We validate the effectiveness of each proposed component. The best results are highlighted in red.
+L305: MoE  | Freq  | OGP  | PSNR$\uparrow$  | SSIM$\uparrow$  | LPIPS$\downarrow$  | DISTS$\downarrow$  | FID$\downarrow$  | NIQE$\downarrow$  | MANIQA$\uparrow$
+L306: --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+L307: $\surd$  | $\surd$  | $\times$  | 26.3097  | 0.7520  | 0.2517  | 0.1968  | 111.45  | 5.4812  | 0.6510
+L308: $\surd$  | $\times$  | $\times$  | 26.3718  | 0.7571  | 0.2584  | 0.2017  | 118.35  | 5.678  | 0.6560
+L309: $\times$  | $\times$  | $\surd$  | 26.1992  | 0.7432  | 0.2651  | 0.2021  | 113.39  | 5.4390  | 0.6557
+L310: $\surd$  | $\surd$  | $\surd$  | 26.27  | 0.7481  | 0.2537  | 0.1951  | 108.91  | 5.3200  | 0.6586
+L311: #### Subspace orthogonality analysis.
+L312: 
+L313: 【147†Image: Refer to caption】 Figure 5: Per-layer projection energy ratio onto the pixel-level subspace.
+L314: To directly verify that OGP enforces subspace independence and explain the perceptual gains when adding OGP to FreqMoE in Table 【146†4】 (row 1 vs. last row), we measure the per-layer projection energy ratio $\frac{\|U_{\tilde{k}}^{(l)\top}\Delta W_{sem}^{(l)}\|_{F}^{2}}{\|\Delta W_{sem}^{(l)}\|_{F}^{2}}$, which quantifies how much of the semantic LoRA weights lie within the pixel-level subspace (lower is better).
+L315: As shown in Fig. 【148†5】, the overlap without OGP is highly non-uniform: the output layer reaches 87% and encoder attention layers up to 32%, meaning nearly all semantic capacity at those layers redundantly duplicates pixel-level features. OGP suppresses the overlap to near-zero across all 258 layers, confirming that the semantic LoRA learns in a truly independent subspace, thereby improving perceptual metrics DISTS, FID, NIQE, and MANIQA simultaneously.
+L316: ## 5 Conclusion
+L317: We propose FreqOrtho-SR, a one-step diffusion framework that introduces two novel principles for real-world image super-resolution. FreqMoE introduces frequency-domain degradation signatures as a principled routing signal for expert specialization, yielding stable and interpretable gating without additional learned feature extractors. OGP bridges continual learning with multi-objective SR optimization, providing a provable orthogonality guarantee that moves beyond simple parameter freezing.
+L440: As described in Sec. 3.4 of the main paper, training proceeds in two phases. In Phase 1 (Pixel LoRA Training), the FreqMoE module is trained with:
+L441: 
+L442:  | $$\mathcal{L}_{\text{phase1}}=\lambda_{l2}\,\mathcal{L}_{2}+\lambda_{lbl}\,\mathcal{L}_{lbl}.$$  |  | (9)
+L443: 
+L444: After Phase 1, we extract the pixel-level subspace via SVD (Sec. 3.3 of the main paper). In Phase 2 (Semantic LoRA Training with OGP), the semantic LoRA is trained under orthogonal gradient projection with:
+L445:  | $$\mathcal{L}_{\text{phase2}}=\lambda_{l2}\,\mathcal{L}_{2}+\lambda_{lpips}\,\mathcal{L}_{lpips}+\lambda_{csd}\,\mathcal{L}_{csd}.$$  |  | (10)
+L446: All training is conducted on 8 NVIDIA A100 (40 GB) GPUs with FP16 mixed precision using the Accelerate framework. We use the AdamW optimizer with $\beta_{1}{=}0.9$, $\beta_{2}{=}0.999$, $\epsilon{=}10^{-8}$, and weight decay $10^{-2}$. The learning rate is set to $5\times 10^{-5}$ with a constant schedule after 500 warmup steps, shared across both phases. In Phase 2, the CFG scale is set to 1.0 with timestep ratios sampled from $[0.02,0.98]$.
+L447: Table 【180†4】 provides a complete summary of all hyperparameters.
+L448: Table 4: Summary of key hyperparameters for FreqOrtho-SR.
+L449: Category  | Parameter  | Value
+L450: Training  | Optimizer  | AdamW ($\beta_{1}{=}0.9$, $\beta_{2}{=}0.999$, $\epsilon{=}10^{-8}$)
+L451: Learning rate  | $5\times 10^{-5}$ (constant, 500 warmup steps)
+L452: Weight decay  | $10^{-2}$
+L453: Batch size  | 16 (2 per device $\times$ 8 GPUs)
+L454: Training iterations  | 4K (Phase 1) + 26K (Phase 2)
+L455: Mixed precision  | FP16
+L456: FreqMoE  | Number of experts ($N$)  | 4
+L457: Top-$k$ routing  | 2
+L458: LoRA rank (pixel)  | 4
+L459: Number of frequency bands ($K$)  | 4
+L460: Frequency feature dimension ($d_{f}$)  | 7 ($K{+}3$)
+L461: Semantic LoRA  | LoRA rank (semantic)  | 4
+L462: SVD energy threshold ($\tau$)  | 0.95
+L463: Loss weights  | $\lambda_{l2}$ (both phases)  | 1.0
+L464: $\lambda_{lpips}$ (Phase 2 only)  | 2.0
+L465: $\lambda_{csd}$ (Phase 2 only)  | 1.0
+L466: $\lambda_{lbl}$ (Phase 1 only)  | 0.01
+L467: ## 7 Comparison with GAN-based Methods
+L468: 
+L469: We compare FreqOrtho-SR with three GAN-based SR methods: RealESRGAN [【59†61】], BSRGAN [【58†78】], and LDL [【57†34】] in Table 【181†5】. FreqOrtho-SR achieves the best no-reference metrics (NIQE, CLIPIQA, MUSIQ, MANIQA) and the best LPIPS across all three datasets, while maintaining competitive fidelity (PSNR, SSIM) and DISTS.
+L470: Table 5: Quantitative comparison with GAN-based SR methods on synthetic and real-world test datasets. The best and the second-best results are highlighted in red and blue, respectively.
+L471: Datasets  | Methods  | PSNR$\uparrow$  | SSIM$\uparrow$  | LPIPS$\downarrow$  | DISTS$\downarrow$  | FID$\downarrow$  | NIQE$\downarrow$  | CLIPIQA$\uparrow$  | MUSIQ$\uparrow$  | MANIQA$\uparrow$
+L472: --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+L473: RealSR  | RealESRGAN  | 25.69  | 0.7616  | 0.2727  | 0.2063  | 135.18  | 5.83  | 0.4449  | 60.18  | 0.5487
+L474: BSRGAN  | 26.39  | 0.7654  | 0.2670  | 0.2121  | 141.28  | 5.66  | 0.5001  | 63.21  | 0.5399
+

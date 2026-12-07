@@ -1,0 +1,280 @@
+任务背景
+
+我们正在进行面向闭环自动驾驶仿真的二维单步生成式修复研究，基于 OmniSim 渲染图像和 DiffusionHarmonizer，同时改善背景重建伪影与插入资产不协调的问题，并保持场景内容、几何结构及时序一致性。
+
+目前已经完成多个模型改进实验，需要将所有实验的评测指标统一至组内已有评测协议，确保能够与其他成员的实验结果直接比较。
+
+本次任务只测试以下七项指标，不额外扩充评价指标：
+
+FID ↓、FVD ↓、FID-A* ↓、LPIPS ↓、DINO ↑、Temporal ↑、Geometry ↓。
+1. 首先核查并复现已有评测协议
+已有组内实验结果如下：
+Method	FID ↓	FVD ↓	FID-A* ↓	LPIPS ↓	DINO ↑	Temporal ↑	Geometry ↓
+H1	18.25	88.58	70.09	0.22441	0.93580	0.96734	4.095
+单视角 CLP	18.89	93.03	66.55	0.22359	0.93348	0.96751	3.898
+单视角 GVR	18.18	91.02	69.91	0.22369	0.93546	0.96731	4.480
+跨视角 Query	18.01	90.25	67.81	0.22440	0.93534	0.96731	4.066
+跨视角共享双边网格	17.95	87.79	68.74	0.22478	0.93677	0.96715	3.708
+
+优先在服务器现有工程、团队仓库、历史分支、评测脚本、实验日志、配置文件及评测结果目录中，查找产生上述结果的原始评测实现。
+
+重点检索以下关键词：
+fid_a
+fid_asset
+FID-A*
+fvd
+i3d
+lpips
+dino
+temporal
+flickering
+warping
+geometry
+reprojection
+bilateral
+H1
+0.96734
+0.93580
+70.09
+
+
+找到原始评测代码后，直接复用其模型权重、数据清单、预处理、裁剪方式、计算公式和聚合方式。
+
+优先使用 H1 已有预测结果进行评测复现，而不是重新训练 H1。核对重新计算的七项指标能否与历史结果在合理数值误差及显示精度内保持一致。
+
+不允许通过调整参数、样本筛选规则或缩放系数来强行拟合历史结果。
+2. 统一评测数据
+对当前所有需要比较的模型使用同一份冻结的测试集清单。
+
+每个样本至少需要能够定位：
+scene_id
+sequence_id
+camera_id
+timestamp
+frame_id
+input_path
+gt_path
+prediction_path
+asset_bbox / asset_mask
+asset_id
+
+
+如果当前数据组织方式不同，可以根据已有工程调整字段名称，但必须保证图像、相机、时间戳和资产之间严格对应。
+
+FID、FVD、FID-A 的真实参考集合必须固定；LPIPS 的 GT 必须与预测图像严格配对；DINO、Temporal、Geometry 的参考对象必须按照原始评测协议确定。
+
+不允许不同方法使用不同测试样本，不允许因为某个模型修复效果较差而跳过该样本，也不允许把未经编辑的普通渲染结果直接当作真实 GT。
+
+对于重新插入原始资产且相机位姿相同的场景，可以使用对应的实拍图像作为配对 GT。对于新轨迹、外来资产插入等不存在对齐 GT 的情况，不允许计算伪配对 LPIPS。
+3. FID 测试
+使用固定权重的 Inception-v3 网络提取全图 Pool3 层 2048 维特征。
+
+分别提取整个测试集中所有修复图像和真实参考图像的特征，计算特征均值、协方差及 Fréchet Distance。
+
+推荐参考实现：
+
+https://github.com/mseitzer/pytorch-fid
+
+https://github.com/GaParmar/clean-fid
+
+具体要求：
+- 优先使用 H1 的原始实现及版本。
+- 固定图像分辨率、RGB 转换和 resize 方式。
+- 所有方法共用相同 GT 特征统计量。
+- 计算整个测试集合的 FID，禁止逐图计算 FID 后平均。
+- 保存实际参与评测的图像数量和特征缓存。
+- 样本数不足时记录有限样本偏差，不擅自降低特征维数。
+4. FVD 测试
+使用固定的预训练 I3D 网络提取真实视频片段与修复视频片段的时空特征，并计算 Fréchet Distance。
+
+参考实现：
+
+https://github.com/google-research/google-research/tree/master/frechet_video_distance
+
+先检查现有评测工程中的 FVD-16 实现。此前实验曾使用 28 个视频片段、每段 16 帧以及 I3D 400 维特征，但尚不能确定这是不是 H1 的评测配置。
+
+必须核实并统一：
+clip_length: 根据原始协议确定
+clip_stride: 根据原始协议确定
+fps: 根据原始协议确定
+i3d_checkpoint: 根据原始协议确定
+feature_dimension: 根据原始协议确定
+preprocessing: 根据原始协议确定
+
+
+每个片段必须来自同一场景、同一相机、时间连续的真实序列。
+
+禁止跨相机拼接、跨场景拼接、随意重复帧补齐或者将不连续的随机图像组成视频。
+
+若当前模型缺少对应长序列输出，则仅对缺失的序列进行补充推理，保持其原有模型设置，不重新训练。
+
+真实与生成视频必须使用完全一致的片段起点、帧数、时间间隔及预处理方式。
+5. FID-A* 测试
+FID-A 的基本定义是对资产局部裁剪后的图像集合计算 FID。
+
+参考论文与代码：
+
+R3D2：
+
+https://arxiv.org/html/2506.07826v1
+
+SPVC：
+
+https://github.com/Li00147/SPVC/tree/main/evaluation
+
+重点核查 H1 中 FID-A* 的星号具体含义，包括是否只评价插入资产、是否使用固定 BBox、是否采用联合 BBox、是否包含 padding，以及真实资产参考集合的构造方式。
+
+如果找到原始实现，严格复用。
+
+如果无法找到原始实现，可以准备以下新协议，但不得将其直接冒充 H1 的 FID-A*：
+
+使用 OmniSim 数据中已有的资产投影 BBox 或 Mask 确定可见插入资产的裁剪区域，每个有效资产单独裁剪，使用固定的裁剪规则和 padding，对所有模型采用完全相同的区域。真实参考图像使用对应真实资产裁剪；若资产不存在配对 GT，则构建固定且类别、视角和尺寸分布尽量一致的真实资产参考库。
+
+对裁剪后的真实资产集合及修复资产集合使用同一 Inception 特征提取器计算 FID。
+
+必须保存裁剪区域坐标、资产 ID、裁剪数量、过滤规则及参考集合清单。
+
+不允许根据不同模型的输出质量动态改变资产裁剪范围或跳过修复失败的资产。
+6. LPIPS 测试
+使用官方 LPIPS 实现：
+
+https://github.com/richzhang/PerceptualSimilarity
+
+首先核查 H1 使用的是 VGG 还是 AlexNet，以及评价分辨率、全图或 ROI、聚合方式。
+
+若未发现历史配置，新协议默认延续我们此前使用的 VGG LPIPS：
+import lpipsmetric = lpips.LPIPS(    net="vgg",    version="0.1").eval().cuda()with torch.no_grad():    score = metric(pred, gt)
+
+
+
+输入为 BCHW 格式的 RGB 图像，数值归一化至 [-1,1]。
+
+逐张计算修复结果与对应真实 GT 的 LPIPS，然后按固定规则汇总。
+
+不使用训练阶段的 LPIPS clamp、loss weight 或其他损失处理方式。评测必须输出原始 LPIPS 数值。
+
+本次仅保留原协议对应的一个 LPIPS 主指标，不增加其他 LPIPS 变体。
+7. DINO 测试
+参考 DiffusionHarmonizer 和 DINOv2 官方实现：
+
+https://arxiv.org/html/2602.24096v1
+
+https://github.com/facebookresearch/dinov2
+
+优先确认 H1 的 DINO 是全图特征余弦相似度，还是 Patch 自相似矩阵构造的结构相似度。
+
+必须核查以下内容：
+DINO / DINOv2 / DINOv3
+模型 checkpoint
+CLS Token / Patch Token
+特征提取层
+cosine similarity / structure similarity
+reference = input / GT
+resize / normalization
+aggregation
+
+
+如果原始实现为全图特征余弦相似度，则分别提取修复图像和参考图像的特征，进行 L2 归一化后计算余弦相似度，最终取平均。
+
+如果原始实现为 DINO Structure Similarity，则严格复用其 Patch 特征提取、自相似矩阵计算、距离转换为相似度的公式。
+
+如果无法找到原始协议，新协议默认使用 DINOv2 ViT-B/14 的 CLS 特征余弦相似度，以未修复的同一帧输入作为参考，评价和谐化前后场景内容保持程度。
+
+新协议必须明确标记，不得直接与原 H1 DINO 比较。
+8. Temporal 测试
+参考 DiffusionHarmonizer 的 VBench++ temporal flickering 指标：
+
+https://arxiv.org/html/2602.24096v1
+
+https://github.com/Vchitect/VBench/blob/master/vbench/temporal_flickering.py
+
+重点核实 H1 的 Temporal 是否使用相邻帧像素变化、运动补偿后的误差或视觉特征相似度，以及是否进行了分数归一化。
+
+如果采用 VBench Temporal Flickering，则其基本计算方式为：
+frames = frames.float() / 255.0temporal = 1.0 - (    frames[1:] - frames[:-1]).abs().mean()
+
+
+
+此处假设输入原本为 [0,255] 范围，且属于同一个视频片段。
+
+按原始协议计算每段视频的时序分数，并进行统一汇总。
+
+如果原始实现使用光流进行运动补偿，则必须核实光流模型、权重、参考图像来源、遮挡 Mask、Warp 操作、有效像素范围及最终分数转换方式。
+
+如果无法找到原始协议，可将上述 VBench 原始分数作为新协议的候选，但必须注明其受到驾驶场景正常运动影响的局限，不得解释为纯粹的闪烁误差。
+
+本次不同时输出多个 Temporal 变体。
+9. Geometry 测试
+Geometry 不存在唯一标准定义，因此必须优先核实 H1 的原始评测实现。
+
+重点核查：
+geometry_reference
+geometry_model
+geometry_error_formula
+geometry_error_unit
+geometry_scale
+valid_region
+matching_rule
+aggregation
+
+
+必须明确 Geometry 的 4.095 究竟代表什么，包括其物理含义、数值单位和缩放系数。
+
+如果原始评测代码不可获得，可参考 DriveDreamer4D：
+
+https://github.com/GigaAI-research/DriveDreamer4D
+
+利用现有 OmniSim 三维资产标注、相机内外参，将交通参与者的三维边界框投影至二维图像中，再使用固定权重的检测器获取修复后的车辆 BBox。
+
+对参考 BBox 和预测 BBox 进行匹配，计算 IoU。未成功匹配的有效参考车辆记为 IoU=0。
+
+新协议可定义车辆几何误差为：
+geometry = 100 * (1 - mean_matched_iou)
+
+
+
+检测器权重、类别范围、置信度阈值、NMS 阈值、匹配方式及可见性筛选规则必须固定，且不得针对不同方法单独调整。
+
+该定义只衡量车辆几何保持，不能代表所有道路及背景几何，且不是已经确认的 H1 Geometry 公式。
+
+如果不能确认原始 Geometry 协议，则将该项标记为待核验，不允许直接填入原 H1 对比表。
+10. 正式评测执行要求
+在完成评测协议核验后，统一评测当前已有实验，包括原始输入、原版 DiffusionHarmonizer、普通微调模型，以及已经完成的多专家、门控、自适应时间步、时序和跨视角相关实验模型。
+
+已经保存的、满足评测协议要求的预测结果直接复用，避免重复推理。
+
+对于缺少预测结果的模型，仅补充需要的测试集推理。
+
+不修改现有训练参数、模型权重、训练数据和网络结构。此次任务仅负责统一推理及评测。
+
+如果历史实验使用不同的测试集，则必须在统一测试集重新推理或重新评测，而不是直接拼接此前不同数据集上的数值。
+
+可以利用现有 GPU 资源并行提取特征，并共享真实图像特征、真实视频特征、资产裁剪信息及其他固定参考信息。最终由全局特征统计量计算 FID、FVD、FID-A，不能简单平均各 GPU 单独计算的 FID。
+11. 最终交付结果
+最终主表严格限定以下七项指标：
+Method	FID ↓	FVD ↓	FID-A* ↓	LPIPS ↓	DINO ↑	Temporal ↑	Geometry ↓
+Input							
+Original DH							
+Fine-tuned DH							
+Current experiments							
+
+根据服务器上实际已有的实验替换模型名称。
+
+额外保存以下复现材料，但不增加主表评价指标：
+evaluation/
+├── protocol.yaml
+├── evaluation_manifest.jsonl
+├── metrics_summary.csv
+├── metrics_summary.json
+├── evaluate.py
+├── run_evaluation.sh
+└── evaluation_report.md
+
+
+最终报告必须说明每项指标的实际公式、原始代码来源、预训练权重、评价区域、参考对象、数据量及聚合方式。
+
+明确区分已经成功复现的指标、尚未核实原协议的指标和新定义的指标。
+
+如果 H1 原协议无法获得，应继续完成已经明确的指标评测，并单独保存新协议结果，不要因为个别指标缺失而阻塞整个评测任务，也不要伪造能够与 H1 直接比较的结论。
+
+最终目标是建立一套组内统一、可复现、后续能够重复使用的七项指标评测体系，而不是重新发明一套指标。

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "split": "test",
+  "label": "mean",
+  "shard": 2,
+  "shards": 4,
+  "manifest_path": "/mnt/ojc/workplace2/dh_scene/data/test.jsonl",
+  "manifest_sha256": "fcc839f9ee6d8329c2024c2f0f71de82ec5749e9bd07b056737dccc3505e05fc",
+  "protocol_path": "/mnt/ojc/workplace2/dh_scene/configs/distribution.json",
+  "protocol_sha256": "0c109eae2e9fcc35b3dd80f5a7e605932c540ef506cf98a0c64885a8385377d9",
+  "freeze_sha256": "f87baaef94c5092b8ffadc7a4d639c1c622e42865378e8bada72fee7014ca41f",
+  "extractor_sha256": "3650674cce0c0641f82b10a707fa046e2670f83b3165f9d244db3f7a768becf9",
+  "weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+    "packages": {
+      "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+      "torchvision": "0.22.0a0",
+      "torch-fidelity": "0.4.0",
+      "numpy": "1.26.4",
+      "Pillow": "11.1.0"
+    },
+    "library_sha256": {
+      "feature_extractor_inceptionv3": "41308fd162a3571d8bf052e2dbf7b25f946daa5a74a591d1b85b76ca7ba0262f",
+      "interpolate_compat_tensorflow": "e90a965f0c4f6e13b9d216308ba34f8162296bf4a440d82988f453a935ccee11",
+      "feature_extractor_base": "0ac0ac8aa4459941889e70fb0ac6dee6ad2df48da16c8b800255e0c25e6b66cd",
+      "metric_fid": "8caf90f0969932cabc66588b919f0519a68c411c52554272840218275a1bfbb8",
+      "metric_kid": "304cc125efd0d0e7059c1ef7e0efbe4a5f0e0f5533ceaad9d444bb621463fb68"
+    }
+  },
+  "evaluation_identity": {
+    "manifest_sha256": "fcc839f9ee6d8329c2024c2f0f71de82ec5749e9bd07b056737dccc3505e05fc",
+    "config_sha256": "1a7c9bb7a67d5f060c4083b287342a79192db61ff24f1b19584a3f11d1504c66",
+    "checkpoint_sha256": null,
+    "bank_sha256": [
+      "1ec6c69493d4a8f6b69cab262032366c748bb97e360a6209559458582e5cd3a1",
+      "0eaa37fc73487ee0650f9bce7f93346088dd8e75dabcff5cd1ff863a61d2300b"
+    ],
+    "router_sha256": null,
+    "freeze_sha256": "f87baaef94c5092b8ffadc7a4d639c1c622e42865378e8bada72fee7014ca41f",
+    "assignments_sha256": "fbdbc3e1a58494898b341b9255968ce3009e47ce81b92b4e480fb15d49d24f0a",
+    "mode": "mean",
+    "expert": 0,
+    "label": "mean",
+    "split": "test",
+    "shards": 4,
+    "limit": 0,
+    "evaluator_sha256": "a6cad060f3793c79d0448e089dcd64515abbc83dc3a52688a248dc917c00154d",
+    "image_protocol_sha256": "0c109eae2e9fcc35b3dd80f5a7e605932c540ef506cf98a0c64885a8385377d9",
+    "image_protocol_path": "/mnt/ojc/workplace2/dh_scene/configs/distribution.json",
+    "manifest_path": "/mnt/ojc/workplace2/dh_scene/data/test.jsonl",
+    "config_path": "/mnt/ojc/workplace2/dh_scene/configs/base.json",
+    "checkpoint_path": null,
+    "bank_paths": [
+      "/mnt/ojc/workplace2/dh_scene/runs/E0/final.pt",
+      "/mnt/ojc/workplace2/dh_scene/runs/E1/final.pt"
+    ],
+    "router_path": null,
+    "assignments_path": "/mnt/ojc/workplace2/dh_scene/runs/formal_test/test_assignments.jsonl",
+    "implementation_sha256": {
+      "model.py": "4aa593d9039fd81263a9d26fbde444a3bc7b1eb691bd5b73c669ffcd2208aeed",
+      "adapters.py": "834dc55f78f505d44a8ac74f72f52d48e3d2266454ffd702dc1b661fc0be71e0",
+      "routing.py": "6508db6100be44d82175d3bf53834d103a9e866b35e2d37dc468c58bead70c8c",
+      "features.py": "e2bd9d255c34838134843e1eec28963d82bc3f7ffb40d2f1d0cad116f4816684",
+      "pix2pix_turbo_harmonizer.py": "b1fa8c47cf318543e1773ac774edd4a469b63efed8bea5fedcb3fce6265aa664"
+    }
+  },
+  "source_lineage_sha256": "3ae78176faa9e2b8e64bc323cfae4d69be092be9c8d75a7c3f7b5fea6effc1ac",
+  "feature_shape": [
+    687,
+    2048
+  ],
+  "feature_dtype": "float32",
+  "input_dtype": "uint8",
+  "batch_size": 32,
+  "device_kind": "cuda",
+  "source_label": "mean"
+}

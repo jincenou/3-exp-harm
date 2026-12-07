@@ -1,0 +1,201 @@
+Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance (https://arxiv.org/html/2510.24711v2)
+citeturn82view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2510.24711v2","lineno":null}); Total lines: 525
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Work】
+L16:   4. 【6†3 Preliminaries】
+L17:   5. 【7†4 ProMoE】
+L18:     1. 【8†4.1 Two-Step Router】
+L19:     2. 【9†4.2 Semantic Routing Guidance】
+L20:     3. 【10†4.3 Enhancing Semantic Routing Guidance via Routing Contrastive Learning】
+L21:   6. 【11†5 Experiment】
+L22:     1. 【12†5.1 Experimental Setup】
+L23:     2. 【13†5.2 Main Results】
+L24:     3. 【14†5.3 Scaling Behavior】
+L25:     4. 【15†5.4 Ablation Studies】
+L26:   7. 【16†6 Conclusion】
+L27:   8. 【17†References】
+L28:   9. 【18†A Experimental Setup】
+L29:   10. 【19†B Implementation Algorithms】
+L30:   11. 【20†C More Results】
+L31:     1. 【21†C.1 More t-SNE Visualizations of Language and Visual Tokens】
+L32:     2. 【22†C.2 t-SNE Visualizations of Token Assignments】
+L33:     3. 【23†C.3 More Visualization Results】
+L34:     4. 【24†C.4 More Comparison Results using the DDPM Objective】
+L35:     5. 【25†C.5 More Comparison Results with Extended Training Steps】
+L36:     6. 【26†C.6 Increasing the Number of Activated Experts】
+L37:     7. 【27†C.7 Full Details of Computational Cost and Efficiency】
+L38:     8. 【28†C.8 Comparison with Other Unsupervised Clustering Methods】
+L39:   12. 【29†D More Results on Scaling Behavior】
+L40:     1. 【30†D.1 Scaling Model Size】
+L41:     2. 【31†D.2 Scaling the Number of Experts】
+L42:     3. 【32†D.3 Scaling the Number of Experts on K-Means-based Routing】
+L43:   13. 【33†E More Ablation Studies】
+L44:     1. 【34†E.1 Ablation on Load-Balancing Loss】
+L45:     2. 【35†E.2 Ablation on Loss Weight of Routing Contrastive Learning】
+L46:   14. 【36†F Usage of Large Language Models (LLMs)】
+L47: 【37†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L48: 
+L49: arXiv:2510.24711v2 [cs.CV] 28 Feb 2026
+L50: # Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance
+L51: Yujie Wei Affiliation: Fudan University Email: 8.5pt10ptyjwei22@m.fudan.edu.cn    Shiwei Zhang ^{†}^{†}thanks: Project Leader ^{†} Corresponding Author
+L52: Yujie Wei and Hongming Shan are with Institute of Science and Technology for Brain-inspired Intelligence, MOE Frontiers Center for Brain Science, Key Laboratory of Computational Neuroscience and Brain-Inspired Intelligence, and State Key Laboratory of Brain Function and Disorders, Fudan University, Shanghai, China Affiliation: Tongyi Lab, Alibaba Group Email: 8.5pt10ptzhangjin.zsw@alibaba-inc.com    Hangjie Yuan Affiliation: Zhejiang University Email: 8.5pt10pthmshan@fudan.edu.cn    Yujin Han Affiliation: The University of Hong Kong    Zhekai Chen Affiliation: The University of Hong Kong Affiliation: MMLab    Jiayu Wang Affiliation: Tongyi Lab, Alibaba Group    Difan Zou, Xihui Liu, Yingya Zhang, Yu Liu, Hongming Shan Affiliation: Tongyi Lab, Alibaba Group Affiliation: The University of Hong Kong Affiliation: MMLab
+L53: ###### Abstract
+L54: Mixture-of-Experts (MoE) has emerged as a powerful paradigm for scaling model capacity while preserving computational efficiency. Despite its notable success in large language models (LLMs), existing attempts to apply MoE to Diffusion Transformers (DiTs) have yielded limited gains. We attribute this gap to fundamental differences between language and visual tokens.
+--------------------------------------------------------------------------------
+InstructMoLE: Instruction-Guided Mixture of Low-rank Experts for Multi-Conditional Image Generation (https://arxiv.org/html/2512.21788v2)
+citeturn82view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2512.21788v2","lineno":null}); Total lines: 443
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Work】
+L16:     1. 【6†2.1 Conditional Generation with Diffusion Transformers.】
+L17:     2. 【7†2.2 Mixture-of-Experts for Parameter-Efficient Fine-Tuning.】
+L18:     3. 【8†2.3 MoE Design: Routing Policies and Expert Diversity.】
+L19:   4. 【9†3 Methodology】
+L20:     1. 【10†3.1 InstructMoLE Architecture】
+L21:       1. 【11†Token-level vs. Instance-level Routing.】
+L22:       2. 【12†3.1.1 Instruction-Guided Routing (IGR) Policy】
+L23:         1. 【13†Global Routing Signal ($\mathbf{Z}_{\text{global}}$).】
+L24:         2. 【14†IGR Gating Mechanism.】
+L25:     2. 【15†3.2 Theoretical Analysis】
+L26:     3. 【16†3.3 Training Objectives】
+L27:       1. 【17†Generation Accuracy ($\mathcal{L}_{\text{flow}}$).】
+L28:       2. 【18†Expert Load Balancing ($\mathcal{L}_{\text{aux}}$).】
+L29:       3. 【19†Output-space Orthogonality Loss for Functional Diversity ($\mathcal{L}_{\text{ortho}}$).】
+L30:   5. 【20†4 Experiments】
+L31:     1. 【21†4.1 Experimental Setup】
+L32:       1. 【22†Training Data.】
+L33:       2. 【23†Evaluation Benchmarks.】
+L34:     2. 【24†4.2 Main Results】
+L35:       1. 【25†Implementation Details.】
+L36:       2. 【26†Efficiency Analysis.】
+L37:       3. 【27†Qualitative Comparison.】
+L38:       4. 【28†In-Context Generation.】
+L39:       5. 【29†Multiple Subjects-driven Generation.】
+L40:       6. 【30†Single-image Editing.】
+L41:       7. 【31†Generalization to Unseen Tasks.】
+L42:       8. 【32†Robustness to Complex Instructions.】
+L43:     3. 【33†4.3 Ablation Studies】
+L44:       1. 【34†Implementation Details.】
+L45:       2. 【35†Evaluation Metrics.】
+L46:       3. 【36†Routing Policy Analysis.】
+L47:       4. 【37†Analysis of IGR Components.】
+L48:   6. 【38†5 Conclusion】
+L49:   7. 【39†References】
+L50:   8. 【40†5.1 The Use of Large Language Models (LLMs)】
+L51:   9. 【41†5.2 Training Data Details】
+L52:     1. 【42†Synthesized Data Corpus.】
+L53:     2. 【43†Public Datasets.】
+L54:   10. 【44†5.3 Ablation Study】
+L55:     1. 【45†Analysis of MoLE Hyper-parameters.】
+L56:     2. 【46†Analysis of Expert Specialization Dynamics.】
+L57:   11. 【47†5.4 Qualitative Comparison】
+L58:   12. 【48†5.5 Qualitative Analysis of Extreme Scenarios】
+L59: 【49†License: CC BY 4.0†info.arxiv.org】
+L60: 
+L61: arXiv:2512.21788v2 [cs.CV] 19 Jan 2026
+L62: 
+L63: 1]ByteDance Inc. 2]Rutgers University \contribution[†]Project lead \contribution[‡]Corresponding Authors
+L64: # InstructMoLE: Instruction-Guided Mixture of Low-rank Experts for Multi-Conditional Image Generation
+L65: 
+L66: Jinqi Xiao ^{2,‡} Qing Yan ^{1,†}  Liming Jiang ^{1}  Zichuan Liu ^{1}
+L67: Hao Kang ^{1}  Shen Sang ^{1}  Tiancheng Zhi ^{1}  Jing Liu ^{1}
+L68: Cheng Yang ^{2}  Xin Lu ^{1}  Bo Yuan ^{2}   Affiliation: [ Affiliation: [
+L69: 
+L70: August 24, 2026
+L71: ###### Abstract
+L72: Parameter-Efficient Fine-Tuning of Diffusion Transformers (DiTs) for diverse, multi-conditional tasks often suffers from task interference when using monolithic adapters like LoRA. The Mixture of Low-rank Experts (MoLE) architecture offers a modular solution, but its potential is usually limited by routing policies that operate at a token level.
+--------------------------------------------------------------------------------
+VIRAL: Visual In-Context Reasoning via Analogy in Diffusion Transformers (https://arxiv.org/html/2602.03210v1)
+citeturn82view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2602.03210v1","lineno":null}); Total lines: 534
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Work】
+L16:     1. 【6†In-Context Learning.】
+L17:     2. 【7†Visual In-Context Learning.】
+L18:   4. 【8†3 Method】
+L19:     1. 【9†3.1 Problem Setup: Visual Analogy Conditional Generation】
+L20:     2. 【10†3.2 Backbone: Pre-trained Image Editing Model】
+L21:     3. 【11†3.3 Role-aware Multi-image Token Conditioning】
+L22:       1. 【12†Latent tokens.】
+L23:       2. 【13†Condition sequence.】
+L24:       3. 【14†Role and position encoding.】
+L25:     4. 【15†3.4 Diffusion Training Objective with In-context Conditioning】
+L26:     5. 【16†3.5 MoE-LoRA for Heterogeneous In-context Tasks】
+L27:   5. 【17†4 Visual In-Context Dataset】
+L28:     1. 【18†Standard Visual Tasks.】
+L29:     2. 【19†Open-domain In-Context Editing Dataset.】
+L30:     3. 【20†Data Statistics and Distribution.】
+L31:   6. 【21†5 Experiment】
+L32:     1. 【22†5.1 Implementation Details】
+L33:     2. 【23†5.2 Comparison with V-ICL Models】
+L34:     3. 【24†5.3 Comparison with Task-Specific Methods】
+L35:     4. 【25†5.4 Open-Domain In-Context Editing Ability】
+L36:   7. 【26†6 Conclusion】
+L37:   8. 【27†References】
+L38:   9. 【28†A Implementation Details】
+L39:     1. 【29†A.1 Detailed Implementation of VIRAL】
+L40:       1. 【30†Model Configuration and Hybrid Adaptation.】
+L41:       2. 【31†Training Dynamics.】
+L42:       3. 【32†Inference Protocol.】
+L43:     2. 【33†A.2 Comparison Baselines】
+L44:     3. 【34†A.3 Hyperparameters for Dataset Construction】
+L45:     4. 【35†A.4 LLM Prompts for Data Synthesis】
+L46:   10. 【36†B Generalization Study】
+L47:   11. 【37†C Ablation Study】
+L48:     1. 【38†C.1 Single-task training and joint training】
+L49:     2. 【39†C.2 Model designs】
+L50:     3. 【40†C.3 Robustness to Exemplar Selection】
+L51:     4. 【41†C.4 Cross-Task Generalization and Domain Robustness】
+L52:   12. 【42†D Bidirectional Visual Translation】
+L53:   13. 【43†E Qualitative Analysis on Image Deraining】
+L54:   14. 【44†F Visualization of the In-Context Dataset】
+L55:   15. 【45†G More visualizations】
+L56:   16. 【46†H Detailed Editing Instructions】
+L57: 【47†License: CC BY-NC-SA 4.0†info.arxiv.org】
+L58: 
+L59: arXiv:2602.03210v1 [cs.CV] 03 Feb 2026
+L60: # VIRAL: Visual In-Context Reasoning via Analogy in Diffusion Transformers
+L61: Zhiwen Li Affiliation: School of Data Science and Engineering, East China Normal University, Shanghai, China    Zhongjie Duan Affiliation: Alibaba Group, Hangzhou, China    Jinyan Ye Affiliation: School of Data Science and Engineering, East China Normal University, Shanghai, China    Cen Chen Affiliation: School of Data Science and Engineering, East China Normal University, Shanghai, China Correspondence to: cenchen@dase.ecnu.edu.cn    Daoyuan Chen Affiliation: Alibaba Group, Hangzhou, China    Yaliang Li Affiliation: Alibaba Group, Hangzhou, China    Yingda Chen Affiliation: Alibaba Group, Hangzhou, China
+L62: ###### Abstract
+L63: Replicating In-Context Learning (ICL) in computer vision remains challenging due to task heterogeneity. We propose VIRAL, a framework that elicits visual reasoning from a pre-trained image editing model by formulating ICL as conditional generation via visual analogy ($x_{s}:x_{t}::x_{q}:y_{q}$). We adapt a frozen Diffusion Transformer (DiT) using role-aware multi-image conditioning and introduce a Mixture-of-Experts LoRA to mitigate gradient interference across diverse tasks.
+

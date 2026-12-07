@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "small_gradient_tests": [
+    {
+      "input_frames": 1,
+      "shape": [
+        64,
+        96
+      ],
+      "current_output_exact": true,
+      "gradient_relative_l2": 1.0090630279292157e-08,
+      "gradient_max_scaled_error": 2.146291208791209e-05,
+      "gradient_tensor_count": 593
+    },
+    {
+      "input_frames": 5,
+      "shape": [
+        64,
+        96
+      ],
+      "current_output_exact": true,
+      "gradient_relative_l2": 0.0,
+      "gradient_max_scaled_error": 0.0,
+      "gradient_tensor_count": 593
+    }
+  ],
+  "native_1024x576_T5_current_output_exact": true,
+  "FP32_decoder_and_input_gradient_relative_l2": 1.4425099440290553e-09,
+  "acceptance": "Exact current outputs; FP32 decoder Jacobian relative L2 <1e-5; whole-model BF16 gradient relative L2 <1%. Per-tensor scaled BF16 errors reported without an exact-gradient claim.",
+  "interpretation": "Decode current causal frame only; preserve video mean/std when latent length was >1. Full context still enters VAE encoder and DiT. No future decoded frame enters the existing loss.",
+  "initialization_audit": "foundation_only_no_Harmonizer_weights_loaded"
+}

@@ -1,0 +1,145 @@
+{
+  "original_root": "/mnt/ojc/workplace2/dh_history_rollout/runs/long_v1",
+  "selected_root": "/mnt/ojc/workplace2/dh_history_rollout/runs/long_v1/scene-0018_CAM_FRONT_1531885792013053_1531885811412468/step30000/none",
+  "key": [
+    "scene-0018_CAM_FRONT_1531885792013053_1531885811412468",
+    30000,
+    "none"
+  ],
+  "branches": [
+    {
+      "branch": "A0",
+      "files": {
+        "run.json": "4ca93810d64a732c31c5b5bb0432615469c57bcd697d3bcfcf2886229315bfaa",
+        "summary.json": "394ff3f1ab6257cebb4459c930eaaaf7206be2944aa38efffda601c222fb2737",
+        "predictions.jsonl": "5b641b9bdd3d744e073386be51e6b1ff0fc993e20a66661721d28c0ddc1ec45e"
+      }
+    },
+    {
+      "branch": "A1",
+      "files": {
+        "run.json": "c074e6f43edca220d92ec384e63093b4d1de81b345f2ad251afc95032f798f54",
+        "summary.json": "631071d0359d12b4ddd6d3e17e603eb708df7b2762e0331e9f106f94fd1d9020",
+        "predictions.jsonl": "61d9018e4327f0f5ceb419a37b6b0d270f796b7bb737ac3c26fc30212a320228"
+      }
+    },
+    {
+      "branch": "A2",
+      "files": {
+        "run.json": "e99c07fbd8ff8bd63746868b6547c3a20c05c69a13a86b3c46a42544ddaa38af",
+        "summary.json": "4655c53501f382f15cedcb15ec4b1573aa2a50425d76545683442843a2f88c45",
+        "predictions.jsonl": "5772ff16aa480e57a501e77c74fd33ed72600df8c4a234c512cc5d9998279dd6"
+      }
+    },
+    {
+      "branch": "A3",
+      "files": {
+        "run.json": "d476468bd236a2c150efb74e0ba0cb037ebce087078302048c13d7948b5de9eb",
+        "summary.json": "48c174d37a2e92dfa8d36d6b690ea494b3b8b0399dacb308086f536032e3b8eb",
+        "predictions.jsonl": "efed5b66f18f213bfdaba5e51c7ae6a20b428a63fae84e3243aa5bf7dd3e06e9"
+      }
+    },
+    {
+      "branch": "restart",
+      "files": {
+        "run.json": "64bc249a5f30f8a04570a0bf921b723e57ed633f97206acc5e4567dcbedbda79",
+        "summary.json": "1d997e4838b84902049c8149c8db014cd0609b46442aa1296e916f5906341cca",
+        "predictions.jsonl": "f93f35c513a6bcc65c21776f7399bbc97d49818538d41d8d6d21892b37127883"
+      }
+    },
+    {
+      "branch": "clean",
+      "files": {
+        "run.json": "299c4b09da4496d0d113fed28aaf2c9b785c0f73db6c8e6139aac5cc74486dff",
+        "summary.json": "0c504d9883dde0910f69872879b57a57da81685b64d8e6527aab85ec5ecd632a",
+        "predictions.jsonl": "c104f88fae4f7a2f3b5b33fe6c67a7c1c5fb333a2c6fd475eeb241fa074bc356"
+      }
+    },
+    {
+      "branch": "sham",
+      "files": {
+        "run.json": "099fcb90634e185e6ca27b1c85dca5800a2219fa4a5c72352a0ae782d94ddeeb",
+        "summary.json": "99994c043265644a492209421787c8f55426cd6d51898b111a797ed4d10873f3",
+        "predictions.jsonl": "7c7d6ff0730d528d8f9ea6f18a5c83db567f6f79fba29ffe64561acdb90798c4"
+      }
+    },
+    {
+      "branch": "perturb",
+      "files": {
+        "run.json": "008076fbbca4af90bdc398c187c35802a6fd68d0b579e3ce06addfaaa2e88793",
+        "summary.json": "37703b44ec1aa59d29aca3e869706409441e640bfcef551fcd1e1e82d3904719",
+        "predictions.jsonl": "b946a02c78859cbe3cf93009888683e4d993e9a77e658a8658fb90c344228f68"
+      }
+    }
+  ],
+  "manifest_unchanged": "audit/data_long_v1_frames.jsonl",
+  "evaluation_code_unchanged": true,
+  "time_utc": "2026-12-02T15:13:39.173973+00:00",
+  "wrapper_sha256": "e30211a13dcc4a784de896af38610dcb1a2a53c7b6effad44756db8e8e625bb5",
+  "original_arguments": [
+    "scripts/evaluate.py",
+    "--manifest",
+    "audit/data_long_v1_frames.jsonl",
+    "--protocol",
+    "configs/protocol_v1.json",
+    "--predictions",
+    "runs/long_v1",
+    "--output",
+    "runs/evaluation_long_v1/03_scene-0018_30000_none",
+    "--flow-cache",
+    "cache/gt_flow_long_v1",
+    "--split",
+    "test",
+    "--sequence",
+    "scene-0018_CAM_FRONT_1531885792013053_1531885811412468",
+    "--step",
+    "30000",
+    "--edit-mode",
+    "none",
+    "--methods",
+    "input",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "restart",
+    "clean",
+    "sham",
+    "perturb",
+    "--stage",
+    "all"
+  ],
+  "scoped_arguments": [
+    "scripts/evaluate.py",
+    "--manifest",
+    "audit/data_long_v1_frames.jsonl",
+    "--protocol",
+    "configs/protocol_v1.json",
+    "--predictions",
+    "/mnt/ojc/workplace2/dh_history_rollout/runs/long_v1/scene-0018_CAM_FRONT_1531885792013053_1531885811412468/step30000/none",
+    "--output",
+    "runs/evaluation_long_v1/03_scene-0018_30000_none",
+    "--flow-cache",
+    "cache/gt_flow_long_v1",
+    "--split",
+    "test",
+    "--sequence",
+    "scene-0018_CAM_FRONT_1531885792013053_1531885811412468",
+    "--step",
+    "30000",
+    "--edit-mode",
+    "none",
+    "--methods",
+    "input",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "restart",
+    "clean",
+    "sham",
+    "perturb",
+    "--stage",
+    "all"
+  ]
+}

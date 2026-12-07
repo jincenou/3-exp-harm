@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "purpose": "Postprocessing only; original scan and validation-selection rules unchanged",
+  "candidate_grid": [
+    50,
+    100,
+    175,
+    250,
+    350,
+    500,
+    750
+  ],
+  "selection_source": "audit/selection.json; never refit global or GT-group tau using test",
+  "primary_metric": "full-frame LPIPS mean of scene means",
+  "gt_quality_proxy": "input-to-GT LPIPS; not subjective quality or verified degradation severity",
+  "gt_group_thresholds": "use existing validation-fitted tertiles unchanged",
+  "r_group": "(global-group)/(global-oracle); report absolute gains; never clip ratio",
+  "near_zero_absolute_lpips": 0.0001,
+  "ratio_interval_rule": "omit if any bootstrap denominator <= near-zero threshold; do not discard unstable replicates",
+  "primary_uncertainty": "exact ordered whole-scene paired percentile bootstrap, n^n resamples, equal scene weights",
+  "conditional_uncertainty": "paired temporal blocks within each fixed scene: union shared physical exposures and source windows, then overlapping intervals or gaps <= 500000 us; cameras jointly retained",
+  "conditional_minimum_blocks_per_scene": 2,
+  "conditional_insufficient_blocks": "Suppress full-dataset conditional clip intervals if any scene has fewer than two blocks; retain coverage and resampling audit",
+  "conditional_estimand": "mean of scene frame means; cluster-size weighted within each bootstrap scene",
+  "conditional_replicates": 5000,
+  "random_seed": 42,
+  "confidence_level": 0.95,
+  "percentile_definition": "linear interpolation of empirical 0.025 and 0.975 quantiles",
+  "uncertainty_scope": "four scenes limit population inference; within-scene clip intervals condition on observed scenes; no frame independence",
+  "correlations": [
+    "overall Spearman",
+    "within scene",
+    "within camera",
+    "within scene and camera",
+    "pooled within-scene ranks",
+    "pooled within-scene-and-camera ranks"
+  ],
+  "correlation_ties": "average tied ranks; undefined if either variable constant",
+  "stable_winner_sensitivity": {
+    "minimum_best_second_lpips_gap": 0.001,
+    "not_used_for_main_gains": true
+  },
+  "edited_state_sensitivity": "Use unchanged main global tau; default/global/LPIPS oracle per edit state and scene; no per-state tau fitting",
+  "no_correlation_p_values": true,
+  "uncontrolled_confounders": [
+    "degradation type unknown",
+    "content and GT asset appearance differences",
+    "other within-scene covariates"
+  ],
+  "cluster_mapping_file": "audit/review_temporal_blocks.json",
+  "cluster_mapping_sha256": "5cd8c1ff0723d3026e6e841930106223e4de881fd930c427d5028ed2f101cd4c",
+  "val_manifest_sha256": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+  "test_manifest_sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0",
+  "protocol_sha256": "75aabbf551fc09a503ed3488839b56f7ea7c3af995cb16c467b02d1affddc7f1",
+  "frozen_at_utc": "2026-12-02T06:56:15.914530+00:00",
+  "script_sha256_at_freeze": "14e60cec556b326d39950564ca556ea38cde9cc141b8f061992622d6f9dc4605",
+  "disclosure": "Corrected metadata-only clustering before reading actual test outcomes",
+  "amendment": {
+    "previous_plan_sha256": "37bb0cdb7f1bde90f6cbdec2ebd274b0e056241a384f9ea752314fe43b75f740",
+    "previous_plan_file": "/mnt/ojc/workplace2/dh_tau/audit/extended_analysis_plan_v1_window_blocks.json",
+    "reason": "Exposure IDs can differ for identical physical sample_data_token; shared windows alone also split temporally adjacent frames. Conservative blocks merge physical exposure, overlapping intervals, and gaps <=0.5s. Suppress conditional interval when any scene has one block.",
+    "previous_results_examined": false
+  }
+}

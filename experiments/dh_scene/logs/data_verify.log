@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_scene/code/data_prepare.py", line 345, in <module>
+    buffer = []
+        ^^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/ojc/workplace2/dh_scene/code/data_prepare.py", line 286, in verify
+    assert not mask_errors, f'Edited flag / mask mismatch: {mask_errors[:10]}'
+           ^^^^^^^^^^^^^^^
+AssertionError: Edited flag / mask mismatch: ['c1c7d7fadb2a90da05ab4d4cbcfe3f6d', '488b4236706acd53ef3a35707e4c034d', '5a49897c34ffd114ab6928b9e1f50bcf', '120a544208ffc7ec35806b539db7993c', 'de4a29ece9c51425a2faec972084470a', 'b22c48ca0b3a063d1a843de795da7b71', '7cc0fa83f8ddd6b74dd3b81ded49712c', '7ed19f0711cefb8f6b2ddce4eaa03b4f', 'f96e1c8d318142b16b3b387dd8cbcc91', '7523661acd23a8fc5994f538f55c16f4']

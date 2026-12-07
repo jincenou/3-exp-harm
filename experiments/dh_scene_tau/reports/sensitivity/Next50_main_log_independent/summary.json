@@ -1,0 +1,1052 @@
+{
+  "status": "complete",
+  "analysis_role": "探索性留一采集 log 交叉验证；使用全部既有 split，非未触碰测试集结果。",
+  "grid": [
+    100,
+    175,
+    250,
+    350,
+    400
+  ],
+  "sources": {
+    "table": {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/tables/metrics.jsonl",
+      "sha256": "b59d67f58c1a4b8d85d4359bef125f107fbdc3cbf84b1461cbf283b1bd5732d3"
+    },
+    "official_scenes": {
+      "path": "/mnt/public_data/nuScenes/v1.0-trainval/scene.json",
+      "sha256": "bdc3211bfbfda652d5e9dab73c45c7132925ca84f869bf45e8e14edeafb1d20b"
+    },
+    "script_sha256": "66a3a6e8a31c032bf37e18db1382b97137d2f00aaacd93ff9af620c8846b225b"
+  },
+  "selection_metric": "lpips",
+  "role": "独立分层敏感性，不改主池，不与主池混加；若同曝光存在不同编辑变体，edited 两层可包含同一曝光。",
+  "summaries": [
+    {
+      "experiment": "next50",
+      "version": "production",
+      "category": "all",
+      "category_zh": "全部场景",
+      "n_scenes": 2,
+      "n_logs": 1,
+      "n_exposures": 370,
+      "n_variants": 370,
+      "original_split_scene_counts": {
+        "external": 2
+      },
+      "scenes": [
+        "scene-0041",
+        "scene-0043"
+      ],
+      "logs": [
+        "d7fd2bb9696d43af901326664e42340b"
+      ],
+      "curves": {
+        "100": {
+          "lpips": 0.22069294672473347,
+          "psnr": 27.99207531276031,
+          "ssim": 0.8813966130199826,
+          "asset_lpips": 0.3808022896448771,
+          "asset_psnr": 15.530009736838164,
+          "asset_ssim": 0.5812216642940486,
+          "background_lpips": 0.19251381464198833,
+          "background_psnr": 30.876455742603625,
+          "background_ssim": 0.8786868519328295,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        },
+        "175": {
+          "lpips": 0.21489620588493788,
+          "psnr": 27.879891252830916,
+          "ssim": 0.8757859102945832,
+          "asset_lpips": 0.3745126044143129,
+          "asset_psnr": 15.541540223580819,
+          "asset_ssim": 0.5799728873261698,
+          "background_lpips": 0.1855323659879507,
+          "background_psnr": 30.755883503974438,
+          "background_ssim": 0.8741643384010448,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        },
+        "250": {
+          "lpips": 0.22358856866853402,
+          "psnr": 27.519196727852318,
+          "ssim": 0.8665316253667479,
+          "asset_lpips": 0.372829194681512,
+          "asset_psnr": 15.558594208999917,
+          "asset_ssim": 0.5764487594531642,
+          "background_lpips": 0.18886622143918075,
+          "background_psnr": 30.36283764191855,
+          "background_ssim": 0.8663917739465157,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        },
+        "350": {
+          "lpips": 0.2411808510412033,
+          "psnr": 26.939601461105063,
+          "ssim": 0.8522030723712055,
+          "asset_lpips": 0.37496426467266347,
+          "asset_psnr": 15.614886745523524,
+          "asset_ssim": 0.5704844403542855,
+          "background_lpips": 0.20199117253711904,
+          "background_psnr": 29.64771251324978,
+          "background_ssim": 0.8526922121275802,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        },
+        "400": {
+          "lpips": 0.25183344201421065,
+          "psnr": 26.610586161832718,
+          "ssim": 0.8434758091279593,
+          "asset_lpips": 0.37763779287536936,
+          "asset_psnr": 15.666507956893355,
+          "asset_ssim": 0.5669031469523906,
+          "background_lpips": 0.21199123874716846,
+          "background_psnr": 29.22490400249301,
+          "background_ssim": 0.8435059938606598,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        }
+      },
+      "best_tau": 175,
+      "best_tau_by_metric": {
+        "lpips": 175,
+        "psnr": 100,
+        "ssim": 100
+      },
+      "near_optimal_tau": [
+        175
+      ],
+      "input_metrics": {
+        "lpips": 0.2344183423837503,
+        "psnr": 28.22865639427956,
+        "ssim": 0.8874790691093315
+      },
+      "gain_vs250": {
+        "absolute": 0.008692362783596141,
+        "relative": 0.03887659747257657
+      },
+      "scene_best_tau": {
+        "scene-0041": 175,
+        "scene-0043": 100
+      },
+      "scene_best_histogram": {
+        "100": 1,
+        "175": 1
+      },
+      "leave_one_log_out_stability": [],
+      "stability_best_tau_histogram": {},
+      "stability_match_full_best_fraction": null,
+      "generalization_note": "只有 1 个采集 log，无该类型的跨 log 泛化证据。",
+      "oracle_posthoc_only": {
+        "scene_oracle_lpips": 0.21458663656919597,
+        "per_exposure_oracle_lpips": 0.2129976389012604,
+        "within_scene_potential_vs_scene_oracle": {
+          "absolute": 0.0015889976679355766,
+          "relative": 0.007404923686490541
+        },
+        "note": "事后使用 GT 选择；先按同曝光编辑变体平均各 tau 分数，再逐曝光选 tau，最后曝光→场景平均。不是逐编辑输入选择器，也非类型 CV 策略。"
+      },
+      "cross_validation": {
+        "selection_role": "探索性留一采集 log 交叉验证；使用全部既有 split，非未触碰测试集结果。",
+        "global_vs250_log_sign_counts": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "n_logs": 0
+        },
+        "tag_vs_global_eligible_log_sign_counts": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "n_logs": 0
+        },
+        "tag_vs250_eligible_log_sign_counts": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "n_logs": 0
+        },
+        "minimum_other_logs_for_tag_selection": 2,
+        "evaluation_weighting": "每个留出场景一票；不按 log 等权，不按帧数加权。",
+        "n_expected_scenes": 2,
+        "n_scored_scenes": 0,
+        "n_tag_eligible_scenes": 0,
+        "n_fallback_scenes": 0,
+        "tag_evaluable_scene_fraction": null,
+        "type_generalization_status": "insufficient_same_tag_log_support",
+        "all_scenes_with_fallback": null,
+        "eligible_tag_scenes_only": null,
+        "folds": [
+          {
+            "heldout_log": "d7fd2bb9696d43af901326664e42340b",
+            "status": "no_other_log",
+            "n_test_scenes": 2
+          }
+        ],
+        "scene_scores": []
+      }
+    },
+    {
+      "experiment": "next50",
+      "version": "production",
+      "category": "intersection",
+      "category_zh": "描述明确路口",
+      "n_scenes": 2,
+      "n_logs": 1,
+      "n_exposures": 370,
+      "n_variants": 370,
+      "original_split_scene_counts": {
+        "external": 2
+      },
+      "scenes": [
+        "scene-0041",
+        "scene-0043"
+      ],
+      "logs": [
+        "d7fd2bb9696d43af901326664e42340b"
+      ],
+      "curves": {
+        "100": {
+          "lpips": 0.22069294672473347,
+          "psnr": 27.99207531276031,
+          "ssim": 0.8813966130199826,
+          "asset_lpips": 0.3808022896448771,
+          "asset_psnr": 15.530009736838164,
+          "asset_ssim": 0.5812216642940486,
+          "background_lpips": 0.19251381464198833,
+          "background_psnr": 30.876455742603625,
+          "background_ssim": 0.8786868519328295,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        },
+        "175": {
+          "lpips": 0.21489620588493788,
+          "psnr": 27.879891252830916,
+          "ssim": 0.8757859102945832,
+          "asset_lpips": 0.3745126044143129,
+          "asset_psnr": 15.541540223580819,
+          "asset_ssim": 0.5799728873261698,
+          "background_lpips": 0.1855323659879507,
+          "background_psnr": 30.755883503974438,
+          "background_ssim": 0.8741643384010448,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        },
+        "250": {
+          "lpips": 0.22358856866853402,
+          "psnr": 27.519196727852318,
+          "ssim": 0.8665316253667479,
+          "asset_lpips": 0.372829194681512,
+          "asset_psnr": 15.558594208999917,
+          "asset_ssim": 0.5764487594531642,
+          "background_lpips": 0.18886622143918075,
+          "background_psnr": 30.36283764191855,
+          "background_ssim": 0.8663917739465157,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        },
+        "350": {
+          "lpips": 0.2411808510412033,
+          "psnr": 26.939601461105063,
+          "ssim": 0.8522030723712055,
+          "asset_lpips": 0.37496426467266347,
+          "asset_psnr": 15.614886745523524,
+          "asset_ssim": 0.5704844403542855,
+          "background_lpips": 0.20199117253711904,
+          "background_psnr": 29.64771251324978,
+          "background_ssim": 0.8526922121275802,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        },
+        "400": {
+          "lpips": 0.25183344201421065,
+          "psnr": 26.610586161832718,
+          "ssim": 0.8434758091279593,
+          "asset_lpips": 0.37763779287536936,
+          "asset_psnr": 15.666507956893355,
+          "asset_ssim": 0.5669031469523906,
+          "background_lpips": 0.21199123874716846,
+          "background_psnr": 29.22490400249301,
+          "background_ssim": 0.8435059938606598,
+          "lpips_n_scenes": 2,
+          "lpips_n_exposures": 370,
+          "psnr_n_scenes": 2,
+          "psnr_n_exposures": 370,
+          "ssim_n_scenes": 2,
+          "ssim_n_exposures": 370,
+          "asset_lpips_n_scenes": 2,
+          "asset_lpips_n_exposures": 127,
+          "asset_psnr_n_scenes": 2,
+          "asset_psnr_n_exposures": 127,
+          "asset_ssim_n_scenes": 2,
+          "asset_ssim_n_exposures": 127,
+          "background_lpips_n_scenes": 2,
+          "background_lpips_n_exposures": 370,
+          "background_psnr_n_scenes": 2,
+          "background_psnr_n_exposures": 370,
+          "background_ssim_n_scenes": 2,
+          "background_ssim_n_exposures": 370
+        }
+      },
+      "best_tau": 175,
+      "best_tau_by_metric": {
+        "lpips": 175,
+        "psnr": 100,
+        "ssim": 100
+      },
+      "near_optimal_tau": [
+        175
+      ],
+      "input_metrics": {
+        "lpips": 0.2344183423837503,
+        "psnr": 28.22865639427956,
+        "ssim": 0.8874790691093315
+      },
+      "gain_vs250": {
+        "absolute": 0.008692362783596141,
+        "relative": 0.03887659747257657
+      },
+      "scene_best_tau": {
+        "scene-0041": 175,
+        "scene-0043": 100
+      },
+      "scene_best_histogram": {
+        "100": 1,
+        "175": 1
+      },
+      "leave_one_log_out_stability": [],
+      "stability_best_tau_histogram": {},
+      "stability_match_full_best_fraction": null,
+      "generalization_note": "只有 1 个采集 log，无该类型的跨 log 泛化证据。",
+      "oracle_posthoc_only": {
+        "scene_oracle_lpips": 0.21458663656919597,
+        "per_exposure_oracle_lpips": 0.2129976389012604,
+        "within_scene_potential_vs_scene_oracle": {
+          "absolute": 0.0015889976679355766,
+          "relative": 0.007404923686490541
+        },
+        "note": "事后使用 GT 选择；先按同曝光编辑变体平均各 tau 分数，再逐曝光选 tau，最后曝光→场景平均。不是逐编辑输入选择器，也非类型 CV 策略。"
+      },
+      "cross_validation": {
+        "selection_role": "探索性留一采集 log 交叉验证；使用全部既有 split，非未触碰测试集结果。",
+        "global_vs250_log_sign_counts": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "n_logs": 0
+        },
+        "tag_vs_global_eligible_log_sign_counts": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "n_logs": 0
+        },
+        "tag_vs250_eligible_log_sign_counts": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "n_logs": 0
+        },
+        "minimum_other_logs_for_tag_selection": 2,
+        "evaluation_weighting": "每个留出场景一票；不按 log 等权，不按帧数加权。",
+        "n_expected_scenes": 2,
+        "n_scored_scenes": 0,
+        "n_tag_eligible_scenes": 0,
+        "n_fallback_scenes": 0,
+        "tag_evaluable_scene_fraction": null,
+        "type_generalization_status": "insufficient_same_tag_log_support",
+        "all_scenes_with_fallback": null,
+        "eligible_tag_scenes_only": null,
+        "folds": [
+          {
+            "heldout_log": "d7fd2bb9696d43af901326664e42340b",
+            "status": "no_other_log",
+            "n_test_scenes": 2
+          }
+        ],
+        "scene_scores": []
+      }
+    },
+    {
+      "experiment": "next50",
+      "version": "production",
+      "category": "construction",
+      "category_zh": "施工相关",
+      "n_scenes": 1,
+      "n_logs": 1,
+      "n_exposures": 92,
+      "n_variants": 92,
+      "original_split_scene_counts": {
+        "external": 1
+      },
+      "scenes": [
+        "scene-0043"
+      ],
+      "logs": [
+        "d7fd2bb9696d43af901326664e42340b"
+      ],
+      "curves": {
+        "100": {
+          "lpips": 0.20075944300902926,
+          "psnr": 27.31693645145582,
+          "ssim": 0.8629224663195403,
+          "asset_lpips": 0.38093656798203784,
+          "asset_psnr": 16.08213198626483,
+          "asset_ssim": 0.5632212449003149,
+          "background_lpips": 0.1803267198898222,
+          "background_psnr": 29.156230905781623,
+          "background_ssim": 0.8446239783712055,
+          "lpips_n_scenes": 1,
+          "lpips_n_exposures": 92,
+          "psnr_n_scenes": 1,
+          "psnr_n_exposures": 92,
+          "ssim_n_scenes": 1,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_scenes": 1,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_scenes": 1,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_scenes": 1,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_scenes": 1,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_scenes": 1,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_scenes": 1,
+          "background_ssim_n_exposures": 92
+        },
+        "175": {
+          "lpips": 0.20137858164051306,
+          "psnr": 26.995664969734523,
+          "ssim": 0.8553405715071637,
+          "asset_lpips": 0.375422207293687,
+          "asset_psnr": 16.12520881935402,
+          "asset_ssim": 0.5640657621401327,
+          "background_lpips": 0.1789841769344133,
+          "background_psnr": 28.921445556308914,
+          "background_ssim": 0.8377110724863799,
+          "lpips_n_scenes": 1,
+          "lpips_n_exposures": 92,
+          "psnr_n_scenes": 1,
+          "psnr_n_exposures": 92,
+          "ssim_n_scenes": 1,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_scenes": 1,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_scenes": 1,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_scenes": 1,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_scenes": 1,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_scenes": 1,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_scenes": 1,
+          "background_ssim_n_exposures": 92
+        },
+        "250": {
+          "lpips": 0.21450905339873355,
+          "psnr": 26.478422558825947,
+          "ssim": 0.8439322943272798,
+          "asset_lpips": 0.37412304017278886,
+          "asset_psnr": 16.180402367203325,
+          "asset_ssim": 0.5626285705301497,
+          "background_lpips": 0.18737695163682752,
+          "background_psnr": 28.451527989428975,
+          "background_ssim": 0.8272079307100048,
+          "lpips_n_scenes": 1,
+          "lpips_n_exposures": 92,
+          "psnr_n_scenes": 1,
+          "psnr_n_exposures": 92,
+          "ssim_n_scenes": 1,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_scenes": 1,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_scenes": 1,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_scenes": 1,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_scenes": 1,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_scenes": 1,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_scenes": 1,
+          "background_ssim_n_exposures": 92
+        },
+        "350": {
+          "lpips": 0.23505770528446074,
+          "psnr": 25.77943857856419,
+          "ssim": 0.826985767354136,
+          "asset_lpips": 0.3763410531812244,
+          "asset_psnr": 16.282418392322683,
+          "asset_ssim": 0.558393801803942,
+          "background_lpips": 0.20592595345300177,
+          "background_psnr": 27.63914143520853,
+          "background_ssim": 0.8094826327717822,
+          "lpips_n_scenes": 1,
+          "lpips_n_exposures": 92,
+          "psnr_n_scenes": 1,
+          "psnr_n_exposures": 92,
+          "ssim_n_scenes": 1,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_scenes": 1,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_scenes": 1,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_scenes": 1,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_scenes": 1,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_scenes": 1,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_scenes": 1,
+          "background_ssim_n_exposures": 92
+        },
+        "400": {
+          "lpips": 0.2470635190282179,
+          "psnr": 25.408749269402545,
+          "ssim": 0.8167896367933439,
+          "asset_lpips": 0.37912743786970776,
+          "asset_psnr": 16.34414655190927,
+          "asset_ssim": 0.5549396872520447,
+          "background_lpips": 0.21856699074092117,
+          "background_psnr": 27.143174295840055,
+          "background_ssim": 0.7976240962743759,
+          "lpips_n_scenes": 1,
+          "lpips_n_exposures": 92,
+          "psnr_n_scenes": 1,
+          "psnr_n_exposures": 92,
+          "ssim_n_scenes": 1,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_scenes": 1,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_scenes": 1,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_scenes": 1,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_scenes": 1,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_scenes": 1,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_scenes": 1,
+          "background_ssim_n_exposures": 92
+        }
+      },
+      "best_tau": 100,
+      "best_tau_by_metric": {
+        "lpips": 100,
+        "psnr": 100,
+        "ssim": 100
+      },
+      "near_optimal_tau": [
+        100,
+        175
+      ],
+      "input_metrics": {
+        "lpips": 0.2094423727982718,
+        "psnr": 27.64010412796684,
+        "ssim": 0.8732625569986261
+      },
+      "gain_vs250": {
+        "absolute": 0.013749610389704292,
+        "relative": 0.06409804235230226
+      },
+      "scene_best_tau": {
+        "scene-0043": 100
+      },
+      "scene_best_histogram": {
+        "100": 1
+      },
+      "leave_one_log_out_stability": [],
+      "stability_best_tau_histogram": {},
+      "stability_match_full_best_fraction": null,
+      "generalization_note": "只有 1 个采集 log，无该类型的跨 log 泛化证据。",
+      "oracle_posthoc_only": {
+        "scene_oracle_lpips": 0.20075944300902926,
+        "per_exposure_oracle_lpips": 0.1976357380171185,
+        "within_scene_potential_vs_scene_oracle": {
+          "absolute": 0.003123704991910753,
+          "relative": 0.015559442410737624
+        },
+        "note": "事后使用 GT 选择；先按同曝光编辑变体平均各 tau 分数，再逐曝光选 tau，最后曝光→场景平均。不是逐编辑输入选择器，也非类型 CV 策略。"
+      },
+      "cross_validation": {
+        "selection_role": "探索性留一采集 log 交叉验证；使用全部既有 split，非未触碰测试集结果。",
+        "global_vs250_log_sign_counts": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "n_logs": 0
+        },
+        "tag_vs_global_eligible_log_sign_counts": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "n_logs": 0
+        },
+        "tag_vs250_eligible_log_sign_counts": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "n_logs": 0
+        },
+        "minimum_other_logs_for_tag_selection": 2,
+        "evaluation_weighting": "每个留出场景一票；不按 log 等权，不按帧数加权。",
+        "n_expected_scenes": 1,
+        "n_scored_scenes": 0,
+        "n_tag_eligible_scenes": 0,
+        "n_fallback_scenes": 0,
+        "tag_evaluable_scene_fraction": null,
+        "type_generalization_status": "insufficient_same_tag_log_support",
+        "all_scenes_with_fallback": null,
+        "eligible_tag_scenes_only": null,
+        "folds": [
+          {
+            "heldout_log": "d7fd2bb9696d43af901326664e42340b",
+            "status": "no_other_log",
+            "n_test_scenes": 1
+          }
+        ],
+        "scene_scores": []
+      }
+    }
+  ],
+  "per_scene": [
+    {
+      "experiment": "next50",
+      "version": "production",
+      "scene": "scene-0041",
+      "log_token": "d7fd2bb9696d43af901326664e42340b",
+      "splits": [
+        "external"
+      ],
+      "description": "Turn left, arrive at busy intersection, red light",
+      "tags": [
+        "intersection"
+      ],
+      "n_exposures": 278,
+      "n_variants": 278,
+      "curves": {
+        "100": {
+          "lpips": 0.24062645044043768,
+          "psnr": 28.6672141740648,
+          "ssim": 0.899870759720425,
+          "asset_lpips": 0.3806680113077164,
+          "asset_psnr": 14.977887487411499,
+          "asset_ssim": 0.5992220836877823,
+          "background_lpips": 0.20470090939415445,
+          "background_psnr": 32.59668057942562,
+          "background_ssim": 0.9127497254944533,
+          "lpips_n_exposures": 278,
+          "psnr_n_exposures": 278,
+          "ssim_n_exposures": 278,
+          "asset_lpips_n_exposures": 100,
+          "asset_psnr_n_exposures": 100,
+          "asset_ssim_n_exposures": 100,
+          "background_lpips_n_exposures": 278,
+          "background_psnr_n_exposures": 278,
+          "background_ssim_n_exposures": 278
+        },
+        "175": {
+          "lpips": 0.2284138301293627,
+          "psnr": 28.764117535927312,
+          "ssim": 0.8962312490820027,
+          "asset_lpips": 0.3736030015349388,
+          "asset_psnr": 14.957871627807616,
+          "asset_ssim": 0.595880012512207,
+          "background_lpips": 0.19208055504148813,
+          "background_psnr": 32.59032145163996,
+          "background_ssim": 0.9106176043157097,
+          "lpips_n_exposures": 278,
+          "psnr_n_exposures": 278,
+          "ssim_n_exposures": 278,
+          "asset_lpips_n_exposures": 100,
+          "asset_psnr_n_exposures": 100,
+          "asset_ssim_n_exposures": 100,
+          "background_lpips_n_exposures": 278,
+          "background_psnr_n_exposures": 278,
+          "background_ssim_n_exposures": 278
+        },
+        "250": {
+          "lpips": 0.2326680839383345,
+          "psnr": 28.55997089687869,
+          "ssim": 0.889130956406216,
+          "asset_lpips": 0.3715353491902351,
+          "asset_psnr": 14.936786050796508,
+          "asset_ssim": 0.5902689483761787,
+          "background_lpips": 0.19035549124153398,
+          "background_psnr": 32.274147294408124,
+          "background_ssim": 0.9055756171830267,
+          "lpips_n_exposures": 278,
+          "psnr_n_exposures": 278,
+          "ssim_n_exposures": 278,
+          "asset_lpips_n_exposures": 100,
+          "asset_psnr_n_exposures": 100,
+          "asset_ssim_n_exposures": 100,
+          "background_lpips_n_exposures": 278,
+          "background_psnr_n_exposures": 278,
+          "background_ssim_n_exposures": 278
+        },
+        "350": {
+          "lpips": 0.24730399679794585,
+          "psnr": 28.099764343645933,
+          "ssim": 0.8774203773882749,
+          "asset_lpips": 0.37358747616410254,
+          "asset_psnr": 14.947355098724366,
+          "asset_ssim": 0.5825750789046288,
+          "background_lpips": 0.1980563916212363,
+          "background_psnr": 31.65628359129103,
+          "background_ssim": 0.8959017914833782,
+          "lpips_n_exposures": 278,
+          "psnr_n_exposures": 278,
+          "ssim_n_exposures": 278,
+          "asset_lpips_n_exposures": 100,
+          "asset_psnr_n_exposures": 100,
+          "asset_ssim_n_exposures": 100,
+          "background_lpips_n_exposures": 278,
+          "background_psnr_n_exposures": 278,
+          "background_ssim_n_exposures": 278
+        },
+        "400": {
+          "lpips": 0.25660336500020337,
+          "psnr": 27.81242305426289,
+          "ssim": 0.8701619814625747,
+          "asset_lpips": 0.376148147881031,
+          "asset_psnr": 14.988869361877441,
+          "asset_ssim": 0.5788666066527367,
+          "background_lpips": 0.20541548675341573,
+          "background_psnr": 31.306633709145963,
+          "background_ssim": 0.8893878914469437,
+          "lpips_n_exposures": 278,
+          "psnr_n_exposures": 278,
+          "ssim_n_exposures": 278,
+          "asset_lpips_n_exposures": 100,
+          "asset_psnr_n_exposures": 100,
+          "asset_ssim_n_exposures": 100,
+          "background_lpips_n_exposures": 278,
+          "background_psnr_n_exposures": 278,
+          "background_ssim_n_exposures": 278
+        }
+      },
+      "best_tau": 175,
+      "best_tau_by_metric": {
+        "lpips": 175,
+        "psnr": 175,
+        "ssim": 100
+      },
+      "lpips_250": 0.2326680839383345,
+      "lpips_best": 0.2284138301293627,
+      "gain_vs250": {
+        "absolute": 0.004254253808971792,
+        "relative": 0.01828464711171698
+      },
+      "oracle_gap_D_s": 0.004254253808971792,
+      "near_optimal_tau": [
+        175
+      ],
+      "input_metrics": {
+        "lpips": 0.2593943119692288,
+        "psnr": 28.81720866059228,
+        "ssim": 0.9016955812200368
+      },
+      "per_exposure_oracle_lpips": 0.22835953978540227,
+      "exposure_oracle_tau_histogram": {
+        "175": 264,
+        "250": 14
+      }
+    },
+    {
+      "experiment": "next50",
+      "version": "production",
+      "scene": "scene-0043",
+      "log_token": "d7fd2bb9696d43af901326664e42340b",
+      "splits": [
+        "external"
+      ],
+      "description": "Busy intersection, oncoming traffic, construction zone on the left",
+      "tags": [
+        "intersection",
+        "construction"
+      ],
+      "n_exposures": 92,
+      "n_variants": 92,
+      "curves": {
+        "100": {
+          "lpips": 0.20075944300902926,
+          "psnr": 27.31693645145582,
+          "ssim": 0.8629224663195403,
+          "asset_lpips": 0.38093656798203784,
+          "asset_psnr": 16.08213198626483,
+          "asset_ssim": 0.5632212449003149,
+          "background_lpips": 0.1803267198898222,
+          "background_psnr": 29.156230905781623,
+          "background_ssim": 0.8446239783712055,
+          "lpips_n_exposures": 92,
+          "psnr_n_exposures": 92,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_exposures": 92
+        },
+        "175": {
+          "lpips": 0.20137858164051306,
+          "psnr": 26.995664969734523,
+          "ssim": 0.8553405715071637,
+          "asset_lpips": 0.375422207293687,
+          "asset_psnr": 16.12520881935402,
+          "asset_ssim": 0.5640657621401327,
+          "background_lpips": 0.1789841769344133,
+          "background_psnr": 28.921445556308914,
+          "background_ssim": 0.8377110724863799,
+          "lpips_n_exposures": 92,
+          "psnr_n_exposures": 92,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_exposures": 92
+        },
+        "250": {
+          "lpips": 0.21450905339873355,
+          "psnr": 26.478422558825947,
+          "ssim": 0.8439322943272798,
+          "asset_lpips": 0.37412304017278886,
+          "asset_psnr": 16.180402367203325,
+          "asset_ssim": 0.5626285705301497,
+          "background_lpips": 0.18737695163682752,
+          "background_psnr": 28.451527989428975,
+          "background_ssim": 0.8272079307100048,
+          "lpips_n_exposures": 92,
+          "psnr_n_exposures": 92,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_exposures": 92
+        },
+        "350": {
+          "lpips": 0.23505770528446074,
+          "psnr": 25.77943857856419,
+          "ssim": 0.826985767354136,
+          "asset_lpips": 0.3763410531812244,
+          "asset_psnr": 16.282418392322683,
+          "asset_ssim": 0.558393801803942,
+          "background_lpips": 0.20592595345300177,
+          "background_psnr": 27.63914143520853,
+          "background_ssim": 0.8094826327717822,
+          "lpips_n_exposures": 92,
+          "psnr_n_exposures": 92,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_exposures": 92
+        },
+        "400": {
+          "lpips": 0.2470635190282179,
+          "psnr": 25.408749269402545,
+          "ssim": 0.8167896367933439,
+          "asset_lpips": 0.37912743786970776,
+          "asset_psnr": 16.34414655190927,
+          "asset_ssim": 0.5549396872520447,
+          "background_lpips": 0.21856699074092117,
+          "background_psnr": 27.143174295840055,
+          "background_ssim": 0.7976240962743759,
+          "lpips_n_exposures": 92,
+          "psnr_n_exposures": 92,
+          "ssim_n_exposures": 92,
+          "asset_lpips_n_exposures": 27,
+          "asset_psnr_n_exposures": 27,
+          "asset_ssim_n_exposures": 27,
+          "background_lpips_n_exposures": 92,
+          "background_psnr_n_exposures": 92,
+          "background_ssim_n_exposures": 92
+        }
+      },
+      "best_tau": 100,
+      "best_tau_by_metric": {
+        "lpips": 100,
+        "psnr": 100,
+        "ssim": 100
+      },
+      "lpips_250": 0.21450905339873355,
+      "lpips_best": 0.20075944300902926,
+      "gain_vs250": {
+        "absolute": 0.013749610389704292,
+        "relative": 0.06409804235230226
+      },
+      "oracle_gap_D_s": 0.013749610389704292,
+      "near_optimal_tau": [
+        100,
+        175
+      ],
+      "input_metrics": {
+        "lpips": 0.2094423727982718,
+        "psnr": 27.64010412796684,
+        "ssim": 0.8732625569986261
+      },
+      "per_exposure_oracle_lpips": 0.1976357380171185,
+      "exposure_oracle_tau_histogram": {
+        "100": 57,
+        "175": 35
+      }
+    }
+  ],
+  "paired_scene_version_shifts": [],
+  "paired_group_version_shifts": [],
+  "rain_without_night_sensitivity": []
+}

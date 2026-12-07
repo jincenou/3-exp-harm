@@ -1,0 +1,256 @@
+Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution (https://arxiv.org/html/2511.16024v1)
+citeturn86view0 [wordlim: 200] Crawled: 2 days ago; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2511.16024v1","lineno":null}); Total lines: 414
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Why HTML?†info.arxiv.org】 Report Issue 【1†Back to Abstract】 【2†Download PDF】 Contents Reading mode Colour theme
+L13:   1. 【3†Abstract】
+L14:   2. 【4†1 Introduction】
+L15:   3. 【5†2 Related Works】
+L16:     1. 【6†2.1 Mixture of Experts】
+L17:     2. 【7†2.2 Real-world Image Super-Resolution】
+L18:   4. 【8†3 Methodology】
+L19:     1. 【9†3.1 Preliminaries】
+L20:     2. 【10†3.2 Overview of MoR-DASR】
+L21:     3. 【11†3.3 Degradation Estimation Module】
+L22:     4. 【12†3.4 MoR with Degradation-Aware Router】
+L23:     5. 【13†3.5 Loss Functions】
+L24:   5. 【14†4 Experiments】
+L25:     1. 【15†4.1 Experiments Setup】
+L26:     2. 【16†4.2 Comparison with State-of-the-Arts】
+L27:     3. 【17†4.3 Ablation Studies】
+L28:   6. 【18†5 Conclusion】
+L29:   7. 【19†References】
+L30:   8. 【20†A Degradation estimation module】
+L31:   9. 【21†B Expert Activation Analysis】
+L32:   10. 【22†C Extended Experimental Results】
+L33:     1. 【23†C.1 Comparison with multi-step Real-ISR methods】
+L34:     2. 【24†C.2 Comparison with GAN-based Real-ISR Methods】
+L35:     3. 【25†C.3 Ablation Study】
+L36:   11. 【26†D More Visual Comparisons】
+L37: 【27†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L38: 
+L39: arXiv:2511.16024v1 [cs.CV] 20 Nov 2025
+L40: # Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+L41: Xiao He Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University Email: xiaohe366@gmail.com    Zhijun Tu Affiliation: Huawei Noah’s Ark Lab Email: zhijun.tu@huawei.com    Kun Cheng Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University Email: nnwang@xidian.edu.cn    Mingrui Zhu Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University    Jie Hu Nannan Wang^{2}^{2} 2 Corresponding author.
+L42: Affiliation: State Key Laboratory of Integrated Services Networks, Xidian University Affiliation: Huawei Noah’s Ark Lab    Xinbo Gao Affiliation: Huawei Noah’s Ark Lab
+L43: ###### Abstract
+L44: The demonstrated success of sparsely-gated Mixture-of-Experts (MoE) architectures, exemplified by models such as DeepSeek and Grok, has motivated researchers to investigate their adaptation to diverse domains. In real-world image super-resolution (Real-ISR), existing approaches mainly rely on fine-tuning pre-trained diffusion models through Low-Rank Adaptation (LoRA) module to reconstruct high-resolution (HR) images.
+L45: However, these dense Real-ISR models are limited in their ability to adaptively capture the heterogeneous characteristics of complex real-world degraded samples or enable knowledge sharing between inputs under equivalent computational budgets. To address this, we investigate the integration of sparse MoE into Real-ISR and propose a Mixture-of-Ranks (MoR) architecture for single-step image super-resolution.
+L46: We introduce a fine-grained expert partitioning strategy that treats each rank in LoRA as an independent expert. This design enables flexible knowledge recombination while isolating fixed-position ranks as shared experts to preserve common-sense features and minimize routing redundancy. Furthermore, we develop a degradation estimation module leveraging CLIP embeddings and predefined positive-negative text pairs to compute relative degradation scores, dynamically guiding expert activation.
+L47: To better accommodate varying sample complexities, we incorporate zero-expert slots and propose a degradation-aware load-balancing loss, which dynamically adjusts the number of active experts based on degradation severity, ensuring optimal computational resource allocation. Comprehensive experiments validate our framework’s effectiveness and state-of-the-art performance.
+L48: ## 1 Introduction
+L49: In image super-resolution (SR) tasks [【28†12】, 【29†52】, 【30†40】, 【31†29】], models process low-resolution (LR) inputs to reconstruct high-resolution (HR) outputs with enhanced high-fidelity details. Traditional SR methodologies [【32†24】, 【33†3】, 【34†7】] typically generate LR images via bicubic downsampling of HR counterparts. However, real-world image degradation processes exhibit inherent complexity, encompassing multifaceted distortions such as blurring, sensor noise, and other ill-defined artifacts.
+L50: This discrepancy between synthetic and real-world degradation has positioned real-world image super-resolution (Real-ISR) [【35†39】, 【36†51】] as a critically challenging problem, driving substantial research efforts in recent years.
+L51: 【37†Image: Refer to caption】 Figure 1: Performance Comparison. Compared to other Real-ISR methods, MoR-DASR achieves superior performance with just a single diffusion step.
+L52: Generative adversarial networks (GANs) [【38†16】] and diffusion models (DMs) [【39†18】, 【40†35】] currently constitute the predominant architectures for Real-ISR tasks, with diffusion models garnering particular research interest due to their superior generative priors. However, the iterative sampling process inherent to DMs—typically requiring multiple sequential steps—imposes prohibitive computational latency, hindering practical deployment.
+L53: Recent efforts [【41†41】, 【42†44】, 【43†17】] mitigate this limitation through single-step SR frameworks, achieved either by distilling multi-step diffusion models or fine-tuning pre-trained diffusion models via Low-Rank Adaptation (LoRA) modules [【44†19】]. While these advancements have accelerated progress in Real-ISR, they remain suboptimal in fully leveraging model capabilities under constrained computational budgets.
+L54: Recently, the remarkable success of Sparse Mixture-of-Experts (MoE) [【45†34】] architectures in transformer-based large language models (LLMs), exemplified by DeepSeek [【46†31】] and Grok, has reinvigorated advancements in deep learning. The MoE framework is grounded in a conceptually elegant principle: decomposing models into specialized subnetworks (“experts”) optimized for distinct data patterns or tasks.
+L55: By dynamically activating only task-relevant experts per input, this paradigm retains access to extensive domain expertise while preserving computational efficiency. Inspired by this success, we explore the application of sparse MoE architectures to Real-ISR tasks, where input samples exhibit substantial heterogeneity in both degradation types (e.g., blur and noise) and severity levels.
+L56: In this paper, we integrate MoE with LoRA to propose a novel mixture-of-ranks (MoR) architecture for one-step Real-ISR tasks. Instead of simply dividing each LoRA module into experts, we treat each rank within the LoRA decomposition as an independent expert, allowing the model to capture fine-grained differences and relationships within the data more effectively. This design also facilitates more flexible decomposition and recombination of expert knowledge, thereby enhancing the model’s learning capacity.
+L57: Additionally, we isolate fixed-position ranks as shared experts to capture common features and reduce routing complexity. To ensure degradation-aware expert activation, we design a degradation estimation module that computes relative degradation scores using CLIP’s cross-modal alignment capabilities. This module calculates cosine similarity between low-resolution (LR) images and predefined multi-dimensional positive/negative text prompts, generating adaptive routing weights.
+L58: Additionally, we introduce zero-expert slots and a degradation-aware load-balancing loss, which dynamically scales the number of active experts based on input degradation severity: severely degraded samples engage more experts for enhanced reconstruction, while simpler cases utilize fewer. This adaptive scaling ensures robust restoration quality across diverse input conditions. As demonstrated in Figure 【47†1】, our framework achieves single-step generation of high-resolution images with enhanced fidelity.
+L59: Furthermore, when compared to the multi-step Real-ISR method SeeSR, MoR-DASR achieves a 40$\times$ speedup in inference time while maintaining comparable reconstruction quality. Our main contribution can be summarized as follows:
+L60:   * •
+L61: 
+L62: We explore the integration of sparse MoE architectures into Real-ISR tasks, introducing a novel MoE architecture for single-step Real-ISR tasks that achieves high-fidelity reconstruction while maintaining resource efficiency.
+L63: 
+L64:   * •
+L65: We propose a Mixture-of-Ranks (MoR) architecture that designates each LoRA rank as an independent expert, enabling dynamic knowledge recombination, while isolating fixed-position ranks as shared experts to capture common knowledge and mitigate redundancy in routed experts.
+L66: 
+L67:   * •
+L68: We design a degradation estimation module to dynamically guide expert activation. This module leverages the cross-modal alignment capabilities to derive relative degradation scores of inputs. These scores are then integrated into the expert routing module to activate the relevant experts.
+L69: 
+L70:   * •
+L71: 
+L72: Furthermore, we introduce zero experts and design a degradation-aware load-balancing loss, which ensures dynamic allocation of computational resources based on the severity of degradation in each sample.
+L73: ## 2 Related Works
+L74: 【48†Image: Refer to caption】 Figure 2: The training framework of MoR-DASR. The LR image is passed through a trainable encoder $Enc_{\theta}$, a diffusion network with a MoR module $\epsilon_{\theta}$ and a frozen decoder $Dec$ to obtain the desired HR image. The training procedure alternates between two phases: 1. Optimizing the variational score network $\epsilon_{\psi}$ through diffusion loss $\mathcal{L}_{diff}$ to fit the distribution of the generated samples. 2.
+L75: Finetune the diffusion model $\epsilon_{\theta}$ and encoder $Enc_{\theta}$ to generate high-quality samples through reconstruction loss $\mathcal{L}_{rec}$, variational score distillation loss $\mathcal{L}_{VSD}$, and GAN loss $\mathcal{L}_{GAN}$.
+L76: ### 2.1 Mixture of Experts
+L77: The Mixture of Experts (MoE) paradigm, initially introduced in [【49†20】, 【50†21】], has undergone significant refinement through subsequent research [【51†9】, 【52†2】]. In MoE architecture, routers dynamically select specialized parameter subsets to process input tokens, with outputs aggregated to form the final output. This sparse activation paradigm remains prevalent in contemporary architectures and has proven instrumental in scaling large language models (LLMs).
+L78: DeepSeek-MoE [【46†31】] further advanced this sparse activation paradigm through two innovations: (1) Fine Expert Partitioning: Dividing the model into a larger number of specialized sub-networks. (2) Shared Expert Isolation: Designating a subset of experts to capture domain-invariant knowledge, reducing routing redundancy. These refinements have injected vitality into the development of LLMs.
+L79: Even some works have extended sparse MoE to visual tasks—for instance, DiT-MoE [【53†14】] scales diffusion models to 16B parameters via 2 shared and 8 routed experts, advancing image generation. Concurrently, multi-task learning studies [【54†13】, 【55†32】, 【56†54】] integrate LoRA with MoE architectures, enhancing downstream task performance without proportional computational overhead.
+L80: ### 2.2 Real-world Image Super-Resolution
+L81: Early Real-ISR approaches [【57†25】, tu2023toward, tu2024ipt] leveraged generative adversarial networks (GANs), combining adversarial and perceptual losses [【58†53】, 【59†11】] to ensure reconstruction fidelity and quality. However, the inherent complexity of real-world degradation processes causes existing methods to struggle with satisfactory restoration of severely degraded samples.
+L82: Recently, diffusion models [【39†18】, 【40†35】, ding2025rass] has gradually emerged as a successor to GANs [【38†16】] in various downstream tasks. StableSR [【60†38】] introduces an auxiliary encoder to project low-resolution (LR) features into the latent space of a pre-trained text-to-image diffusion model, fine-tuning the architecture for Real-ISR tasks. Subsequent studies [【61†48】, 【62†45】, 【63†49】] systematically investigated methods for injecting LR image information into diffusion models.
+--------------------------------------------------------------------------------
+Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration (https://arxiv.org/html/2605.06127v1)
+citeturn86view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://arxiv.org/html/2605.06127v1","lineno":null}); Total lines: 513
+L0: ##### Report GitHub Issue
+L1: 
+L2: [Button: ×]
+L3: 
+L4: Title: [Input: Enter title]
+L5: 
+L6: Content selection saved. Describe the issue below:
+L7: 
+L8: Description:
+L9: 
+L10: [Button: Submit without GitHub] [Button: Submit in GitHub]
+L11: 
+L12: 【0†Back to arXiv】
+L13: 
+L14: 【1†Why HTML?†info.arxiv.org】 【2†Report Issue】 【3†Back to Abstract】 【4†Download PDF】
+L15:   1. 【5†Abstract】
+L16:   2. 【6†1 Introduction】
+L17:   3. 【7†2 Related Work】
+L18:   4. 【8†3 Method】
+L19:     1. 【9†3.1 Problem Formulation & The Mixture-of-Experts Baseline】
+L20:       1. 【10†Limitations in the restoration setting.】
+L21:     2. 【11†3.2 Continuous Expert Assembly: Generated Low-Rank Routing】
+L22:     3. 【12†3.3 Cross-Attention Hyper-Adapter】
+L23:     4. 【13†3.4 Stable Parameter Assembly and Injection】
+L24:       1. 【14†Training objective.】
+L25:   5. 【15†4 Experiments】
+L26:     1. 【16†4.1 Experiment Settings】
+L27:     2. 【17†4.2 All-in-One Restoration on Standard AIO Benchmarks】
+L28:       1. 【18†AIO-3.】
+L29:       2. 【19†AIO-5.】
+L30:     3. 【20†4.3 Compositional Degradations on CDD-11】
+L31:     4. 【21†4.4 Qualitative Evaluation】
+L32:     5. 【22†4.5 Efficiency】
+L33:     6. 【23†4.6 Controlled Analysis】
+L34:       1. 【24†Disentangling factor source and routing rule.】
+L35:   6. 【25†5 Limitations】
+L36:   7. 【26†6 Conclusion】
+L37:   8. 【27†References】
+L38:   9. 【28†A Additional Method Details】
+L39:     1. 【29†A.1 Cross-Attention Hyper-Adapter Details】
+L40:       1. 【30†Feature condensation.】
+L41:     2. 【31†A.2 RankNorm and Sequential Low-Rank Assembly】
+L42:   10. 【32†B Detailed Experimental Settings】
+L43:     1. 【33†B.1 Datasets and Protocols】
+L44:     2. 【34†B.2 Backbone and CEA Configuration】
+L45:     3. 【35†B.3 Optimization and Training Objective】
+L46:       1. 【36†Training hardware and wall-clock cost.】
+L47:       2. 【37†Inference measurement.】
+L48:   11. 【38†C Additional Quantitative Results】
+L49:     1. 【39†C.1 Full Results on AIO-3】
+L50:     2. 【40†C.2 Full Results on AIO-5】
+L51:     3. 【41†C.3 Full Per-Category Results on CDD-11】
+L52:   12. 【42†D Additional Statistical and Ablation Studies】
+L53:     1. 【43†D.1 Paired Bootstrap Analysis on AIO-3 and AIO-5】
+L54:     2. 【44†D.2 Paired Bootstrap Analysis on CDD-11】
+L55:     3. 【45†D.3 Global Conditioning vs. Spatial Query Probing】
+L56:     4. 【46†D.4 RankNorm and Rank Sensitivity】
+L57:     5. 【47†D.5 Ablation on Injection Targets】
+L58:   13. 【48†E Additional Out-of-Distribution Evaluation】
+L59:     1. 【49†E.1 Zero-Shot Underwater Enhancement on UIEB】
+L60:   14. 【50†F Additional Qualitative Results】
+L61:     1. 【51†F.1 Qualitative Comparison on AIO-3】
+L62:     2. 【52†F.2 Qualitative Comparison on AIO-5】
+L63:     3. 【53†F.3 Qualitative Comparison on CDD-11】
+L64: 【54†License: arXiv.org perpetual non-exclusive license†info.arxiv.org】
+L65: 
+L66: arXiv:2605.06127v1 [cs.CV] 07 May 2026
+L67: # Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration
+L68: Haisen He Affiliation: Southern University of Science and Technology    Xiangyu Zou Affiliation: Shenzhen University    SongLin Dong Affiliation: Shenzhen University of Advanced Technology    Heng Li Affiliation: Shenzhen University of Advanced Technology    Yihong Gong Affiliation: Xi’an Jiaotong University    Zhiheng Ma ^{†}^{†}thanks: Corresponding author Affiliation: Shenzhen University of Advanced Technology
+L69: ###### Abstract
+L70: Real-world image degradation is often unknown, spatially non-uniform, and compositional, requiring all-in-one restoration models to adapt a single set of weights to diverse local corruption patterns without test-time degradation labels. Existing methods typically modulate a shared backbone with global prompts or degradation descriptors, or route features through predefined expert pools.
+L71: However, compact global conditioning can bottleneck localized degradation evidence, while static expert routing may produce homogeneous updates or rely on unstable sparse assignments. We propose Continuous Expert Assembly (CEA), a token-wise dynamic parameterization framework for all-in-one image restoration. CEA employs a lightweight Cross-Attention Hyper-Adapter to probe intermediate spatial features and synthesize instance-conditioned low-rank routing bases and residual directions.
+L72: Each spatial token then assembles its own residual update via dense signed dot-product affinities over the generated rank-wise components, avoiding external prompts, static expert banks, and discrete Top-$K$ selection. The resulting assembly rule also admits a linear-attention perspective, making its dense token-wise routing behavior transparent.
+L73: Experiments on AIO-3, AIO-5, and CDD-11 show that CEA improves average restoration quality over strong prompt-, descriptor-, and expert-based baselines, with the clearest gains on spatially varying and compositional degradations, while maintaining favorable parameter, FLOP, and runtime efficiency.
+L74: ## 1 Introduction
+L75: Real-world photographs rarely suffer from one form of degradation in isolation. Low light, haze, rain, motion blur, and sensor noise often co-occur in a single image, are spatially non-uniform, and are unknown at inference time. All-in-one (AiO) image restoration [【55†27】, 【56†37】, 【57†18】] therefore requires a single model to handle multiple degradation types and their compositions without test-time knowledge of the corruption.
+L76: While Transformer-based restorers [【58†29】, 【59†47】, 【60†52】, 【61†7】] have substantially advanced single-degradation performance through long-range and multi-scale modeling, AiO introduces a distinct difficulty: one set of weights must serve heterogeneous, spatially non-uniform corruptions that often appear in composition.
+L77: Existing AiO restorers commonly adapt a shared backbone in one of two ways. The first uses global conditioning signals, such as degradation representations, task priors, learned prompts, language instructions, or explicit degradation descriptors  [【55†27】, 【62†30】, 【63†54】, 【56†37】, 【64†9】, 【57†18】]. These signals are compact and effective, but they can compress spatially heterogeneous degradation evidence into an image-level representation.
+L78: The second allocates conditional capacity through expert branches or low-rank parameter bases  [【65†42】, 【66†14】, 【67†26】, 【68†38】, 【69†16】, 【70†50】, 【71†41】, 【72†1】, 【73†2】]. Such designs provide specialization, but they often rely on a fixed expert pool or sparse Top-$K$ routing, which can introduce assignment instability, capacity-handling overhead, or homogeneous updates across spatial locations.
+L79: What remains missing is a mechanism that is both input-adaptive and spatially adaptive, without collapsing the image into a global descriptor or restricting adaptation to static expert parameters.
+L80: We argue that AiO restoration requires a more flexible form of parameter adaptation. Instead of selecting from a static set of experts or modulating the network with a single global condition, the model should dynamically assemble restoration parameters conditioned on the input image and apply them at the token level.
+L81: This formulation is particularly suitable for compositional degradations, where different spatial tokens can receive different residual updates while sharing a compact and efficient input-conditioned parameter space.
+L82: 【74†Image: Refer to caption】 Figure 1: Conceptual comparison of adaptation paradigms for All-in-One Image Restoration. (a) Representative global or discrete expert adaptation. A compact image-level signal or sparse router selects or modulates a fixed set of parameters, which can become coarse when degradations vary spatially or appear in composition. (b) Continuous Expert Assembly (CEA).
+L83: A lightweight hyper-adapter probes spatial features and generates instance-conditioned low-rank routing bases $A(x)$ and residual directions $B(x)$. Each spatial token uses dense signed dot-product affinities to assemble its own residual update $\Delta Y_{n}$, enabling instance-conditioned low-rank residual assembly without discrete expert selection.
+L84: To this end, we propose Continuous Expert Assembly (CEA), a token-wise dynamic parameterization framework for all-in-one image restoration. CEA synthesizes instance-conditioned low-rank routing bases and residual directions from the current degraded image. Each spatial token then assembles its own additive residual update through dense signed dot-product affinities over these generated rank-wise components.
+L85: In this way, CEA replaces discrete selection from fixed experts with continuous assembly in an input-generated residual subspace, enabling fine-grained adaptation without static expert pools or hard routing decisions.
+L86: CEA is implemented with a lightweight Cross-Attention Hyper-Adapter. Rather than pooling intermediate features into a single global descriptor, the adapter uses learnable queries to probe condensed spatial contexts and decode them into routing bases and residual directions. The assembled residual updates are injected into the attention projections of the restoration backbone, allowing spatial feature interactions to adapt to the degradation structure of each image.
+L87: From a modeling perspective, the proposed assembly rule admits a linear-attention-style algebraic view. The token-wise residual can be written as a dot-product interaction between spatial tokens and dynamically synthesized routing bases, followed by a weighted combination of synthesized residual directions. In this form, spatial tokens serve as queries, while the generated routing bases and residual directions play roles analogous to keys and values.
+L88: This view makes the dense routing behavior of CEA transparent: each token continuously assembles its own residual update from an input-conditioned low-rank component space.
+L89: We evaluate CEA on standard AiO restoration benchmarks, including AIO-3, AIO-5, and CDD-11 compositional degradations. CEA improves average restoration quality over prompt-, descriptor-, and expert-based baselines, with the clearest gains under spatially varying and compositional degradations, while maintaining favorable parameter, FLOP, and runtime efficiency.
+L90: 
+L91: Our contributions are summarized as follows:
+L92: 
+L93:   * •
+L94: We propose Continuous Expert Assembly, a token-wise dynamic parameterization framework that synthesizes input-conditioned low-rank routing bases and residual directions for fine-grained AiO restoration.
+L95: 
+L96:   * •
+L97: 
+L98: We design a lightweight Cross-Attention Hyper-Adapter that probes spatial degradation contexts and generates dynamic low-rank factors on the fly, avoiding both global prompt bottlenecks and static expert pools.
+L99: 
+L100:   * •
+L101: We present a linear-attention-style interpretation of CEA, showing that dense token-wise residual assembly can be written as softmax-free dot-product aggregation between spatial tokens, generated routing bases, and generated residual directions.
+L102: 
+L103:   * •
+L104: 
+L105: Extensive experiments on AIO-3, AIO-5, and CDD-11 demonstrate that CEA achieves strong average restoration performance with favorable parameter count, computational cost, and runtime efficiency, especially under compositional degradations.
+L106: ## 2 Related Work
+L107: Restoration backbones. Image restoration has evolved from discriminative CNN restorers such as DnCNN [【75†55】], MPRNet [【76†51】], HINet [【77†5】], and NAFNet [【78†4】], to architectures with stronger global interaction, including IPT [【79†3】] and MAXIM [【80†45】]. Transformer-based restorers have further improved long-range dependency modeling and high-resolution restoration through efficient attention and hierarchical designs, as in SwinIR [【58†29】], Uformer [【59†47】], Restormer [【60†52】], and CAT [【61†7】].
+L108: These backbones provide strong restoration priors, but they are typically optimized for individual degradations. AiO restoration requires a single backbone to adapt its computation under unknown, spatially varying, and compositional degradations.
+L109: All-in-one restoration and conditioning. AiO restoration targets a single model that handles multiple degradation types under unknown corruption. AirNet learns degradation representations to guide a shared restorer [【55†27】]; TAPE introduces task-agnostic prior embeddings for cross-task restoration [【62†30】]; IDR formulates multi-degradation restoration through reusable degradation ingredients [【63†54】]; and TransWeather addresses unified adverse-weather restoration [【81†23】].
+L110: A related line conditions restoration with learned prompts, visual prompts, language instructions, or explicit degradation descriptors, including PromptIR [【56†37】], ProRes [【82†33】], PIP [【83†28】], InstructIR [【64†9】], and OneRestore [【57†18】]. These methods are effective when the conditioning signal captures the degradation well, but global prompts or descriptors can become coarse when degradations vary spatially or appear in composition.
+--------------------------------------------------------------------------------
+Diff-MoE: Diffusion Transformer with Time-Aware and Space-Adaptive Experts (https://proceedings.mlr.press/v267/cheng25d.html)
+citeturn86view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://proceedings.mlr.press/v267/cheng25d.html","lineno":null}); Total lines: 53
+L0: Proceedings of Machine Learning Research
+L1: 
+L2: [Input]
+L3: 
+L4: 【0†Volume 267】【1†JMLR†www.jmlr.org】 【2†DMLR†data.mlr.press】 【3†TMLR†jmlr.org】 【4†MLOSS†www.jmlr.org】 【5†FAQ】 【6†Submission Format】
+L5: 
+L6: [【7†edit†github.com】]
+L7: 
+L8: # Diff-MoE: Diffusion Transformer with Time-Aware and Space-Adaptive Experts
+L9: 
+L10: Kun Cheng, Xiao He, Lei Yu, Zhijun Tu, Mingrui Zhu, Nannan Wang, Xinbo Gao, Jie Hu
+L11: 
+L12: Proceedings of the 42nd International Conference on Machine Learning, PMLR 267:10010-10024, 2025.
+L13: #### Abstract
+L14: Diffusion models have transformed generative modeling but suffer from scalability limitations due to computational overhead and inflexible architectures that process all generative stages and tokens uniformly. In this work, we introduce Diff-MoE, a novel framework that combines Diffusion Transformers with Mixture-of-Experts to exploit both temporarily adaptability and spatial flexibility.
+L15: Our design incorporates expert-specific timestep conditioning, allowing each expert to process different spatial tokens while adapting to the generative stage, to dynamically allocate resources based on both the temporal and spatial characteristics of the generative task. Additionally, we propose a globally-aware feature recalibration mechanism that amplifies the representational capacity of expert modules by dynamically adjusting feature contributions based on input relevance.
+L16: Extensive experiments on image generation benchmarks demonstrate that Diff-MoE significantly outperforms state-of-the-art methods. Our work demonstrates the potential of integrating diffusion models with expert-based designs, offering a scalable and effective framework for advanced generative modeling.
+L17: #### Cite this Paper
+L18: 
+L19: * * *
+L20: 
+L21: BibTeX
+L22: `@InProceedings{pmlr-v267-cheng25d, title = {Diff-{M}o{E}: Diffusion Transformer with Time-Aware and Space-Adaptive Experts}, author = {Cheng, Kun and He, Xiao and Yu, Lei and Tu, Zhijun and Zhu, Mingrui and Wang, Nannan and Gao, Xinbo and Hu, Jie}, booktitle = {Proceedings of the 42nd International Conference on Machine Learning}, pages = {10010--10024}, year = {2025}, editor = {Singh, Aarti and Fazel, Maryam and Hsu, Daniel and Lacoste-Julien, Simon and Berkenkamp, Felix and Maharaj, Tegan and Wagstaff, Kiri and Zhu, Jerry}, volume = {267}, series = {Proceedings of Machine Learning Research}, month = {13--19 Jul}, publisher = {PMLR}, pdf = {https://raw.githubusercontent.com/mlresearch/v267/main/assets/cheng25d/cheng25d.pdf}, url = {https://proceedings.mlr.press/v267/cheng25d.html}, abstract = {Diffusion models have transformed generative modeling but suffer from scalability limitations due to computational overhead and inflexible architectures that process all generative stages and tokens uniformly.
+L23: In this work, we introduce Diff-MoE, a novel framework that combines Diffusion Transformers with Mixture-of-Experts to exploit both temporarily adaptability and spatial flexibility. Our design incorporates expert-specific timestep conditioning, allowing each expert to process different spatial tokens while adapting to the generative stage, to dynamically allocate resources based on both the temporal and spatial characteristics of the generative task.
+L24: Additionally, we propose a globally-aware feature recalibration mechanism that amplifies the representational capacity of expert modules by dynamically adjusting feature contributions based on input relevance. Extensive experiments on image generation benchmarks demonstrate that Diff-MoE significantly outperforms state-of-the-art methods.
+L25: Our work demonstrates the potential of integrating diffusion models with expert-based designs, offering a scalable and effective framework for advanced generative modeling.} } `
+L26: [Button: Copy to Clipboard] [Button: Download]
+L27: 
+L28: Endnote
+L29: `%0 Conference Paper %T Diff-MoE: Diffusion Transformer with Time-Aware and Space-Adaptive Experts %A Kun Cheng %A Xiao He %A Lei Yu %A Zhijun Tu %A Mingrui Zhu %A Nannan Wang %A Xinbo Gao %A Jie Hu %B Proceedings of the 42nd International Conference on Machine Learning %C Proceedings of Machine Learning Research %D 2025 %E Aarti Singh %E Maryam Fazel %E Daniel Hsu %E Simon Lacoste-Julien %E Felix Berkenkamp %E Tegan Maharaj %E Kiri Wagstaff %E Jerry Zhu %F pmlr-v267-cheng25d %I PMLR %P 10010--10024 %U https://proceedings.mlr.press/v267/cheng25d.html %V 267 %X Diffusion models have transformed generative modeling but suffer from scalability limitations due to computational overhead and inflexible architectures that process all generative stages and tokens uniformly.
+L30: In this work, we introduce Diff-MoE, a novel framework that combines Diffusion Transformers with Mixture-of-Experts to exploit both temporarily adaptability and spatial flexibility. Our design incorporates expert-specific timestep conditioning, allowing each expert to process different spatial tokens while adapting to the generative stage, to dynamically allocate resources based on both the temporal and spatial characteristics of the generative task.
+L31: Additionally, we propose a globally-aware feature recalibration mechanism that amplifies the representational capacity of expert modules by dynamically adjusting feature contributions based on input relevance. Extensive experiments on image generation benchmarks demonstrate that Diff-MoE significantly outperforms state-of-the-art methods.
+L32: Our work demonstrates the potential of integrating diffusion models with expert-based designs, offering a scalable and effective framework for advanced generative modeling. `
+L33: [Button: Copy to Clipboard] [Button: Download]
+L34: 
+L35: APA
+L36: 
+L37: `Cheng, K., He, X., Yu, L., Tu, Z., Zhu, M., Wang, N., Gao, X. & Hu, J.. (2025). Diff-MoE: Diffusion Transformer with Time-Aware and Space-Adaptive Experts. Proceedings of the 42nd International Conference on Machine Learning, in Proceedings of Machine Learning Research 267:10010-10024 Available from https://proceedings.mlr.press/v267/cheng25d.html. `
+L38: 
+L39: [Button: Copy to Clipboard] [Button: Download]
+L40: 
+L41: * * *
+L42: #### Related Material
+L43: 
+L44:   * 【8†Download PDF†raw.githubusercontent.com】
+L45:   * 【9†OpenReview†openreview.net】
+L46:   * 【10†Software†github.com】
+L47: 
+L48: This site last compiled Sat, 21 Nov 2026 07:21:39 +0000
+L49: 
+L50: 【11†Github Account†github.com】
+L51: 
+L52: Copyright © 【12†The authors and PMLR】 2026.【13† MLResearchPress†twitter.com】
+

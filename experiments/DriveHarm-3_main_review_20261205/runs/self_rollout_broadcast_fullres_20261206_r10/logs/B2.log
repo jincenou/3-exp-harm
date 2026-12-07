@@ -1,0 +1,45 @@
+[12/06/2026-13:01:16] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[12-06 13:01:17|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-06 13:01:18|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/tokenizer/tokenizer.pth
+[12-06 13:01:18|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/tokenizer/tokenizer.pth
+[12-06 13:01:18|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/model.pt
+[12-06 13:01:20|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 124.57M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+running update1.micro1.rollout 11.87
+running update1.micro1.forward 17.62
+running update1.micro1.loss 56.57
+running update1.micro1.backward 58.05
+running update1.micro2.rollout 78.12
+running update1.micro2.forward 83.47
+running update1.micro2.loss 118.67
+running update1.micro2.backward 120.34
+running update1.clip_and_update 139.04
+running update1.clip_and_update 148.64
+running update2.micro1.rollout 148.65
+running update2.micro1.forward 153.97
+running update2.micro1.loss 192.54
+running update2.micro1.backward 194.3
+running update2.micro2.rollout 227.29
+running update2.micro2.forward 232.57
+running update2.micro2.loss 264.36
+running update2.micro2.backward 265.54
+running update2.clip_and_update 280.35
+running update2.clip_and_update 289.82
+passed complete 289.82
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[WARNING  | py.warnings        ]: /usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+
+[WARNING  | py.warnings        ]: /usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+

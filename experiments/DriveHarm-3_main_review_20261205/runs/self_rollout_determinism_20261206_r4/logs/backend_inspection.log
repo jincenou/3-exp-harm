@@ -1,0 +1,57 @@
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[12/06/2026-12:25:02] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[12-06 12:25:03|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-06 12:25:04|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/tokenizer/tokenizer.pth
+[12-06 12:25:04|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/tokenizer/tokenizer.pth
+[12-06 12:25:04|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/model.pt
+[12-06 12:25:06|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from /mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/cosmos/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 124.57M
+==================================================
+{
+  "unet_class": "cosmos_predict2.pipelines.text2image.Text2ImagePipeline",
+  "module_count": 122,
+  "classes": {
+    "torch.nn.modules.normalization.LayerNorm": "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/normalization.py",
+    "cosmos_predict2.models.text2image_dit.Attention": "/usr/local/lib/python3.12/dist-packages/cosmos_predict2/models/text2image_dit.py",
+    "torch.nn.modules.container.Sequential": "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/container.py",
+    "cosmos_predict2.tokenizers.tokenizer.AttentionBlock": "/usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py"
+  },
+  "sample_modules": [
+    {
+      "name": "unet.dit.blocks.0._checkpoint_wrapped_module.layer_norm_self_attn",
+      "class": "torch.nn.modules.normalization.LayerNorm",
+      "attributes": {}
+    },
+    {
+      "name": "unet.dit.blocks.0._checkpoint_wrapped_module.self_attn",
+      "class": "cosmos_predict2.models.text2image_dit.Attention",
+      "attributes": {
+        "backend": "torch",
+        "is_selfattn": "True",
+        "qkv_format": "bshd"
+      }
+    },
+    {
+      "name": "unet.dit.blocks.0._checkpoint_wrapped_module.layer_norm_cross_attn",
+      "class": "torch.nn.modules.normalization.LayerNorm",
+      "attributes": {}
+    },
+    {
+      "name": "unet.dit.blocks.0._checkpoint_wrapped_module.cross_attn",
+      "class": "cosmos_predict2.models.text2image_dit.Attention",
+      "attributes": {
+        "backend": "torch",
+        "is_selfattn": "False",
+        "qkv_format": "bshd"
+      }
+    }
+  ]
+}

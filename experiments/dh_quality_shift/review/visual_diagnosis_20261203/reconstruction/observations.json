@@ -1,0 +1,171 @@
+{
+  "scope": "A 未编辑重建的既有前三个固定案例，均为 scene-0103；非随机代表性样本；只看已保存 175/250/350，不运行推理",
+  "method": "输入与 GT 按评测流程 RGB + PIL LANCZOS 至 1024x576；预测直接读取已验证 RGB SHA256 的原 PNG；同坐标裁切；展示仅 NEAREST 放大；白底。坐标为 xyxy、右下不含。",
+  "findings": [
+    {
+      "id": "R1",
+      "case_id": "A_005678f0c656481dbe77ed112b440b93",
+      "version": [
+        "5k"
+      ],
+      "tau": [
+        175,
+        250,
+        350
+      ],
+      "roi_xyxy_1024x576": [
+        420,
+        375,
+        715,
+        560
+      ],
+      "classification": "新补全结构不忠实；输入已有严重缺陷",
+      "certainty": "observed",
+      "observation": "车头和轮毂从破碎斑点变得连续，但灯腔被补成较圆钝的简单形状、轮毂细构与 GT 不一致；车漆也比 GT 平滑。",
+      "attribution": "输入车灯和轮毂原已破坏，不能说模型把原本正确的结构改坏。可确认模型补出的细构不等于真实细构。",
+      "figure": "01_car_and_fence.png"
+    },
+    {
+      "id": "R2",
+      "case_id": "A_005678f0c656481dbe77ed112b440b93",
+      "version": [
+        "5k"
+      ],
+      "tau": [
+        175,
+        250,
+        350
+      ],
+      "roi_xyxy_1024x576": [
+        370,
+        295,
+        550,
+        415
+      ],
+      "classification": "继承、未恢复",
+      "certainty": "observed",
+      "observation": "GT 中密集的细竖栏杆在输入中已经严重丢失，三种输出均未恢复这套栏杆。",
+      "attribution": "这是细结构恢复不足的证据，不是模型首次删掉完整栏杆的证据。",
+      "figure": "01_car_and_fence.png"
+    },
+    {
+      "id": "R3",
+      "case_id": "A_00afaf528cf6480e933bcae153e5d7c5",
+      "version": [
+        "production",
+        "5k"
+      ],
+      "tau": [
+        175,
+        250,
+        350
+      ],
+      "roi_xyxy_1024x576": [
+        590,
+        250,
+        690,
+        420
+      ],
+      "classification": "改善完整性，同时新补全的局部结构不忠实",
+      "certainty": "observed",
+      "observation": "输入人物下身原本透明/残缺；输出补出腿、鞋和较完整轮廓，但步幅、腿形与 GT 不一致，衣服细褶和手部仍缺失。",
+      "attribution": "不能把原始人物缺腿归给模型。模型有恢复作用，但恢复的是不完全忠实的形状。175 到 350 均存在，改变时间步并未根治。",
+      "figure": "03_window_and_pedestrian.png"
+    },
+    {
+      "id": "R4",
+      "case_id": "A_00afaf528cf6480e933bcae153e5d7c5",
+      "version": [
+        "production",
+        "5k"
+      ],
+      "tau": [
+        175,
+        250,
+        350
+      ],
+      "roi_xyxy_1024x576": [
+        690,
+        100,
+        770,
+        265
+      ],
+      "classification": "继承细纹理缺失，同时改善框架连续性",
+      "certainty": "observed",
+      "observation": "窗框和分格更整齐连续，窗玻璃/窗内细纹理仍较 GT 平滑，5k 更明显；砖缝并非被统一抹掉。",
+      "attribution": "源输入玻璃细纹理已明显缺失，无法据此断言模型大规模擦掉原本真实的细节。",
+      "figure": "03_window_and_pedestrian.png"
+    },
+    {
+      "id": "R5",
+      "case_id": "A_007c8dfa449f4cac87f229ddf557d0ba",
+      "version": [
+        "production",
+        "5k"
+      ],
+      "tau": [
+        175,
+        250,
+        350
+      ],
+      "roi_xyxy_1024x576": [
+        80,
+        200,
+        440,
+        500
+      ],
+      "classification": "改善噪声与边缘；细纹理缺失部分继承",
+      "certainty": "observed",
+      "observation": "道路标记和路沿比输入更连续、5k 碎斑减少；输出路面和小行人仍比 GT 简化。此例没有清楚证据证明新增了整个人/路灯或改变了物体数量。",
+      "attribution": "此例支持去伪影有效而细节恢复有限，不应强行列作新增物体错误或清晰纹理被抹掉。",
+      "figure": "02_street_small_objects.png"
+    }
+  ],
+  "figures": [
+    {
+      "file": "01_car_and_fence.png",
+      "case_id": "A_005678f0c656481dbe77ed112b440b93",
+      "roi_xyxy_1024x576": [
+        370,
+        270,
+        730,
+        560
+      ],
+      "scale": 1,
+      "display_resampling": "NEAREST",
+      "sha256": "53c5d469a640871ce27fadd2a55946658d4cee9c8b232cd09236fff18f1bd657"
+    },
+    {
+      "file": "02_street_small_objects.png",
+      "case_id": "A_007c8dfa449f4cac87f229ddf557d0ba",
+      "roi_xyxy_1024x576": [
+        80,
+        200,
+        440,
+        500
+      ],
+      "scale": 1,
+      "display_resampling": "NEAREST",
+      "sha256": "d0474ec0e7188d17e38ad74ed22190e418a960494cf51cfa85f5e9b8b9b1f3e7"
+    },
+    {
+      "file": "03_window_and_pedestrian.png",
+      "case_id": "A_00afaf528cf6480e933bcae153e5d7c5",
+      "roi_xyxy_1024x576": [
+        585,
+        40,
+        795,
+        425
+      ],
+      "scale": 2,
+      "display_resampling": "NEAREST",
+      "sha256": "50986c67e01ea727f04a218467725906fdcf6b01ec989b5f76fe479af61e5fc4"
+    }
+  ],
+  "limits": [
+    "这些输出是冻结原版模型的不同时间步推理，不是本次训练的新权重。",
+    "不能用 3 个同场景样本估计问题发生率，不能推断跨场景普遍性。",
+    "本次证据不能确定时间闪烁、文字错误或细节被磨平的总体频率。",
+    "本组最稳健的结论是细节恢复不充分及局部补全不忠实；原来清楚的真实高频细节被普遍抹除，在这 3 例中没有充分证据。"
+  ]
+}

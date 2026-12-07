@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "validation_only": true,
+  "test_pixels_accessed": false,
+  "samples": 8,
+  "variants": [
+    "dist_new_U",
+    "dist_new_routed",
+    "input",
+    "gt"
+  ],
+  "shards": 4,
+  "feature_shape": [
+    8,
+    2048
+  ],
+  "official_extractor_max_absolute_error": 0.0,
+  "feature_comparisons": [
+    {
+      "label": "dist_new_U",
+      "shard": 0,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "dist_new_U",
+      "shard": 1,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "dist_new_U",
+      "shard": 2,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "dist_new_U",
+      "shard": 3,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "dist_new_routed",
+      "shard": 0,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "dist_new_routed",
+      "shard": 1,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "dist_new_routed",
+      "shard": 2,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "dist_new_routed",
+      "shard": 3,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "input",
+      "shard": 0,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "input",
+      "shard": 1,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "input",
+      "shard": 2,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "input",
+      "shard": 3,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "gt",
+      "shard": 0,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "gt",
+      "shard": 1,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "gt",
+      "shard": 2,
+      "max_absolute_feature_difference": 0.0
+    },
+    {
+      "label": "gt",
+      "shard": 3,
+      "max_absolute_feature_difference": 0.0
+    }
+  ],
+  "actual_feature_kid_official_parity": {
+    "status": "passed",
+    "errors": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "tolerance": 1e-10,
+    "official": {
+      "kernel_inception_distance_mean": -0.042622640957884,
+      "kernel_inception_distance_std": 2.808803913445699e-16
+    },
+    "subsets": 100,
+    "subset_size": 8,
+    "feature_shape": [
+      8,
+      2048
+    ]
+  },
+  "aggregate_status": "passed",
+  "protocol_sha256": "0c109eae2e9fcc35b3dd80f5a7e605932c540ef506cf98a0c64885a8385377d9",
+  "distribution_sha256": "3650674cce0c0641f82b10a707fa046e2670f83b3165f9d244db3f7a768becf9",
+  "checker_sha256": "212bec70e64ee14837dcfc497e19d45d6f9b4987066aa0504f478d2490fe1b84",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+    "packages": {
+      "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+      "torchvision": "0.22.0a0",
+      "torch-fidelity": "0.4.0",
+      "numpy": "1.26.4",
+      "Pillow": "11.1.0"
+    },
+    "library_sha256": {
+      "feature_extractor_inceptionv3": "41308fd162a3571d8bf052e2dbf7b25f946daa5a74a591d1b85b76ca7ba0262f",
+      "interpolate_compat_tensorflow": "e90a965f0c4f6e13b9d216308ba34f8162296bf4a440d82988f453a935ccee11",
+      "feature_extractor_base": "0ac0ac8aa4459941889e70fb0ac6dee6ad2df48da16c8b800255e0c25e6b66cd",
+      "metric_fid": "8caf90f0969932cabc66588b919f0519a68c411c52554272840218275a1bfbb8",
+      "metric_kid": "304cc125efd0d0e7059c1ef7e0efbe4a5f0e0f5533ceaad9d444bb621463fb68"
+    }
+  },
+  "seconds": 20.638412842527032,
+  "scope": "Engineering values are not formal test FID/KID results; all 8 samples are validation witnesses."
+}

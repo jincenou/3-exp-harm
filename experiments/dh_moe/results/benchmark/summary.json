@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "gpu_uuid": "4e635188-f5de-33f9-6ecb-53555a0a7c9d",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "resolution": [
+    576,
+    1024
+  ],
+  "precision": "BF16",
+  "batch": 1,
+  "history_frames": 0,
+  "timestep": 250,
+  "diffusion_forward_calls": 1,
+  "protocol": "Four frozen models resident, randomized interleaved order on identical 16 validation inputs, three rounds, five warmups per method",
+  "timing": "VAE encode + one DiT + VAE decode, synchronized wall time; excludes disk, metrics and process queries",
+  "memory_scope": "All four models and 16 input tensors are resident; not a standalone per-model memory benchmark",
+  "resident_allocated_bytes": 5899479040,
+  "checkpoint_sha256": {
+    "B0": null,
+    "B1": "fddb480c2b0be8205cd95512cdec196b8eb1c70b3a37832fafc2335a6c7fd7f0",
+    "B2": "421008b8764b66c6c345ecd599c9f1331271be85a71928185d784f9a536f49d9",
+    "B3": "d2aa536c15e499e8b4994462db60f021604f8863fc5239135d33d0b65bb79216"
+  },
+  "config_sha256": "0e30fdaa97d73a0f6cb82334dccb86e43072547f66c79d42f4bea0599fa61531",
+  "manifest_sha256": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+  "source_sha256": "6d24337e46a0905c38cbcb22619010ff6ed81c4d525eaec735d03b2fb0625f99",
+  "b3_repeat_max_abs": 0.0,
+  "external_gpu_compute_processes_detected": false,
+  "methods": {
+    "B0": {
+      "calls": 48,
+      "median_seconds": 0.23666832223534584,
+      "p95_seconds": 0.2370460948906839,
+      "mean_seconds": 0.23659210850019008
+    },
+    "B1": {
+      "calls": 48,
+      "median_seconds": 0.2370629394426942,
+      "p95_seconds": 0.23805430633947253,
+      "mean_seconds": 0.23710640147328377
+    },
+    "B2": {
+      "calls": 48,
+      "median_seconds": 0.23714384995400906,
+      "p95_seconds": 0.23784631369635462,
+      "mean_seconds": 0.23714793651985625
+    },
+    "B3": {
+      "calls": 48,
+      "median_seconds": 0.237127554602921,
+      "p95_seconds": 0.23807921232655643,
+      "mean_seconds": 0.23712868161965162
+    }
+  }
+}

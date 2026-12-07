@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-03",
+  "scope": "Research deliverable consistency and provenance checks; not model inference or full image-quality certification",
+  "requirement_evidence": {
+    "scene_specific_training_and_global_routing_question": [
+      "场景专家调研.md",
+      "下一轮协议.md"
+    ],
+    "actual_100_scene_plan_and_published_pool": [
+      "data/inventory.json",
+      "data/scene_catalogue.csv"
+    ],
+    "sourced_scene_classification_with_unknowns": [
+      "data/published_scene_labels.csv",
+      "data/light_review_labels.json"
+    ],
+    "alternative_literature_classification_standards": [
+      "literature/grouping.md",
+      "literature/sr.md"
+    ],
+    "sr_and_restoration_official_code_review": [
+      "literature/sr.md",
+      "evidence/sr/audit.json"
+    ],
+    "harmonization_official_code_review": [
+      "literature/harmonization.md",
+      "evidence/harmonization/sources.json"
+    ],
+    "expert_count_and_minimal_comparisons": [
+      "下一轮协议.md"
+    ],
+    "independent_log_and_quality_constraints": [
+      "data/log_groups.csv",
+      "data/prior_exclusion_candidates.csv",
+      "data/数据审计.md"
+    ],
+    "single_step_and_budget_attribution": [
+      "下一轮协议.md"
+    ],
+    "historical_baseline_descriptive_scope": [
+      "data/baseline_receipt.json",
+      "data/基线描述.md"
+    ]
+  },
+  "document_sha256": {
+    "场景专家调研.md": "5cc77b0a3870025d2bd59b18a0be4d6cafb2b754c8d1b06d7d69bff0b046f841",
+    "下一轮协议.md": "2dc87fdcc22cae6296587bb75a5e7a276a82620f7e7d89c750a5461428ef4998",
+    "data/数据审计.md": "9854b1977f0090c5d13d7f2b10dcb7c20f526bbc40c73a9ac85240847eb8823b",
+    "data/基线描述.md": "66a85fb753c4169bd23aa8bbf375b7d1e80382afeea7ed672de072ab9c2615ab",
+    "literature/grouping.md": "81c8ef9ed123670b2ba88cf0f3fba5228e3c2f1aafd750d920257e5c48dd9b3c",
+    "literature/harmonization.md": "b0972a2d1d7a22a6194805e2a009f5f0485ed5a16c6467a8b90f80d5ec9c3b2d",
+    "literature/sr.md": "4b6f26961467e2a756ac0c7be8b3684043ec4b986cf33c025ecd8ef9a73eaa00"
+  },
+  "counts": {
+    "planned_scenes": 100,
+    "published_scenes": 51,
+    "logs": 25,
+    "pairs": 19873,
+    "candidate_pairs": 18392
+  },
+  "source_readme_note": "Upstream snapshots preserve relative links and unfinished instructions; they are not local install guides.",
+  "not_performed": [
+    "Learned feature extraction or final clustering",
+    "New expert or router training",
+    "New model quality comparison",
+    "Full decoding and rehashing of all pair images"
+  ]
+}

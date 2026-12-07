@@ -1,0 +1,8 @@
+{
+  "name": "common",
+  "stages": [[{
+    "name": "train_G",
+    "gpus": [0, 1, 2, 3, 4, 5, 6, 7],
+    "arguments": ["-m", "torch.distributed.run", "--nnodes=1", "--master_addr=127.0.0.1", "--master_port=29571", "--nproc_per_node=8", "--", "code/train.py", "--config", "configs/base.json", "--manifest", "data/train.jsonl", "--ledger", "data/ledger_common.jsonl", "--trial", "G", "--val-manifest", "data/val.jsonl"]
+  }]]
+}

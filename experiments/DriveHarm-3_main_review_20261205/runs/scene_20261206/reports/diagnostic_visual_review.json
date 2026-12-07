@@ -1,0 +1,87 @@
+{
+  "status": "reviewed",
+  "reviewer": "assistant visual inspection of the eight saved sheets",
+  "scope": "post-hoc diagnostic extremes, in addition to the three preselected middle frames; not a human preference study",
+  "cases": [
+    {
+      "record_id": "scene-0018_CAM_FRONT_1531885792013053_1531885811412468__30k__multi__000207",
+      "group": "long_multi/test/30k",
+      "selection": "lowest_delta",
+      "delta_lpips": -0.003965288400650024,
+      "route": "E0",
+      "figure": "runs/scene_20261206/reports/visuals/cases/scene-0018_30k_lowest_delta.png",
+      "figure_sha256": "487d7d4117b834cc60f3c4a771ffc48488a3d71c8de7aa6d792b57f7a6c3ca5a",
+      "observation": "玻璃门厅、窗框和路沿仍有重建模糊。E0 与统一 LoRA 的差别较细，不能仅凭这张 LPIPS 较低的图片声称明显结构恢复。"
+    },
+    {
+      "record_id": "scene-0018_CAM_FRONT_1531885792013053_1531885811412468__30k__multi__000204",
+      "group": "long_multi/test/30k",
+      "selection": "highest_delta",
+      "delta_lpips": 0.003446638584136963,
+      "route": "E0",
+      "figure": "runs/scene_20261206/reports/visuals/cases/scene-0018_30k_highest_delta.png",
+      "figure_sha256": "f3b9a267b5122ee07a897bc482524d74bb20d33481e47de1f5eb381b283b623e",
+      "observation": "与改善例相隔三帧，同样选择 E0；细节残缺与招牌变形仍在，专家没有稳定超过统一 LoRA。"
+    },
+    {
+      "record_id": "scene-0103_CAM_FRONT_1533151603512404_1533151622912404__30k__multi__000007",
+      "group": "long_multi/test/30k",
+      "selection": "lowest_delta",
+      "delta_lpips": -0.001957148313522339,
+      "route": "E0",
+      "figure": "runs/scene_20261206/reports/visuals/cases/scene-0103_30k_lowest_delta.png",
+      "figure_sha256": "f1df9de17ce621ab564ee617184254b2d49870d26a96005a906b9888d8211314",
+      "observation": "E0 和统一 LoRA 都平滑了道路和立面伪影；GT 中的远处车辆与细小纹理没有完整恢复，视觉差别较小。"
+    },
+    {
+      "record_id": "scene-0103_CAM_FRONT_1533151603512404_1533151622912404__30k__multi__000022",
+      "group": "long_multi/test/30k",
+      "selection": "highest_delta",
+      "delta_lpips": 0.013263404369354248,
+      "route": "E1",
+      "figure": "runs/scene_20261206/reports/visuals/cases/scene-0103_30k_highest_delta.png",
+      "figure_sha256": "e3e1a48da24545378b31dcc6169bfe18f952af14ef899692e00e91dd6782fb5b",
+      "observation": "日间输入被选到 E1，车辆轮廓和斑马线仍失真；这一帧路由结果 LPIPS 比统一 rank-8 差，属于实际分类错误案例。"
+    },
+    {
+      "record_id": "scene-0637_CAM_FRONT_1537296175862404_1537296195362404__30k__multi__000073",
+      "group": "long_multi/test/30k",
+      "selection": "lowest_delta",
+      "delta_lpips": -0.003586113452911377,
+      "route": "E1",
+      "figure": "runs/scene_20261206/reports/visuals/cases/scene-0637_30k_lowest_delta.png",
+      "figure_sha256": "8564e9870242ab3f54144b0b49e9b01f22e0e2a0d5ec0d85f2daa066d0d83567",
+      "observation": "E1 保留雨雾和湿路面气氛，但 GT 的灯光倒影、车辆细节并未恢复。数值改善不能解释成完整雨天恢复。"
+    },
+    {
+      "record_id": "scene-0637_CAM_FRONT_1537296175862404_1537296195362404__30k__multi__000186",
+      "group": "long_multi/test/30k",
+      "selection": "highest_delta",
+      "delta_lpips": 0.012568056583404541,
+      "route": "E1",
+      "figure": "runs/scene_20261206/reports/visuals/cases/scene-0637_30k_highest_delta.png",
+      "figure_sha256": "ab19bbb65c8b142505f0392a11a69d9de89b1c90e70166c91a6857acf7a6da1c",
+      "observation": "E1 的左前方白车和路面仍模糊；GT 中灯光反射和车辆结构缺失。正确环境类别也会产生比统一 LoRA 更差的结果。"
+    },
+    {
+      "record_id": "scene-0637_CAM_FRONT_1537296175862404_1537296195362404__5k__multi__000147",
+      "group": "long_multi/test/5k",
+      "selection": "lowest_delta",
+      "delta_lpips": -0.00982019305229187,
+      "route": "E1",
+      "figure": "runs/scene_20261206/reports/visuals/cases/scene-0637_5k_lowest_delta.png",
+      "figure_sha256": "37d1e8f2d40d9d805ae11e80836af6df4328ebb4e44a6d198db77ad178246d35",
+      "observation": "各适配器都明显压低输入的大面积重建纹理伪影；E1 的 LPIPS 更低，但车辆结构、镜头水滴和灯光与 GT 仍有明显差异。"
+    },
+    {
+      "record_id": "scene-0637_CAM_FRONT_1537296175862404_1537296195362404__5k__multi__000222",
+      "group": "long_multi/test/5k",
+      "selection": "highest_delta",
+      "delta_lpips": 0.013378947973251343,
+      "route": "E1",
+      "figure": "runs/scene_20261206/reports/visuals/cases/scene-0637_5k_highest_delta.png",
+      "figure_sha256": "03cd705f0eacfb181446e210877c7711b7f7331b3794292786f1fb4e8bb57373",
+      "observation": "E1 保留更多树木、杆件和道路的破碎伪影，统一 LoRA 更平滑。雨湿分类正确不能保证该帧修复更好。"
+    }
+  ]
+}

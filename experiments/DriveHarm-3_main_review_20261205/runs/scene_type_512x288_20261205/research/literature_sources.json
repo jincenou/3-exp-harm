@@ -1,0 +1,153 @@
+{
+  "checked_utc": "2026-12-05T07:23:32.965093+00:00",
+  "sources": [
+    {
+      "title": "nuScenes",
+      "url": "https://arxiv.org/html/1903.11027v5",
+      "venue_or_source": "CVPR 2020",
+      "reviewed_scope": "Sections 2 and appendix C",
+      "use": "Data selection, scene captions, rain annotation semantics"
+    },
+    {
+      "title": "nuScenes schema",
+      "url": "https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md",
+      "venue_or_source": "official documentation",
+      "reviewed_scope": "scene/log/ego_pose/sample/sample_annotation",
+      "use": "Field definitions; no exhaustive scenario taxonomy"
+    },
+    {
+      "title": "nuScenes map expansion",
+      "url": "https://www.nuscenes.org/public/tutorials/map_expansion_tutorial.html",
+      "venue_or_source": "official documentation",
+      "reviewed_scope": "road_segment, map layers, querying",
+      "use": "Map-derived attributes and coordinate semantics"
+    },
+    {
+      "title": "nuScenes tutorial",
+      "url": "https://www.nuscenes.org/tutorials/nuscenes_tutorial.html",
+      "venue_or_source": "official documentation",
+      "reviewed_scope": "log, visibility",
+      "use": "Shared-log hierarchy; object visibility is not meteorological visibility"
+    },
+    {
+      "title": "6-Layer Model",
+      "url": "https://arxiv.org/html/2012.06319v2",
+      "venue_or_source": "IEEE Access 2021",
+      "reviewed_scope": "Section IV and guidelines",
+      "use": "Factorized environment description; six layers are not exclusive scene classes"
+    },
+    {
+      "title": "BDD100K",
+      "url": "https://arxiv.org/html/1805.04687v2",
+      "venue_or_source": "CVPR 2020",
+      "reviewed_scope": "Image tagging and dataset details",
+      "use": "Separate weather/scene/time attributes"
+    },
+    {
+      "title": "ACDC",
+      "url": "https://openaccess.thecvf.com/content/ICCV2021/html/Sakaridis_ACDC_The_Adverse_Conditions_Dataset_With_Correspondences_for_Semantic_Driving_ICCV_2021_paper.html",
+      "venue_or_source": "ICCV 2021",
+      "reviewed_scope": "abstract and dataset description",
+      "use": "Purpose-collected adverse conditions, not native nuScenes labels"
+    },
+    {
+      "title": "xMUDA",
+      "url": "https://arxiv.org/abs/1911.12676",
+      "venue_or_source": "CVPR 2020",
+      "reviewed_scope": "abstract and author preprocess.py",
+      "use": "Country and day/night domain shifts"
+    },
+    {
+      "title": "xMUDA preprocessing",
+      "url": "https://raw.githubusercontent.com/valeoai/xmuda/master/xmuda/data/nuscenes/preprocess.py",
+      "venue_or_source": "official author code",
+      "reviewed_scope": "lines 17-61",
+      "use": "Description keyword and log location filtering"
+    },
+    {
+      "title": "BEV robustness",
+      "url": "https://arxiv.org/html/2303.17297v2",
+      "venue_or_source": "CVPR 2023",
+      "reviewed_scope": "Section 4.2",
+      "use": "Weather and light subsets are different axes"
+    },
+    {
+      "title": "RoboBEV",
+      "url": "https://arxiv.org/html/2304.06719v1",
+      "venue_or_source": "2023 paper",
+      "reviewed_scope": "Benchmark design and corruption definitions",
+      "use": "Synthetic corruption taxonomy separate from native scene semantics"
+    },
+    {
+      "title": "RoboBEV creation",
+      "url": "https://github.com/worldbench/RoboBEV/blob/master/docs/CREATE.md",
+      "venue_or_source": "official author code",
+      "reviewed_scope": "creation protocol",
+      "use": "Eight synthetic image/temporal corruptions with severity levels"
+    },
+    {
+      "title": "nuPlan",
+      "url": "https://arxiv.org/html/2106.11810v4",
+      "venue_or_source": "2021/2022 benchmark paper",
+      "reviewed_scope": "Section 3 Scenarios",
+      "use": "Interval-based behavioral events"
+    },
+    {
+      "title": "nuPlan schema",
+      "url": "https://github.com/motional/nuplan-devkit/blob/master/docs/nuplan_schema.md",
+      "venue_or_source": "official documentation",
+      "reviewed_scope": "scenario_tag",
+      "use": "Scenario labels belong to nuPlan; cannot assume equivalent nuScenes table"
+    },
+    {
+      "title": "AirNet",
+      "url": "https://openaccess.thecvf.com/content/CVPR2022/html/Li_All-in-One_Image_Restoration_for_Unknown_Corruption_CVPR_2022_paper.html",
+      "venue_or_source": "CVPR 2022",
+      "reviewed_scope": "indexed author abstract and paper excerpt; direct HTML fetch failed",
+      "use": "Contrastive degradation representation; no full reproduction"
+    },
+    {
+      "title": "PromptIR",
+      "url": "https://arxiv.org/html/2306.13090v1",
+      "venue_or_source": "NeurIPS 2023",
+      "reviewed_scope": "Introduction and method",
+      "use": "Input-conditioned degradation prompts"
+    },
+    {
+      "title": "DA-CLIP",
+      "url": "https://arxiv.org/html/2310.01018v2",
+      "venue_or_source": "ICLR 2024",
+      "reviewed_scope": "Sections 3 and appendix D",
+      "use": "Content/degradation representations; limitation on within-image mixed degradations"
+    },
+    {
+      "title": "WILDS",
+      "url": "https://proceedings.mlr.press/v139/koh21a.html",
+      "venue_or_source": "ICML 2021",
+      "reviewed_scope": "Abstract and benchmark description",
+      "use": "Source-based distribution shifts and standardized evaluation"
+    },
+    {
+      "title": "Finite-sample FID",
+      "url": "https://arxiv.org/abs/1911.07023",
+      "venue_or_source": "CVPR 2020",
+      "reviewed_scope": "Abstract and author paper excerpts",
+      "use": "Finite-sample/model-dependent FID bias"
+    },
+    {
+      "title": "BDD100K label format",
+      "url": "https://github.com/ucbdrive/bdd100k/blob/master/doc/format.md",
+      "venue_or_source": "official author code",
+      "reviewed_scope": "weather, scene, timeofday field definitions",
+      "use": "Orthogonal annotation axes with explicit undefined values, not a nuScenes ready-made taxonomy"
+    },
+    {
+      "title": "nuScenes Knowledge Graph",
+      "url": "https://arxiv.org/html/2312.09676v1",
+      "venue_or_source": "2023 author paper",
+      "reviewed_scope": "Sections 3.4 and 5, intersection representation and limitations",
+      "use": "Keep map, participants, spatial and temporal relations distinct; not an image restoration taxonomy"
+    }
+  ],
+  "scope": "Focused literature and official-source review; not an exhaustive systematic review or full model reproduction."
+}

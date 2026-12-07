@@ -1,0 +1,1907 @@
+[
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/FID补充实验报告.md",
+    "matches": [
+      {
+        "line": 82,
+        "text": "- [提取程序](code/fid_extract.py)、[统计程序](code/fid_analyze.py)、[队列](code/fid_launch.py)：冻结协议对应的实际执行代码。"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/fid_run.sh",
+    "matches": [
+      {
+        "line": 16,
+        "text": "[[ \"$FID_SCRIPT\" == code/fid_extract.py || \"$FID_SCRIPT\" == code/fid_analyze.py ]] || { echo 'Unsupported FID script' >&2; exit 2; }"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm-3/README.md",
+    "matches": [
+      {
+        "line": 100,
+        "text": "| Artifacts Correction   | Novel-view rendering artifacts: blurred details, missing regions, ghosting, spurious geometry | [Difix3D+](https://github.com/nv-tlabs/Difix3D)                                                                                                                    |"
+      },
+      {
+        "line": 106,
+        "text": "- **Relighting.** Targets illumination mismatch between inserted objects and the surrounding scene. We use [DiffusionRenderer](https://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/) to regenerate selected foreground regions under randomly sampled lighting conditions while preserving geometr"
+      },
+      {
+        "line": 112,
+        "text": "- **Artifacts Correction.** Targets novel-view synthesis artifacts (blurred details, missing regions, ghosting, spurious geometry). Following the strategy from [Difix3D+](https://github.com/nv-tlabs/Difix3D), degraded frames are produced through four procedures — sparse reconstruction, cycle reconst"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/code/fid_analyze.py",
+    "matches": [
+      {
+        "line": 11,
+        "text": "THREADS = int(os.environ.get('FID_ANALYSIS_THREADS', '4'))"
+      },
+      {
+        "line": 28,
+        "text": "import torch_fidelity.metric_fid as standard"
+      },
+      {
+        "line": 295,
+        "text": "           'Refusing initial validation selection after test FID analysis exists')"
+      },
+      {
+        "line": 375,
+        "text": "                   fid_aggregation='pooled samples, not scene-macro', paired_metrics_aggregation='scene_equal',"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/code/review_evidence_audit.py",
+    "matches": [
+      {
+        "line": 168,
+        "text": "  'interpretation':'Metadata links generated replacement assets to the same physical instance reference in source images. This establishes intended identity correspondence, not exact geometry, appearance or lighting equality to each target exposure. quality_approved flags are not exhaustive visual v"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/code/check_region_rules.py",
+    "matches": [
+      {
+        "line": 1,
+        "text": "\"\"\"Meaningful geometry checks for conservative spatial diagnostic selection.\"\"\""
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/code/final_integrity.py",
+    "matches": [
+      {
+        "line": 820,
+        "text": "            'mask_geometry_limit': 'Hashes, plan, source lineage, bbox support and metric availability checked; numerical region metrics and mask morphology not recomputed.'}"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm/README.md",
+    "matches": [
+      {
+        "line": 66,
+        "text": "6. Apply the same two geometry proof routes as the validated train release:"
+      },
+      {
+        "line": 75,
+        "text": "   hash, triplet membership, duplicate signature, identity receipt, geometry"
+      },
+      {
+        "line": 95,
+        "text": "| complete release audit | `audit.py` checks every image, record, role membership, hash, duplicate, identity, geometry, occlusion and visual decision |"
+      },
+      {
+        "line": 99,
+        "text": "The frozen geometry limits are:"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/code/fid_integrity.py",
+    "matches": [
+      {
+        "line": 3,
+        "text": "No imports from fid_extract/fid_analyze and no model/GPU use. The evaluator"
+      },
+      {
+        "line": 31,
+        "text": "FID_ATOL = 1e-3"
+      },
+      {
+        "line": 112,
+        "text": "    require(math.isfinite(answer) and answer >= -FID_ATOL, 'Nonfinite or materially negative recomputed FID')"
+      },
+      {
+        "line": 231,
+        "text": "    require(value['status'] == 'passed' and value['tolerance_fid_units'] == FID_ATOL"
+      },
+      {
+        "line": 233,
+        "text": "    require(abs(value['self_images_raw_fid']) <= FID_ATOL, 'Self-image FID tolerance')"
+      },
+      {
+        "line": 239,
+        "text": "        require(row['atol'] == FID_ATOL and row['absolute_error'] <= FID_ATOL, 'Numerical comparison failed')"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/code/fid_launch.py",
+    "matches": [
+      {
+        "line": 98,
+        "text": "    await run('select_val', ['code/fid_analyze.py', '--select-val'])"
+      },
+      {
+        "line": 101,
+        "text": "    await run('report', ['code/fid_analyze.py', '--report'])"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/audit/final_integrity.json",
+    "matches": [
+      {
+        "line": 300,
+        "text": "      \"mask_geometry_limit\": \"Hashes, plan, source lineage, bbox support and metric availability checked; numerical region metrics and mask morphology not recomputed.\""
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/audit/review_asset_gt_semantics.json",
+    "matches": [
+      {
+        "line": 21999,
+        "text": "  \"interpretation\": \"Metadata links generated replacement assets to the same physical instance reference in source images. This establishes intended identity correspondence, not exact geometry, appearance or lighting equality to each target exposure. quality_approved flags are not exhaustive visual "
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/models.py",
+    "matches": [
+      {
+        "line": 27,
+        "text": "            \"Local official inference is proven, but unseen geometry can deform; regenerated PLY must pass full asset admission.\","
+      },
+      {
+        "line": 35,
+        "text": "            \"Best prior local appearance evidence; its training domain differs and it may not alter geometry or protected background.\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/README.md",
+    "matches": [
+      {
+        "line": 186,
+        "text": "and all exact-identity, geometry, grounding, visibility, overlap and foreground"
+      },
+      {
+        "line": 233,
+        "text": "6. Apply the same two geometry proof routes as the validated train release:"
+      },
+      {
+        "line": 242,
+        "text": "   hash, triplet membership, duplicate signature, identity receipt, geometry"
+      },
+      {
+        "line": 262,
+        "text": "| complete release audit | `audit.py` checks every image, record, role membership, hash, duplicate, identity, geometry, occlusion and visual decision |"
+      },
+      {
+        "line": 266,
+        "text": "The frozen geometry limits are:"
+      },
+      {
+        "line": 489,
+        "text": "Four groups were rejected as complete units by target-quality or geometry"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/probe_asset_contracts.py",
+    "matches": [
+      {
+        "line": 22,
+        "text": "H1 = \"1\" * 64"
+      },
+      {
+        "line": 35,
+        "text": "        reconstruction_recipe_sha256=H1,"
+      },
+      {
+        "line": 104,
+        "text": "        geometry_review_receipt_sha256=H4,"
+      },
+      {
+        "line": 112,
+        "text": "        geometry_review_receipt_sha256=H4,"
+      },
+      {
+        "line": 117,
+        "text": "    assert denied[\"reasons\"] == [\"broken_or_multiple_body_geometry\"]"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/probe_rgb_transfer.py",
+    "matches": [
+      {
+        "line": 64,
+        "text": "        | (mask(Path(layers[\"target_actor_geometry_alpha\"])) >= 0.5)"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/PIPELINE_REPORT_20260907.md",
+    "matches": [
+      {
+        "line": 55,
+        "text": "chain-link case still lacked enough real fence geometry. The heavily"
+      },
+      {
+        "line": 108,
+        "text": "   removed background. Geometry, identity and pose are frozen before any"
+      },
+      {
+        "line": 123,
+        "text": "| ViTMatte | rejected as missing-geometry source | sparse thin-line seeds collapsed despite a valid positive control |"
+      },
+      {
+        "line": 131,
+        "text": "| Compact asset geometry classifier | review ranking only | 111/112 duplicate assets found, but falsely rejected 9/20 verified-clean assets |"
+      },
+      {
+        "line": 134,
+        "text": "| Local O1/O2 Harmonizer | appearance A/B after geometry | prior 400-frame test outperformed the local R3D2 baselines; must be restricted to a simulator-native edit envelope because its training domain differs |"
+      },
+      {
+        "line": 135,
+        "text": "| R3D2 | appearance baseline only | local 400-frame results trail O1/O2; it cannot repair identity, pose, geometry or occlusion |"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/asset.py",
+    "matches": [
+      {
+        "line": 281,
+        "text": "    geometry_review_receipt_sha256: str,"
+      },
+      {
+        "line": 286,
+        "text": "    if not _is_sha256(str(geometry_review_receipt_sha256)):"
+      },
+      {
+        "line": 287,
+        "text": "        raise ValueError(\"geometry review receipt must be hash-bound\")"
+      },
+      {
+        "line": 293,
+        "text": "        reasons.append(\"broken_or_multiple_body_geometry\")"
+      },
+      {
+        "line": 302,
+        "text": "        \"geometry_review_receipt_sha256\": geometry_review_receipt_sha256,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/README.md",
+    "matches": [
+      {
+        "line": 37,
+        "text": "geometry represented by STORM; it does not invent omitted chain-link wires."
+      },
+      {
+        "line": 47,
+        "text": "   scene reconstruction. Use official instance geometry and LiDAR first;"
+      },
+      {
+        "line": 57,
+        "text": "6. Apply a local, edit-support-constrained harmonizer after geometry is frozen."
+      },
+      {
+        "line": 158,
+        "text": "| SAM 2.1 / SAM 3 | temporally refine geometry-seeded foreground | segmentation does not establish front/back depth; the real box-prompt test over-segmented 99.7% of the asset, so a plain semantic box is prohibited |"
+      },
+      {
+        "line": 160,
+        "text": "| MoGe-2 / MoGe-3 | calibrated dense geometry evidence | MoGe-2 is too unstable across the real sequence; MoGe-3 fine-detail refinement is being tested with the same protocol |"
+      },
+      {
+        "line": 164,
+        "text": "| R3D2 / PIH / DiffusionRenderer / DiPIR | local relighting and harmonization | evaluate after geometry; generated output must be constrained to the edit support |"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/RESEARCH_20260905.md",
+    "matches": [
+      {
+        "line": 39,
+        "text": "   geometry with confidence-aware dense depth and temporal segmentation. This"
+      },
+      {
+        "line": 43,
+        "text": "6. **Directed geometry checks** — compare projected official heading with a"
+      },
+      {
+        "line": 47,
+        "text": "7. **Constrained appearance pass** — only after geometry is frozen, optionally"
+      },
+      {
+        "line": 97,
+        "text": "real frame, but only for geometry represented by STORM."
+      },
+      {
+        "line": 107,
+        "text": "geometry still requires independent sensor evidence."
+      },
+      {
+        "line": 131,
+        "text": "### Matting and monocular-geometry probes"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/probe_asset_geometry_classifier.py",
+    "matches": [
+      {
+        "line": 2,
+        "text": "\"\"\"Cross-validate compact asset geometry features on frozen four-view labels."
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/compositor.py",
+    "matches": [
+      {
+        "line": 5,
+        "text": "triplet plus a machine-checkable receipt.  Geometry and identity are upstream"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/probe_real_joint.py",
+    "matches": [
+      {
+        "line": 127,
+        "text": "    from pipeline.geometry import (  # noqa: PLC0415"
+      },
+      {
+        "line": 179,
+        "text": "        geometry_mask_contact_effect_policy=\"boundary_neck\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_next/recompose_frozen_pilot.py",
+    "matches": [
+      {
+        "line": 214,
+        "text": "                | (mask(Path(layers[\"target_actor_geometry_alpha\"])) >= 0.5)"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/README.md",
+    "matches": [
+      {
+        "line": 74,
+        "text": "6. Apply the same two geometry proof routes as the validated train release:"
+      },
+      {
+        "line": 83,
+        "text": "   hash, triplet membership, duplicate signature, identity receipt, geometry"
+      },
+      {
+        "line": 103,
+        "text": "| complete release audit | `audit.py` checks every image, record, role membership, hash, duplicate, identity, geometry, occlusion and visual decision |"
+      },
+      {
+        "line": 107,
+        "text": "The frozen geometry limits are:"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm/tests/test_pipeline.py",
+    "matches": [
+      {
+        "line": 14,
+        "text": "from driveharm.compose import compose_results, edit_overlap_pass, geometry_pass"
+      },
+      {
+        "line": 583,
+        "text": "    def test_geometry_gate_rejects_clear_reversal(self) -> None:"
+      },
+      {
+        "line": 597,
+        "text": "        self.assertFalse(geometry_pass(quality))"
+      },
+      {
+        "line": 599,
+        "text": "    def test_geometry_gate_preserves_strict_renderer_proof(self) -> None:"
+      },
+      {
+        "line": 613,
+        "text": "            \"renderer_geometry_gate_pass\": True,"
+      },
+      {
+        "line": 615,
+        "text": "        self.assertTrue(geometry_pass(quality))"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm/driveharm/review.py",
+    "matches": [
+      {
+        "line": 67,
+        "text": "        \"wrong identity/category, broken or doubled geometry, reversed orientation, severe scale \""
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm/driveharm/audit.py",
+    "matches": [
+      {
+        "line": 1,
+        "text": "\"\"\"Independent full-release audit for identity, geometry, occlusion and content.\"\"\""
+      },
+      {
+        "line": 12,
+        "text": "from .compose import geometry_pass"
+      },
+      {
+        "line": 74,
+        "text": "        if not geometry_pass(layer.get(\"quality\") or {}):"
+      },
+      {
+        "line": 75,
+        "text": "            errors.append(\"geometry_candidate\")"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm/driveharm/storm_adapter.py",
+    "matches": [
+      {
+        "line": 165,
+        "text": "def _geometry(row: dict[str, Any], occluded: bool) -> dict[str, Any]:"
+      },
+      {
+        "line": 167,
+        "text": "    renderer_geometry = quality.get(\"full_projection_geometry_gate\") or {}"
+      },
+      {
+        "line": 186,
+        "text": "        \"renderer_geometry_gate_pass\": renderer_geometry.get(\"quality_gate_pass\")"
+      },
+      {
+        "line": 412,
+        "text": "                    \"quality\": _geometry(row, occluded),"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm/driveharm/release.py",
+    "matches": [
+      {
+        "line": 170,
+        "text": "            \"Every image passed identity, geometry, grounding, orientation, foreground-occlusion, \""
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm/driveharm/compose.py",
+    "matches": [
+      {
+        "line": 60,
+        "text": "def geometry_thresholds(projected_pixels: int) -> dict[str, float]:"
+      },
+      {
+        "line": 98,
+        "text": "def geometry_pass(quality: dict[str, Any]) -> bool:"
+      },
+      {
+        "line": 107,
+        "text": "    limits = geometry_thresholds(pixels)"
+      },
+      {
+        "line": 123,
+        "text": "        and quality.get(\"renderer_geometry_gate_pass\") is True"
+      },
+      {
+        "line": 336,
+        "text": "                    or not geometry_pass(quality)"
+      },
+      {
+        "line": 338,
+        "text": "                    raise ValueError(\"identity or geometry candidate\")"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/diffusion_harmonizer/official/README.md",
+    "matches": [
+      {
+        "line": 100,
+        "text": "| Artifacts Correction   | Novel-view rendering artifacts: blurred details, missing regions, ghosting, spurious geometry | [Difix3D+](https://github.com/nv-tlabs/Difix3D)                                                                                                                    |"
+      },
+      {
+        "line": 106,
+        "text": "- **Relighting.** Targets illumination mismatch between inserted objects and the surrounding scene. We use [DiffusionRenderer](https://research.nvidia.com/labs/toronto-ai/DiffusionRenderer/) to regenerate selected foreground regions under randomly sampled lighting conditions while preserving geometr"
+      },
+      {
+        "line": 112,
+        "text": "- **Artifacts Correction.** Targets novel-view synthesis artifacts (blurred details, missing regions, ghosting, spurious geometry). Following the strategy from [Difix3D+](https://github.com/nv-tlabs/Difix3D), degraded frames are produced through four procedures — sparse reconstruction, cycle reconst"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/src/temporal_geometry.py",
+    "matches": [
+      {
+        "line": 2,
+        "text": "\"\"\"Geometry and transport primitives for Temporal-v1 Step 2."
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/src/prepare.py",
+    "matches": [
+      {
+        "line": 869,
+        "text": "This audit validates data semantics, mapping, masks, and leakage boundaries.  It does not claim that every frame is visually perfect, and it preserves the non-blocking renderer/geometry diagnostics described by the production handoff.  Temporal grouping comes from production metadata fields and pars"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/tests/test_safe_incremental_training.py",
+    "matches": [
+      {
+        "line": 99,
+        "text": "                \"strict_geometry_and_grounding\": True,"
+      },
+      {
+        "line": 149,
+        "text": "            \"strict_geometry_grounding_topology_all_layers\": True,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/tests/test_g1_tagc_geometry.py",
+    "matches": [
+      {
+        "line": 16,
+        "text": "from tagc_geometry import (  # noqa: E402"
+      },
+      {
+        "line": 21,
+        "text": "    TAGCGeometryAdapter,"
+      },
+      {
+        "line": 94,
+        "text": "    geometry = native_support_to_tagc(support)"
+      },
+      {
+        "line": 97,
+        "text": "    assert geometry.shape == (3, TOKEN_HEIGHT, TOKEN_WIDTH) == (3, 36, 64)"
+      },
+      {
+        "line": 98,
+        "text": "    assert geometry.dtype == np.float32"
+      },
+      {
+        "line": 99,
+        "text": "    assert geometry.flags.c_contiguous"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/src/paired_alignment_audit.py",
+    "matches": [
+      {
+        "line": 87,
+        "text": "        \"geometry_diagnostic_pass_assets\": 0,"
+      },
+      {
+        "line": 182,
+        "text": "                geometry = source.get(\"full_projection_geometry_gate\") or {}"
+      },
+      {
+        "line": 190,
+        "text": "                    (\"bottom_error_px\", geometry.get(\"bottom_error_px\")),"
+      },
+      {
+        "line": 198,
+        "text": "                if geometry.get(\"quality_gate_pass\") is True:"
+      },
+      {
+        "line": 199,
+        "text": "                    counts[\"geometry_diagnostic_pass_assets\"] += 1"
+      },
+      {
+        "line": 275,
+        "text": "        f\"- Strict projection-geometry diagnostic passed: {counts['geometry_diagnostic_pass_assets']:,}/{counts['assets']:,}.\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/tests/test_g1_model.py",
+    "matches": [
+      {
+        "line": 34,
+        "text": "from tagc_geometry import (  # noqa: E402"
+      },
+      {
+        "line": 105,
+        "text": "def geometry(batch: int = 1) -> torch.Tensor:"
+      },
+      {
+        "line": 118,
+        "text": "        \"tagc_geometry_sha256\": \"3\" * 64,"
+      },
+      {
+        "line": 224,
+        "text": "        output = controller(source, geometry())"
+      },
+      {
+        "line": 235,
+        "text": "                controller(source, geometry())"
+      },
+      {
+        "line": 239,
+        "text": "            evaluated = controller(source, geometry())"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/tests/test_g1_dataset.py",
+    "matches": [
+      {
+        "line": 201,
+        "text": "    assert item[\"tagc_geometry\"].shape == (3, 36, 64)"
+      },
+      {
+        "line": 202,
+        "text": "    assert item[\"tagc_geometry\"].dtype == np.float32"
+      },
+      {
+        "line": 270,
+        "text": "    real_geometry = g1_dataset.native_tagc_from_images"
+      },
+      {
+        "line": 272,
+        "text": "    def counted_geometry(input_image: np.ndarray, removed_image: np.ndarray) -> np.ndarray:"
+      },
+      {
+        "line": 275,
+        "text": "        return real_geometry(input_image, removed_image)"
+      },
+      {
+        "line": 277,
+        "text": "    monkeypatch.setattr(g1_dataset, \"native_tagc_from_images\", counted_geometry)"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/src/step02_buffer_registry.py",
+    "matches": [
+      {
+        "line": 21,
+        "text": "OUTPUT = ROOT / \"artifacts/temporal_v1/step02_geometry_smoke_v1\""
+      },
+      {
+        "line": 63,
+        "text": "    gate = quality[\"full_projection_geometry_gate\"]"
+      },
+      {
+        "line": 69,
+        "text": "        \"renderer_geometry_gate_pass\": bool(gate[\"quality_gate_pass\"]),"
+      },
+      {
+        "line": 81,
+        "text": "        values[\"renderer_geometry_gate_pass\"]"
+      },
+      {
+        "line": 132,
+        "text": "                    \"geometry_clean\": is_clean,"
+      },
+      {
+        "line": 133,
+        "text": "                    \"geometry_quality\": quality,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/canonical_assets.md",
+    "matches": [
+      {
+        "line": 15,
+        "text": "| source | geometry candidate rows | direct jobs | cases | case-closed jobs | dependency jobs |"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/src/step02_geometry_metrics.py",
+    "matches": [
+      {
+        "line": 19,
+        "text": "from temporal_geometry import (  # noqa: E402"
+      },
+      {
+        "line": 38,
+        "text": "ARTIFACT = ROOT / \"artifacts/temporal_v1/step02_geometry_smoke_v1\""
+      },
+      {
+        "line": 198,
+        "text": "    chosen = [row for row in rows if selection == \"all\" or row[\"geometry_stratum\"] == selection]"
+      },
+      {
+        "line": 338,
+        "text": "                geometry_clean = bool(before[\"geometry_clean\"] and after[\"geometry_clean\"])"
+      },
+      {
+        "line": 342,
+        "text": "                        \"schema_version\": \"geometry_pair_asset_metrics_v1\","
+      },
+      {
+        "line": 361,
+        "text": "                        \"geometry_stratum\": \"clean\" if geometry_clean else \"challenging\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/paired_alignment_audit.md",
+    "matches": [
+      {
+        "line": 19,
+        "text": "- Strict projection-geometry diagnostic passed: 18,068/22,886."
+      },
+      {
+        "line": 23,
+        "text": "## Geometry distributions"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/research.md",
+    "matches": [
+      {
+        "line": 179,
+        "text": "  introduces Token-Aligned Geometry Conditioning (TAGC), which represents a"
+      },
+      {
+        "line": 185,
+        "text": "  TAGC is evidence for one controlled geometry-input ablation, not for copying"
+      },
+      {
+        "line": 205,
+        "text": "- [GPSDiffusion (CVPR 2025)](https://openaccess.thecvf.com/content/CVPR2025/html/Zhao_Shadow_Generation_Using_Diffusion_Model_with_Geometry_Prior_CVPR_2025_paper.html)"
+      },
+      {
+        "line": 206,
+        "text": "  demonstrates that explicit object/shadow geometry priors improve cast-shadow"
+      },
+      {
+        "line": 263,
+        "text": "The corrected hypothesis is **simulator-anchored geometry-balanced residual"
+      },
+      {
+        "line": 267,
+        "text": "  simulator support to the model as an explicit geometry condition;"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/src/safe_incremental_training.py",
+    "matches": [
+      {
+        "line": 760,
+        "text": "        acceptance.get(\"strict_geometry_and_grounding\") is True"
+      },
+      {
+        "line": 761,
+        "text": "        or acceptance.get(\"strict_geometry_grounding_topology_all_layers\") is True"
+      },
+      {
+        "line": 763,
+        "text": "        failed.append(\"strict_geometry_grounding_topology\")"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/semantics.md",
+    "matches": [
+      {
+        "line": 42,
+        "text": "This audit validates data semantics, mapping, masks, and leakage boundaries.  It does not claim that every frame is visually perfect, and it preserves the non-blocking renderer/geometry diagnostics described by the production handoff.  Temporal grouping comes from production metadata fields and pars"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/results.md",
+    "matches": [
+      {
+        "line": 102,
+        "text": "not evidence against spatially conditioned geometry adaptation. The complete"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/g1_tagc_design.md",
+    "matches": [
+      {
+        "line": 1,
+        "text": "# G1 TAGC-only geometry adapter design"
+      },
+      {
+        "line": 13,
+        "text": "geometry visible to the frozen O2 Harmonizer improves harmonization under the"
+      },
+      {
+        "line": 92,
+        "text": "base checkpoint. `Pix2Pix_Turbo.forward` supplies one pending geometry tensor,"
+      },
+      {
+        "line": 101,
+        "text": "## 3. TAGC geometry contract"
+      },
+      {
+        "line": 146,
+        "text": "InsertFuse supplies the prior for signed-distance geometry, the three TAGC"
+      },
+      {
+        "line": 183,
+        "text": "geometry_adapter.conv_in.weight"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/sources.md",
+    "matches": [
+      {
+        "line": 20,
+        "text": "## Geometry, shadow, occlusion, and detail"
+      },
+      {
+        "line": 22,
+        "text": "- [GPSDiffusion (CVPR 2025)](https://openaccess.thecvf.com/content/CVPR2025/papers/Zhao_Shadow_Generation_Using_Diffusion_Model_with_Geometry_Prior_CVPR_2025_paper.pdf): injects rotated-box and matched-shadow geometry priors into ControlNet."
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/e3_safe_gain_result.md",
+    "matches": [
+      {
+        "line": 104,
+        "text": "TAGC-only geometry-adapter ablation. The E3 predictions and receipts are final"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/audit/fid/final_integrity.json",
+    "matches": [
+      {
+        "line": 767,
+        "text": "      \"population_method\": \"complete selected feature matrix; never per-frame FID averaging\","
+      },
+      {
+        "line": 778,
+        "text": "      \"population_method\": \"complete selected feature matrix; never per-frame FID averaging\","
+      },
+      {
+        "line": 791,
+        "text": "      \"population_method\": \"complete selected feature matrix; never per-frame FID averaging\","
+      },
+      {
+        "line": 804,
+        "text": "      \"population_method\": \"complete selected feature matrix; never per-frame FID averaging\","
+      },
+      {
+        "line": 817,
+        "text": "      \"population_method\": \"complete selected feature matrix; never per-frame FID averaging\","
+      },
+      {
+        "line": 834,
+        "text": "      \"population_method\": \"complete selected feature matrix; never per-frame FID averaging\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/audit/fid/final_delivery.json",
+    "matches": [
+      {
+        "line": 59,
+        "text": "    \"/mnt/ojc/workplace2/dh_tau/code/fid_analyze.py\": \"f9c29ea588094b7aeaeaf41c04e01005de9b0262007b3085c92ea10c8667fc32\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/reports/fid/summary.json",
+    "matches": [
+      {
+        "line": 2806,
+        "text": "  \"fid_aggregation\": \"pooled samples, not scene-macro\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/reports/fid/方法调研.md",
+    "matches": [
+      {
+        "line": 40,
+        "text": "FID 的有限样本估计存在模型相关偏差；**所有 τ 使用同样数量，只是必要的公平控制，不能消除偏差**。本例 n=1635/1705 均小于特征维数 2048，经验协方差的秩至多为 n−1；数学上的 FID 仍可定义，代价是更明显的估计与数值不稳定。不能写成“少于 2048 张无法计算”，也不能把 n 个相邻/同视角图像当成 n 个独立样本。[Chong 与 Forsyth，CVPR 2020](https://openaccess.thecvf.com/content_CVPR_2020/papers/Chong_Effectively_Unbiased_FID_and_Inception"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/FID评估口径.md",
+    "matches": [
+      {
+        "line": 41,
+        "text": "实现依据：[torch-fidelity 0.4.0](https://github.com/toshas/torch-fidelity/tree/v0.4.0)。有限样本 FID 存在估计偏差，因此本轮控制条件间样本集合一致，并保留每组样本与 log 数，参见 [Effectively Unbiased FID and Inception Score](https://arxiv.org/abs/1911.07023)。"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/driveharm/review.py",
+    "matches": [
+      {
+        "line": 67,
+        "text": "        \"wrong identity/category, broken or doubled geometry, reversed orientation, severe scale \""
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/driveharm/audit.py",
+    "matches": [
+      {
+        "line": 1,
+        "text": "\"\"\"Independent full-release audit for identity, geometry, occlusion and content.\"\"\""
+      },
+      {
+        "line": 12,
+        "text": "from .compose import geometry_pass"
+      },
+      {
+        "line": 74,
+        "text": "        if not geometry_pass(layer.get(\"quality\") or {}):"
+      },
+      {
+        "line": 75,
+        "text": "            errors.append(\"geometry_candidate\")"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/reports/phase_a_readonly_audit_20260913.md",
+    "matches": [
+      {
+        "line": 260,
+        "text": "views have a valid nonzero edit and full identity/geometry/occlusion receipts,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/driveharm/sixcam.py",
+    "matches": [
+      {
+        "line": 1359,
+        "text": "backfill with exact identity, geometry, grounding, appearance and occlusion"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/tests/test_pipeline.py",
+    "matches": [
+      {
+        "line": 15,
+        "text": "from driveharm.compose import compose_results, edit_overlap_pass, geometry_pass"
+      },
+      {
+        "line": 929,
+        "text": "    def test_geometry_gate_rejects_clear_reversal(self) -> None:"
+      },
+      {
+        "line": 943,
+        "text": "        self.assertFalse(geometry_pass(quality))"
+      },
+      {
+        "line": 945,
+        "text": "    def test_geometry_gate_preserves_strict_renderer_proof(self) -> None:"
+      },
+      {
+        "line": 959,
+        "text": "            \"renderer_geometry_gate_pass\": True,"
+      },
+      {
+        "line": 961,
+        "text": "        self.assertTrue(geometry_pass(quality))"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/driveharm/storm_adapter.py",
+    "matches": [
+      {
+        "line": 165,
+        "text": "def _geometry(row: dict[str, Any], occluded: bool) -> dict[str, Any]:"
+      },
+      {
+        "line": 167,
+        "text": "    renderer_geometry = quality.get(\"full_projection_geometry_gate\") or {}"
+      },
+      {
+        "line": 186,
+        "text": "        \"renderer_geometry_gate_pass\": renderer_geometry.get(\"quality_gate_pass\")"
+      },
+      {
+        "line": 478,
+        "text": "                    \"quality\": _geometry(row, occluded),"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/driveharm/release.py",
+    "matches": [
+      {
+        "line": 170,
+        "text": "            \"Every image passed identity, geometry, grounding, orientation, foreground-occlusion, \""
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/driveharm/storm_baseline.py",
+    "matches": [
+      {
+        "line": 83,
+        "text": "        geometry = importlib.import_module(\"pipeline.geometry\")"
+      },
+      {
+        "line": 127,
+        "text": "        self.model = geometry.construct_model(self.args, self.device)"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_sixcam/driveharm/compose.py",
+    "matches": [
+      {
+        "line": 60,
+        "text": "def geometry_thresholds(projected_pixels: int) -> dict[str, float]:"
+      },
+      {
+        "line": 98,
+        "text": "def geometry_pass(quality: dict[str, Any]) -> bool:"
+      },
+      {
+        "line": 107,
+        "text": "    limits = geometry_thresholds(pixels)"
+      },
+      {
+        "line": 123,
+        "text": "        and quality.get(\"renderer_geometry_gate_pass\") is True"
+      },
+      {
+        "line": 404,
+        "text": "                    or not geometry_pass(quality)"
+      },
+      {
+        "line": 406,
+        "text": "                    raise ValueError(\"identity or geometry candidate\")"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_quality_shift/audit/renderer_version_review.json",
+    "matches": [
+      {
+        "line": 5,
+        "text": "  \"conclusion\": \"A uses the same documented native RGB interface/full-frame geometry and equal model configuration. Aggregate source hash differences are not sufficient to infer a changed target algorithm, but complete historical numerical equivalence is unverified.\","
+      },
+      {
+        "line": 28,
+        "text": "      \"path\": \"/mnt/ojc/workplace2/splatad_pair/image_geometry.py\","
+      },
+      {
+        "line": 38,
+        "text": "          \"text\": \"code = [Path(__file__), ROOT/'tools/degraded_render_contract.py', ROOT/'tools/probe_degraded_native.py', ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'temporal_subsets.py', ROOT/'delta_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]\""
+      },
+      {
+        "line": 112,
+        "text": "          \"text\": \"code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]\""
+      },
+      {
+        "line": 138,
+        "text": "          \"text\": \"code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]\""
+      },
+      {
+        "line": 164,
+        "text": "          \"text\": \"code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]\""
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/reference_harmonizer_v1/scripts/run_reference_audit.py",
+    "matches": [
+      {
+        "line": 14,
+        "text": "    build_geometry_catalog,"
+      },
+      {
+        "line": 46,
+        "text": "    geometry_path = workspace / \"manifests/reference_bank/geometry_catalog.jsonl\""
+      },
+      {
+        "line": 47,
+        "text": "    geometry = build_geometry_catalog(records, geometry_path, workers=args.workers)"
+      },
+      {
+        "line": 52,
+        "text": "        geometry,"
+      },
+      {
+        "line": 86,
+        "text": "        \"invalid_geometry_count\": sum(not value.valid for value in geometry.values()),"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/reference_harmonizer_v1/reports/reference_quality.json",
+    "matches": [
+      {
+        "line": 8,
+        "text": "    \"geometry\": 0.1,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/reference_harmonizer_v1/reports/data_facts.json",
+    "matches": [
+      {
+        "line": 41,
+        "text": "  \"invalid_geometry_count\": 0,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene/configs/distribution.json",
+    "matches": [
+      {
+        "line": 4,
+        "text": "  \"purpose\": \"User-requested supplementary FID and KID on the frozen full test family; no test-based selection, training or checkpoint changes\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene/code/test_postprocess.py",
+    "matches": [
+      {
+        "line": 37,
+        "text": "            no_test_pixels=True, no_gpu_used=True, analytic_fid_expected=6, analytic_fid_actual=6.0,"
+      },
+      {
+        "line": 84,
+        "text": "        receipt['analytic_fid_actual'] = 5.0"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene/code/distribution.py",
+    "matches": [
+      {
+        "line": 458,
+        "text": "                  analytic_fid_expected=6, analytic_fid_actual=analytic['raw_fid'],"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene/code/review_results.py",
+    "matches": [
+      {
+        "line": 101,
+        "text": "<h1>场景专家 {args.split} 视觉核验</h1><p>显示全部 {len(examples)} 个评测前固定的视觉样例。ΔLPIPS＝条件选择−统一 LoRA，负值表示指标改善。按指标排序便于同时检查改善和退化，不代表完整集合的最好或最坏案例。点击图片查看原分辨率；整体结论请结合完整集合、逐场景及采集 log 指标。</p>"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene/code/postprocess.py",
+    "matches": [
+      {
+        "line": 100,
+        "text": "    require(math_receipt['analytic_fid_expected'] == math_receipt['analytic_fid_actual'] == 6,"
+      },
+      {
+        "line": 231,
+        "text": "            await execute('fid_aggregate', ['code/distribution.py', 'aggregate', '--manifest', str(manifest),"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene/audit/data_semantic_review.json",
+    "matches": [
+      {
+        "line": 29,
+        "text": "      \"Road geometry, landmarks and camera view correspond in all reviewed pairs; generated assets occupy the corresponding physical-object region with imperfect shape/scale/appearance.\","
+      },
+      {
+        "line": 31,
+        "text": "      \"scene-0246 tall/floating appearance was additionally inspected at three times: sedan identity and heading remain recognizable; geometry/contact difference alone did not trigger exclusion.\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_history_rollout/scripts/build_visual_mac_pack.py",
+    "matches": [
+      {
+        "line": 75,
+        "text": "    css='''*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-color:#bac4cf #fff}body{margin:0;background:#fff;color:#20272f;font:17px/1.75 -apple-system,BlinkMacSystemFont,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}main{max-width:1420px;padding:44px clamp(16px,4vw,48px);margin:auto}h1{fo"
+      },
+      {
+        "line": 76,
+        "text": "    doc='<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>DiffusionHarmonizer · 五类视觉问题</title><style>'+css+'</style></head><body><main id=\"top\"><div class=\"eyebrow\">DiffusionHarmonizer · 原始PNG复查 · 2026-12-03</div>"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_history_rollout/scripts/audit_data_val.py",
+    "matches": [
+      {
+        "line": 35,
+        "text": "        binding[token]={k:p.get(k) for k in ['asset','asset_id','uniform_scale','geometry_basis','initial_box_from_asset','native_dimensions_wlh']}"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_history_rollout/scripts/audit_training_windows.py",
+    "matches": [
+      {
+        "line": 40,
+        "text": "        bindings[token]={k:p.get(k) for k in ['asset','asset_id','uniform_scale','geometry_basis','initial_box_from_asset','native_dimensions_wlh']}"
+      },
+      {
+        "line": 86,
+        "text": "out={'status':'metadata_provenance_verified_candidate_windows','W':W,'burn_in':4,'self_conditioned_history_generation_frames':4,'supervised_current_frames':1,'selected_before_training_or_model_results':True,'results':result,'provenance_failure_count':len(failures),'provenance_failure_examples':failu"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_history_rollout/audit/training_inventory.json",
+    "matches": [
+      {
+        "line": 1993,
+        "text": "      \"Within this conservative candidate subset, fixed scene, camera, source-selected edit/binding set, asset IDs/paths, scale/geometry and renderer checkpoint/code/config/captures SHA; per-view visible/active members need not be fixed.\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_history_rollout/audit/training_W9_audit.json",
+    "matches": [
+      {
+        "line": 236,
+        "text": "    \"Within this conservative candidate subset, fixed scene, camera, source-selected edit/binding set, asset IDs/paths, scale/geometry and renderer checkpoint/code/config/captures SHA; per-view visible/active members need not be fixed.\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_moe/code/data.py",
+    "matches": [
+      {
+        "line": 17,
+        "text": "            # Same full-view geometry for source and target, no random crops."
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_moe/audit/delivery.json",
+    "matches": [
+      {
+        "line": 40,
+        "text": "    \"Residual identity/geometry mismatch in retained pairs\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_moe/results/analysis.json",
+    "matches": [
+      {
+        "line": 6572,
+        "text": "            \"scene-0246\": 0.22441784664988518"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_history_rollout/tests/test_history_protocol.py",
+    "matches": [
+      {
+        "line": 30,
+        "text": "        initial = [\"h0\", \"h1\", \"h2\", \"perturbed\"]"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/tests/test_storm_runtime.py",
+    "matches": [
+      {
+        "line": 51,
+        "text": "        geometry = (root / \"pipeline/geometry.py\").read_text(encoding=\"utf-8\")"
+      },
+      {
+        "line": 63,
+        "text": "        self.assertIn(\"def render_asset_pose_sequence\", geometry)"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/tests/test_pipeline.py",
+    "matches": [
+      {
+        "line": 14,
+        "text": "from driveharm.compose import compose_results, edit_overlap_pass, geometry_pass"
+      },
+      {
+        "line": 583,
+        "text": "    def test_geometry_gate_rejects_clear_reversal(self) -> None:"
+      },
+      {
+        "line": 597,
+        "text": "        self.assertFalse(geometry_pass(quality))"
+      },
+      {
+        "line": 599,
+        "text": "    def test_geometry_gate_preserves_strict_renderer_proof(self) -> None:"
+      },
+      {
+        "line": 613,
+        "text": "            \"renderer_geometry_gate_pass\": True,"
+      },
+      {
+        "line": 615,
+        "text": "        self.assertTrue(geometry_pass(quality))"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/review.py",
+    "matches": [
+      {
+        "line": 67,
+        "text": "        \"wrong identity/category, broken or doubled geometry, reversed orientation, severe scale \""
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/audit.py",
+    "matches": [
+      {
+        "line": 1,
+        "text": "\"\"\"Independent full-release audit for identity, geometry, occlusion and content.\"\"\""
+      },
+      {
+        "line": 12,
+        "text": "from .compose import geometry_pass"
+      },
+      {
+        "line": 74,
+        "text": "        if not geometry_pass(layer.get(\"quality\") or {}):"
+      },
+      {
+        "line": 75,
+        "text": "            errors.append(\"geometry_candidate\")"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/storm_adapter.py",
+    "matches": [
+      {
+        "line": 167,
+        "text": "def _geometry(row: dict[str, Any], occluded: bool) -> dict[str, Any]:"
+      },
+      {
+        "line": 169,
+        "text": "    renderer_geometry = quality.get(\"full_projection_geometry_gate\") or {}"
+      },
+      {
+        "line": 188,
+        "text": "        \"renderer_geometry_gate_pass\": renderer_geometry.get(\"quality_gate_pass\")"
+      },
+      {
+        "line": 450,
+        "text": "                    \"quality\": _geometry(row, occluded),"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/storm_runtime_bootstrap.py",
+    "matches": [
+      {
+        "line": 154,
+        "text": "        \"pipeline/geometry.py\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/release.py",
+    "matches": [
+      {
+        "line": 170,
+        "text": "            \"Every image passed identity, geometry, grounding, orientation, foreground-occlusion, \""
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/compose.py",
+    "matches": [
+      {
+        "line": 60,
+        "text": "def geometry_thresholds(projected_pixels: int) -> dict[str, float]:"
+      },
+      {
+        "line": 98,
+        "text": "def geometry_pass(quality: dict[str, Any]) -> bool:"
+      },
+      {
+        "line": 107,
+        "text": "    limits = geometry_thresholds(pixels)"
+      },
+      {
+        "line": 123,
+        "text": "        and quality.get(\"renderer_geometry_gate_pass\") is True"
+      },
+      {
+        "line": 336,
+        "text": "                    or not geometry_pass(quality)"
+      },
+      {
+        "line": 338,
+        "text": "                    raise ValueError(\"identity or geometry candidate\")"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/temporal_v1/01_dataset_suitability_report.md",
+    "matches": [
+      {
+        "line": 222,
+        "text": "- strict projection geometry：79.62%；"
+      },
+      {
+        "line": 227,
+        "text": "- 建立 geometry-clean subset；"
+      },
+      {
+        "line": 328,
+        "text": "- 不能在全量 13,307 样本上宣称已经使用 simulator-native geometry；"
+      },
+      {
+        "line": 515,
+        "text": "4. **304-clip geometry smoke test**：只用于验证 K=1 3D warp、alpha/visibility 和接口正确性，不写成正式 temporal 结论。"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/harmonization/reports/temporal_v1/step01_static_foundation.md",
+    "matches": [
+      {
+        "line": 236,
+        "text": "Step 2 具备启动条件：仅使用现有 304 条 buffer-complete short sequences，执行 simulator-native 3D warp / visibility smoke test。应继续保持 stage gate：先验证 geometry/visibility/correspondence 的可用性，不生成 dense clips，不训练 temporal model，不读取未来的 sealed `final_holdout_v2`。"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_tau/reports/temporal_diagnostics/val/warping_per_clip.csv",
+    "matches": [
+      {
+        "line": 1114,
+        "text": "val,scene-0246,2f86d6aa2138ee56852f605f0d0eb20d226a46aca3235ccc29ff999fe191d4d6_CAM_FRONT_RIGHT,B,175,flow_valid_photometric,False,3,0.014553348533809185,3,0.01667034501830737,3,0.01699676550924778,3,0.22441052521268526,3,0.8870804398148148,3"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/code/prepare.py",
+    "matches": [
+      {
+        "line": 1,
+        "text": "\"\"\"Freeze FID addendum sources and content-addressed reuse before measuring FID.\"\"\""
+      },
+      {
+        "line": 103,
+        "text": " 'purpose':'Post hoc full-data FID addendum to scene-type timestep experiment; no training; old LPIPS results unchanged',"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/code/analyze.py",
+    "matches": [
+      {
+        "line": 239,
+        "text": "  shifts.append({'pool':pool,'experiment':exp,'category':category,'n_pairs_per_version':s['n_pairs'],'production_best_tau':p,'5k_best_tau':q,'delta_tau':q-p,'grid_slot_shift':GRID.index(q)-GRID.index(p),'production_fid_at_production_best':s['curves'][str(p)]['fid'],'production_fid_at_5k_best':s['cur"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/audit/protocol.json",
+    "matches": [
+      {
+        "line": 20,
+        "text": "  \"purpose\": \"Post hoc full-data FID addendum to scene-type timestep experiment; no training; old LPIPS results unchanged\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/reports/summary.json",
+    "matches": [
+      {
+        "line": 41183,
+        "text": "      \"production_fid_at_production_best\": 18.813836494670113,"
+      },
+      {
+        "line": 41184,
+        "text": "      \"production_fid_at_5k_best\": 18.813836494670113,"
+      },
+      {
+        "line": 41185,
+        "text": "      \"5k_fid_at_production_best\": 26.031940635141893,"
+      },
+      {
+        "line": 41186,
+        "text": "      \"5k_fid_at_5k_best\": 26.031940635141893,"
+      },
+      {
+        "line": 41199,
+        "text": "      \"production_fid_at_production_best\": 92.24962645577239,"
+      },
+      {
+        "line": 41200,
+        "text": "      \"production_fid_at_5k_best\": 92.24962645577239,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/reports/paired_group_shifts.csv",
+    "matches": [
+      {
+        "line": 1,
+        "text": "﻿pool,experiment,category,n_pairs_per_version,production_best_tau,5k_best_tau,delta_tau,grid_slot_shift,production_fid_at_production_best,production_fid_at_5k_best,5k_fid_at_production_best,5k_fid_at_5k_best,production_cross_penalty,5k_cross_penalty"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/reference_harmonizer_v1/src/reference_harmonizer/audit.py",
+    "matches": [
+      {
+        "line": 32,
+        "text": "class Geometry:"
+      },
+      {
+        "line": 72,
+        "text": "def _geometry(record: Record) -> Geometry:"
+      },
+      {
+        "line": 83,
+        "text": "        return Geometry(record.sample_id, bbox, area, area / float(h * w), truncation, area > 0)"
+      },
+      {
+        "line": 85,
+        "text": "        return Geometry(record.sample_id, None, 0, 0.0, False, False, repr(exc))"
+      },
+      {
+        "line": 88,
+        "text": "def build_geometry_catalog(records: list[Record], output: Path, workers: int = 16) -> dict[str, Geometry]:"
+      },
+      {
+        "line": 95,
+        "text": "                result[row[\"sample_id\"]] = Geometry("
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/reference_harmonizer_v1/src/reference_harmonizer/router.py",
+    "matches": [
+      {
+        "line": 12,
+        "text": "    geometry: float = 0.10"
+      },
+      {
+        "line": 27,
+        "text": "    \"photo_heavy\": RouterWeights(semantic=0.20, photometric=0.50, visibility=0.10, geometry=0.05, temporal=0.10, source=0.05),"
+      },
+      {
+        "line": 28,
+        "text": "    \"semantic_heavy\": RouterWeights(semantic=0.45, photometric=0.25, visibility=0.10, geometry=0.05, temporal=0.10, source=0.05),"
+      },
+      {
+        "line": 33,
+        "text": "    required = {\"semantic\", \"photometric\", \"visibility\", \"geometry\", \"temporal\", \"source\"}"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/holdout_val_contact_review.json",
+    "matches": [
+      {
+        "line": 17,
+        "text": "      \"findings\": \"Input and GT scene geometry and camera progression agree in sampled pairs. Reconstruction blur and missing fine structure visible; no sampled gross camera/exposure mismatch or black/corrupt image.\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene/audit/distribution_engineering/math.json",
+    "matches": [
+      {
+        "line": 10,
+        "text": "  \"analytic_fid_actual\": 6.0,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/storm_runtime/SOURCE_PROVENANCE.md",
+    "matches": [
+      {
+        "line": 7,
+        "text": "  geometry contracts, minimal STORM model/dataset runtime, and the CVAC/DCN"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm-3/skills/harmonizer/references/training.md",
+    "matches": [
+      {
+        "line": 58,
+        "text": "| Artifacts Correction | Novel-view artifacts such as blur, missing regions, ghosting, and spurious geometry. |"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/reports/A/summary.json",
+    "matches": [
+      {
+        "line": 22457,
+        "text": "      \"production_fid_at_production_best\": 18.813836494670113,"
+      },
+      {
+        "line": 22458,
+        "text": "      \"production_fid_at_5k_best\": 18.813836494670113,"
+      },
+      {
+        "line": 22459,
+        "text": "      \"5k_fid_at_production_best\": 26.031940635141893,"
+      },
+      {
+        "line": 22460,
+        "text": "      \"5k_fid_at_5k_best\": 26.031940635141893,"
+      },
+      {
+        "line": 22473,
+        "text": "      \"production_fid_at_production_best\": 92.24962645577239,"
+      },
+      {
+        "line": 22474,
+        "text": "      \"production_fid_at_5k_best\": 92.24962645577239,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/reports/A/paired_group_shifts.csv",
+    "matches": [
+      {
+        "line": 1,
+        "text": "﻿pool,experiment,category,n_pairs_per_version,production_best_tau,5k_best_tau,delta_tau,grid_slot_shift,production_fid_at_production_best,production_fid_at_5k_best,5k_fid_at_production_best,5k_fid_at_5k_best,production_cross_penalty,5k_cross_penalty"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/reports/B/summary.json",
+    "matches": [
+      {
+        "line": 11250,
+        "text": "      \"production_fid_at_production_best\": 28.143927403343923,"
+      },
+      {
+        "line": 11251,
+        "text": "      \"production_fid_at_5k_best\": 28.43318484325067,"
+      },
+      {
+        "line": 11252,
+        "text": "      \"5k_fid_at_production_best\": 34.73999249420308,"
+      },
+      {
+        "line": 11253,
+        "text": "      \"5k_fid_at_5k_best\": 33.482208138014244,"
+      },
+      {
+        "line": 11266,
+        "text": "      \"production_fid_at_production_best\": 163.70027130762355,"
+      },
+      {
+        "line": 11267,
+        "text": "      \"production_fid_at_5k_best\": 165.41127976987732,"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/reports/B/paired_group_shifts.csv",
+    "matches": [
+      {
+        "line": 1,
+        "text": "﻿pool,experiment,category,n_pairs_per_version,production_best_tau,5k_best_tau,delta_tau,grid_slot_shift,production_fid_at_production_best,production_fid_at_5k_best,5k_fid_at_production_best,5k_fid_at_5k_best,production_cross_penalty,5k_cross_penalty"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/dh_scene_research/evidence/sr/LoRA-IR/README.md",
+    "matches": [
+      {
+        "line": 9,
+        "text": "<h1>LoRA-IR: Taming Low-Rank Experts for Efficient All-in-One Image Restoration</h1>"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/storm_runtime/pipeline/geometry.py",
+    "matches": [
+      {
+        "line": 4,
+        "text": "The geometry contract uses TRELLIS up-axis correction, opacity-filtered robust"
+      },
+      {
+        "line": 496,
+        "text": "    gsplat geometry path as the final compositor avoids optimizing against a"
+      },
+      {
+        "line": 1227,
+        "text": "    Unlike the previous all-vehicle union expansion, geometry and motion are"
+      },
+      {
+        "line": 1926,
+        "text": "    The target-frame detector box is used for geometry, while the"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/storm_runtime/pipeline/render_pair.py",
+    "matches": [
+      {
+        "line": 58,
+        "text": "from pipeline.geometry import (  # noqa: E402"
+      },
+      {
+        "line": 94,
+        "text": "# Components reach this point only after the geometry test and either split-mask"
+      },
+      {
+        "line": 2241,
+        "text": "        \"--geometry-mask-contact-effect-policy\","
+      },
+      {
+        "line": 2247,
+        "text": "            \"mask used by pose fitting, insertion and geometry gates.\""
+      },
+      {
+        "line": 2576,
+        "text": "        \"--require-complete-projection-geometry\","
+      },
+      {
+        "line": 4244,
+        "text": "    geometry, coherence and whole-asset materiality tests prevent sparse STORM"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/storm_runtime/pipeline/masks.py",
+    "matches": [
+      {
+        "line": 981,
+        "text": "            \"Map production geometry candidates to every final sample layer and \""
+      },
+      {
+        "line": 991,
+        "text": "            \"GEOMETRY_CANDIDATES_JSONL\","
+      },
+      {
+        "line": 1249,
+        "text": "    geometry_candidates_path: Path,"
+      },
+      {
+        "line": 1254,
+        "text": "    \"\"\"Fan source geometry candidates out to exact final sample/object layers.\"\"\""
+      },
+      {
+        "line": 1256,
+        "text": "    geometry_candidates_path = geometry_candidates_path.resolve()"
+      },
+      {
+        "line": 1259,
+        "text": "    candidates = _read_jsonl(geometry_candidates_path)"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/storm_runtime/pipeline/canonical_evidence.py",
+    "matches": [
+      {
+        "line": 244,
+        "text": "    from pipeline.geometry import load_production_ply"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/storm_runtime/pipeline/render_batch.py",
+    "matches": [
+      {
+        "line": 142,
+        "text": "        \"--geometry-mask-contact-effect-policy\","
+      },
+      {
+        "line": 1958,
+        "text": "            \"geometry_mask_policy\": result[\"actor_geometry_mask\"]["
+      },
+      {
+        "line": 1961,
+        "text": "            == args.geometry_mask_contact_effect_policy,"
+      },
+      {
+        "line": 2338,
+        "text": "        \"--geometry-mask-contact-effect-policy\","
+      },
+      {
+        "line": 2339,
+        "text": "        args.geometry_mask_contact_effect_policy,"
+      },
+      {
+        "line": 2366,
+        "text": "        \"--require-complete-projection-geometry\","
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/DriveHarm_standalone/driveharm/storm_runtime/pipeline/identity.py",
+    "matches": [
+      {
+        "line": 62,
+        "text": "    \"complete_single_object_geometry\","
+      },
+      {
+        "line": 69,
+        "text": "        \"severe_geometry_defect\","
+      },
+      {
+        "line": 123,
+        "text": "        \"complete_single_object_geometry\","
+      },
+      {
+        "line": 125,
+        "text": "        \"severe_geometry_defect\","
+      },
+      {
+        "line": 139,
+        "text": "            \"enum\": [\"accept\", \"reject_identity\", \"reject_geometry\", \"unverifiable\"],"
+      },
+      {
+        "line": 150,
+        "text": "        \"complete_single_object_geometry\": {\"type\": \"boolean\"},"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/ojc/workplace2/diffusion_harmonizer/official/skills/harmonizer/references/training.md",
+    "matches": [
+      {
+        "line": 58,
+        "text": "| Artifacts Correction | Novel-view artifacts such as blur, missing regions, ghosting, and spurious geometry. |"
+      }
+    ]
+  }
+]

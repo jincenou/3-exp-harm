@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-02T09:02:56.453Z",
+  "mode": "final",
+  "runtime": {
+    "verifiedAt": "2026-12-02T08:16:26.944Z",
+    "node": "/home/ojc/.vscode-server/cli/servers/Stable-a717861c07586a53d83b80d742cd3f59b20a6273/server/node",
+    "nodeVersion": "v24.22.1",
+    "playwrightVersion": "1.55.1",
+    "chromiumVersion": "140.0.7339.186",
+    "chromiumExecutable": "/mnt/ojc/workplace2/dh_tau/review/20261202_tau_v1/runtime/browsers/chromium_headless_shell-1193/chrome-linux/headless_shell",
+    "probeTitle": "Runtime probe",
+    "probeRenderedText": "Chromium runtime OK 浏览器测试",
+    "probeTextContent": "Chromium runtime OK 浏览器测试",
+    "probeBox": {
+      "x": 8,
+      "y": 21.4375,
+      "width": 1424,
+      "height": 38
+    },
+    "cpuOnly": true,
+    "pageAcceptancePerformed": false
+  },
+  "checks": [
+    {
+      "name": "v1-source-unchanged",
+      "status": "pass",
+      "detail": {
+        "baseFiles": 5,
+        "originalMetadataUnchanged": true
+      }
+    },
+    {
+      "name": "http:initial-real-data",
+      "status": "pass",
+      "detail": {
+        "records": 1635,
+        "scenes": 4,
+        "temporal": "complete",
+        "controlled": "complete",
+        "region": "complete"
+      }
+    },
+    {
+      "name": "http:fid-complete-protocol-and-values",
+      "status": "pass",
+      "detail": {
+        "protocol": "torch-fidelity 0.4.0 · Inception 2048D",
+        "curves": 14,
+        "policies": 6,
+        "validationSelectedTau": 175
+      }
+    },
+    {
+      "name": "http:fid-controls-keep-original-metrics",
+      "status": "fail",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#fidPlot [data-fid-tau=\"250\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <circle r=\"12\" tabindex=\"0\" role=\"button\" data-fid-tau=\"250\" fill=\"transparent\" aria-label=\"查看τ250的FID\" cx=\"185.42857142857142\" cy=\"165.11079134357504\">…</circle>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <circle r=\"12\" tabindex=\"0\" role=\"button\" data-fid-tau=\"250\" fill=\"transparent\" aria-label=\"查看τ250的FID\" cx=\"185.42857142857142\" cy=\"160.36844307630201\">…</circle> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  5 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <circle r=\"12\" tabindex=\"0\" role=\"button\" data-fid-tau=\"250\" fill=\"transparent\" aria-label=\"查看τ250的FID\" cx=\"185.42857142857142\" cy=\"160.36844307630201\">…</circle> intercepts pointer events\u001b[22m\n\u001b[2m  25 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not stable\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <circle r=\"12\" tabindex=\"0\" role=\"button\" data-fid-tau=\"250\" fill=\"transparent\" aria-label=\"查看τ250的FID\" cx=\"185.42857142857142\" cy=\"160.36844307630201\">…</circle> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at /mnt/ojc/workplace2/dh_tau/review/20261202_tau_v2_fid/browser_acceptance.cjs:153:65\n    at async check (/mnt/ojc/workplace2/dh_tau/review/20261202_tau_v2_fid/browser_acceptance.cjs:32:23)\n    at async workflows (/mnt/ojc/workplace2/dh_tau/review/20261202_tau_v2_fid/browser_acceptance.cjs:144:3)\n    at async /mnt/ojc/workplace2/dh_tau/review/20261202_tau_v2_fid/browser_acceptance.cjs:433:7"
+    },
+    {
+      "name": "file:initial-real-data",
+      "status": "pass",
+      "detail": {
+        "records": 1635,
+        "scenes": 4,
+        "temporal": "complete",
+        "controlled": "complete",
+        "region": "complete"
+      }
+    },
+    {
+      "name": "file:fid-complete-protocol-and-values",
+      "status": "pass",
+      "detail": {
+        "protocol": "torch-fidelity 0.4.0 · Inception 2048D",
+        "curves": 14,
+        "policies": 6,
+        "validationSelectedTau": 175
+      }
+    },
+    {
+      "name": "file:fid-controls-keep-original-metrics",
+      "status": "fail",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#fidPlot [data-fid-tau=\"250\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <circle r=\"12\" tabindex=\"0\" role=\"button\" data-fid-tau=\"250\" fill=\"transparent\" aria-label=\"查看τ250的FID\" cx=\"185.42857142857142\" cy=\"165.11079134357504\">…</circle>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <circle r=\"12\" tabindex=\"0\" role=\"button\" data-fid-tau=\"250\" fill=\"transparent\" aria-label=\"查看τ250的FID\" cx=\"185.42857142857142\" cy=\"160.36844307630201\">…</circle> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  5 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <circle r=\"12\" tabindex=\"0\" role=\"button\" data-fid-tau=\"250\" fill=\"transparent\" aria-label=\"查看τ250的FID\" cx=\"185.42857142857142\" cy=\"160.36844307630201\">…</circle> intercepts pointer events\u001b[22m\n\u001b[2m  25 × retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not stable\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <circle r=\"12\" tabindex=\"0\" role=\"button\" data-fid-tau=\"250\" fill=\"transparent\" aria-label=\"查看τ250的FID\" cx=\"185.42857142857142\" cy=\"160.36844307630201\">…</circle> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at /mnt/ojc/workplace2/dh_tau/review/20261202_tau_v2_fid/browser_acceptance.cjs:153:65\n    at async check (/mnt/ojc/workplace2/dh_tau/review/20261202_tau_v2_fid/browser_acceptance.cjs:32:23)\n    at async workflows (/mnt/ojc/workplace2/dh_tau/review/20261202_tau_v2_fid/browser_acceptance.cjs:144:3)\n    at async /mnt/ojc/workplace2/dh_tau/review/20261202_tau_v2_fid/browser_acceptance.cjs:433:7"
+    },
+    {
+      "name": "console-errors",
+      "status": "pass",
+      "detail": {
+        "console": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "network-failures",
+      "status": "pass",
+      "detail": []
+    }
+  ],
+  "console": [],
+  "requestFailures": [],
+  "pageErrors": [],
+  "downloads": [],
+  "screenshots": [
+    {
+      "name": "http-failure",
+      "path": "browser_evidence/2026-12-02T09-02-56-453Z/http-failure.png",
+      "sha256": "c958fdb1180ab830f52b5597ce982e0100324c5682365809b41d72e111b648b4"
+    },
+    {
+      "name": "file-failure",
+      "path": "browser_evidence/2026-12-02T09-02-56-453Z/file-failure.png",
+      "sha256": "97a9c80452b7d4c78d9c394cab5244396695a7cb76e98aedecceb133fe7c9c0b"
+    }
+  ],
+  "notes": [
+    "Headless Chromium, actual DOM/input/download/canvas checks; CPU rendering.",
+    "Not a cross-browser or physical touch-device certification.",
+    "Accepted browser constraint: file:// comparison-PNG export is disabled with a visible server hint; HTTP export is tested. Offline inspection and CSV remain available."
+  ],
+  "sourceHashes": {
+    "index.html": "33be4bb011abfb8842723d90a0d0c466e270a388362d3615e974814e2f4bce94",
+    "styles.css": "2885cbd97ffc1a4f40c3f5473c59481d9cffcbe39fc74f484d2265d77918845a",
+    "viewer.js": "33839f82b3b306858e04c374d46fcbac20ed65cdfd569db6e83ce053d85301e6",
+    "data_index.js": "5d5ddb0adabd0f2ef7865e6e7b19298a7f72f5614b1a8ca09927703b5214009f",
+    "data_fid.js": "19bcfd8ec3632235fa533096c325dab261ea32e742f4010dac62b743a3e93855"
+  },
+  "actualBrowserVersion": "140.0.7339.186",
+  "finishedAt": "2026-12-02T09:04:02.145Z",
+  "pass": false,
+  "readyForHandoff": false
+}

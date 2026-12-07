@@ -1,0 +1,51 @@
+{
+  "stage": "core_scoring_complete_extensions_pending",
+  "protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+  "launcher_sha256": "d5edc8451c4d5ab5305e966bffe46e5098f388e9340572afb966d208f3602551",
+  "gpu_lanes": [
+    0,
+    1
+  ],
+  "scope": "eight 512x288 frozen checkpoint/history methods; shared FID/DINO scoring",
+  "remaining_extensions": [
+    "LPIPS",
+    "FVD",
+    "cross-method comparisons and final audit"
+  ],
+  "methods": {
+    "official_A0": {
+      "stage": "core_scored",
+      "gpu": 0
+    },
+    "official_A1": {
+      "stage": "core_scored",
+      "gpu": 1
+    },
+    "official_A2": {
+      "stage": "core_scored",
+      "gpu": 0
+    },
+    "official_A3": {
+      "stage": "core_scored",
+      "gpu": 1
+    },
+    "trained3000_A0": {
+      "stage": "core_scored",
+      "gpu": 0
+    },
+    "trained3000_A1": {
+      "stage": "core_scored",
+      "gpu": 1
+    },
+    "trained3000_A2": {
+      "stage": "core_scored",
+      "gpu": 0
+    },
+    "trained3000_A3": {
+      "stage": "core_scored",
+      "gpu": 1
+    }
+  },
+  "updated_utc": "2026-12-05T08:37:55.911308+00:00",
+  "errors": []
+}

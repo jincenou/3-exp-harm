@@ -1,0 +1,204 @@
+{
+  "complete": true,
+  "checked_utc": "2026-12-03T02:03:27.913662+00:00",
+  "findings_receipt_sha256": "89e4f451b1f050f3c57a3993a1d9a1ec3ef9a6032322b98d8489a6a873473c71",
+  "findings_table_sha256": {
+    "absolute_log_equal.csv": "1fea2056504681ba8275828b23cbabaeadd4e8aafa66454c34f8ef13cdcf6d63",
+    "paired_by_scene.csv": "c19978ad464084eb2b07b4d7d2bbb8d2f7dc55e1a739b937275201af1b81d8c6",
+    "perturb_by_scene.csv": "4b1b4ca355109219a2df241f4bdf91cf4f0c17520fa57a104fd9c7274448646d"
+  },
+  "independent_test_logs": 3,
+  "condition_cells": 12,
+  "condition_cells_are_not_independent_replicates": true,
+  "test_conditions": [
+    {
+      "step": 5000,
+      "edit": "multi",
+      "independent_logs": 3,
+      "absolute": {
+        "A0": {
+          "lpips": 0.38059149774621165,
+          "psnr": 22.262894403583733,
+          "residual_change_l1": 0.01695457473957896,
+          "ssim": 0.7796469474864354,
+          "twe_l1": 0.011410487327719786
+        },
+        "A1": {
+          "lpips": 0.3500125005681784,
+          "psnr": 23.742691730854816,
+          "residual_change_l1": 0.0171693997053721,
+          "ssim": 0.790311285626817,
+          "twe_l1": 0.012651981354505822
+        },
+        "A2": {
+          "lpips": 0.38915918957750284,
+          "psnr": 22.377701489732647,
+          "residual_change_l1": 0.01653991246477885,
+          "ssim": 0.7835866959172705,
+          "twe_l1": 0.010767026790966331
+        },
+        "A3": {
+          "lpips": 0.39560211009070784,
+          "psnr": 21.890354406760125,
+          "residual_change_l1": 0.016434648368748406,
+          "ssim": 0.7766908662897728,
+          "twe_l1": 0.010566995625332249
+        }
+      },
+      "lpips_paired_difference": {
+        "A3_minus_A0": 0.015010612344496195,
+        "A3_minus_A1": 0.04558960952252947,
+        "A3_minus_A2": 0.00644292051320499,
+        "A3_minus_restart": 0.0006088268137725882
+      }
+    },
+    {
+      "step": 5000,
+      "edit": "none",
+      "independent_logs": 3,
+      "absolute": {
+        "A0": {
+          "lpips": 0.3756088234849209,
+          "psnr": 23.214252827766625,
+          "residual_change_l1": 0.016300117986622738,
+          "ssim": 0.7932091357000082,
+          "twe_l1": 0.010711763310746482
+        },
+        "A1": {
+          "lpips": 0.34482792947178853,
+          "psnr": 24.99281950786805,
+          "residual_change_l1": 0.016668721716683137,
+          "ssim": 0.8036163380421848,
+          "twe_l1": 0.012160400473309635
+        },
+        "A2": {
+          "lpips": 0.38339125622819326,
+          "psnr": 23.317410846710132,
+          "residual_change_l1": 0.01600362749584273,
+          "ssim": 0.7966988747731084,
+          "twe_l1": 0.010221215507051452
+        },
+        "A3": {
+          "lpips": 0.39211646145229784,
+          "psnr": 22.641727275483262,
+          "residual_change_l1": 0.015871362571038806,
+          "ssim": 0.788641367237658,
+          "twe_l1": 0.009981631844287176
+        }
+      },
+      "lpips_paired_difference": {
+        "A3_minus_A0": 0.016507637967376955,
+        "A3_minus_A1": 0.04728853198050936,
+        "A3_minus_A2": 0.008725205224104625,
+        "A3_minus_restart": 0.0007076032300173097
+      }
+    },
+    {
+      "step": 30000,
+      "edit": "multi",
+      "independent_logs": 3,
+      "absolute": {
+        "A0": {
+          "lpips": 0.3208208060147382,
+          "psnr": 24.957857947348973,
+          "residual_change_l1": 0.015160067555923515,
+          "ssim": 0.8404759588028293,
+          "twe_l1": 0.010563192364633876
+        },
+        "A1": {
+          "lpips": 0.29947406199811427,
+          "psnr": 25.748059352489516,
+          "residual_change_l1": 0.015330499591433252,
+          "ssim": 0.8453476144099913,
+          "twe_l1": 0.01133675472293402
+        },
+        "A2": {
+          "lpips": 0.3276859351870697,
+          "psnr": 25.13304671360626,
+          "residual_change_l1": 0.014847839056073335,
+          "ssim": 0.8431726033312085,
+          "twe_l1": 0.010204322845659175
+        },
+        "A3": {
+          "lpips": 0.32895290805569677,
+          "psnr": 24.595439516528003,
+          "residual_change_l1": 0.014840676362008118,
+          "ssim": 0.8399708267295993,
+          "twe_l1": 0.010197952978732132
+        }
+      },
+      "lpips_paired_difference": {
+        "A3_minus_A0": 0.008132102040958586,
+        "A3_minus_A1": 0.02947884605758252,
+        "A3_minus_A2": 0.0012669728686270784,
+        "A3_minus_restart": 0.00021322212046584127
+      }
+    },
+    {
+      "step": 30000,
+      "edit": "none",
+      "independent_logs": 3,
+      "absolute": {
+        "A0": {
+          "lpips": 0.3117505817982491,
+          "psnr": 26.806380410866723,
+          "residual_change_l1": 0.014553084175360475,
+          "ssim": 0.8570673061621007,
+          "twe_l1": 0.009970337373684583
+        },
+        "A1": {
+          "lpips": 0.29074576405317965,
+          "psnr": 27.631906769639077,
+          "residual_change_l1": 0.01480204978910501,
+          "ssim": 0.8611982311827558,
+          "twe_l1": 0.010846414557725108
+        },
+        "A2": {
+          "lpips": 0.3188298844782999,
+          "psnr": 26.97064459055259,
+          "residual_change_l1": 0.014288450982619334,
+          "ssim": 0.8593920257469747,
+          "twe_l1": 0.009670652294807819
+        },
+        "A3": {
+          "lpips": 0.32046193254638794,
+          "psnr": 26.18694188457173,
+          "residual_change_l1": 0.014285116143509271,
+          "ssim": 0.8558986994780882,
+          "twe_l1": 0.009670443580684964
+        }
+      },
+      "lpips_paired_difference": {
+        "A3_minus_A0": 0.008711350748138821,
+        "A3_minus_A1": 0.029716168493208323,
+        "A3_minus_A2": 0.0016320480680880364,
+        "A3_minus_restart": 0.00012482407629273225
+      }
+    }
+  ],
+  "test_trend": {
+    "late_A3_minus_A0_lpips_greater_than_early_cells": 4,
+    "strictly_early_middle_late_increasing_cells": 1,
+    "restart_common_suffix_positive_lpips_cells": 12,
+    "restart_common_suffix_frames_by_scene": {
+      "scene-0018": 112,
+      "scene-0103": 111,
+      "scene-0637": 114
+    },
+    "restart_late_lpips_range": [
+      -0.00021932225722771185,
+      0.00022454153407703745
+    ],
+    "restart_late_positive_cells": 6
+  },
+  "test_perturbation": {
+    "every_condition_has_44_nonidentical_post_cache_frames": true,
+    "positive_output_mae_slope_cells": 4,
+    "positive_gt_lpips_increment_cells": 5,
+    "post_cache_max_output_mae_range": [
+      0.000520363450050354,
+      0.0011857730569317937
+    ]
+  },
+  "interpretation": "A3 has worse full-image GT LPIPS than A0/A2, despite lower TWE. Restart produces a smaller common-suffix advantage and mostly converges by late phase. Temporal-gap growth is not uniformly monotonic. Perturbation persists after source-image eviction, but growing output differences and GT degradation are not equivalent. Small-n descriptive evidence, not a B training gate."
+}

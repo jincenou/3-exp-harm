@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-12-06T12:43:43.154329+00:00",
+  "formal_training": false,
+  "purpose": "Original 1024 full-compute DDP two-update E32 execution witness with same original sampling ledgers",
+  "original_train_source_sha256": "74302f64d786bf77c52f98ecf0da6a328426dfc401f57c20ce77f83e894d095a",
+  "probe_source_sha256": "56b0ff46c9a9efc67ccc00a93af09e632f0792676fabfb9ee241526e4302b381",
+  "initialization": "foundation_only; not shared trained S1",
+  "checks": [
+    "exact accumulated/clipped gradients across ranks",
+    "exact AdamW state across ranks",
+    "exact final parameters across ranks",
+    "frozen parameters unchanged",
+    "full original history/dropout ledger and rollout",
+    "finite losses and gradients"
+  ],
+  "S1_storage": "GPU",
+  "B_storage": "broadcast-preserving built-in CPU storage; exact r9 model checks and full-resolution r10 two-update witnesses passed",
+  "no_formal_checkpoints_emitted": true,
+  "launch_dependency": "r7 complete full-resolution storage audit; r9 exact fixed-VJP; r10 full-resolution finite two-update capacity; live GPU and host memory reservation checks",
+  "suggested_world_sizes": {
+    "S1": 8,
+    "B1": 4,
+    "B2": 4
+  },
+  "temporal_total_concurrent_ranks_limit": 8,
+  "no_claim_of_single_rank_bitwise_equivalence": true,
+  "S1_scheduling": "8 ranks when all eight GPUs satisfy original full-compute memory requirement; temporal probes max four total ranks due host RAM",
+  "host_margin_gib": 48,
+  "host_temporal_per_rank_budget": "max observed r10 B1/B2 RSS + 2 GiB for DDP/data loader; active jobs reserve their future peak as well"
+}

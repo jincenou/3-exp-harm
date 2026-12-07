@@ -1,0 +1,28 @@
+{
+  "checked_utc": "2026-12-03T13:15:48+00:00",
+  "status": "awaiting_metric_definitions_and_training_prerequisites",
+  "first_followup_after_completed_inference_metrics_and_delivery": true,
+  "baseline_identity_gate": false,
+  "baseline": "model_3000.pkl",
+  "metric_definitions_still_missing": ["FID-A*", "DINO", "Temporal", "Geometry"],
+  "single_frame_initialization": {
+    "qualified_checkpoint_found": false,
+    "nontemporal_export_is_not_verified_stage_one": true,
+    "source": "https://huggingface.co/nvidia/Harmonizer/blob/main/README.md",
+    "source_section": "Model Version, item 2",
+    "evidence": "The official model card identifies harmonizer_nontemporal.pt as a per-image JIT export corresponding to diffusion_harmonizer.pkl with --nontemporal. Recovering its training graph would not establish a pure single-frame training origin.",
+    "previous_audit": "/mnt/ojc/workplace2/dh_history_rollout/audit/B_initialization_audit.json"
+  },
+  "hardware": {
+    "gpu_count": 8,
+    "gpu_memory_total_mib": [46068, 49140, 49140, 49140, 49140, 49140, 49140, 49140],
+    "gpu_memory_used_mib": [1, 1, 1, 1, 1, 1, 1, 1],
+    "capacity_changed": false,
+    "previous_full_compute_failure": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/full_compute_capacity_20261203.json",
+    "training_retry_performed": false,
+    "computation_modified": false
+  },
+  "formal_s1_b1_b2_started": false,
+  "completed_outputs_modified": false,
+  "full_goal_complete": false
+}

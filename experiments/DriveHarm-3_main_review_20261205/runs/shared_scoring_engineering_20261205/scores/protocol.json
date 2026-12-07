@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "manifest_sha256": "cb4afbc1028571d3e1a66bc7f3827395734a4b1b6b1b044eb93c82e7aa1e8201",
+  "model_card_sha256": "39322d884d50bf793edd81a5f7e1e989df5f6163379d7fa739f9a1f17ef668f4",
+  "model_card": {
+    "model_id": "official_frozen_t250_engineering_parity",
+    "purpose": "engineering only; fixed preflight/gallery records; no policy selection",
+    "checkpoints": [
+      {
+        "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+        "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+      }
+    ],
+    "inference": {
+      "size_wh": [
+        512,
+        288
+      ],
+      "prediction_format": "RGB_uint8_PNG",
+      "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+      "output_quantization": "clamp_0_1_times255_truncate_uint8",
+      "timestep": 250,
+      "history": 0,
+      "dit_calls_per_prediction": 1
+    }
+  },
+  "records": 44,
+  "size_wh": [
+    512,
+    288
+  ],
+  "feature_order": [
+    "gt",
+    "input",
+    "prediction"
+  ],
+  "dino_order": [
+    "input",
+    "prediction"
+  ],
+  "dino_references": [
+    "camera_gt",
+    "composite_input"
+  ],
+  "aggregation": "record-weighted; repeated GT retained; covariance ddof=1",
+  "scene_bootstrap_repeats": 1000,
+  "source_sha256": {
+    "score_predictions.py": "9a437edbd1f47b4ab026991dfb1054967e720c5b23762de1fec7db3f4b995a03",
+    "common.py": "9758321a55a868c61ddf4e3a479c8ea499eff3702b95097005011681dbab3216",
+    "metrics.py": "398b288d531c3fdd00d125f1cf817a918c98b2df3d432df3c4565de399331029",
+    "fid_inception.py": "850262d47b28a9b8a78edbd6edb43826e7af6d8bc5ab461f22f5eb72066e9d4d",
+    "statistics.py": "2e7171d8876c3f179ca402372887fd1bfc297fe59a74e712b4692aca6fba0c03"
+  },
+  "metric_weights": {
+    "/mnt/ojc/workplace2/dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/models/metrics/dino_vitbase8_pretrain.pth": "575f0efc4838938314afa09897a62ed2b87919928b5edcd133abb907328995eb"
+  }
+}

@@ -1,0 +1,265 @@
+GitHub - ali-vilab/ProMoE: [ICLR2026] The official code of "Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance" · GitHub (https://github.com/ali-vilab/ProMoE)
+citeturn77search0 [wordlim: 200] Crawled: 2 months ago; # [ICLR 2026] Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance ... ProMoE is an MoE framework that employs a two-step router with explicit routing guidance to promote expert specialization for scaling Diffusion Transformers.
+
+ali-vilab / ProMoE Public
+
+  * Notifications You must be signed in to change notification settings
+  * Fork 2
+  * Star
+
+  * Code
+  * Issues 3
+  * Pull requests 0
+  * Actions
+  * Projects
+  * Security and quality 0
+  * Insights
+
+## Latest commit
+
+ 
+
+## History
+
+8 Commits
+
+## Folders and files
+
+Name  | Name  | Last commit message  | Last commit date
+--- | --- | --- | ---
+configs  | configs  |    |  
+evaluation  | evaluation  |    |  
+models  | models  |    |  
+preprocess  | preprocess  |    |  
+.gitignore  | .gitignore  |    |  
+LICENSE  | LICENSE  |    |  
+README.md  | README.md  |    |  
+config.py  | config.py  |    |  
+requirements.txt  | requirements.txt  |    |  
+sample.py  | sample.py  |    |  
+train.py  | train.py  |    |  
+utils.py  | utils.py  |    |  
+
+# [ICLR 2026] Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance
+
+Yujie Wei^{1}, Shiwei Zhang^{2*}, Hangjie Yuan^{3}, Yujin Han^{4}, Zhekai Chen^{4,5}, Jiayu Wang^{2}, Difan Zou^{4}, Xihui Liu^{4,5}, Yingya Zhang^{2}, Yu Liu^{2}, Hongming Shan^{1‡}
+(*Project Leader, †Corresponding Author)
+
+^{1}Fudan University ^{2}Tongyi Lab, Alibaba Group ^{3}Zhejiang University ^{4}The University of Hong Kong ^{5}MMLab
+
+ProMoE is an MoE framework that employs a two-step router with explicit routing guidance to promote expert specialization for scaling Diffusion Transformers.
+
+--------------------------------------------------------------------------------
+UniCoRN: Unified Controllable Image Restoration (https://unc-vcail.github.io/unicorn/)
+citeturn77search1 [wordlim: 200] Crawled: 3 weeks ago; # UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations
+# UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations
+
+Debabrata Mandal^{1}, Soumitri Chattopadhyay^{1}, Guansen Tong^{1}, Praneeth Chakravarthula^{1}
+
+^{1}University of North Carolina, Chapel Hill
+
+WACV 2026 Oral Presentation
+
+arXiv Paper Code
+
+Image: UniCoRN teaser
+
+## UniCoRN restores images corrupted by unknown, co-existing degradations in a single forward pass — without requiring prior knowledge of the corruption type.
+
+## Abstract
+
+We present UniCoRN, a unified image restoration model that handles multiple simultaneous degradations — blur, haze, noise, and low-light — without requiring prior knowledge of the corruption type. Built on Stable Diffusion v1.5, it conditions a frozen diffusion backbone through a novel multi-head control network driven by cheap, task-agnostic low-level visual cues extracted directly from the degraded input.
+
+UniCoRN features a Multi-Level Condition Network (MLCN) that fuses task-specific image estimates with secondary cues (transmission maps, edge maps, color maps) at multiple scales, a Task Stabilizer Unit (TSU) that stabilises gradient flow during curriculum training, and a Task-aware MoE Adapter that blends per-degradation control signals conditioned on CLIP text embeddings. We also introduce the MetaRestore benchmark — a real-world dataset captured with a metalens camera exhibiting compound degradations — and demonstrate 3–5× faster inference than diffusion-based baselines while matching or exceeding their quality.
+
+## Method Overview
+
+Image: UniCoRN architecture overview
+
+UniCoRN extends ControlNet with four components: (1) a multi-branch MLCN encoder that fuses primary and secondary low-level cues at multiple spatial scales using NAFBlocks, (2) shared multi-head control paths — one per degradation type — all sharing a frozen SD1.5 UNet backbone, (3) the TSU residual block inserted between every pair of control encoder layers, and (4) a separable convolutional MoE adapter that injects blended control signals into the frozen UNet at each resolution.
+
+### Low-Level Cue Visualisation
+
+Image: Low-level cue visualisation
+
+Dark-channel transmission maps, shock-filtered edge maps, and colour/gradient cues serve as control signals — replacing unreliable semantic prompts and enabling the model to identify degradation type from the image itself.
+
+## MetaRestore Benchmark
+
+Image: SEM image of the metalens
+
+SEM image of the metalens optic.
+
+Image: MetaRestore data capture process
+
+Data capture: metalens camera 1 m from an LCD display.
+
+### Zero-Shot Qualitative Results
+
+Image: MetaRestore zero-shot results 1
+
+Image: MetaRestore zero-shot results 2
+
+[Button: ‹] [Button: ›]
+
+### Fine-Tuned Results
+
+Image: MetaRestore fine-tuned results
+
+## Single-Degradation Results
+
+Image: Single restoration quantitative results
+
+Image: Single restoration qualitative 1
+
+Image: Single restoration qualitative 2
+
+Image: Single restoration qualitative 3
+
+Image: Single restoration qualitative 4
+
+Image: Single restoration qualitative 5
+
+## Mixed-Degradation Results
+
+Image: Mixed degradation results 1
+
+Image: Mixed degradation results 2
+
+Image: Mixed degradation results 3
+
+## Poster
+
+Image: UniCoRN WACV 2026 Poster
+
+Download Poster
+
+## Presentation Slides
+
+Prev Loading... Next
+
+Download Slides
+
+## BibTeX
+    
+    `@article{mandal2025unicorn,
+      title   = {UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations},
+      author  = {Mandal, Debabrata and Chattopadhyay, Soumitri and Tong, Guansen and Chakravarthula, Praneeth},
+      journal = {arXiv preprint arXiv:2503.15868},
+      year    = {2025}
+    }`--------------------------------------------------------------------------------
+Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance (https://arxiv.org/abs/2510.24711)
+citeturn77academia12 [wordlim: 200] Published: 1.1 years ago; Title: Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance ... To this end, we present ProMoE, an MoE framework featuring a two-step router with explicit routing guidance that promotes expert specialization.
+Title: Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance
+Authors: Yujie Wei, Shiwei Zhang, Hangjie Yuan, Yujin Han, Zhekai Chen, Jiayu Wang, Difan Zou, Xihui Liu, Yingya Zhang, Yu Liu, Hongming Shan
+Date: Tue Oct 28 17:59:02 2025
+
+Mixture-of-Experts (MoE) has emerged as a powerful paradigm for scaling model capacity while preserving computational efficiency. Despite its notable success in large language models (LLMs), existing attempts to apply MoE to Diffusion Transformers (DiTs) have yielded limited gains. We attribute this gap to fundamental differences between language and visual tokens. Language tokens are semantically dense with pronounced inter-token variation, while visual tokens exhibit spatial redundancy and functional heterogeneity, hindering expert specialization in vision MoE. To this end, we present ProMoE, an MoE framework featuring a two-step router with explicit routing guidance that promotes expert specialization. Specifically, this guidance encourages the router to partition image tokens into conditional and unconditional sets via conditional routing according to their functional roles, and refine the assignments of conditional image tokens through prototypical routing with learnable prototypes based on semantic content. Moreover, the similarity-based expert allocation in latent space enabled by prototypical routing offers a natural mechanism for incorporating explicit semantic guidance, and we validate that such guidance is crucial for vision MoE. Building on this, we propose a routing contrastive loss that explicitly enhances the prototypical routing process, promoting intra-expert coherence and inter-expert diversity. Extensive experiments on ImageNet benchmark demonstrate that ProMoE surpasses state-of-the-art methods under both Rectified Flow and DDPM training objectives. Code and models will be made publicly available.--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://arxiv.org/abs/2503.15868)
+citeturn77academia13 [wordlim: 200] Published: 1.7 years ago; Title: UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations ... Project page: https://codejaeger.github.io/unicorn-gh
+Title: UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations
+Authors: Debabrata Mandal, Soumitri Chattopadhyay, Guansen Tong, Praneeth Chakravarthula
+Date: Thu Mar 20 05:42:13 2025
+
+Image restoration is essential for enhancing degraded images across computer vision tasks. However, most existing methods address only a single type of degradation (e.g., blur, noise, or haze) at a time, limiting their real-world applicability where multiple degradations often occur simultaneously. In this paper, we propose UniCoRN, a unified image restoration approach capable of handling multiple degradation types simultaneously using a multi-head diffusion model. Specifically, we uncover the potential of low-level visual cues extracted from images in guiding a controllable diffusion model for real-world image restoration and we design a multi-head control network adaptable via a mixture-of-experts strategy. We train our model without any prior assumption of specific degradations, through a smartly designed curriculum learning recipe. Additionally, we also introduce MetaRestore, a metalens imaging benchmark containing images with multiple degradations and artifacts. Extensive evaluations on several challenging datasets, including our benchmark, demonstrate that our method achieves significant performance gains and can robustly restore images with severe degradations. Project page: https://codejaeger.github.io/unicorn-gh--------------------------------------------------------------------------------
+Paper-Notes-en/docs/AAAI2026/image_generation/realism_control_one-step_diffusion_for_real-world_image_super-resolution.md at main · zhaoyang97/Paper-Notes-en · GitHub (https://github.com/zhaoyang97/Paper-Notes-en/blob/main/docs/AAAI2026/image_generation/realism_control_one-step_diffusion_for_real-world_image_super-resolution.md)
+citeturn77search2 [wordlim: 200] Published: 7 months ago; Crawled: 2 months ago; S3Diff  | 27.54  | 0.7491  | 0.6134  | 0.7130  | Original baseline ... Different degradation pipelines  | Orig: PSNR 25.15, New Deg: 24.59  | Stronger degradation → lower PSNR but higher MANIQA ... PiSA-SR  | 0.13  | 8.1  | 28.31  | 0.6156
+## Key Experimental Results
+
+### Main Results
+
+Performance on DRealSR (real-world data):
+
+Method  | PSNR↑  | SSIM↑  | MANIQA↑  | CLIPIQA↑  | Notes
+--- | --- | --- | --- | --- | ---
+OSEDiff  | 27.92  | 0.7835  | 0.5899  | 0.6963  | Original baseline
+RCOD_O-Fid.  | 28.90  | 0.7906  | 0.6275  | 0.7023  | Fidelity mode outperforms baseline
+RCOD_O-Neu.  | 28.30  | 0.7775  | 0.6385  | 0.7179  | Neutral mode
+RCOD_O-Real.  | 27.59  | 0.7600  | 0.6295  | 0.7325  | Realism mode
+S3Diff  | 27.54  | 0.7491  | 0.6134  | 0.7130  | Original baseline
+RCOD_S-Adap.  | 27.83  | 0.7661  | 0.6223  | 0.7110  | Adaptive mode
+
+On RealSR, RCOD_O-Fid. achieves PSNR 26.01 (vs. OSEDiff's 25.15) and MANIQA 0.6647 (vs. OSEDiff's 0.6326).
+
+### Ablation Study
+
+Configuration  | Key Metric  | Notes
+--- | --- | ---
+Cosine similarity vs. L1  | Spearman(SSIM): 0.78 vs. 0.60  | CS shows strongest correlation with image quality metrics
+Cosine similarity vs. MSE  | Spearman(DISTS): 0.42 vs. 0.11  | CS advantage more pronounced on perceptual metrics
+Different degradation pipelines  | Orig: PSNR 25.15, New Deg: 24.59  | Stronger degradation → lower PSNR but higher MANIQA
+
+### Efficiency Analysis
+
+Method  | Inference Time (s)  | Trainable Params (M)  | PSNR  | MANIQA
+--- | --- | --- | --- | ---
+PiSA-SR  | 0.13  | 8.1  | 28.31  | 0.6156
+OSEDiff  | 0.11  | 8.5  | 27.92  | 0.5899
+RCOD_O-Fid.  | 0.09  | 9.5  | 28.90  | 0.6275
+S3Diff  | 0.28  | 34.5  | 27.54  | 0.6134
+
+### Key Findings
+
+  * The realism level increases monotonically with timestep, validating the effectiveness of the LDG strategy.
+  * Even in fidelity mode, RCOD outperforms the original methods on NR metrics, indicating that the grouping strategy itself improves overall performance.
+  * Replacing text prompts with VPIM yields faster inference (no text encoder/VLM required).
+  * In adaptive mode, MEM-estimated {M}_{L} values are mostly close to 1, consistent with the training data distribution.
+
+--------------------------------------------------------------------------------
+Style-Driven Data Synthesis and Degradation-Aware Enhancement for Ultrasound Image Restoration (https://www.paperpeel.com/paper/2609.35120)
+citeturn77search3 [wordlim: 200] Published: 2 months ago; Crawled: last month; Therefore, we integrate the concept of a degradation-conditioned correction matrix into PiSA-SR to train the enhancer. The combination of the degradation guide in S3Diff and the dual-LoRA PiSA-SR creates a Dual Degradation-Guided (DDG) LoRA method that enhances LQ images with complex speckle noise.
+The requirements are far from what CNN-based SR models [10] can express. Therefore, this paper uses PiSA-SR [13], which is a powerful framework, as the backbone for our enhancer. Its dual-LoRA design splits the conflicting objectives of low-level pixel fidelity and high-level semantic plausibility into two branches. However, PiSA-SR focuses on super resolution but is not designed to model complex degradation as seen in ultrasound images. Recently, a degradation-conditioned correction matrix was introduced in S3Diff [17] to model degradation effectively. Therefore, we integrate the concept of a degradation-conditioned correction matrix into PiSA-SR to train the enhancer. The combination of the degradation guide in S3Diff and the dual-LoRA PiSA-SR creates a Dual Degradation-Guided (DDG) LoRA method that enhances LQ images with complex speckle noise.
+
+In summary, the contributions of the paper are as follows:
+
+  * We propose a two-stage pipeline to train a robust enhancer from unpaired data. The first stage is a cycle-consistent style-transfer model to learn HQ→ LQ from unaligned real clinical pairs. It provides pixel-aligned synthetic LQ–HQ data to train the enhancer in the second stage. The HQ images are never modified and ensure the supervision target is free of anatomical hallucination.
+  * We extend PiSA-SR with a degradation-conditioned correction matrix C(d) inserted between A and B in both LoRA branches. This input-adaptive update enables the model to handle the complex, spatially varying speckle noise characteristic of handheld ultrasound.
+  * We report diverse no-reference metrics on the real-world USenhance2023 dataset. We focus particularly on the FID metric. It measures the distributional distance between enhanced outputs and authentic HQ scans. Our method achieves a 16.7% better FID than the strongest baseline. The result confirms the complementary role in handling degradation on ultrasound images.
+--------------------------------------------------------------------------------
+LPM: Industrial-Scale Generative Video Restoration (https://borowiecki.dev/pdf/2607.13460#page=14)
+citeturn77search14 [wordlim: 200] Crawled: 3 weeks ago; | SeeSR [59] | 69.16 | 0.6154 | 3.450 | PiSA-SR [48] | 72.85 | 0.7230 | 3.634 | ... | S3Diff [71] | 62.65 | 0.5405 | 3.239 | TSD-SR [15] | 72.43 | 0.7109 | 3.634 |
+--------------------------------------------------------------------------------
+Use What Helps, Ignore What Doesn't: Utility-Aware One-Step Diffusion for Reference-Based Super-Resolution (https://arxiv.cnoctave.top/pdf/2612.01952#page=15)
+citeturn77search15 [wordlim: 200] Crawled: today; | S3Diff [78] | ✗ | 1 | 21.91 | 0.5620 | 0.3542 | 63.82 | 4.4171 | 63.82 | 0.6149 | ... | PiSA-SR [60] | ✗ | 1 | 21.88 | 0.5682 | 0.3383 | 63.00 | 4.0359 | 69.52 | 0.6407 |
+--------------------------------------------------------------------------------
+Under review as a conference paper at ICLR 2026 (https://openreview.net/attachment?id=1i1PQ6QSdJ&name=supplementary_material#page=5)
+citeturn77search16 [wordlim: 200] Published: last year; Evaluation Metrics Datasets Methods PSNR ↑ LPIPS ↓ MUSIQ ↑ CLIPIQA ↑ SSIM ↑ DISTS ↓ FID ↓ NIQE ↓ MANIQA ↑ DIV2K- Val | S3Diff TSD-SR Add-SR OSEDiff SinSR PassionSR AdcSR StructSR SAM- DiffSR PiSA-SR TVT DMAPSR | 23.40 0.2571 68.21 0.7007 0.5953 0.1730 19.35 4.7391 0.4538 23.02 0.2673 71.69 0.7416 0.5808 0.1821 29.16 4.3244 0.6192 23.26 0.3623 63.39 0.5734 0.5902 0.2123 29.68 4.7610 0.5637 23.72 0.2941 67.97 0.6683 0.6108 0.1976 26.32 4.7097 0.6148 24.41 0.3240 62.82 0.6471 0.6018 0.2066 35.57 6.0159 0.5386 24.34 0.3440 51.19 0.4802 0.7097 0.2075 28.45 7.039 0.2267 23.74 0.2853 68.00 0.6764 0.6017 0.1899 25.52 4.36 0.6090 23.60 0.3286 65.02 0.6558 0.5835 - - - - 23.48 - - - 0.6042 - 25.76 - 0.5959 23.87 0.2823 69.68 0.6927 0.6058 0.1934 25.07 4.55 0.6400 24.23 0.2773 68.67 0.6986 0.6292 0.1860 - - - 24.58 0.2938 68.52 0.6842 0.6112 0.1962 27.19 4.6721 0.6416 --- | --- | --- Evaluation Metrics Datasets Methods PSNR ↑ LPIPS ↓ MUSIQ ↑ CLIPIQA ↑ SSIM ↑ DISTS ↓ FID ↓ NIQE ↓ MANIQA ↑ RealSR | S3Diff TSD-SR Add-SR PassionSR OSEDiff SinSR AdcSR StructSR PiSA-SR TVT DiT4SR InvSR DMAPSR | 25.03 0.2699 67.89 0.6722 0.7321 0.1996 108.88 5.3311 0.4563 24.81 0.2743 71.19 0.7160 0.7172 0.2104 114.45 5.1298 0.6347 24.79 0.3091 66.18 0.5722 0.7077 0.2191 132.05 5.5440 0.6098 22.52 0.4913 43.21 0.3089 0.6255 0.3185 129.54 5.706 0.2396 25.15 0.2921 69.09 0.6693 0.7341 0.2128 123.49 5.6476 0.6326 26.28 0.3188 60.80 0.6122 0.7347 0.2353 135.93 6.2872 0.5385 25.47 0.2885 69.90 0.6731 0.7301 0.2129 118.41 5.35 0.6360 25.09 0.3610 63.93 0.6487 0.6938 - - - - 25.50 0.2672 70.15 0.6702 0.7417 0.2044 124.09 5.50 0.6365 25.81 0.2587 69.89 0.6882 0.7396 0.2061 - - - - 0.319 68.073 0.550 - - - - 0.661 24.5 0.2872 67.4586 0.6918 0.7262 - - 4.2189 - 26.29 0.2918 69.81 0.6651 0.7426 0.2178 127.92 5.4104 0.6492 Evaluation Metrics Datasets Methods PSNR ↑ LPIPS ↓ MUSIQ ↑ CLIPIQA ↑ SSIM ↑ DISTS ↓ FID ↓ NIQE ↓ MANIQA ↑ DRealSR | S3Diff TSD-SR Add-SR SinSR OSEDiff AdcSR StructSR PiSA-SR TVT DiT4SR DMAPSR | 26.89 0.3122 64.19 0.7122 0.7469 0.2120 119.86 6.1647 0.4508 27.77 0.2967 66.62 0.7344 0.7559 0.2136 134.98 5.9131 0.5874 27.77 0.3196 60.85 0.6188 0.7722 0.2242 150.18 6.9321 0.5490 28.36 0.3665 55.33 0.6383 0.7515 0.2485 170.57 6.9907 0.4884 27.92 0.2968 64.65 0.6963 0.7835 0.2165 135.30 6.4902 0.5899 28.10 0.3046 66.26 0.7049 0.7726 0.2200 134.05 6.45 0.5927 27.98 0.3640 59.76 0.6176 0.7566 - - - - 28.31 0.2960 66.11 0.6970 0.7804 0.2169 130.61 6.20 0.6156 28.27 0.2900 65.56 0.7220 0.7839 0.2205 - - - - 0.365 64.95 0.5480 - - - - 0.6270 28.32 0.2957 64.97 0.6975 0.7842 0.2096 139.75 6.3245 0.6172Table 6: We conduct a quantitative comparison of DMAPSR with state-of-the-art Real-ISR models based on
+--------------------------------------------------------------------------------
+Realism Control One-step Diffusion for Real-world Image Super Resolution (https://ojs.aaai.org/index.php/AAAI/article/download/38067/42029#page=6)
+citeturn77search17 [wordlim: 200] Published: 8 months ago; PiSA-SR ... S3Diff ... is zL and the features in the last layer degradation estimation
+--------------------------------------------------------------------------------
+Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance — Code with Papers (https://codewithpapers.app/paper/arxiv-2510-24711)
+citeturn77search4 [wordlim: 200] Published: 1.1 years ago; Crawled: last month; ali-vilab/ProMoE found in paper text by Syntology Syntology: 2 samples, 1 ran (0 instrument-failed) · 1 unverified report ... GitHub stars are not tracked. ... SparseMoeBlock models/models_ProMoE_EC.py unverified MIT (permissive) · `f54343bcb8fcf95b` · report
+--------------------------------------------------------------------------------
+Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance — Lacuna (https://lacuna.tiptreesystems.com/paper/routing-matters-in-moe-scaling-diffusion-transformers-with-explicit-routing/art_7208addd8e1c4ce5a3672e5b50db8f20)
+citeturn77search5 [wordlim: 200] Published: 11 months ago; Crawled: 2 months ago; # Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance ... ICLR 2026 · OpenReview GitHub resource ...   * State-of-the-Art Performance: On ImageNet, ProMoE-L-Flow achieved an FID of 2.79, significantly outperforming the dense DiT-L (3.56) and the previous best MoE, DiffMoE (3.30).
+--------------------------------------------------------------------------------
+Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance (https://shoepaly.app/?_=%2Fpdf%2F2510.24711%23hKr38k1yZITo%2FkpxGBdjJos%3D#page=22)
+citeturn77search18 [wordlim: 200] Published: 5 months ago; Algorithm 1 ProMoE Layer (Training) ... (Learnable prototypes for routing), E (List of routed expert FFNs), EU (Unconditional expert FFN),
+--------------------------------------------------------------------------------
+UniCoRN: Latent Diffusion-based Unified Controllable Image Restoration Network across Multiple Degradations (https://openaccess.thecvf.com/content/WACV2026/papers/Mandal_UniCoRN_Latent_Diffusion-based_Unified_Controllable_Image_Restoration_Network_across_Multiple_WACV_2026_paper.pdf#page=7)
+citeturn77search19 [wordlim: 200] Published: 6 months ago; Method AutoDIR [30] AirNet [43] PromptIR [67] DA-CLIP [52] | Blur + Haze [40] PSNR ↑SSIM ↑LPIPS ↓ 12.97 0.394 0.577 16.99 0.480 0.569 14.75 0.431 0.528 14.37 0.493 0.638 | | | Noise + Blur: Div2k [1] PSNR ↑SSIM ↑LPIPS ↓ 17.97 0.475 0.441 18.56 0.564 0.401 23.30 0.601 0.455 21.52 0.671 0.327 | | | Low-light + Blur [99] PSNR ↑SSIM ↑LPIPS ↓ 18.32 0.662 0.304 10.20 0.130 0.515 10.24 0.096 0.501 16.44 0.688 0.242 | | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- Method UNICORN | Blur + Haze [40] PSNR ↑SSIM ↑LPIPS ↓ 28.83 | 0.673 | 0.212 | Noise + Blur: Div2k [1] PSNR ↑SSIM ↑LPIPS ↓ 28.55 | 0.717 | 0.162 | Low-light + Blur [99] PSNR ↑SSIM ↑LPIPS ↓ 28.47 | 0.777 | 0.149UNICORN (full) ... CORN on several single-degradation restoration tasks: de-
+--------------------------------------------------------------------------------
+Realism Control One-step Diffusion for Real-World Image Super-Resolution (https://www.researchgate.net/publication/395474618_Realism_Control_One-step_Diffusion_for_Real-World_Image_Super-Resolution)
+citeturn77search6 [wordlim: 200] Published: 1.2 years ago; Crawled: 3 months ago; Similarly, S3Diff (Zhang et al. 2024b) ... PiSA-SR 28.31 0.7804 0.2960 0.2169 6.200 66.11 0.6156 0.6970
+--------------------------------------------------------------------------------
+[论文解读] Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance (https://flyme45.github.io/Paper-Notes/ICLR2026/image_generation/routing_matters_in_moe_scaling_diffusion_transformers_with_explicit_routing_guid/)
+citeturn77search7 [wordlim: 200] Crawled: last week; [论文解读] Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance
+
+[ICLR 2026][图像生成][Mixture-of-Experts] 提出 ProMoE，一种针对扩散 Transformer 的 MoE 框架，通过两步路由器（条件路由 + 原型路由）和路由对比损失提供显式语义引导，促进专家特化，在 ImageNet 上显著超越现有 MoE 和稠密模型。 ... 代码: https://github.com/ali-vilab/ProMoE
+--------------------------------------------------------------------------------
+redlamp/docs/research/notes/H-topaz-upscale-sharpen.md at main · pdcgomes/redlamp · GitHub (https://github.com/pdcgomes/redlamp/blob/main/docs/research/notes/H-topaz-upscale-sharpen.md)
+citeturn77search8 [wordlim: 200] Published: 2 months ago; Crawled: last month; S3Diff (diffusion)  | 26.05  | 0.245  | 0.173  | 25.60  | 0.272  | 32.6  | 0.646  | 2.0 s ... This agrees with B's two-image probe and supports SR-01. ...   * Each model is tuned to one degradation.
+--------------------------------------------------------------------------------
+GramSR: Visual Feature Conditioning for Diffusion-Based Super-Resolution (https://www.researchgate.net/publication/404282400_GramSR_Visual_Feature_Conditioning_for_Diffusion-Based_Super-Resolution)
+citeturn77search9 [wordlim: 200] Published: 7 months ago; Crawled: 3 months ago; PiSA-SR [29] 23.86 60.57 28.21 19.30 25.07 4.57 ... art one-step diﬀusion-based SR approaches, including S3Diﬀ [46], SinSR [35],
+--------------------------------------------------------------------------------
+LingXi-Image-MoE/README.md at main · Lingxi-Qihang/LingXi-Image-MoE · GitHub (https://github.com/Lingxi-Qihang/LingXi-Image-MoE/blob/main/README.md)
+citeturn77search10 [wordlim: 200] Crawled: last month;   * Conditional Routing: Divides tokens into conditional (samples not dropped in CFG) and unconditional (CFG null-text samples) groups ...   * Unconditional Expert Relocation: Preserves ProMoE's two-stage routing structure while reassigning the unconditional expert (Expert 12) to specifically handle CFG null-text samples
+--------------------------------------------------------------------------------
+ProMoE — 明示的ルーティング指導によるMoE拡張ディフュージョントランスフォーマ | GitHubトレンドまとめ (https://github-matome.netlify.app/articles/github-trend-promoe)
+citeturn77search11 [wordlim: 200] Published: 10 months ago; Crawled: last week; ali-vilab/ProMoE★ 53 GitHub → ... 本リポジトリ「ProMoE」は、ICLR 2026 採択論文「Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance」の公式コード実装です。
+--------------------------------------------------------------------------------
+UniCorn: Towards Self-Improving Unified Multimodal Models through Self-Generated Supervision (https://arxiv.org/abs/2601.03193)
+citeturn77academia20 [wordlim: 200] Published: 11 months ago; Title: UniCorn: Towards Self-Improving Unified Multimodal Models through Self-Generated Supervision ... To validate the restoration of multimodal coherence, we introduce UniCycle, a cycle-consistency benchmark based on a Text to Image to Text reconstruction loop.
+

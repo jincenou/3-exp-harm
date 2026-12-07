@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "manifest_sha256": "574f8dda9575d10e85f2131cfc259337451101ee310b78a5cc0f6cd2ef0d0162",
+  "model_card_sha256": "9c976f5ece7ba48337dfbf8e81538cde746c006e4124ff71210bf957f7d7c8db",
+  "model_card": {
+    "model_id": "rankstudy_U",
+    "checkpoint_identity": "rankstudy_U",
+    "method": "U",
+    "checkpoints": [
+      {
+        "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+        "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+      },
+      {
+        "path": "/mnt/ojc/workplace2/dh_scene/runs/G_continue/final.pt",
+        "sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55"
+      }
+    ],
+    "inference": {
+      "size_wh": [
+        512,
+        288
+      ],
+      "timestep": 250,
+      "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+      "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+      "output_quantization": "clamp_0_1_times255_truncate_uint8",
+      "prediction_format": "RGB_uint8_PNG",
+      "history_order": "current slot0 then newest to oldest",
+      "history_length": 0,
+      "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+      "history_max_gap_us": 200000,
+      "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+      "history_feedback": "none",
+      "seed": 42,
+      "dtype": "BF16",
+      "dit_calls_per_prediction": 1,
+      "frozen": true,
+      "history_branch": "A0",
+      "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+    },
+    "benchmark_protocol_sha256": "c61de06445c470bcd38475f7ed6b360f3181f2b7eaa8b65a9c45c9debd4c28b6",
+    "shared_reference_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+    "data_qualification": "Shared three logs disjoint from original study train/val; historical test viewing retained; official pretraining unknown",
+    "training": {
+      "size_wh": [
+        1024,
+        576
+      ],
+      "extra_updates": 0,
+      "initial_adapter_sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55",
+      "train_manifest_sha256": "b6f3d48c4476280ff0d09c70cf1966593a02b38b5cccc5ac4543700948142f5e",
+      "val_manifest_sha256": "98853bd01232a348479ece5188b78db9fc90a6bd17250e1456827e9632233802",
+      "ledger_sha256": "7c5732cc10677806591a9ddccc24d0c6cfb9535a034c939cd1881d7d694cf657",
+      "base": "official Harmonizer; no trained3000 rebasing"
+    },
+    "source_sha256": {
+      "shared_worker.py": "88067229f1d5a7664d33efa107a9fc5a78635ee255092c6c8e851a8a70f51ef5",
+      "shared_runtime.py": "a1ad5cb2e30ae62f498ebead9e6fc829816e17622ad448983a558b89425da35e",
+      "adapters.py": "7a5362d1f0e4210db7e5699c38623e01ed7e8fe6f9981742f8e843625fa38cd7"
+    },
+    "records_sha256": "a0dce9b04cc47b5a3e853d7624eeb2f8308e5b3fd87bd7ee62bff261d57517bf"
+  },
+  "records": 2732,
+  "size_wh": [
+    512,
+    288
+  ],
+  "feature_order": [
+    "gt",
+    "input",
+    "prediction"
+  ],
+  "dino_order": [
+    "input",
+    "prediction"
+  ],
+  "dino_references": [
+    "camera_gt",
+    "composite_input"
+  ],
+  "aggregation": "record-weighted; repeated GT retained; covariance ddof=1",
+  "scene_bootstrap_repeats": 1000,
+  "source_sha256": {
+    "score_predictions.py": "9a437edbd1f47b4ab026991dfb1054967e720c5b23762de1fec7db3f4b995a03",
+    "common.py": "9758321a55a868c61ddf4e3a479c8ea499eff3702b95097005011681dbab3216",
+    "metrics.py": "398b288d531c3fdd00d125f1cf817a918c98b2df3d432df3c4565de399331029",
+    "fid_inception.py": "850262d47b28a9b8a78edbd6edb43826e7af6d8bc5ab461f22f5eb72066e9d4d",
+    "statistics.py": "2e7171d8876c3f179ca402372887fd1bfc297fe59a74e712b4692aca6fba0c03"
+  },
+  "metric_weights": {
+    "/mnt/ojc/workplace2/dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/models/metrics/dino_vitbase8_pretrain.pth": "575f0efc4838938314afa09897a62ed2b87919928b5edcd133abb907328995eb"
+  }
+}

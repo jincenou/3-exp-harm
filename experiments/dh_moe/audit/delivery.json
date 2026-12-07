@@ -1,0 +1,46 @@
+{
+  "date_utc": "2026-12-02T06:42:40.312701+00:00",
+  "status": "complete",
+  "formal_evaluation_coverage": {
+    "test/B0": 1635,
+    "test/B1": 1635,
+    "test/B2": 1635,
+    "test/B3": 1635,
+    "val/B3": 1705,
+    "val/B3_mean": 1705
+  },
+  "visuals_reviewed": {
+    "fixed": 24,
+    "regressions": 8
+  },
+  "visual_review_type": "AI unblinded qualitative; human preference not measured",
+  "timing_validation": {
+    "calls": 192,
+    "each_method": 48,
+    "source_hash_verified": true,
+    "repeat_error": 0
+  },
+  "artifacts": {
+    "results/结论.md": "b38c2258762864be0504ad127255aa2d423ef6d226ffeb749328c4976154671f",
+    "results/analysis.md": "7c18919fc73353938c96e85bb28b514249dc0879dc0490ed19c550f52e260d2a",
+    "results/analysis.json": "ee0a7a3fdb9006f647a18efec605d592f0760ff27236363602d40d1e7e7580ae",
+    "results/visual_notes.md": "ebd13da247d4feaa2c4ff8b6e8c10d18006754ea6f61957f213ec935c70157f6",
+    "results/visual_review.md": "996a26a7209801c6f415643559a6594561da327d62a350d12cf86f1eb46f276b",
+    "results/visual_review.json": "78cf23b177a8418c3d54acbbca6d1e2b713272cde3a8fa14ff56ccf130cd3068",
+    "results/benchmark/summary.json": "4365f7ef74d02f4378d246a3189505fda2a455a3c194b2478f914ac12117322b",
+    "results/benchmark/records.json": "0d4b98516fc6a45d6dbd9f53cba237b2c277ad158c21f323479423dfc31465cd",
+    "results/benchmark/processes.json": "aa4d94bd95a98228d8b0aaff1ab3c25c9861c77ee314dcccd8b48929ca719906",
+    "audit/completion.json": "3c9433972536b274b9edd609e35d85df605c9e2571d74952d69f15bb9d0c5c45",
+    "复现运行指南.md": "7c10c3da289d2dfc6a055b44472fb55d7401e0b7a366ec56c02a4b3aeccf45e4"
+  },
+  "scope": "Completed locked single-seed B0-B3 pilot and requested mechanism reproduction; no added training/data expansion/timestep sweep",
+  "limitations": [
+    "4 independent test scenes",
+    "1 training seed and 1500 updates, not convergence proof",
+    "Residual identity/geometry mismatch in retained pairs",
+    "No temporal quality claim; FID/FVD omitted due insufficient independent distribution/clip coverage",
+    "Global gate versus spatial gate was not isolated",
+    "No human blind preference measurement"
+  ],
+  "conclusion": "Static adaptation accounts for most LPIPS improvement; B3 over B2 has small full-frame benefit, inconsistent ROI benefit, insufficient evidence of useful semantic expert specialization"
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "frozen_at_utc": "2026-12-02T08:50:00.707084+00:00",
+  "purpose": "User-authorized post hoc FID supplementary evaluation; original LPIPS selection and predictions unchanged",
+  "grid": [
+    50,
+    100,
+    175,
+    250,
+    350,
+    500,
+    750
+  ],
+  "feature_dim": 2048,
+  "weights_path": "/mnt/ojc/workplace2/dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth",
+  "weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "image": "sha256:42825c44f15e6b2b425b09a0e1053e5c7d02b2a3952356b8b07b44ddc3245624",
+  "main_protocol_sha256": "75aabbf551fc09a503ed3488839b56f7ea7c3af995cb16c467b02d1affddc7f1",
+  "manifests": {
+    "val": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+    "test": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0"
+  },
+  "sample_counts": {
+    "val": 1705,
+    "test": 1635
+  },
+  "unique_physical_exposures": {
+    "val": 1699,
+    "test": 1623
+  },
+  "feature_extractor": "inception-v3-compat",
+  "feature_library": "torch-fidelity",
+  "feature_library_version": "0.4.0",
+  "internal_dtype": "float32",
+  "preprocessing": {
+    "input_and_gt": "Pillow 11.1.0 RGB LANCZOS full image 1024x576, uint8",
+    "outputs": "Original saved round uint8 PNG RGB1024x576; no resizing or recompression",
+    "inception": "torch_fidelity FeatureExtractorInceptionV3 default TensorFlow-compatible bilinear resize299x299, internal (x-128)/128; uint8 direct input, no external normalization",
+    "crop": "none",
+    "augmentation": "none"
+  },
+  "precision": {
+    "features": "float32",
+    "tf32": false,
+    "autocast": false,
+    "mean_covariance": "float64, unbiased sample covariance ddof=1"
+  },
+  "batch_size": 32,
+  "partial_last_batch": "keep",
+  "aggregation": {
+    "primary": "pooled FID for all paired manifest samples; all cameras/scenes combined with original sample weights",
+    "per_scene": "auxiliary only; report n, no per-frame decomposition, scene FID mean is not pooled FID",
+    "duplicates": "Preserve manifest pair weights including repeated physical exposure/GT; no GT-only deduplication"
+  },
+  "selection": {
+    "fid_global": "argmin validation pooled FID over fixed 7 candidates, smaller tau exact tie; lock before computing test FID",
+    "original_lpips": "unchanged audit/selection.json",
+    "lpips_frame_choice": "Evaluate FID of the original LPIPS-selected output set; not FID oracle or FID upper bound"
+  },
+  "scope": [
+    "single_history0 val and test full frames",
+    "input baseline",
+    "seven fixed time conditions",
+    "existing LPIPS global/group/frame selection strategies",
+    "validation FID fixed selection"
+  ],
+  "excluded": [
+    "new diffusion inference",
+    "training",
+    "new framewise FID selector",
+    "small 24-view or 78-frame FID claims",
+    "mixing train and test",
+    "sample duplication or augmentation to reach 2048"
+  ],
+  "limitations": [
+    "Finite sample FID bias depends on distribution; same n does not remove bias",
+    "N<2048 yields rank-deficient covariance but FID remains computable with numerical checks",
+    "Only four scenes per split, adjacent frames dependent; no per-frame iid confidence interval",
+    "Different implementation and resize variants are not directly comparable to other papers"
+  ],
+  "sources": [
+    "https://github.com/toshas/torch-fidelity/tree/v0.4.0",
+    "https://lightning.ai/docs/torchmetrics/stable/image/frechet_inception_distance",
+    "https://arxiv.org/abs/1911.07023"
+  ]
+}

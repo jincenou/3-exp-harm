@@ -1,0 +1,42 @@
+{
+  "status": "review_completed",
+  "reviewer": "AI visual inspection",
+  "scope": "47 deterministic log-balanced input thumbnails; not exhaustive human labels or proof of expert specialization",
+  "sample_rule": "sha256(42:pair_id), round-robin logs, up to 12 per split/group",
+  "counts": {
+    "train_g0": {
+      "images": 12,
+      "logs": 12
+    },
+    "train_g1": {
+      "images": 12,
+      "logs": 12
+    },
+    "val_g0": {
+      "images": 12,
+      "logs": 5
+    },
+    "val_g1": {
+      "images": 11,
+      "logs": 5
+    }
+  },
+  "observations": [
+    "Both groups include multiple camera directions, cities and street-content types; neither is visibly an exclusive scene identity or object category.",
+    "Both training groups include daylight and the same night log; a day/night expert interpretation is unsupported.",
+    "Group 1 examples more often show darker or lower-contrast large regions, shading and smooth reconstruction, but these also occur in group 0 and do not define an exclusive physical degradation class.",
+    "Validation group 1 is a smaller part of the data (269 pairs versus 2541 in group 0); retain this shift and report group-specific uncertainty."
+  ],
+  "provisional_names": {
+    "0": "condition A",
+    "1": "condition B"
+  },
+  "decision": "No obvious identity-only or single-object-class partition in reviewed inputs. Keep neutral condition labels and require full-transform stability plus expert cross-performance before specialization claims.",
+  "test_used": false,
+  "canonical_representatives_identical_to_reviewed_v1": true,
+  "canonical_sample_path": "/mnt/ojc/workplace2/dh_scene/features/selection_single/review/samples.json",
+  "canonical_sample_sha256": "992247d618b579ad145ded1f9a0d2ef60d34fa447caf91447e4b3f8a907e993a",
+  "original_review_path": "/mnt/ojc/workplace2/dh_scene/audit/features_visual_review.json",
+  "original_review_sha256": "538b3b4d66a3f06b2c77865932a7f4656473bb5a0a7f6f226d797f3db7384a9a",
+  "canonical_router_npz_sha256": "776e56bfeaf205be30c0cc43d8c5d2bcbaadb534495479b1688ec1111d04c391"
+}

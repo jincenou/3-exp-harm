@@ -1,0 +1,43 @@
+{
+  "scope": "Full active objective; H1 identity is not a requirement",
+  "consecutive_goal_turns_with_same_blockers": 3,
+  "blockers": [
+    "Exact formulas, references and preprocessing for FID-A*, DINO, Temporal and Geometry are still unspecified",
+    "No qualified common pure-single-frame initializer; unchanged full training configuration previously OOM on idle 48 GB GPU"
+  ],
+  "turns": [
+    {
+      "ordinal": 1,
+      "classification": "no_progress",
+      "evidence": "remaining_requirements_followup_v1.json; existing blockers revalidated, no new executable work enabled"
+    },
+    {
+      "ordinal": 2,
+      "classification": "no_progress",
+      "checked_utc": "2026-12-03T13:18:36.909110+00:00",
+      "evidence": [
+        "docker ps: no running containers",
+        "nvidia-smi compute-apps: no GPU compute processes",
+        "Provided checkpoint directory still contains only model_1000.pkl, model_2000.pkl and model_3000.pkl",
+        "Unified metric implementation timestamps unchanged; four definitions remain missing",
+        "Training launch gate remains closed after verified full-compute OOM"
+      ],
+      "new_training_started": false,
+      "completed_results_changed": false
+    },
+    {
+      "ordinal": 3,
+      "classification": "no_progress",
+      "checked_utc": "2026-12-03T13:19:17.422853+00:00",
+      "evidence": [
+        "Four unresolved metric definitions unchanged",
+        "Only the same three temporal-run checkpoint files exist in the supplied directory",
+        "Eight GPUs idle; maximum capacity unchanged at 49140 MiB",
+        "No GPU compute processes; no live task to wait for",
+        "Full-compute training gate remains closed after verified OOM"
+      ],
+      "decision": "Mark full goal blocked; do not redefine completion or restart failed training"
+    }
+  ],
+  "goal_update": "blocked_threshold_met"
+}

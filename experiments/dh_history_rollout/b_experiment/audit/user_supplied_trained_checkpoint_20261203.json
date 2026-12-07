@@ -1,0 +1,185 @@
+{
+  "checked_utc": "2026-12-03T11:53:27.942310+00:00",
+  "user_supplied_location": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train",
+  "candidate_weight": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+  "weight_sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c",
+  "recorded_sha256_match": true,
+  "status_record": {
+    "state": "complete",
+    "step": 3000,
+    "config": {
+      "schedule": "861b854f7ccc16a7b28d26a688a37647a2a66926719f02114ddc97841420d601",
+      "phase": "train",
+      "steps": 3000,
+      "world_size": 8,
+      "image_wh": [
+        512,
+        288
+      ],
+      "history": 4,
+      "learning_rate": 2e-05,
+      "seed": 42,
+      "timestep": 250,
+      "initial": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl",
+      "recompute_previous": true
+    },
+    "world_size": 8,
+    "elapsed_seconds": 25126.772659391165
+  },
+  "rank_traces": [
+    {
+      "rank": 0,
+      "updates": 3000,
+      "step_sequence_complete": true,
+      "domains": {
+        "STORM": 1492,
+        "SplatAD": 1508
+      },
+      "input_frames": {
+        "1": 1757,
+        "5": 1243
+      },
+      "first_temporal_step": 3,
+      "peak_allocated_gib": 12.372004985809326
+    },
+    {
+      "rank": 1,
+      "updates": 3000,
+      "step_sequence_complete": true,
+      "domains": {
+        "SplatAD": 1492,
+        "STORM": 1508
+      },
+      "input_frames": {
+        "5": 1196,
+        "1": 1804
+      },
+      "first_temporal_step": 1,
+      "peak_allocated_gib": 12.372004985809326
+    },
+    {
+      "rank": 2,
+      "updates": 3000,
+      "step_sequence_complete": true,
+      "domains": {
+        "SplatAD": 1504,
+        "STORM": 1496
+      },
+      "input_frames": {
+        "5": 1224,
+        "1": 1776
+      },
+      "first_temporal_step": 1,
+      "peak_allocated_gib": 12.372004985809326
+    },
+    {
+      "rank": 3,
+      "updates": 3000,
+      "step_sequence_complete": true,
+      "domains": {
+        "STORM": 1513,
+        "SplatAD": 1487
+      },
+      "input_frames": {
+        "1": 1780,
+        "5": 1220
+      },
+      "first_temporal_step": 4,
+      "peak_allocated_gib": 12.372004985809326
+    },
+    {
+      "rank": 4,
+      "updates": 3000,
+      "step_sequence_complete": true,
+      "domains": {
+        "STORM": 1526,
+        "SplatAD": 1474
+      },
+      "input_frames": {
+        "1": 1814,
+        "5": 1186
+      },
+      "first_temporal_step": 2,
+      "peak_allocated_gib": 12.372144222259521
+    },
+    {
+      "rank": 5,
+      "updates": 3000,
+      "step_sequence_complete": true,
+      "domains": {
+        "SplatAD": 1506,
+        "STORM": 1494
+      },
+      "input_frames": {
+        "5": 1193,
+        "1": 1807
+      },
+      "first_temporal_step": 1,
+      "peak_allocated_gib": 12.372144222259521
+    },
+    {
+      "rank": 6,
+      "updates": 3000,
+      "step_sequence_complete": true,
+      "domains": {
+        "STORM": 1523,
+        "SplatAD": 1477
+      },
+      "input_frames": {
+        "1": 1827,
+        "5": 1173
+      },
+      "first_temporal_step": 9,
+      "peak_allocated_gib": 12.372004985809326
+    },
+    {
+      "rank": 7,
+      "updates": 3000,
+      "step_sequence_complete": true,
+      "domains": {
+        "SplatAD": 1505,
+        "STORM": 1495
+      },
+      "input_frames": {
+        "5": 1195,
+        "1": 1805
+      },
+      "first_temporal_step": 1,
+      "peak_allocated_gib": 12.372144222259521
+    }
+  ],
+  "source_sha256": {
+    "train/STATUS.json": "b10798683d980530d9b21b3d22faa056c7d362e2822d61868ea9c2fb2bcb39f9",
+    "harmonizer_training/train.py": "82fc2437bc15c8a9bdb0fed7bb16599150a6bc6bea970b2793508a5d16ccb469",
+    "harmonizer_training/data.py": "1dfd88b22a81f6c15f6bf1e19037dacc9deda8e6e59856a22377d1160f323d0f",
+    "harmonizer_training/paper_loss.py": "3033d7f9e3e62d9b3377c134c82186f2723b3ed5c5e2566891d8b0ac45e5a21a"
+  },
+  "confirmed": {
+    "initialization": "official released temporal Harmonizer checkpoint, per launch and STATUS",
+    "resolution_wh": [
+      512,
+      288
+    ],
+    "datasets": [
+      "STORM",
+      "SplatAD"
+    ],
+    "history_condition": "prior rendered inputs according to data.example/window",
+    "standalone_pure_single_frame_stage1_found": false,
+    "senior_H1_identity_confirmed": false
+  },
+  "limitations": [
+    "data/DATA.json is not readable by current user; full source manifest and train/test overlap still need verification",
+    "This directory demonstrates mixed single-frame/temporal fine-tuning from published weights; it does not establish a separate pure stage-one checkpoint",
+    "512x288 training and mixed-data provenance differ from the originally prepared strict B protocol; do not infer original 1024x576 full-compute training now fits",
+    "Weight file hash verified; full load coverage and model forward are not yet checked"
+  ],
+  "next_use": "Candidate trained baseline for A0-A3 and history diagnostics under a shared evaluation protocol; not automatically H1 or a pure stage-one initializer",
+  "user_scope_update": {
+    "utc": "2026-12-03T11:54:57.483266+00:00",
+    "baseline_role": "our_user_supplied_trained_baseline",
+    "H1_identity_check_required": false,
+    "senior_numeric_reproduction_required": false,
+    "seven_metric_unification_required": true
+  }
+}

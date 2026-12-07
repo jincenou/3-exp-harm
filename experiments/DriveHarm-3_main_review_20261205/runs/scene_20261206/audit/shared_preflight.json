@@ -1,0 +1,324 @@
+{
+  "status": "passed",
+  "max_pixel_errors": {
+    "disabled": 0,
+    "disabled16": 0,
+    "uniform16": 6,
+    "E0": 0,
+    "E1": 0
+  },
+  "records": [
+    "000761934c2b86763747eb5c282d84a3",
+    "0057d7329b8b8e8f5388861ec6ec11e5"
+  ],
+  "rank16_capacity_control": {
+    "pixel_exact": false,
+    "fp32_update_matrix_max_abs": {
+      "unet.dit.blocks.4._checkpoint_wrapped_module.mlp.layer2": 0.0,
+      "unet.dit.blocks.9._checkpoint_wrapped_module.mlp.layer2": 0.0,
+      "unet.dit.blocks.14._checkpoint_wrapped_module.mlp.layer2": 0.0,
+      "unet.dit.blocks.19._checkpoint_wrapped_module.mlp.layer2": 0.0
+    },
+    "mean_absolute_uint8_difference": [
+      0.2036810980902778,
+      0.15326379846643517
+    ],
+    "qualification": "Same underlying update matrices; changed BF16 GEMM shape can alter saved pixels. Main bank versus uniform8 initialization is pixel exact."
+  },
+  "events": {
+    "A0": [
+      {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "A0",
+        "adapter_autocast": "BF16 scoped to adapter forwards",
+        "routing_granularity": "one expert for the entire image and all four adapter layers"
+      },
+      {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "A0",
+        "adapter_autocast": "BF16 scoped to adapter forwards",
+        "routing_granularity": "one expert for the entire image and all four adapter layers"
+      }
+    ],
+    "common": [
+      {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "common",
+        "adapter_autocast": "BF16 scoped to adapter forwards",
+        "routing_granularity": "one expert for the entire image and all four adapter layers"
+      },
+      {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "common",
+        "adapter_autocast": "BF16 scoped to adapter forwards",
+        "routing_granularity": "one expert for the entire image and all four adapter layers"
+      }
+    ],
+    "uniform16": [
+      {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "uniform16",
+        "adapter_autocast": "BF16 scoped to adapter forwards",
+        "routing_granularity": "one expert for the entire image and all four adapter layers"
+      },
+      {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "uniform16",
+        "adapter_autocast": "BF16 scoped to adapter forwards",
+        "routing_granularity": "one expert for the entire image and all four adapter layers"
+      }
+    ],
+    "E0": [
+      {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "E0",
+        "adapter_autocast": "BF16 scoped to adapter forwards",
+        "routing_granularity": "one expert for the entire image and all four adapter layers"
+      },
+      {
+        "timestep": 250,
+        "sigma": 0.25,
+        "sigma_dtype": "torch.bfloat16",
+        "input_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "latent_shape": [
+          1,
+          16,
+          1,
+          36,
+          64
+        ],
+        "output_shape": [
+          1,
+          3,
+          1,
+          288,
+          512
+        ],
+        "history_frames": 0,
+        "history_order": "newest first; current at slot 0",
+        "dit_calls": 1,
+        "denoise_calls": 1,
+        "vae_encode_cuda_rng_changed": false,
+        "trainable_parameters": 0,
+        "adapter_method": "E0",
+        "adapter_autocast": "BF16 scoped to adapter forwards",
+        "routing_granularity": "one expert for the entire image and all four adapter layers"
+      }
+    ]
+  },
+  "engineering_checkpoint_sha256": "ac1641cad6241fe88a737980aceb6e83c4fed7d6e384387744028b2ac9d07262",
+  "sources": {
+    "shared_runtime.py": "4a8495b0d043e515d7d60f69af467193cb7e0daa9c0b589f3385636e02bd5d5a",
+    "adapters.py": "cf32a8ac3ca7adbe5f41b180b4a6e68f29e0a3f038eaca57c5fc58addd3e945d",
+    "shared_check.py": "5c0ed9742a1f582343bb119dbc249168ece3e44e0a8892e12ba3b45b7e43a0df"
+  }
+}

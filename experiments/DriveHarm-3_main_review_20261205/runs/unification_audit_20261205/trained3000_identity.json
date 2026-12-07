@@ -1,0 +1,49 @@
+{
+  "status": "identity_resolved_with_missing_true_two_stage_evidence",
+  "model_id": "trained3000",
+  "weight_sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c",
+  "actual_training": {
+    "state": "complete",
+    "step": 3000,
+    "config": {
+      "schedule": "861b854f7ccc16a7b28d26a688a37647a2a66926719f02114ddc97841420d601",
+      "phase": "train",
+      "steps": 3000,
+      "world_size": 8,
+      "image_wh": [
+        512,
+        288
+      ],
+      "history": 4,
+      "learning_rate": 2e-05,
+      "seed": 42,
+      "timestep": 250,
+      "initial": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl",
+      "recompute_previous": true
+    },
+    "world_size": 8,
+    "elapsed_seconds": 25126.772659391165
+  },
+  "schedule_records": 24000,
+  "schedule_scenes": 593,
+  "schedule_logs": 48,
+  "strict_two_stage_verified": false,
+  "missing": [
+    "Separate single-frame stage checkpoint and configuration",
+    "Temporal-stage initialization hash pointing to that stage1 checkpoint",
+    "Stage-specific train/development members and completed update records"
+  ],
+  "available_benchmark": "shared_long_512x288_20261205, all four history branches",
+  "no_training_in_this_goal": true,
+  "interpretation": "Original model3000 complete mixed finetune, initialized from official checkpoint; phase=smoke/train is an engineering mode, not two training stages.",
+  "initial_checkpoint_verified": {
+    "path": "/mnt/hlk/workspace/harmonizer_official_recipe_20261012/weights/diffusion_harmonizer.pkl",
+    "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+    "matches_official": true
+  },
+  "identity_evidence": {
+    "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/STATUS.json": "b10798683d980530d9b21b3d22faa056c7d362e2822d61868ea9c2fb2bcb39f9",
+    "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/checkpoint_3000.json": "0f1e1e76eebe35d9ac6ada656878521aa6fc16c0f9d01de5c8b9a034b4c1e501",
+    "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/data_bulk/train.jsonl": "861b854f7ccc16a7b28d26a688a37647a2a66926719f02114ddc97841420d601"
+  }
+}

@@ -1,0 +1,379 @@
+Paper-Notes-en/docs/AAAI2026/image_generation/mixture_of_ranks_with_degradation-aware_routing_for_one-step_real-world_image_su.md at main · zhaoyang97/Paper-Notes-en · GitHub (https://github.com/zhaoyang97/Paper-Notes-en/blob/main/docs/AAAI2026/image_generation/mixture_of_ranks_with_degradation-aware_routing_for_one-step_real-world_image_su.md)
+citeturn87search0 [wordlim: 200] Published: 7 months ago; Crawled: last month; description  | [AAAI 2026][Image Generation][Image Super-Resolution] This paper introduces the sparse Mixture-of-Experts (MoE) paradigm into real-world image super-resolution, proposing a Mixture-of-Ranks (MoR) architecture that treats each LoRA rank as an independent expert.
+
+title  | [Paper Note] Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+description  | [AAAI 2026][Image Generation][Image Super-Resolution] This paper introduces the sparse Mixture-of-Experts (MoE) paradigm into real-world image super-resolution, proposing a Mixture-of-Ranks (MoR) architecture that treats each LoRA rank as an independent expert. Combined with a CLIP-driven degradation estimation module and a degradation-aware load balancing loss, the method achieves one-step high-fidelity super-resolution reconstruction.
+tags  | 
+AAAI 2026 Image Generation Image Super-Resolution Mixture of Experts LoRA Degradation-Aware One-Step Diffusion
+date  | 2026-05-08
+content_hash  | 22b9dced8792c296
+
+# Mixture of Ranks with Degradation-Aware Routing for One-Step Real-World Image Super-Resolution
+
+Conference: AAAI 2026 arXiv: 2511.16024
+Code: None
+Area: Image Generation / Image Super-Resolution Keywords: Image Super-Resolution, Mixture of Experts, LoRA, Degradation-Aware, One-Step Diffusion
+
+## TL;DR
+
+This paper introduces the sparse Mixture-of-Experts (MoE) paradigm into real-world image super-resolution, proposing a Mixture-of-Ranks (MoR) architecture that treats each LoRA rank as an independent expert. Combined with a CLIP-driven degradation estimation module and a degradation-aware load balancing loss, the method achieves one-step high-fidelity super-resolution reconstruction.
+
+## Background & Motivation
+
+### State of the Field
+
+Real-world image super-resolution (Real-ISR) is a fundamental task in computer vision, requiring the recovery of high-resolution details from low-resolution images corrupted by complex degradations such as blur and noise. Diffusion models have become the dominant approach for Real-ISR owing to their powerful generative priors; however, their iterative multi-step sampling incurs substantial computational latency. Recent one-step methods (e.g., OSEDiff, S3Diff) accelerate inference via distillation or LoRA fine-tuning of pretrained diffusion models, yet still face fundamental limitations.
+
+### Limitations of Prior Work
+
+Dense models struggle with heterogeneous degradations: Degradation types (blur, noise) and severity vary greatly across Real-ISR samples, but existing dense LoRA fine-tuning methods apply identical parameters to all inputs, failing to adaptively capture heterogeneous degradation characteristics.
+
+Inflexible computational resource allocation: Simple and complex degradation samples consume the same computational budget, wasting resources on simple cases while limiting capacity for complex ones.
+
+Insufficient knowledge sharing: Common knowledge exists across different degradation types (e.g., basic texture restoration), but dense models cannot achieve knowledge sharing within an equivalent computational budget.
+
+### Root Cause
+
+How can a model, under a fixed computational budget, dynamically allocate computation according to the severity and type of input degradation—allocating less for simple samples and more for complex ones?
+
+### Core Idea
+
+Inspired by sparse MoE architectures in LLMs such as DeepSeek, this paper introduces the MoE concept into LoRA fine-tuning. Rather than treating an entire LoRA module as a single expert, each individual rank is treated as an independent expert (fine-grained expert segmentation). A CLIP-driven degradation estimation module provides degradation-aware signals for routing, while a zero-expert mechanism and a degradation-aware load balancing loss enable dynamic computation allocation.
+
+## Method
+
+### Overall Architecture
+
+MoR-DASR is built upon Stable Diffusion 2.1 and alternates between two training stages:
+
+  1. Optimizing the variational score network $\epsilon_\psi$ to fit the generated sample distribution (diffusion loss $\mathcal{L}_{diff}$)
+  2. Fine-tuning the diffusion model $\epsilon_\theta$ with MoR modules and encoder $Enc_\theta$ (via reconstruction loss $\mathcal{L}{rec}$, VSD loss $\mathcal{L}{VSD}$, and GAN loss $\mathcal{L}_{GAN}$)
+
+At inference, the LR image is directly fed into the encoder and passes through a single forward pass of the diffusion network to produce the HR output.
+
+### Key Designs
+
+#### 1. Mixture-of-Ranks (MoR) Architecture
+
+Function: Treats each rank in LoRA as an independent expert, enabling fine-grained expert segmentation and knowledge recombination.
+
+Mechanism: Conventional LoRA MoE treats a complete LoRA module ($A \in \mathbb{R}^{d \times r}$, $B \in \mathbb{R}^{r \times d}$) as a single expert unit—a coarse-grained strategy that limits flexible decomposition and recombination of knowledge. MoR designates each rank ($A_i, B_i$, rank=1) as an independent expert, divided into two categories:
+
+  * Shared Experts: Fixed-position ranks that are always activated, capturing universal knowledge (e.g., basic texture restoration, fundamental denoising operations)
+  * Routed Experts: Ranks dynamically activated via a gating mechanism and top-$k$ selection strategy
+
+Forward pass formula: $$MoR(z_t) = W_0 x + \sum_{i=1}^{k} g_i(s) B_i A_i x + \sum_{j=1}^{m} B_j A_j x$$
+
+where $g_i(s)$ denotes routing weights, $k$ is the number of activated routed experts, and $m$ is the number of shared experts.
+
+Design Motivation: Analogous to the two key innovations in DeepSeek-MoE—fine-grained expert segmentation and shared expert isolation. Fine granularity enables more flexible knowledge combination, while shared experts capture universal features across degradation types and reduce routing redundancy.
+
+Configuration: 40 total ranks—8 shared experts + 32 routed experts; top-8 routing strategy during training.
+
+#### 2. Degradation Estimation Module
+
+Function: Leverages CLIP's cross-modal alignment capability to compute a degradation severity score for the input image, which guides expert selection in the router.
+
+Mechanism: Positive/negative text prompt pairs are defined across multiple dimensions (overall quality, blurriness, noise, resolution, edge sharpness, detail, etc.; 7 dimensions in total). The CLIP image and text encoders compute cosine similarities between the LR image and each prompt pair, which are normalized to produce a degradation score:
+
+$$s_i = \frac{\exp(d^{(i,n)})}{\exp(d^{(i,p)}) + \exp(d^{(i,n)})}$$
+
+where $d^{(i,p)}$ and $d^{(i,n)}$ are the cosine distances between the image and the positive/negative prompts of dimension $i$, respectively. A higher $s_i$ indicates more severe degradation.
+
+Design Motivation: Semantic-feature-driven data partitioning is unsuitable for Real-ISR (prior work has shown that degradation characteristics are more critical). Severely degraded images require more computation for reconstruction, while mildly degraded images do not; degradation severity is therefore the most appropriate basis for dynamic computation allocation.
+
+#### 3. Zero-Expert and Degradation-Aware Load Balancing Loss
+
+Function: Introduces "zero experts" (virtual experts with zero output) and an improved load balancing loss to dynamically adjust the number of activated experts based on degradation severity.
+
+Mechanism: Several zero-expert slots are added among the 32 routed experts. The conventional load balancing loss treats zero experts and real experts identically, assigning zero experts a fixed activation probability of approximately $k/N$. The improved degradation-aware load balancing loss is:
+
+$$\mathcal{L}_{balance} = N \sum_{i=1}^{N} \alpha_i f_i p_i$$
+
+where: $$\alpha_i = \begin{cases} \alpha & \text{if } i \leq n \text{ (real experts)} \ s \cdot \alpha & \text{if } i > n \text{ (zero experts)} \end{cases}$$
+
+When the degradation score $s$ is large (severe degradation), the penalty weight on zero experts increases, encouraging the model to activate more real experts; when $s$ is small, the penalty on zero experts decreases, allowing the model to activate more zero experts and conserve computation.
+
+Design Motivation: Addresses two issues: (1) samples with different degradation severities require different computational budgets; (2) the optimal LoRA rank may differ across network layers. Zero experts enable adaptive computation allocation.
+
+### Loss & Training
+
+Total loss function: $$\mathcal{L}\theta = \mathcal{L}{rec} + \lambda_1 \mathcal{L}{VSD} + \lambda_2 \mathcal{L}{GAN} + \mathcal{L}_{balance}$$
+
+  * $\mathcal{L}_{rec}$: L2 + LPIPS reconstruction loss
+  * $\mathcal{L}_{VSD}$: Variational score distillation loss (aligning with the high-quality prior of the pretrained diffusion model)
+  * $\mathcal{L}_{GAN}$: Multi-scale discriminator loss utilizing features from the pretrained diffusion model
+  * $\mathcal{L}_{balance}$: Degradation-aware load balancing loss
+
+Training details: LSDIR + 10k FFHQ face images, Real-ESRGAN degradation pipeline, batch size 16, learning rate 5e-5, 25,000 iterations.
+
+## Highlights & Insights
+
+  1. Successful transfer of LLM MoE to visual tasks: The fine-grained expert segmentation and shared expert isolation concepts from DeepSeek-MoE prove equally effective in Real-ISR.
+  2. Degradation-aware routing is the core innovation: Routing based on degradation severity rather than semantic features is better suited to Real-ISR than image content-based routing.
+  3. Elegant zero-expert mechanism: By introducing virtual experts with zero output, the method achieves a "dynamic rank" effect, allowing each layer and each sample to adaptively determine its computational load.
+  4. One-step inference efficiency: Compared to multi-step methods (SeeSR at 50 steps), the method achieves a 40× speedup at comparable quality.
+
+## Limitations & Future Work
+
+  1. Manual design of degradation prompts: The positive/negative prompt pairs for CLIP-based degradation estimation are hand-crafted across 7 dimensions and may not cover all degradation types.
+  2. Validation limited to SD 2.1: The effectiveness of MoR on more recent backbones such as SDXL or SD 3.0 has not been verified.
+  3. Training overhead: Compared to standard LoRA fine-tuning, the routing mechanism and degradation estimation module increase training complexity.
+  4. Expert count and top-$k$ configuration: The configuration of 40 ranks and top-8 was determined empirically, lacking systematic hyperparameter analysis.
+
+## Related Work & Insights
+
+  * DeepSeek-MoE: Directly inspired MoR's fine-grained expert segmentation and shared expert isolation design.
+  * OSEDiff: Provides the foundational one-step LR-to-HR direct mapping framework.
+  * CLIP for IQA: The degradation estimation module draws on the CLIP-IQA approach of leveraging CLIP's cross-modal capability for image quality assessment.
+  * Implications for other tasks: The MoR concept is generalizable to other vision tasks involving heterogeneous inputs, such as image restoration tasks including deblurring, denoising, and deraining.
+
+## Rating
+
+  * Novelty: ⭐⭐⭐⭐ — The combination of MoE with LoRA ranks and the degradation-aware routing design are novel
+  * Experimental Thoroughness: ⭐⭐⭐⭐ — Three datasets, multiple comparison methods, detailed ablations and visualizations
+  * Writing Quality: ⭐⭐⭐⭐ — Method motivation is clear and figures are intuitive
+  * Value: ⭐⭐⭐⭐ — Achieves significant progress in one-step super-resolution; the MoR idea is broadly transferable--------------------------------------------------------------------------------
+Apollo and Goldman Sachs Announce Pricing of $44 Billion SpaceX GPU Financing (https://ir.apollo.com/_assets/_2f46e15c8e8887a523c52fda6a3cb0b4/apollo/news/2026-11-20_Apollo_and_Goldman_Sachs_Announce_Pricing_of_44_662.pdf#page=1)
+citeturn87search12 [wordlim: 200] Published: last week; Crawled: today; The transaction, which was oversubscribed and upsized as a result of strong investor demand, will deliver the next generation of NVIDIA Vera Rubin chips for SpaceX’s terrestrial compute buildout and represents the largest GPU financing executed to date. ... “SpaceX is one of the most ambitious builders of compute in the world, and we are pleased to have led this financing alongside Goldman Sachs,” said Apollo Partner Jamshid Ehsani.
+November 20, 2026
+
+# APOLLO
+
+# Apollo and Goldman Sachs Announce Pricing of $44 Billion SpaceX GPU Financing
+
+*Transaction was led by Apollo and Goldman Sachs Alongside Leading Global Investors*
+
+NEW YORK, Nov. 20, 2026 (GLOBE NEWSWIRE) -- Apollo (NYSE: APO) and Goldman Sachs (NYSE: GS) today announced the successful pricing of approximately $44 billion of senior and subordinated notes to fund the purchase of GPUs and related equipment for SpaceX (NASDAQ: SPCX). The transaction, which was oversubscribed and upsized as a result of strong investor demand, will deliver the next generation of NVIDIA Vera Rubin chips for SpaceX’s terrestrial compute buildout and represents the largest GPU financing executed to date. Lease schedules are expected to commence upon delivery of GPUs and related equipment in the first half of 2027.
+
+Financing was committed by funds and affiliates managed by Apollo and Goldman Sachs, with funds and accounts managed by BlackRock, Goldman Sachs Asset Management and capital accounts advised by KKR providing anchor commitments in the transaction. Apollo Global Securities and Goldman Sachs served as Co-Global Coordinators, while Goldman Sachs served as Sole Structuring Agent.
+
+“SpaceX is one of the most ambitious builders of compute in the world, and we are pleased to have led this financing alongside Goldman Sachs,” said Apollo Partner Jamshid Ehsani. “This transaction reflects the strength of Apollo’s integrated platform, where origination, structuring, syndication and principal investing work together to deliver flexible capital at scale. It also reflects our focus on downside-protected, asset-based structures.”
+
+Apollo was advised by Morgan Stanley, Citi and PJT Partners on the transaction.
+
+Latham & Watkins LLP served as legal counsel to Apollo. Paul, Weiss, Rifkind, Wharton & Garrison LLP served as investor counsel.
+
+## About Apollo
+
+Apollo is a high-growth, global alternative asset manager. In our asset management business, we seek to provide our clients excess return at every point along the risk-reward spectrum from investment grade credit to private equity. For more than three decades, our investing expertise across our fully integrated platform has served the financial return needs of our clients and provided businesses with innovative capital solutions for growth. Through Athene, our retirement services business, we specialize in helping clients achieve financial security by providing a suite of retirement savings products and acting as a solutions provider to institutions. Our patient, creative, and knowledgeable approach to investing aligns our clients, businesses we invest in, our employees, and the communities we impact, to expand opportunity and achieve positive outcomes. As of September 30, 2026, Apollo--------------------------------------------------------------------------------
+README.md · weilllllls/ProMoE at main (https://huggingface.co/weilllllls/ProMoE/blame/main/README.md)
+citeturn87search1 [wordlim: 200] Crawled: 2 months ago;     This code is built on top of [DiffMoE](https://github.com/KlingTeam/DiffMoE), [DiT](https://github.com/facebookresearch/DiT), and [guided-diffusion](https://github.com/openai/guided-diffusion/tree/main/evaluations).
+    ```
+    
+    ## Acknowledgements
+    
+    This code is built on top of [DiffMoE](https://github.com/KlingTeam/DiffMoE), [DiT](https://github.com/facebookresearch/DiT), and [guided-diffusion](https://github.com/openai/guided-diffusion/tree/main/evaluations). We thank the authors for their great work.
+    
+    
+    ## 🌟 Citation
+    
+    If you find this code useful for your research, please cite our paper:
+    
+    ```bibtex
+    @inproceedings{wei2026promoe,
+      title={Routing Matters in MoE: Scaling Diffusion Transformers with Explicit Routing Guidance},
+      author={Wei, Yujie and Zhang, Shiwei and Yuan, Hangjie and Han, Yujin and Chen, Zhekai and Wang, Jiayu and Zou, Difan and Liu, Xihui and Zhang, Yingya and Liu, Yu and others},
+      booktitle={International Conference on Learning Representations},
+      year={2026}
+    }--------------------------------------------------------------------------------
+Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration (https://www.catalyzex.com/paper/continuous-expert-assembly-instance)
+citeturn87search2 [wordlim: 200] Published: 7 months ago; Crawled: 2 months ago; # Title:Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration
+
+# Title:Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration
+
+### Paper and Code
+
+Request Code
+
+Image: Bookmark button
+
+Image: Alert button
+
+May 07, 2026
+
+Authors:Haisen He, Xiangyu Zou, SongLin Dong, Heng Li, Yihong Gong, Zhiheng Ma
+
+Figures and Tables:
+
+[Input: Ask the author(s) a question! :)]
+
+Ask
+
+Abstract:Real-world image degradation is often unknown, spatially non-uniform, and compositional, requiring all-in-one restoration models to adapt a single set of weights to diverse local corruption patterns without test-time degradation labels. Existing methods typically modulate a shared backbone with global prompts or degradation descriptors, or route features through predefined expert pools. However, compact global conditioning can bottleneck localized degradation evidence, while static expert routing may produce homogeneous updates or rely on unstable sparse assignments. We propose \textbf{Continuous Expert Assembly} (CEA), a token-wise dynamic parameterization framework for all-in-one image restoration. CEA employs a lightweight \textbf{Cross-Attention Hyper-Adapter} to probe intermediate spatial features and synthesize instance-conditioned low-rank routing bases and residual directions. Each spatial token then assembles its own residual update via dense signed dot-product affinities over the generated rank-wise components, avoiding external prompts, static expert banks, and discrete Top- selection. The resulting assembly rule also admits a linear-attention perspective, making its dense token-wise routing behavior transparent. Experiments on AIO-3, AIO-5, and CDD-11 show that CEA improves average restoration quality over strong prompt-, descriptor-, and expert-based baselines, with the clearest gains on spatially varying and compositional degradations, while maintaining favorable parameter, FLOP, and runtime efficiency.--------------------------------------------------------------------------------
+Baidu’s new world model highlights value, challenge of physical AI (https://www.techtarget.com/news/baidus-new-world-model-highlights-value-challenge-of-physical-ai/873741/)
+citeturn87search3 [wordlim: 200] Published: last month; Crawled: 2 weeks ago; The Chinese open source AI vendor, at its AI Day Apollo event on Tuesday, unveiled Apollo World, a world model built to train autonomous vehicles such as Baidu’s robotaxis. ... The Nvidia Cosmos open source world model enables developers to put physical world logic into their robotics and autonomous workflows.
+
+# Baidu’s new world model highlights value, challenge of physical AI
+
+The vendor trained the model on millions of miles of data from its Apollo Go robotaxi fleet.
+
+Published Nov. 4, 2026
+
+Esther Shittu Reporter, AI
+
+Image: Photo of earth in space
+
+Liuydmyla Bukhtii via Getty Images
+
+The Baidu model shows how important physical AI is becoming for industries such as autonomous vehicles, but it also highlights one of the main challenges associated with world models: expense.
+
+The Chinese open source AI vendor, at its AI Day Apollo event on Tuesday, unveiled Apollo World, a world model built to train autonomous vehicles such as Baidu’s robotaxis. According to Baidu, the model can generate about three years of real- world testing per day. It was trained on 217.48 million miles of data from the Apollo Go fleet.
+
+Apollo World reflects the flexibility and importance of AI world models in moving generative AI beyond knowledge tasks into the physical world. --------------------------------------------------------------------------------
+jianhongbai (Jianhong Bai) – Activity (https://huggingface.co/jianhongbai/activity/all)
+citeturn87search4 [wordlim: 200] Crawled: 4 weeks ago; KlingTeam/MultiCamVideo-Dataset Updated Oct 18, 2025 • 7.31k • 55 ... Position: Interactive Generative Video as Next-Generation Game Engine Paper • 2503.17359 • Published Mar 21, 2025 • 61 DiffMoE: Dynamic Token Selection for Scalable Diffusion Transformers Paper • 2503.14487 • Published Mar 18, 2025 • 28
+
+published a model over 1 year ago
+
+KlingTeam/SynCamMaster-Wan2.1 Updated Apr 15, 2025 • 4
+
+updated a model over 1 year ago
+
+KlingTeam/SynCamMaster-Wan2.1 Updated Apr 15, 2025 • 4
+
+updated a dataset over 1 year ago
+
+KlingTeam/SynCamVideo-Dataset Updated Apr 15, 2025 • 6.95k • 39
+
+liked a model over 1 year ago
+
+KlingTeam/ReCamMaster-Wan2.1 Updated Apr 9, 2025 • 23
+
+updated a model over 1 year ago
+
+KlingTeam/ReCamMaster-Wan2.1 Updated Apr 9, 2025 • 23
+
+published a model over 1 year ago
+
+KlingTeam/ReCamMaster-Wan2.1 Updated Apr 9, 2025 • 23
+
+liked a dataset over 1 year ago
+
+KlingTeam/MultiCamVideo-Dataset Updated Oct 18, 2025 • 7.31k • 55
+
+published a dataset over 1 year ago
+
+KlingTeam/MultiCamVideo-Dataset Updated Oct 18, 2025 • 7.31k • 55
+
+upvoted 2 papers over 1 year ago
+
+Position: Interactive Generative Video as Next-Generation Game Engine Paper • 2503.17359 • Published Mar 21, 2025 • 61 DiffMoE: Dynamic Token Selection for Scalable Diffusion Transformers Paper • 2503.14487 • Published Mar 18, 2025 • 28
+
+authored a paper over 1 year ago
+
+ReCamMaster: Camera-Controlled Generative Rendering from A Single Video Paper • 2503.11647 • Published Mar 14, 2025 • 145--------------------------------------------------------------------------------
+Nvidia, Wall Street asset managers partner on $500B AI push - Sunburst Markets (https://sunburstmarkets.com/nvidia-wall-street-asset-managers-partner-on-500b-ai-push/)
+citeturn87search5 [wordlim: 200] Published: 3 months ago; Crawled: last month; # Nvidia, Wall Street asset managers partner on $500B AI push ... The chipmaker signed memorandums of understanding with Apollo World Administration, Blackstone, BlackRock, Brookfield Asset Administration, Goldman Sachs and KKR to ascertain financing platforms for Nvidia’s prospects, the corporate mentioned Monday in a press release.
+
+# Nvidia, Wall Street asset managers partner on $500B AI push
+
+Image: Sunburst Markets by Sunburst Markets
+
+August 11, 2026
+
+in Markets
+
+Nvidia is making an attempt to show its synthetic intelligence chips into Wall Avenue’s latest asset class, partnering with six massive asset managers on a $500 billion financing push designed to deal with compute infrastructure very like industrial actual property, toll roads or different belongings to borrow in opposition to.
+
+The chipmaker signed memorandums of understanding with Apollo World Administration, Blackstone, BlackRock, Brookfield Asset Administration, Goldman Sachs and KKR to ascertain financing platforms for Nvidia’s prospects, the corporate mentioned Monday in a press release.
+
+Executives from the seven firms joined CNBC’s Becky Fast in a uncommon, reside joint interview to debate the announcement.
+
+The trouble goals to mobilize greater than $500 billion in third-party capital for hyperscalers, frontier AI labs and enterprises to construct out information facilities and purchase Nvidia {hardware}, marking a probably essential shift in how AI infrastructure is funded. --------------------------------------------------------------------------------
+ (https://www.xinhuanet.com/tech/20261104/38e7bae3b4094da796b3f51e2252cefe/c.html)
+citeturn87search6 [wordlim: 200] Published: last month; Crawled: 2 weeks ago; 11月3日，在深圳举行的百度AI Day·Apollo专场上，百度Apollo首次披露面向物理AI的智能体驱动全模态世界模型Apollo World，并提出世界模型“2+3”判断标准。
+
+百度首次披露Apollo World具身世界模型-新华网
+
+新华网 > 科技 > 正文
+
+2026 11/04 14:04:58
+
+来源：新华网
+
+# 百度首次披露Apollo World具身世界模型
+
+字体： 小 中 大
+
+# 百度首次披露Apollo World具身世界模型
+
+2026-11-04 14:04:58 来源：新华网
+
+“世界模型，重点不是渲染的画质是否好看，而是模拟器是否能忠实还原现实物理规律和行为的因果”。11月3日，在深圳举行的百度AI Day·Apollo专场上，百度Apollo首次披露面向物理AI的智能体驱动全模态世界模型Apollo World，并提出世界模型“2+3”判断标准。目前，该模型已用于萝卜快跑全球化测试与验证，助力自动驾驶规模化落地。
+
+百度智能驾驶事业群组(IDG)首席架构师、IDG技术委员会主席王亮表示，世界模型不能只做“生成炫酷视频的画师”，更要成为验证无人驾驶安全性的“考官”。萝卜快跑是以端到端技术规模化运行L4无人驾驶的出行平台，端到端全无人运营超百万公里，Apollo World为其提供虚拟训练环境，帮助“学生” AI Driver学习、验证和迭代。
+--------------------------------------------------------------------------------
+Apollo World vs CARI4D: A Category Mistake, Explained (https://www.orcarouter.ai/blog/apollo-world-vs-cari4d)
+citeturn87search7 [wordlim: 200] Published: last month; Crawled: 4 weeks ago; The research checkpoint is a 194-million-parameter model released under the NVIDIA License for research and development only. ... CARI4D is reachable only through NVIDIA's gated Hugging Face checkpoints, and Apollo World is not reachable at all.
+Suppose you want Apollo World to simulate a pedestrian carrying a suitcase while stepping off a kerb, or a worker dragging a barrier across a lane. Someone has to specify that interaction precisely enough for an agent to perform it, and someone has to verify that the simulated motion is physically plausible. A method like CARI4D can supply reference motion from real footage — metric body pose, object trajectory and contact — that either seeds the scenario or serves as a comparison target for the generated one.
+
+That is a research workflow, not a product integration. Neither vendor publishes an interface for it, and CARI4D's output is deliberately narrow: one person, one rigid object, one camera. It does not handle crowds, vehicles, articulated objects or sensor fusion. Using it as a scenario authoring tool means building the surrounding pipeline yourself.
+
+Image: A single-lane diagram of the CARI4D reconstruction stack: UniDepth, NLF pose, Hunyuan3D, FoundationPose and CoCoNet in sequence, with a note that each box is a separate model and CoCoNet makes them agree. A footer lists the per-frame output as SMPL-H body pose, rigid-object 6DoF trajectory and two hand-contact logits, citing arXiv 2512.11988.
+
+There is also a licensing asymmetry worth noting. Apollo World is not licensed to anyone. CARI4D's research checkpoint is explicitly research-and-development only, and the commercial checkpoint requires accepting NVIDIA's agreement. A company that wants to use reconstruction commercially should read that agreement before building a pipeline around the research weights.
+
+--------------------------------------------------------------------------------
+Ziyang Yuan (https://www.catalyzex.com/author/Ziyang%20Yuan)
+citeturn87search8 [wordlim: 200] Crawled: 2 weeks ago; Authors:Kling Team, Jialu Chen, Yuanzheng Ci, Xiangyu Du, Zipeng Feng, Kun Gai, Sainan Guo, Feng Han, Jingbin He, Kang He(+58 more) ... Through comprehensive evaluation, DiffMoE achieves state-of-the-art performance among diffusion models on ImageNet benchmark, substantially outperforming both dense architectures with 3x activated parameters and existing MoE approaches while maintaining 1x activated parameters.
+This performance validates the intrinsic representational power of VFMs for generative tasks. We fully open-source the project, including the autoencoder and generation model, together with their training, inference, evaluation pipelines, and pre-trained weights, to facilitate further research in representation-driven visual generation.
+
+* Code Repository: https://github.com/KlingTeam/SVG-T2I; Model Weights: https://huggingface.co/KlingTeam/SVG-T2I 
+
+ViaImage: arxiv icon
+
+Access Paper or Ask Questions
+
+## DiffMoE: Dynamic Token Selection for Scalable Diffusion Transformers
+
+Mar 18, 2025
+
+Authors:Minglei Shi, Ziyang Yuan, Haotian Yang, Xintao Wang, Mingwu Zheng, Xin Tao, Wenliang Zhao, Wenzhao Zheng, Jie Zhou, Jiwen Lu(+3 more)
+
+Abstract:Diffusion models have demonstrated remarkable success in various image generation tasks, but their performance is often limited by the uniform processing of inputs across varying conditions and noise levels. --------------------------------------------------------------------------------
+Apollo World: Building Driveable Worlds at Scale (https://borowiecki.dev/pdf/2611.36445#page=23)
+citeturn87search13 [wordlim: 200] Crawled: 3 days ago; Apollo World: Building Driveable Worlds at Scale ... **Figure 12 caption:** Gaussian-conditioned generation by the final Stage-IV model on front-camera evaluation sequences: the upper two show artifact correction and the lower two show harmonization of inserted assets.
+The grid contains two upper sequences for artifact correction and two lower sequences for asset harmonization.
+
+**Overall grid organization:**
+- Six image columns, divided into two groups of three frames each.
+  - Columns 1–3: first evaluation sequence.
+  - Columns 4–6: second evaluation sequence.
+- Three rows per sequence:
+  - Rendered (top row)
+  - Generated (middle row)
+  - Ground truth (bottom row)
+
+**Upper section — Artifact correction**
+
+Heading: Artifact correction.
+
+- Left sequence (columns 1–3): Road-driving scene with buildings, roadside barriers, traffic signs, streetlights, vehicles, and road markings. The rendered images contain visual artifacts; the generated images restore the scene details and markings to resemble the ground truth.
+- Right sequence (columns 4–6): Road scene with a bus, bare trees, roadside infrastructure, and a vehicle ghosting artifact. The generated images correct the ghosted bus appearance and restore vehicle details.
+
+**Lower section — Asset harmonization**
+
+Heading: Asset harmonization.
+--------------------------------------------------------------------------------
+Baidu Apollo World AI: 100,000 KM/Day Simulation [2026] (https://futuretweets.com/baidu-apollo-world-robotaxi-simulation-2026/)
+citeturn87search9 [wordlim: 200] Published: last month; Crawled: yesterday; ### How does Apollo World compare to NVIDIA Cosmos or Google DeepMind’s Genie 4? ... The main difference in positioning is that Apollo World is purpose-built for driving simulation, while Cosmos and Genie 4 are pitched as general-purpose physical AI and interactive world-model platforms.
+--------------------------------------------------------------------------------
+Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration (https://accelresearching.com/accel-zinc-picolinate-50mg/?_=%2Fpdf%2F2605.06127%23nLw79nwZb1b3uPkZUsgpm5M%3D#page=1)
+citeturn87search14 [wordlim: 200] Crawled: 2 weeks ago; # Continuous Expert Assembly: Instance-Conditioned Low-Rank Residuals for All-in-One Image Restoration
+--------------------------------------------------------------------------------
+Baidu Apollo World: 100,000 km a Day, and What It Means for Tesla and Waymo — Insight Times (https://insightimes.com/en/articles/baidu-apollo-world-100000-km-a-day-and-what-it-means-for-tesla-and-waymo)
+citeturn87search10 [wordlim: 200] Published: last month; Crawled: 4 weeks ago; That is why it can be linked to AI infrastructure companies such as Nvidia. ... But the Apollo World announcement alone cannot confirm a direct revenue benefit for Nvidia.
+--------------------------------------------------------------------------------
+Apollo World: Building Driveable Worlds at Scale (https://www.arietiform.com/application/nph-tsq.cgi/su/20/https/arxiv.org/pdf/2611.36445#page=35)
+citeturn87search15 [wordlim: 200] Crawled: yesterday; Apollo World: Building Driveable Worlds at Scale ... Scene editing modifies object placement and traffic layouts [106, 113, 120, 153], while harmonization integrates inserted objects into the scene with consistent appearance and lighting [57, 140].
+--------------------------------------------------------------------------------
+NVIDIA, Baidu, Unitree: 32 World Models Reveal the Core Advantages of Physical AI (https://eu.36kr.com/en/p/4073451656992641)
+citeturn87search11 [wordlim: 200] Published: 2 weeks ago; Crawled: yesterday; On November 3, 2026, Baidu first unveiled Apollo World, enabling autonomous vehicles to complete continuous trips in a virtual city; a week ago, Google DeepMind released Genie 4, where users can change the weather or add characters while exploring the environment. ... 01 NVIDIA Cosmos 3: Integrating world prediction, reasoning and action generation into one system ... At the time of release, the model was open to trusted testers in the form of research preview.
+--------------------------------------------------------------------------------
+Apollo Leads $35 Billion Capital Solution for Broadcom AI XPV Platform in Partnership with Blackstone and Leading Global Banks (https://ir.apollo.com/_assets/_0cf46289135c652dcf5d317982a2f526/apollo/news/2026-06-09_Apollo_Leads_35_Billion_Capital_Solution_for_629.pdf#page=1)
+citeturn87search16 [wordlim: 200] Published: 5 months ago; Crawled: yesterday; The Platform represents a new model for mobilizing institutional capital at the scale required to meet the infrastructure demands of AI innovation, pairing some of the world's most advanced silicon and networking solutions with long-term, flexible capital to accelerate compute deployment across the frontier AI ecosystem. ... Apollo Partner Jamshid Ehsani said, “Broadcom and Anthropic are world-class companies operating at the frontier of technological innovation, and we are proud to have led the largest private financing ever executed.
+--------------------------------------------------------------------------------
+Apollo World: Building Driveable Worlds at Scale (https://www.arietiform.com/application/nph-tsq.cgi/su/20/https/arxiv.org/pdf/2611.36445#page=19)
+citeturn87search17 [wordlim: 200] Crawled: yesterday; Apollo World: Building Driveable Worlds at Scale ... We evaluate the layout-conditioned mode on multi-sensor generation and the Gaussian-conditioned mode on camera correction and harmonization.
+

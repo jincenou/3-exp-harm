@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "engineering_only": true,
+  "checkpoint": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/audit/check.pt",
+  "checkpoint_sha256": "a18ee3bc3d8927a79040ae3fb0ab58d81be05ee7624f7061fbdb70ebf32e1efe",
+  "rule": "max(1e-12, 1e-6 * median positive ||g*Bz|| over fixed first16 training ledger records)",
+  "sample_ids": [
+    "9f1f3c4b8a9b88a81ea8784487f5fb9e",
+    "8448c1079ea1ba51acc85a1e9fb7fb84",
+    "0085ca2ee97d2d0b6bbc10255d194a8e",
+    "6aa94e0116f277cbc37bbaa9b1b55b9d",
+    "a91fdc77aa59da80cf7c7b819c90e287",
+    "337a38275d4a9a5480927fe6c0340abb",
+    "4d775d104af6f327b14d317197ad98c0",
+    "488b4236706acd53ef3a35707e4c034d",
+    "9707d5b382a9a0497fca8b917a790113",
+    "31e689f35c5f60d854545c391f839178",
+    "4a5db442d62b377bf0e53c191f8fd3ed",
+    "cdad1a0fda7ccc44758b77e71281a8fe",
+    "f1cd8305fb973d5c7c12781c32673f41",
+    "ee0cf97d4d7896bf30c4713503b635e3",
+    "ae32db7a9665d79543c40dd986d78d8b",
+    "500a5df2048c909371bc0f4b7d36e07d"
+  ],
+  "split": "train",
+  "thresholds": {
+    "4": 0.002165434326171875,
+    "9": 0.001454855712890625,
+    "14": 0.004341021484375,
+    "19": 0.0045919365234374995
+  },
+  "norms": {
+    "4": {
+      "tokens": 36864,
+      "median_positive_norm": 2165.434326171875,
+      "minimum_norm": 302.8665771484375
+    },
+    "9": {
+      "tokens": 36864,
+      "median_positive_norm": 1454.855712890625,
+      "minimum_norm": 350.28424072265625
+    },
+    "14": {
+      "tokens": 36864,
+      "median_positive_norm": 4341.021484375,
+      "minimum_norm": 1900.8175048828125
+    },
+    "19": {
+      "tokens": 36864,
+      "median_positive_norm": 4591.9365234375,
+      "minimum_norm": 225.73324584960938
+    }
+  },
+  "source_sha256": {
+    "interventions.py": "af279b215e595856b21dd8000c3bc832461ccea94137cb5eb089b5d0450614d8",
+    "diagnostics.py": "fff41c1766254cefa05176c918975f122583fc5b7d2e6d8c38c6762a7ea76018"
+  },
+  "matching_target": "Actual BF16 block output minus same-input block output with this adapter removed",
+  "matching_direction": "g*Bz; strength absorbed into observed target norm",
+  "selection_uses_validation_or_gt": false
+}

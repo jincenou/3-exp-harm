@@ -1,0 +1,23 @@
+{
+  "scope": [
+    "/mnt/ojc/workplace2/diffusion_harmonizer",
+    "/mnt/ojc/workplace2/dh_moe/research",
+    "/mnt/ojc/workplace2/dh_moe/audit",
+    "/mnt/ojc/workplace2/dataset"
+  ],
+  "findings": [
+    {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/README.md",
+      "result": "Existing original inference compares temporal/non-temporal modes at fixed timestep 250."
+    },
+    {
+      "path": "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/onnx_export/README.md",
+      "result": "Export example uses timestep 400; no matched fixed-grid experiment results found and compiled export is not this pkl inference protocol."
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_moe/research/metadata_counts.json",
+      "result": "Temporal counts reproduced from current fixed manifests and source windows."
+    }
+  ],
+  "conclusion": "No reusable pkl val/test timestep sweep located in inspected experiment sources. Keep predeclared 50,100,175,250,350,500,750 grid."
+}

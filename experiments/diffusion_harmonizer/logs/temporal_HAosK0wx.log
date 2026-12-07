@@ -1,0 +1,29 @@
+Run directory: /mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx
+Source directory: /mnt/ojc/workplace2/diffusion_harmonizer/inputs/private
+/usr/bin/python inference_pix2pix_turbo_harmonizer.py --input_image /mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx/input --model_path /mnt/ojc/workplace2/diffusion_harmonizer/official/models/diffusion_harmonizer.pkl --model_identifier enhanced --timestep 250 --resolution 1024 --use_sched 
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[11/22/2026-11:05:44] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[11-22 11:05:50|WARNING|../../../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[11-22 11:05:51|INFO|../../../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[11-22 11:05:51|SUCCESS|../../../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[11-22 11:05:51|INFO|../../../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[11-22 11:05:52|SUCCESS|../../../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/official/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 124.57M
+==================================================
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:00<00:03,  1.79it/s] 25%|██▌       | 2/8 [00:00<00:02,  2.54it/s] 38%|███▊      | 3/8 [00:01<00:01,  2.93it/s] 50%|█████     | 4/8 [00:01<00:01,  3.14it/s] 62%|██████▎   | 5/8 [00:02<00:01,  1.93it/s] 75%|███████▌  | 6/8 [00:03<00:01,  1.58it/s] 88%|████████▊ | 7/8 [00:03<00:00,  1.41it/s]100%|██████████| 8/8 [00:04<00:00,  1.32it/s]100%|██████████| 8/8 [00:04<00:00,  1.65it/s]
+PASS 8 decoded frames: /mnt/ojc/workplace2/diffusion_harmonizer/outputs/temporal_HAosK0wx/input_enhanced

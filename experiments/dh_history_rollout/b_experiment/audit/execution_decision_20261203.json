@@ -1,0 +1,44 @@
+{
+  "recorded_utc": "2026-12-03T07:47:34.119608+00:00",
+  "formal_training_started": false,
+  "own_gpu_probes_running": false,
+  "automatic_start_registered": false,
+  "decision": "Full-compute capacity checked and failed; stop this configuration per user instruction",
+  "reason": "Small forward/gradient checks do not establish unchanged final training results; user prioritizes preserving experiment over fitting memory",
+  "candidate_config": "configs/full_compute_candidate.json",
+  "remaining_prerequisites": [
+    "full-compute capacity and multi-GPU verification",
+    "physical-exposure sampler correction and versioned ledgers",
+    "heldout visual review and validation protocol finalization",
+    "checkpoint storage budget and resume verification",
+    "common single-frame checkpoint preparation before paired B1/B2"
+  ],
+  "capacity_interpretation": "Initially idle physical GPU 7 failed during the first full VAE forward; no optimizer update completed. Waiting for the same GPU to become idle is not a demonstrated solution.",
+  "engineering_runs": {
+    "probe_s1_full_v2": {
+      "status": "completed_engineering_only",
+      "updates": 2
+    },
+    "probe_b1_full_v1": {
+      "status": "failed_cuda_out_of_memory",
+      "updates": 0
+    },
+    "probe_b2_full_v1": {
+      "status": "failed_cuda_out_of_memory",
+      "updates": 0
+    },
+    "probe_b1_current_v2": {
+      "status": "failed_cuda_out_of_memory",
+      "updates": 1
+    },
+    "probe_b2_current_v2": {
+      "status": "stopped_following_user_instruction",
+      "updates": 1
+    }
+  },
+  "source_sha256": {
+    "b_model.py": "5a1bcfd314267bd35f8f94dd56918849bb6403e3267cd6c447a39beb5111450a",
+    "train.py": "74302f64d786bf77c52f98ecf0da6a328426dfc401f57c20ce77f83e894d095a"
+  },
+  "capacity_evidence": "audit/full_compute_capacity_20261203.json"
+}

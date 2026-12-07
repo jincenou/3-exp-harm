@@ -1,0 +1,119 @@
+{
+  "passed": true,
+  "engineering_only": true,
+  "formal_quality_unmeasured": true,
+  "algebra_max_errors": {
+    "static": 1.1920928955078125e-07,
+    "strength": 1.1920928955078125e-07,
+    "rank": 1.1920928955078125e-07
+  },
+  "uniform_checkpoint": "/mnt/ojc/workplace2/dh_scene/runs/G_continue/final.pt",
+  "uniform_sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55",
+  "official_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+  "sample_id": "3deb8e38dbdfce3a937cb3d50f0c67ea",
+  "split": "train",
+  "repeat_max_error": 0.0,
+  "variants": {
+    "static": {
+      "initial_output_max_error": 0.0,
+      "trainable_parameters": 204800
+    },
+    "strength": {
+      "initial_output_max_error": 0.0,
+      "trainable_parameters": 204836
+    },
+    "rank": {
+      "initial_output_max_error": 0.0,
+      "trainable_parameters": 205124
+    }
+  },
+  "actual_layer_inputs": {
+    "unet.dit.blocks.4._checkpoint_wrapped_module.mlp.layer2": [
+      1,
+      1,
+      36,
+      64,
+      5120
+    ],
+    "unet.dit.blocks.9._checkpoint_wrapped_module.mlp.layer2": [
+      1,
+      1,
+      36,
+      64,
+      5120
+    ],
+    "unet.dit.blocks.14._checkpoint_wrapped_module.mlp.layer2": [
+      1,
+      1,
+      36,
+      64,
+      5120
+    ],
+    "unet.dit.blocks.19._checkpoint_wrapped_module.mlp.layer2": [
+      1,
+      1,
+      36,
+      64,
+      5120
+    ]
+  },
+  "legacy_uniform_max_error": 0.0,
+  "actual_denoiser_event": {
+    "sigma": 0.25,
+    "sigma_dtype": "torch.bfloat16",
+    "latent_shape": [
+      1,
+      16,
+      1,
+      72,
+      128
+    ],
+    "grad_enabled": false,
+    "denoise_calls": 1,
+    "dit_calls": 1,
+    "timestep": 250,
+    "history_frames": 0
+  },
+  "updates": [
+    {
+      "update": 1,
+      "loss": 0.07342398166656494,
+      "router_grad_norm_sum": 0.0047984401462599635,
+      "strength_grad_norm_sum": 0.007115344997146167,
+      "seconds": 1.3365673795342445
+    },
+    {
+      "update": 2,
+      "loss": 0.07323548197746277,
+      "router_grad_norm_sum": 0.004397884218633408,
+      "strength_grad_norm_sum": 0.006024035654263571,
+      "seconds": 0.7542299032211304
+    }
+  ],
+  "all_dit_call_counts": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "timestep": 250,
+  "history_frames": 0,
+  "output_resolution": [
+    1,
+    3,
+    576,
+    1024
+  ],
+  "frozen_unchanged": true,
+  "checkpoint_roundtrip_max_error": 0.0,
+  "disabled_max_error": 0.0,
+  "peak_memory_gb": 15.662582784
+}

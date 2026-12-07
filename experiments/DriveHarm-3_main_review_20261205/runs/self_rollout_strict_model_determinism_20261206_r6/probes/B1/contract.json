@@ -1,0 +1,42 @@
+{
+  "formal_training": false,
+  "branch": "B1",
+  "torch_deterministic_algorithms_enabled": true,
+  "warn_only": false,
+  "strict_model_only": true,
+  "loss_backward_determinism_disabled_to_preserve_original_cuda_warp": true,
+  "unsupported_model_ops_raise": true,
+  "size_wh": [
+    512,
+    288
+  ],
+  "full_vae_decode": true,
+  "history": 4,
+  "window_length": 9,
+  "parameter_dtype": "float32",
+  "autocast": "bfloat16",
+  "updates_per_variant": 2,
+  "accumulation": 2,
+  "world_size": 1,
+  "variants": [
+    "gpu_reference",
+    "gpu_natural",
+    "gpu_fixed_vjp",
+    "cpu_natural",
+    "cpu_fixed_vjp"
+  ],
+  "loss_backward_split_at_prediction": true,
+  "fixed_vjp_uses_real_reference_loss_derivative": true,
+  "fixed_vjp_variants_are_attribution_controls_not_training_methods": true,
+  "exact_tensor_comparison": "torch.equal with matching shape and dtype; signed-zero byte identity is not asserted",
+  "not_1024_or_DDP_equivalence": true,
+  "allocator_reserve_gib": 35.0,
+  "allocator_cap_gib": 36.0,
+  "capacity_measurement": false,
+  "source_sha256": {
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/self_rollout_strict_model_determinism_20261206_r6/code/paired_vjp.py": "235ea6acd4152349b6f272becb96824981879fccccf8c9e373b2b4d6341ffd86",
+    "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/code/b_model.py": "5a1bcfd314267bd35f8f94dd56918849bb6403e3267cd6c447a39beb5111450a",
+    "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/configs/full_compute_candidate.json": "f1e3ded086696b1609e94c2e27b4756d01e55cac79bca07f7181ae54f3d3d144",
+    "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/data/windows_W9.jsonl": "2e530d59416192677ae968c5765d0675602002502de79ba732b01986e507484d"
+  }
+}

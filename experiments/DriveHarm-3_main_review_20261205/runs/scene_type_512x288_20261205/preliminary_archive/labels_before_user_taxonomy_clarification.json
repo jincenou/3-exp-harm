@@ -1,0 +1,2490 @@
+{
+  "status": "frozen_labels_before_branch_scores",
+  "definitions": {
+    "label_unit": "Scene-level reviewed context. All cameras/exposures/reconstruction/edit versions inherit one combination, not independent per-frame weather measurements.",
+    "light": {
+      "day": "All four selected real GT views show ambient daylight; includes overcast.",
+      "night": "Dark sky/ambient night and artificial lighting, supported by official description.",
+      "unknown": "Insufficient or conflicting evidence."
+    },
+    "weather": {
+      "rain_reported": "Official scene description explicitly says rain; selected GT views corroborate wet road/droplets. Not a per-exposure rain sensor.",
+      "weather_unverified": "No reliable precipitation annotation. Does not mean sunny, dry, or no rain.",
+      "fog_reported": "Requires explicit source evidence plus visual review; no supported scene in this release."
+    },
+    "road_context": {
+      "building_lined_street": "Road/intersection/parking access in built surroundings with visible nearby multi-storey building frontage; trees/construction are allowed.",
+      "open_industrial_service": "Predominantly open parking, industrial/service road or broad logistics intersection. Not a suburban geographical label.",
+      "vegetated_low_frontage": "Selected views predominantly green verges/low building frontage. Does not establish suburban status.",
+      "mixed_vegetation_built": "Selected views disagree between vegetated/open and building-lined context.",
+      "unresolved_at_night": "Night evidence insufficient to classify surrounding built density."
+    },
+    "review_scope": "All 51 scenes, 204 selected GT images, reviewed by the assistant. No claim of independent human annotation or full-frame-by-frame verification.",
+    "geographical_urban_suburban": "Not available: no authoritative settlement-density labels or audited GIS boundary. Do not replace with city name.",
+    "exclusive_rule": "Exactly one light + one weather + one road_context combination per scene; unknown/mixed is an explicit class.",
+    "selection_support": "At least 4 distinct paired-pool logs total and at least 2 validation plus 2 test logs per class; otherwise descriptive and predeclared fallback.",
+    "historical_exposure": "Main six-timestep results were already viewed. This is a new exploratory, score-independent classification, not a newly blind confirmatory holdout."
+  },
+  "labels": [
+    {
+      "scene": "scene-0002",
+      "log_token": "6b6513e6c8384cec88775cae30b78c0e",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "办公楼、路口和树木；后视为高层建筑街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "e64e4bf5b469ae7d1f1456a80167a04d",
+          "sample_data_token": "2f9ecc32729e4585ba7312dcf1ce9fdd",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531883719512465,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/e64e4bf5b469ae7d1f1456a80167a04d.png",
+          "sha256": "64803899ff8636f533e70add40158b9fa1c640cb24e86c044d1afd332814d761"
+        },
+        {
+          "view": "front_mid",
+          "id": "1454308089fe161493adc176e41dcc1a",
+          "sample_data_token": "bf578531f3124a1e84d227ee1d9bce22",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531883726412468,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/1454308089fe161493adc176e41dcc1a.png",
+          "sha256": "925d7a3d6ce9d504cacea3cc4e40d6f2214880e3f79fa0911966f42eaa14ee8d"
+        },
+        {
+          "view": "front_end",
+          "id": "896789becbc7729114855ab449159441",
+          "sample_data_token": "868756caec334370bb7034ed79d1e160",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531883733662460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/896789becbc7729114855ab449159441.png",
+          "sha256": "a812f80c385ca19dd06a66e3d7f43da9ae72bc948313034e909e3b2399b7c50f"
+        },
+        {
+          "view": "back_mid",
+          "id": "2515d3781f9ea8fad87a40385bdf2051",
+          "sample_data_token": "11846727954a4f5a959ba1e55501b139",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531883726287525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/2515d3781f9ea8fad87a40385bdf2051.png",
+          "sha256": "b17c01b14699ef015480e0c311eec838ef71b7482b3d0126a30930d0de415020"
+        }
+      ],
+      "official_description": "Intersection, peds, waiting vehicle, parked motorcycle at parking lot"
+    },
+    {
+      "scene": "scene-0003",
+      "log_token": "92af2609d31445e5a71b2d895376fed6",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "停车闸口驶向楼宇间街道；不将停车场解释为郊区。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "de3bc4e82a37bf5449fff37b6c00db7f",
+          "sample_data_token": "0e9e50a5b85c46ebbff208d7c03cab8e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533201473862460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/de3bc4e82a37bf5449fff37b6c00db7f.png",
+          "sha256": "d7ebd617513ac723326337b9f341da2acabe814080adece33df4e3c79247347d"
+        },
+        {
+          "view": "front_mid",
+          "id": "0859f4212e7f17e9d97c1f2c393db2a0",
+          "sample_data_token": "2a618259ce2544ac857aa41ee0693b43",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533201477012460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/0859f4212e7f17e9d97c1f2c393db2a0.png",
+          "sha256": "6d56a6f7e578bf9cfc53ec50c5929dd332574f7904b0eedcad838f0665923532"
+        },
+        {
+          "view": "front_end",
+          "id": "f526d4eeb3e2718bd526e711c343e282",
+          "sample_data_token": "82c01779fc5b450284e9659b48b387b7",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533201488262460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f526d4eeb3e2718bd526e711c343e282.png",
+          "sha256": "0f519d5fde93196a10b6d34ee4cfb29ae7b5c26c103d4440cd251b9132c568de"
+        },
+        {
+          "view": "back_mid",
+          "id": "fa80a0223bfb67475715d59100235d2b",
+          "sample_data_token": "684179ed9fb24416af900297060e4cb9",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533201477037525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/fa80a0223bfb67475715d59100235d2b.png",
+          "sha256": "100782445f83509f430a3f133b9abb128978c1534c2551de04571674418a52ca"
+        }
+      ],
+      "official_description": "Parking lot, barrier, exit parking lot"
+    },
+    {
+      "scene": "scene-0004",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "高层楼宇间路口与施工围挡。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "eb3223240f4aee46c80e04b231a0f7e3",
+          "sample_data_token": "6a09e7af20d54053b54e3e79619c757e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531883986012465,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/eb3223240f4aee46c80e04b231a0f7e3.png",
+          "sha256": "b73d5ecbf3cdbbd80509ca1e6abc90db79ca0bdd40cbf1fa9c30bda14885dc39"
+        },
+        {
+          "view": "front_mid",
+          "id": "f4332ee8c120db2105657e3f4ac22127",
+          "sample_data_token": "e968fab4583447ff9faa5a716913c670",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531883987662460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f4332ee8c120db2105657e3f4ac22127.png",
+          "sha256": "331a82d2e5ade0f4c42eb295ebabfd503aac5b0e0b122c1614ff60f943213939"
+        },
+        {
+          "view": "front_end",
+          "id": "0e22f595a0ef48e2ccac11f96f999773",
+          "sample_data_token": "17022e0cc708440098d82089dcd4933b",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531883994762460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/0e22f595a0ef48e2ccac11f96f999773.png",
+          "sha256": "2c57ec982edcf190872d3e119fa410b2dd7ee016d2322b94300ef91421d0a69e"
+        },
+        {
+          "view": "back_mid",
+          "id": "42f631009e0db6e5eadf9fe150f95f8f",
+          "sample_data_token": "8eb4b5107159491fbb9a430083d27fcd",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531883987637525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/42f631009e0db6e5eadf9fe150f95f8f.png",
+          "sha256": "304cfb494a5dccef6ea3a9dff8157870d9a7e6feade5782f6008995348bf62c8"
+        }
+      ],
+      "official_description": "Random scene, arrive at intersection, cross intersection, jaywalkers"
+    },
+    {
+      "scene": "scene-0005",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "树荫道路旁可见办公建筑；后视为楼宇街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "af9dcedd6f302ae3c7cf60dd5f994b06",
+          "sample_data_token": "e31f788d3f3a47f8b989c5e617abdb3c",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884104512464,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/af9dcedd6f302ae3c7cf60dd5f994b06.png",
+          "sha256": "bfbcc5e8a2ab0dc66a662b3be2ed59508d1934b06bfdd1b61e84be1f2ae645d5"
+        },
+        {
+          "view": "front_mid",
+          "id": "2c34f90b0f16b401188ffe9e511a6f68",
+          "sample_data_token": "1160cb0e505b43a8abc400d8a088c402",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884107012476,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/2c34f90b0f16b401188ffe9e511a6f68.png",
+          "sha256": "ca47ec9ace029f56210c608a011685aa0859398ef6dff1317723b56ae98901a8"
+        },
+        {
+          "view": "front_end",
+          "id": "9d805879261e6129246b4f5171dcf483",
+          "sample_data_token": "87220115a21549059af883a31c546c41",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884110662460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/9d805879261e6129246b4f5171dcf483.png",
+          "sha256": "475e2ac8252d09600dd679251faa6e453160cb69302efdcf9713173ad5180a80"
+        },
+        {
+          "view": "back_mid",
+          "id": "28deebf0c2adf48567e48e13d0e9dcec",
+          "sample_data_token": "ec09517a81944521a999456335ea3c96",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531884107137525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/28deebf0c2adf48567e48e13d0e9dcec.png",
+          "sha256": "aaaa06902b11242c4e4106f5471cc4c88589fdc29ace2be3cd34bdfc4b3626d1"
+        }
+      ],
+      "official_description": "Overtaken by taxi, construction site"
+    },
+    {
+      "scene": "scene-0006",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "树荫和施工围挡，沿线办公楼清晰可见。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "685020d89c59a6f2178988e7a29992d2",
+          "sample_data_token": "97fe2f7f07c74fe2a463a2ef7707151e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884157112465,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/685020d89c59a6f2178988e7a29992d2.png",
+          "sha256": "2454f49fa6b95a847c3ad93e4d678a98c0d2cf9b44053df5c2ae48af7e92841b"
+        },
+        {
+          "view": "front_mid",
+          "id": "e5b5a47eb722839922c628a056ae3c2e",
+          "sample_data_token": "38cf442e58df448dbd74d421fa81ca74",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884157512460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/e5b5a47eb722839922c628a056ae3c2e.png",
+          "sha256": "25614900f88f4c60e82c64727a49464e785f5f73b3282e72d2ff26c37583453b"
+        },
+        {
+          "view": "front_end",
+          "id": "bb0513b201cea4bba392b943d10565c9",
+          "sample_data_token": "18107a718fbf45b8aec72a00bdf444ac",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884158762460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/bb0513b201cea4bba392b943d10565c9.png",
+          "sha256": "1bbb13242fe7f24aa9a7997c1dacfee82262ed100bf29956fc36474411717b61"
+        },
+        {
+          "view": "back_mid",
+          "id": "20d35a3e79a7f5daef122259da2b0779",
+          "sample_data_token": "56c52a2c69e74b7dba84474090348505",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531884157537525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/20d35a3e79a7f5daef122259da2b0779.png",
+          "sha256": "71e0de2c5f8235ce40f3e986669c77a26675f665005e1aa327242487056e053f"
+        }
+      ],
+      "official_description": "Sitting construction worker, parked bicycle, ped walking along road, construction vehicle, worker sitting on back of van"
+    },
+    {
+      "scene": "scene-0009",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "建筑沿线道路与路边车辆，局部树木遮挡。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "2758a3a289806c4d9cec45937e6e74db",
+          "sample_data_token": "bb566606446d41efa583aa932299756a",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884313862460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/2758a3a289806c4d9cec45937e6e74db.png",
+          "sha256": "118d048f9cf8f63cc5f72fc6c3af5ed9cfab5d4f18a9958619e3343e7a901141"
+        },
+        {
+          "view": "front_mid",
+          "id": "f79cab6af4bfb0490338e2b3aaccd9ba",
+          "sample_data_token": "dfb8014be7874b788cb989dde641efd5",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884314662460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f79cab6af4bfb0490338e2b3aaccd9ba.png",
+          "sha256": "fe655cec5bb157779fd84ed771bc06677772c189fd73d0cd515dcfdd1c63df3c"
+        },
+        {
+          "view": "front_end",
+          "id": "8af1067d591d6390b816f1b0bc3ce418",
+          "sample_data_token": "771447c964c74c7bb33d22e92260ea1e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884314912468,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/8af1067d591d6390b816f1b0bc3ce418.png",
+          "sha256": "2507a314c8efeefb498bbb35715197c35c058b9aac1d48a58f7c08bd6b96a467"
+        },
+        {
+          "view": "back_mid",
+          "id": "500a5df2048c909371bc0f4b7d36e07d",
+          "sample_data_token": "f6b69f3ff410411e943e525709cb86c9",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531884314687525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/500a5df2048c909371bc0f4b7d36e07d.png",
+          "sha256": "e5b7d0e0bf1c5bbef8a29330d0806de93b453a60892dc008ef5cba3eea224d44"
+        }
+      ],
+      "official_description": "Peds crossing, parked cars, garbage, peds waiting"
+    },
+    {
+      "scene": "scene-0011",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "大型办公建筑、道路施工车辆。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "f233bcec774d8c9fded2e42ffc2f8a80",
+          "sample_data_token": "721235ab97564f4d9b18863b9e7713f0",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884539262460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f233bcec774d8c9fded2e42ffc2f8a80.png",
+          "sha256": "5639fa9db5770bba577e73a99b5ec8a2a7c3ad1cc9407b73c73d247e4b41a148"
+        },
+        {
+          "view": "front_mid",
+          "id": "69cb1f6f8934b5b2286c8475d880ab5d",
+          "sample_data_token": "1214f739a0d2461d93042b4b207cdae1",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884539912466,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/69cb1f6f8934b5b2286c8475d880ab5d.png",
+          "sha256": "452089cb08f87af260813e61a322f509be33aa4073d0953759a7961971221f3f"
+        },
+        {
+          "view": "front_end",
+          "id": "7a977274c9f6d9402f455405f5d58d71",
+          "sample_data_token": "0f7b29a747624982ac8642160b96334a",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531884541862460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/7a977274c9f6d9402f455405f5d58d71.png",
+          "sha256": "2b79c8464d8659ba04d567a00df0e79ad7d59daadd58f82f1dbeffe353085e08"
+        },
+        {
+          "view": "back_mid",
+          "id": "39be1945f975e113bc770a074bb4d5fe",
+          "sample_data_token": "9d2ce26e28094a55a9276bfdb89e5608",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531884539937525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/39be1945f975e113bc770a074bb4d5fe.png",
+          "sha256": "03c4da1fa1db255aac88cf75ecd9223e7105f6ec6883a63d218f11a0c3a1305e"
+        }
+      ],
+      "official_description": "Turn left, pass trucks on both sides, construction workers, sleeping construction workers, garbage, parked cars"
+    },
+    {
+      "scene": "scene-0013",
+      "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "vegetated_low_frontage",
+      "class_id": "day__weather_unverified__vegetated_low_frontage",
+      "evidence": "三张前视以绿化和低层屋顶为主；不能由此确定郊区行政位置。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "ddf50ef83d667e39bb7c5ef5663e9df7",
+          "sample_data_token": "dbc117fa47bf4f938819ced2c1cb86db",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531885352012466,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/ddf50ef83d667e39bb7c5ef5663e9df7.png",
+          "sha256": "a543baf3ad83706519a67b0fa183651c9d24423593f35e51f17bbea974bd9024"
+        },
+        {
+          "view": "front_mid",
+          "id": "bc7e020d164e113e0f1e2f28671eb8d6",
+          "sample_data_token": "26e39316816242d7b6a04eb088006f08",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531885353662460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/bc7e020d164e113e0f1e2f28671eb8d6.png",
+          "sha256": "e0db0d264d2c8a9b2842e08234a2ed3ebee22fd708ec193b795b53f019ef560b"
+        },
+        {
+          "view": "front_end",
+          "id": "b33feac07235721a4aed24d3d3473256",
+          "sample_data_token": "c2e5c56087e64b38a9fa092a8a930b1c",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531885356412463,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b33feac07235721a4aed24d3d3473256.png",
+          "sha256": "2e1b77741f5b4cb9e1853257496577a3f0238ee0f553678b8206ace2ed1f2a61"
+        },
+        {
+          "view": "back_mid",
+          "id": "14a28eb0efcacbd8dc473200a8282af1",
+          "sample_data_token": "0125475afffb4a36be73a55c1eb0d82a",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531885353787525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/14a28eb0efcacbd8dc473200a8282af1.png",
+          "sha256": "82036443e4f43c36cafdbf7bc7746d20f117e0b873bd62e75407edc1680d4485"
+        }
+      ],
+      "official_description": "Follow bus, parked cars, trash cans, parked bicycles, nature"
+    },
+    {
+      "scene": "scene-0018",
+      "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "大型楼宇附近施工、装卸区。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "02440513f46e1217dfdba6ea0429b6fc",
+          "sample_data_token": "99d734fdca904cab9e1cf0d9e86006f3",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531885795012464,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/02440513f46e1217dfdba6ea0429b6fc.png",
+          "sha256": "7bf5610e38574cedf6ee0c0b6bccaa4b253c2e8b4d2db549d8733baa7bedf1a7"
+        },
+        {
+          "view": "front_mid",
+          "id": "875a8d6e21f53f91e78dc248b88b1414",
+          "sample_data_token": "905728ce3a604fc1b5889fda75442c9f",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531885798512465,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/875a8d6e21f53f91e78dc248b88b1414.png",
+          "sha256": "9bda11c773d66f38f4189f85cb17025f3bdd6710cafa6242399539369244eb3c"
+        },
+        {
+          "view": "front_end",
+          "id": "2aa8f79983607b06e54cd69d2aa70343",
+          "sample_data_token": "657f6b02cd9a48f4b896de37e1b23fc3",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531885801912464,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/2aa8f79983607b06e54cd69d2aa70343.png",
+          "sha256": "84fc4d95a036ce011e78b273a5c000f8116aa0e62cfd3d69393d2593a9c5179e"
+        },
+        {
+          "view": "back_mid",
+          "id": "c6feb7933b6dc4f64419aeee07453f4b",
+          "sample_data_token": "6f98c9e810c54df09370642055b9f5e4",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531885798637525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/c6feb7933b6dc4f64419aeee07453f4b.png",
+          "sha256": "347f2fe6542144e8c5e9ec642da03a3e7b73238b82d3179e9a0988c826221357"
+        }
+      ],
+      "official_description": "Merge left, turn into unloading zone"
+    },
+    {
+      "scene": "scene-0019",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "高层楼宇附近转弯、树荫街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "7ecdbb5031e2c5655cd83e50b107352b",
+          "sample_data_token": "52e3188fe6b04165b312f8ed2eaf7fdd",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531885863262460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/7ecdbb5031e2c5655cd83e50b107352b.png",
+          "sha256": "245652126a2301cc265649bb9f2db4241bb4e8a3bccc703f8707f77d25c95565"
+        },
+        {
+          "view": "front_mid",
+          "id": "1b552412f488cf19a6c78d87a2d0bd1f",
+          "sample_data_token": "32001ffb2c4b415f8701f9712e345115",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531885866512461,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/1b552412f488cf19a6c78d87a2d0bd1f.png",
+          "sha256": "f15d9af55af99e82d611368ecbb37f89850b74aabb54abaa828759997191d7ad"
+        },
+        {
+          "view": "front_end",
+          "id": "bc86eb2cb775658701bd4c692e0cb361",
+          "sample_data_token": "1425da4d376c419ebbc24e5f3a552dfe",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531885870762460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/bc86eb2cb775658701bd4c692e0cb361.png",
+          "sha256": "835ca6dddf2717206ab5b13fe6c3e20014062746efc495ed917f467cb79e49d3"
+        },
+        {
+          "view": "back_mid",
+          "id": "42974912a36487b4d6c7f41e3d2aba46",
+          "sample_data_token": "848b65b0e5e74a15954f6090b8e9a39d",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531885866887542,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/42974912a36487b4d6c7f41e3d2aba46.png",
+          "sha256": "ec0f96ae6f82c44aa27bd5eb67ae539d3a563f4fb3ffb2fc3ddf4bec43073afd"
+        }
+      ],
+      "official_description": "Turn left, waiting peds, turn left"
+    },
+    {
+      "scene": "scene-0023",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "办公楼沿线道路、树木。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "55315c49b9b321ec77fb4074afa28dad",
+          "sample_data_token": "b6f72dca110345029f213be16819f72b",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886021612469,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/55315c49b9b321ec77fb4074afa28dad.png",
+          "sha256": "7ae19d0797f43b4d9b925ea91c22a9c3fe9f24bb3c0e158de524c35d2f307815"
+        },
+        {
+          "view": "front_mid",
+          "id": "3e8d7e18f38de7cea5393d0eb086c336",
+          "sample_data_token": "ecee937eebab4e969b449faf8a0233b1",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886025412468,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/3e8d7e18f38de7cea5393d0eb086c336.png",
+          "sha256": "99066fbe28214d4f593e8781d1c6641f6a84306ebafa75c25fdead0667f39aa6"
+        },
+        {
+          "view": "front_end",
+          "id": "b53c1069681d018c5b8217b676445fef",
+          "sample_data_token": "06f4be4e70514ae0ae6432d0db0e5a39",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886026162460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b53c1069681d018c5b8217b676445fef.png",
+          "sha256": "15f3a7990285612acf018893d5b4d553e1c64cb4e7e0f036e617a60c1bbca03b"
+        },
+        {
+          "view": "back_mid",
+          "id": "a9f04bd8e9c4463b82bf5a2449c4051a",
+          "sample_data_token": "8308a8ee653c4fae86b0508f94ce284d",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531886025687533,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/a9f04bd8e9c4463b82bf5a2449c4051a.png",
+          "sha256": "5a32727852347eb8cf501a8300b2c6904fa68f12bf4f86b85c76ae1e3770755b"
+        }
+      ],
+      "official_description": "Overtake parked car, bus turning, motorcycle"
+    },
+    {
+      "scene": "scene-0029",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "建筑之间的信号灯路口。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "eb3d5db8f3d70fd34c635b54c64ae845",
+          "sample_data_token": "4cdf4a237eec493cbb920f472260c956",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886176512469,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/eb3d5db8f3d70fd34c635b54c64ae845.png",
+          "sha256": "c1aeda4aa6dd4ff6537f51dbcedfd02fb64928461b2d449b120e320c8098e706"
+        },
+        {
+          "view": "front_mid",
+          "id": "e0a2044e758b181de21c12cd22dce0db",
+          "sample_data_token": "24cbf8dfce5049b1ae47d64824b61261",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886177112478,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/e0a2044e758b181de21c12cd22dce0db.png",
+          "sha256": "4d53b2a1394318b5ccac0d18c68935f58492153bcfcbe5e43ddf9be683db2019"
+        },
+        {
+          "view": "front_end",
+          "id": "14bbd9d52b3408161d7aaf9cd79e9f56",
+          "sample_data_token": "6ccc10cc6c0a413e993803e0fa7a192b",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886177662460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/14bbd9d52b3408161d7aaf9cd79e9f56.png",
+          "sha256": "cf5faa0fdbf8607adceb3e24e79036ed97ff6a980bfc5347d13565192e859dbf"
+        },
+        {
+          "view": "back_mid",
+          "id": "931443c4ab017b219581237c9173f06d",
+          "sample_data_token": "3d7895e4c1a242a1823e61ea82473c09",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531886177137525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/931443c4ab017b219581237c9173f06d.png",
+          "sha256": "d4689b6916b85a3ee47d6116ca083ebd00d0e75a4362d153a02567cd85818d16"
+        }
+      ],
+      "official_description": "Waiting, peds crossing intersection"
+    },
+    {
+      "scene": "scene-0030",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "mixed_vegetation_built",
+      "class_id": "day__weather_unverified__mixed_vegetation_built",
+      "evidence": "前视主要是树木和开敞路口，后视为楼宇街道；保留混合类。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "5c90e5803d69b54e88723f321a639d01",
+          "sample_data_token": "4aa3fbeca32f4a35b942d9c23333f1e3",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886211262460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/5c90e5803d69b54e88723f321a639d01.png",
+          "sha256": "5b4ba0206df7caca048ae9e842208b8a6931f7534655a38c133116ae62a66c84"
+        },
+        {
+          "view": "front_mid",
+          "id": "03ea14cf8b0e70ef972af16dd059ddde",
+          "sample_data_token": "3569f1c1fd654abc9d1fda4ac522d8bd",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886213412468,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/03ea14cf8b0e70ef972af16dd059ddde.png",
+          "sha256": "d357669f1d5db7dd9a01bbc7ab5df910439191df720771a0be8406fe58b628ed"
+        },
+        {
+          "view": "front_end",
+          "id": "6cb691ff535ad61b580a2cd0a68725a7",
+          "sample_data_token": "6664e0b1e79144a5a1b9d0bd698e0c34",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886216262460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/6cb691ff535ad61b580a2cd0a68725a7.png",
+          "sha256": "5682efac18a21bc5e6d276805fa0c2d519fb950534abd6cde0b416f5975d0ab0"
+        },
+        {
+          "view": "back_mid",
+          "id": "b331a0cc81dc1ad5aa095e3e2175010c",
+          "sample_data_token": "af5e03f7a18345698430909604c70564",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531886213537525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b331a0cc81dc1ad5aa095e3e2175010c.png",
+          "sha256": "20625c7f9b84de292c52d8a7a1c67ebce02498e093d38b181a9f9ef002cf59cc"
+        }
+      ],
+      "official_description": "Two parked motorcycles, overtake"
+    },
+    {
+      "scene": "scene-0031",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "mixed_vegetation_built",
+      "class_id": "day__weather_unverified__mixed_vegetation_built",
+      "evidence": "前视绿化/施工和建筑边缘，后视高层街道；保留混合类。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "e44a2dbd802ff1d2c37279925441c6e2",
+          "sample_data_token": "ff1382fd7ae246688ba6b507bd4512d2",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886229612466,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/e44a2dbd802ff1d2c37279925441c6e2.png",
+          "sha256": "10af1e6b528d838e0a95d6efd81f8c5bee645e40135218730a2b9e87d14c8d72"
+        },
+        {
+          "view": "front_mid",
+          "id": "4a61e400c2991fab552c42829aacfef3",
+          "sample_data_token": "f7b2b49b49e64ff0bfa70176223ee9e7",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886231012464,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/4a61e400c2991fab552c42829aacfef3.png",
+          "sha256": "3e0d6f6202fb662acfafa45da7351d7e2f0a82716e85f6b83cebc4199e555359"
+        },
+        {
+          "view": "front_end",
+          "id": "8932362d425cad961e0ecc7d855f5011",
+          "sample_data_token": "70980dbcbe9d4e27b7248ea0beb9b83e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1531886232162460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/8932362d425cad961e0ecc7d855f5011.png",
+          "sha256": "49250bbc92fe18f84e4c2ddf4b55a560cc68f672f735d7826be421d548c51ce4"
+        },
+        {
+          "view": "back_mid",
+          "id": "073768477d6f57a5fc3c8e1bc2897af1",
+          "sample_data_token": "cad0d003476d4267ab8f461b1064449e",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1531886230937525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/073768477d6f57a5fc3c8e1bc2897af1.png",
+          "sha256": "9c980d34f5292716b2ac59388225e1614fbac5241d1d2b5fd3869bd338c9e674"
+        }
+      ],
+      "official_description": "Construction, workers sitting on grass, garbage"
+    },
+    {
+      "scene": "scene-0041",
+      "log_token": "d7fd2bb9696d43af901326664e42340b",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "大型建筑附近路口；后视较开敞，整体仍处于建成街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "a33ca350f1369465f329a9153c1c9442",
+          "sample_data_token": "a62e972ce5df4cef933c347cbd18013b",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532401504362460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/a33ca350f1369465f329a9153c1c9442.png",
+          "sha256": "de590ae111730cb45c8c2496a57894869baf009d3fd033559bbc767acdad8b94"
+        },
+        {
+          "view": "front_mid",
+          "id": "a9f0c8234b4f33226ae8d8cc453997ad",
+          "sample_data_token": "c6a5491916474fa8aefe1112f2adc544",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532401507662460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/a9f0c8234b4f33226ae8d8cc453997ad.png",
+          "sha256": "a2f3ecce6974344a6719ce76f92fd9e88e7a68968da81a969ae5a8c068768986"
+        },
+        {
+          "view": "front_end",
+          "id": "d3bed6ca8f4512193916802f5a923984",
+          "sample_data_token": "22b0e22e4d0640f9b2e19419f0b1f3b9",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532401509762460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/d3bed6ca8f4512193916802f5a923984.png",
+          "sha256": "1fb6b955061cab9e7f27408fc9d277190216460bf595001b9dd2fd94bc612a14"
+        },
+        {
+          "view": "back_mid",
+          "id": "8c88812730598fcbef3e7e86d545d308",
+          "sample_data_token": "68b6da9a241b4566a16cc31778b8cdf8",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532401507787525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/8c88812730598fcbef3e7e86d545d308.png",
+          "sha256": "edb2bdf9d116942750b3e9072a228e76d1004a000e6d58044b6a2993f6d93bab"
+        }
+      ],
+      "official_description": "Turn left, arrive at busy intersection, red light"
+    },
+    {
+      "scene": "scene-0043",
+      "log_token": "d7fd2bb9696d43af901326664e42340b",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "高层建筑之间的繁忙路口。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "115790d45b3b214ca8b9e08101d807e2",
+          "sample_data_token": "e6797489f8af4e25ac70111cc839be4e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532401620612460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/115790d45b3b214ca8b9e08101d807e2.png",
+          "sha256": "a06463619221388b4bbf4fbc62551e368ccd705040f37f0ebd9a982a1d1cb230"
+        },
+        {
+          "view": "front_mid",
+          "id": "b80bfcaa0cda99d081a3d2df27ea0204",
+          "sample_data_token": "3e8cfcfefb6644a597f8ff47f2a78f08",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532401623412460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b80bfcaa0cda99d081a3d2df27ea0204.png",
+          "sha256": "d85d7b0bf6e252fa587b19eee234fe9db0b7ba53000c4da935ed21204b147e80"
+        },
+        {
+          "view": "front_end",
+          "id": "39cee61a70eb257c3e237b86b9e47a9c",
+          "sample_data_token": "339e41cc73154eac83d92a327b5dec1e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532401624112460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/39cee61a70eb257c3e237b86b9e47a9c.png",
+          "sha256": "0ef763bee74cc7ed8a501a35d00299996586a1d333af0a3ffa90165b98229ada"
+        },
+        {
+          "view": "back_mid",
+          "id": "18529fe9b473ff5c81a4a9a6f7e591af",
+          "sample_data_token": "00f850c642254dc496e675e7927d7ca2",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532401623537525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/18529fe9b473ff5c81a4a9a6f7e591af.png",
+          "sha256": "4f87b73b7295a1fac4a1b3ef892dfbfb9a1cd4e16fe4b66d473518676a9edb5e"
+        }
+      ],
+      "official_description": "Busy intersection, oncoming traffic, construction zone on the left"
+    },
+    {
+      "scene": "scene-0045",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "楼宇间停车通道与天桥。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "ab669dd697b472c131f1f76bcaf2a5ef",
+          "sample_data_token": "7dba97e5cdfe4f66ad8faaf78846c8f1",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402002412460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/ab669dd697b472c131f1f76bcaf2a5ef.png",
+          "sha256": "6ab16d1eece5d06b4ed023f6088c259e2048cd1230d06a110e8f8e1fba99aeb7"
+        },
+        {
+          "view": "front_mid",
+          "id": "889d0d789bc29066670453308d23f06f",
+          "sample_data_token": "1c10a8287e4a47f89dd2a8883bfe761f",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402004412460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/889d0d789bc29066670453308d23f06f.png",
+          "sha256": "a9ff83c5bae1580d2d77019d9c97b39112295add31a41864fdf4d5a8bef184d2"
+        },
+        {
+          "view": "front_end",
+          "id": "4647daf54bdc33fca424437e0f79af3e",
+          "sample_data_token": "3289e051dca343b5aabf3a84d63ecd9e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402006912460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/4647daf54bdc33fca424437e0f79af3e.png",
+          "sha256": "056856a40332afd1d350f6607f85fe57a4ca937661933de1c8a228ea2ba4475f"
+        },
+        {
+          "view": "back_mid",
+          "id": "19f64af28c6b03463d9e1bd8eef20020",
+          "sample_data_token": "2407bd94c5b44beb9248d91ca4aab75c",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532402004387525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/19f64af28c6b03463d9e1bd8eef20020.png",
+          "sha256": "f82700222b3116f1070bd219311f787410fcdd5399e50bc44098fcca121faedc"
+        }
+      ],
+      "official_description": "Full parking lot, peds, exiting from car park"
+    },
+    {
+      "scene": "scene-0046",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "高层建筑间路口，施工围挡。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "3e622ddae504aa8d46f0ee70b22a6b21",
+          "sample_data_token": "5e435e53c73c4ba681bcd58dd6827084",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402042262460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/3e622ddae504aa8d46f0ee70b22a6b21.png",
+          "sha256": "8535c2ea00b9b0890b6a05e574101e43aa17f087b0183c40c089c14bbcdc0fda"
+        },
+        {
+          "view": "front_mid",
+          "id": "157d1d88e529f9bcc80db24eda679506",
+          "sample_data_token": "8ba8edcebaed4a6584a2064f522776fb",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402054662460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/157d1d88e529f9bcc80db24eda679506.png",
+          "sha256": "a61fad841f24f8a712fb3a5785101e9fa2c9462e245d9bb5de9dfbcfcbe19e8e"
+        },
+        {
+          "view": "front_end",
+          "id": "bf89fd542e036ac65293556900000b42",
+          "sample_data_token": "dfd0a073ae844b31834a2bef9698f3a2",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402056912460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/bf89fd542e036ac65293556900000b42.png",
+          "sha256": "21af51caf47ba8fdde29edce6e7a7d8a804c8f5f7dbe6ac80065fc14df0b1e00"
+        },
+        {
+          "view": "back_mid",
+          "id": "bc1f01245724dc9e9ae85281ac1f6c2b",
+          "sample_data_token": "17ba27fdc89246b7a9934042506b76eb",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532402054687525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/bc1f01245724dc9e9ae85281ac1f6c2b.png",
+          "sha256": "f6be895b8dbc8cc6136887dbe5a4de64df2594d9f9092a9cc2f8ba895c1ef7b3"
+        }
+      ],
+      "official_description": "Busy intersection, ped crossing, waiting for traffic light, construction zone on the left"
+    },
+    {
+      "scene": "scene-0047",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "高层办公楼、树荫与路口。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "d313d3b031fbb2ddbaa29868ce6b8ba7",
+          "sample_data_token": "049f0c4abd634805b60deff7fbf59539",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402133612460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/d313d3b031fbb2ddbaa29868ce6b8ba7.png",
+          "sha256": "b3e0716c98fff0e32dde838a28ecb1dd0fac1d9c71698b7017ef9936ee007389"
+        },
+        {
+          "view": "front_mid",
+          "id": "86956b038116a141b883400f43edbbb1",
+          "sample_data_token": "cbb30393dd184b528f9132e4e133fbcb",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402143112460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/86956b038116a141b883400f43edbbb1.png",
+          "sha256": "0a840df56ad897f20f8c20a78cbead8c49fe4934691d88ed30fdbbe6b6e1597d"
+        },
+        {
+          "view": "front_end",
+          "id": "0d0d549e10dee4b37994575e1682bc09",
+          "sample_data_token": "c8e64353327f4e5ea06460f036eeb93e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402152412460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/0d0d549e10dee4b37994575e1682bc09.png",
+          "sha256": "796302ba43207325d03eea3bc4ece3fa2ccb51397bfd1dd625117bbf5dd5ce36"
+        },
+        {
+          "view": "back_mid",
+          "id": "55dde575927dcefc663d93e0b6ae8e47",
+          "sample_data_token": "5c395d273f384012b50e392fd4061918",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532402143287525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/55dde575927dcefc663d93e0b6ae8e47.png",
+          "sha256": "22b5628c3fea7cc374f9430a811749806ae6998af1c1b1de0b23e5286be2b069"
+        }
+      ],
+      "official_description": "Construction workers close to road, vehicle turn out, cross intersection"
+    },
+    {
+      "scene": "scene-0048",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "树荫施工道路，背景和后视有办公楼；不推断郊区。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "8992abbceada47009ca99dadacfa7ec4",
+          "sample_data_token": "f95ce94346d74bb388dbcaa186eece0f",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402157112460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/8992abbceada47009ca99dadacfa7ec4.png",
+          "sha256": "64901a121c8ccb816bd8458de8d68c69d82c7eddc1a1ca75a0a66ca73738ab6f"
+        },
+        {
+          "view": "front_mid",
+          "id": "c737d2f5d35fa34b88336a3becdbc52d",
+          "sample_data_token": "82082d86ff7d497d9558be13d02175bb",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402157412460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/c737d2f5d35fa34b88336a3becdbc52d.png",
+          "sha256": "114a28f9877a911fc38923277ba6190aea03613aca61f72c82e0092b7dbd402c"
+        },
+        {
+          "view": "front_end",
+          "id": "f00d2f8a295d821c028b4da127be967e",
+          "sample_data_token": "f873ebb6c3d142ec9a41cea48737b688",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402157762460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f00d2f8a295d821c028b4da127be967e.png",
+          "sha256": "dbed2865e91cf27763c15855cd7151dbc2c73a6b4854c48a10200db8cb00fc34"
+        },
+        {
+          "view": "back_mid",
+          "id": "b8edce83e60945a9fa3907c83b58fa86",
+          "sample_data_token": "365fdff320824438a00565f5d7b98777",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532402157537525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b8edce83e60945a9fa3907c83b58fa86.png",
+          "sha256": "36cf57c5a0b596500ec156adfeb1c7246cba7930d8c263a137a39bc486fbe207"
+        }
+      ],
+      "official_description": "Construction, narrow road, construction workers, heavy construction vehicles, right turn"
+    },
+    {
+      "scene": "scene-0052",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "vegetated_low_frontage",
+      "class_id": "day__weather_unverified__vegetated_low_frontage",
+      "evidence": "各视图以树木绿地、道路和停靠车为主；不推断郊区。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "f4ab7e42b62327ec82eace4bf4be466d",
+          "sample_data_token": "5386b08ceaa1441a978f4e0870749263",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402337112460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f4ab7e42b62327ec82eace4bf4be466d.png",
+          "sha256": "e39ac95f14e00e58d30cece4dc752a6084b54cf9077280205c2cb9ac703417ec"
+        },
+        {
+          "view": "front_mid",
+          "id": "1369ce0279818e27aaf32f4a6d8e67bb",
+          "sample_data_token": "d54c0edc557b4592bf79e32afd405b94",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402343612460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/1369ce0279818e27aaf32f4a6d8e67bb.png",
+          "sha256": "4c6d11d3a61e5088a4475ae75a83113a422b9ab334a9091f63cb57ab71375e70"
+        },
+        {
+          "view": "front_end",
+          "id": "5306f78f66c0428d7e41729a834aa522",
+          "sample_data_token": "60e97d25841b465bafe6f62d3abb818c",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402345162460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/5306f78f66c0428d7e41729a834aa522.png",
+          "sha256": "13094ca1a1d0462c6632f91295457194349c27cb91d9de640c8b0bfa682c9823"
+        },
+        {
+          "view": "back_mid",
+          "id": "f261c3ef19b89686e9af0784b433d8a2",
+          "sample_data_token": "f704666dadd443d5a1d82c444d1e43f6",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532402343637525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f261c3ef19b89686e9af0784b433d8a2.png",
+          "sha256": "ce22ba9611c3122180cb63495bd278758666ea42c8482303a2a57938183c8bab"
+        }
+      ],
+      "official_description": "Oncoming car in the same lane, overtake parked car, turn left"
+    },
+    {
+      "scene": "scene-0060",
+      "log_token": "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "办公楼沿线树荫路口。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "73db59d44e5203bec5a4f644d79eae11",
+          "sample_data_token": "e77919a60a2c4b57b9df46b5faa10727",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402892662460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/73db59d44e5203bec5a4f644d79eae11.png",
+          "sha256": "b51914453032a27f422ba5f1323758c8cb0f9b3a956f5eac4f247e57379ddf32"
+        },
+        {
+          "view": "front_mid",
+          "id": "66aec4bd3dc923648dea38e08d670ca1",
+          "sample_data_token": "4b5362db707842e9bad6571e3873f5a5",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402893762460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/66aec4bd3dc923648dea38e08d670ca1.png",
+          "sha256": "c1e7f2126d6990101e45f5e55f378dff5fb8db60cea5230db13f341acdd29ec6"
+        },
+        {
+          "view": "front_end",
+          "id": "036082ba5887655970c490eb121c6da4",
+          "sample_data_token": "c7e6bbf4b323424a930dfc40baee8ad3",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402894912460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/036082ba5887655970c490eb121c6da4.png",
+          "sha256": "91a503118ae6871fa338de5831d825f4f01cb873185299a4b2b697af5f99bc5c"
+        },
+        {
+          "view": "back_mid",
+          "id": "4ef1aa5909ac5517803812490d223860",
+          "sample_data_token": "4f2559e2efec472e8a54db9ce96ee087",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532402893637546,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/4ef1aa5909ac5517803812490d223860.png",
+          "sha256": "5861f4b1f0b2587a1e37bdc13cda4d5b3d10e6e954f187f4cf58a52667edbe6b"
+        }
+      ],
+      "official_description": "Wait at intersection, bike on sidewalk, worker blowing leaves, bicycle crossing"
+    },
+    {
+      "scene": "scene-0061",
+      "log_token": "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "大型办公建筑旁施工道路。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "a41f2a333481bc90186bc08c8f751299",
+          "sample_data_token": "852a938d4d40465d87eb93f005fedf10",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402937512460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/a41f2a333481bc90186bc08c8f751299.png",
+          "sha256": "fdeec8aeb22d35b759e8d68855d635592b42ffcd8f91f2778bb2893e18b71cf5"
+        },
+        {
+          "view": "front_mid",
+          "id": "eb7be1c48f4e1ce9cd070915f80484d7",
+          "sample_data_token": "6bd85a6773944798ae0be117d40d4fdc",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402941262460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/eb7be1c48f4e1ce9cd070915f80484d7.png",
+          "sha256": "e9ca2aff832fa9639f96cac39ce2a476e73a12b45c16f9dc8c53c011e81ca629"
+        },
+        {
+          "view": "front_end",
+          "id": "bc3479662321853a6c9722136051a1f9",
+          "sample_data_token": "d4d617181a39431bb8a4dbd943549647",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532402945912460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/bc3479662321853a6c9722136051a1f9.png",
+          "sha256": "320fb9447338f0399d950762da79379540f8b05ecb9341fd3e27be23d4878961"
+        },
+        {
+          "view": "back_mid",
+          "id": "2f26a296b65047292f81b4a0da4f1217",
+          "sample_data_token": "43a835caf3f7402daa6b46cbbc063d69",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532402941387525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/2f26a296b65047292f81b4a0da4f1217.png",
+          "sha256": "04faa0f16c05c93144a7e10b2932356e5fdb8e147510c6197d1a1d328c934c89"
+        }
+      ],
+      "official_description": "Parked truck, construction, intersection, turn left, following a van"
+    },
+    {
+      "scene": "scene-0062",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "多层砖石建筑、连廊和街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "2357920ccb8a3c2a0844151d165705f2",
+          "sample_data_token": "56c4ae3a0c5c45adad2e28e23c69bdfe",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153253912404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/2357920ccb8a3c2a0844151d165705f2.png",
+          "sha256": "05a40d8d8f91052bb1c04d8437bbfb02d4a0d3f73b8eec2ff64b0d5b2af3ed05"
+        },
+        {
+          "view": "front_mid",
+          "id": "b63db459d135aabe9119e6f81702d2ff",
+          "sample_data_token": "93ec0dbf986b419e91990c355f224221",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153254362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b63db459d135aabe9119e6f81702d2ff.png",
+          "sha256": "f5fc269c45d7119e95211357904171129d4f9f7b1a69492e19cc9f04f33a6a7c"
+        },
+        {
+          "view": "front_end",
+          "id": "65253541dc60b92407f658b774577eb9",
+          "sample_data_token": "5b23e7278b6144889b6223c9de63cf96",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153254662404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/65253541dc60b92407f658b774577eb9.png",
+          "sha256": "8d03f9cdab4fc03c897a93c2d82c4ac0258509f3f423f3f374881c33034219d0"
+        },
+        {
+          "view": "back_mid",
+          "id": "5a6670b7f19b1421dffe993dce285f97",
+          "sample_data_token": "06bfbdcaa6b14e1dba57841628c37f17",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533153254387558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/5a6670b7f19b1421dffe993dce285f97.png",
+          "sha256": "bc75372e68b738a9d5c043a5cccfe8fe46d959ad5972c55d665c62f56c0194a5"
+        }
+      ],
+      "official_description": "Change lane, parked cars, overhead walkways"
+    },
+    {
+      "scene": "scene-0064",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "open_industrial_service",
+      "class_id": "day__weather_unverified__open_industrial_service",
+      "evidence": "停车场、仓储式建筑和开敞服务道路。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "73fb825d7f7602ba19dfc6c533ca94c4",
+          "sample_data_token": "b2d18dcf11cf4f77aa314c0baef15d33",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153295512404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/73fb825d7f7602ba19dfc6c533ca94c4.png",
+          "sha256": "67227139d676a1c9f8324ea76a080e5a1194c9b0afd5a22718e8e9330a5d7ad6"
+        },
+        {
+          "view": "front_mid",
+          "id": "22dbf3eb68f0cb51f2f3f05be48ef491",
+          "sample_data_token": "7f27d17e15d04021b2196b98a8dde999",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153300512404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/22dbf3eb68f0cb51f2f3f05be48ef491.png",
+          "sha256": "eaca7f453dae227e4d50b5430d09bb2cdfa9d712b0c69c2e44c32f96fbc6e545"
+        },
+        {
+          "view": "front_end",
+          "id": "40a2b06469730cfc1ab7a7de670aa1c5",
+          "sample_data_token": "feea9cf11c184410a4b8b7d4de78954b",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153306262404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/40a2b06469730cfc1ab7a7de670aa1c5.png",
+          "sha256": "2b041bb8019c091b706cfa140fce838b963402bb492e418a3d8e877eb3928403"
+        },
+        {
+          "view": "back_mid",
+          "id": "91069e78a59cd5651ec2d18caa116f2c",
+          "sample_data_token": "723755dd334d45069112b1a87f28c37d",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533153300287558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/91069e78a59cd5651ec2d18caa116f2c.png",
+          "sha256": "bc01bc571873edefa479cc7883afb2ffab2f0a918c165720431018851611ede4"
+        }
+      ],
+      "official_description": "Parking lots, oncoming special electrical vehicle"
+    },
+    {
+      "scene": "scene-0065",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "中层建筑沿线街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "5d4164cdd28077d1d1b33ac3184e9f34",
+          "sample_data_token": "63818b519b2048dc967d40057102fd73",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153351012404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/5d4164cdd28077d1d1b33ac3184e9f34.png",
+          "sha256": "d68a6d9040f1a8115f003a0fefa9ed11629da3b435ea72e99856fd016325b03f"
+        },
+        {
+          "view": "front_mid",
+          "id": "f4f5bf29a29144776340fbf793ea2156",
+          "sample_data_token": "a931e99c48ec474cb8637b3ee281f6a6",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153356862404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f4f5bf29a29144776340fbf793ea2156.png",
+          "sha256": "4fedc7f149064895ac6c1d992971e619607388e334680a0969a3615ef0424ef3"
+        },
+        {
+          "view": "front_end",
+          "id": "9df127abed777ae0addcecfcabf0da0e",
+          "sample_data_token": "ae2071c4e73b4fbaaa641f32d2c24449",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153362512404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/9df127abed777ae0addcecfcabf0da0e.png",
+          "sha256": "9875695da16add5b7e11b9c44196555a4b1799296badba060a369ccb72a51379"
+        },
+        {
+          "view": "back_mid",
+          "id": "83980dfaabf12ae2fb474d4964620818",
+          "sample_data_token": "0e62d8a4d536471bbebe2de64638c47b",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533153356537558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/83980dfaabf12ae2fb474d4964620818.png",
+          "sha256": "0521ed99cb0dc1df74c0876c09c30760003af462d3cf4da719f6e6794e18b037"
+        }
+      ],
+      "official_description": "Wait at intersection, truck, peds, turn right, parking lot"
+    },
+    {
+      "scene": "scene-0066",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "楼宇、施工与街道，非乡村证据。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "6b6e9399eb37d258f9293b2677fbb762",
+          "sample_data_token": "c2a5ee13ad8b4a28afb9640dbccf4365",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153403362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/6b6e9399eb37d258f9293b2677fbb762.png",
+          "sha256": "728a89a668648709f49e3da2cd3edc1245f4687a6e7cc1ce51a8f062b96d1daf"
+        },
+        {
+          "view": "front_mid",
+          "id": "aa01e0164d4775624502d4a8f8d8ca14",
+          "sample_data_token": "aae4b44446864fccb69b596b9af33b91",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153412762404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/aa01e0164d4775624502d4a8f8d8ca14.png",
+          "sha256": "d2bbaa2988150d593037027b46ca3057294c10364b4397792ae8593decf6588a"
+        },
+        {
+          "view": "front_end",
+          "id": "f947270dade95fdbd6f8a2e143134c2c",
+          "sample_data_token": "6e0ee05246cf4a8f98a47d76c2f8548a",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153422512404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f947270dade95fdbd6f8a2e143134c2c.png",
+          "sha256": "2c29f4d6ddb25a5106dc289bd662578aa65600010ce43cd4609a75f95b66756c"
+        },
+        {
+          "view": "back_mid",
+          "id": "540dd429dbe77d2043f89087096d6636",
+          "sample_data_token": "f2c951c0f64f4af5a00f0b849d3078a4",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533153412887558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/540dd429dbe77d2043f89087096d6636.png",
+          "sha256": "4d33dcc4d2cd13340cb9ae732fd0fa4d997b8d1102f68d5b7c921ff7318726b0"
+        }
+      ],
+      "official_description": "Parking lots, parked truck, construction, congestion, worker directing traffic, passing cars"
+    },
+    {
+      "scene": "scene-0067",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "楼宇沿线施工道路。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "f1ff89146410d4632e2a34507d73a1d8",
+          "sample_data_token": "dcd5cdb5a0fe4074b8c68b14cd27e834",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153430362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f1ff89146410d4632e2a34507d73a1d8.png",
+          "sha256": "a85142fad873a582ca9671945aace19d9f955a3ecbbd7ab0421eb962134c8248"
+        },
+        {
+          "view": "front_mid",
+          "id": "9ef3670a0b8a34077eef79f905590798",
+          "sample_data_token": "569e4bbca7984d8b9c3d4e238791c7ea",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153435662404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/9ef3670a0b8a34077eef79f905590798.png",
+          "sha256": "7deada148c5d5a49ee9feead473fbfa6f4e293a852e17aa1b558b82d907d5535"
+        },
+        {
+          "view": "front_end",
+          "id": "b23212bb3883b12d1d92720ef4230f1e",
+          "sample_data_token": "579e6cba10c34595962bb82cf039ea84",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153449612404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b23212bb3883b12d1d92720ef4230f1e.png",
+          "sha256": "5c7d335a50ac86deed89f07fdd13fa2d5c4c52ba7a986b4125c6ec0780d9abde"
+        },
+        {
+          "view": "back_mid",
+          "id": "5a3729a165513e1466219a9ef4b442b4",
+          "sample_data_token": "11fd69dc118a4137aa23f456b605324f",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533153435387590,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/5a3729a165513e1466219a9ef4b442b4.png",
+          "sha256": "bd23aa85795a586319c4380f375798eb9b8035ab362eab8a20f3b984bcaadc25"
+        }
+      ],
+      "official_description": "Exit construction, ped on crosswalk, construction workers, parking lot"
+    },
+    {
+      "scene": "scene-0068",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "中层建筑与十字路口。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "87378fa82515a403327758c62acd838a",
+          "sample_data_token": "1a4e133173f74977a243c0cab0e99e57",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153460112404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/87378fa82515a403327758c62acd838a.png",
+          "sha256": "93c40555d86495b6a78d2e1e30b01bfc8cfe29a6113048158f24e45058b40e4c"
+        },
+        {
+          "view": "front_mid",
+          "id": "9f518d992c417e41fef7ce54dc4c4c02",
+          "sample_data_token": "634bd4d02e0c4e718e5805497550995d",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153467112404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/9f518d992c417e41fef7ce54dc4c4c02.png",
+          "sha256": "ea65be14737ab4f613faffebd5a3532293077233bc51e036aee8bdd74063ece6"
+        },
+        {
+          "view": "front_end",
+          "id": "3bc06bac914c2db9bcd15f64a78b2b5f",
+          "sample_data_token": "80dc6b45d34c4bf5aeffd75a0955daff",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153476512404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/3bc06bac914c2db9bcd15f64a78b2b5f.png",
+          "sha256": "94efee67727ec0821e8673b8b7254b542217c724423703b4049be64df7d27a45"
+        },
+        {
+          "view": "back_mid",
+          "id": "480000cca306643df7a8cc7c429b1deb",
+          "sample_data_token": "05ca12061ec747b093602010e5a199da",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533153467037558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/480000cca306643df7a8cc7c429b1deb.png",
+          "sha256": "e5615c6c2c009dd9aefd3afbb1f0155f5381ac1bcf8890e9605a4948e91af5b3"
+        }
+      ],
+      "official_description": "Two turning trucks, wait, turn left"
+    },
+    {
+      "scene": "scene-0070",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "中层建筑沿线街道；转弯后局部较开敞。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "0975e9f701b0e33f96cf153c26df28bb",
+          "sample_data_token": "ff6a26fd8b034c7ea5ab19ee69067bcf",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153516112404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/0975e9f701b0e33f96cf153c26df28bb.png",
+          "sha256": "b202d5cccbaa96c57db4f6f39c3ec6eac317a5b9f3ededa231db9c433dd20157"
+        },
+        {
+          "view": "front_mid",
+          "id": "62b9bd82a44fb71a0d9782cb54e4a3cf",
+          "sample_data_token": "ee0ff56f0128469d877611f2d0ca7d0d",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153519362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/62b9bd82a44fb71a0d9782cb54e4a3cf.png",
+          "sha256": "762d2403ab063097679f542241d279e3da808ba482885efe8b742797f6358e32"
+        },
+        {
+          "view": "front_end",
+          "id": "3889c1a117b06dba63c128b9104f7c5a",
+          "sample_data_token": "d9203613fcc44e0e87dea616422fad3e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153531762404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/3889c1a117b06dba63c128b9104f7c5a.png",
+          "sha256": "3d226bcde7a8088619074d4e7e02e8d0f80906f5cb44fc4d602789aaf04c7333"
+        },
+        {
+          "view": "back_mid",
+          "id": "a505d416bb6cc1d39a26371feca79624",
+          "sample_data_token": "5b11d93c03ad4d53b428279e55237fd2",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533153519637558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/a505d416bb6cc1d39a26371feca79624.png",
+          "sha256": "9d06bc842d3d19e21cbf2b587aadaeed3172054003238a41756432ac2d720e6c"
+        }
+      ],
+      "official_description": "Peds, ped with bag, bus stop, parking lot, turn right, follow cyclist, trailers, turn left"
+    },
+    {
+      "scene": "scene-0073",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "多层建筑间路口，后视开敞；保留建成街道上下文。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "f788e34f9fe4389dd1ee727b8556d5c2",
+          "sample_data_token": "075cda73607c4fb4962358b2bf0df823",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153687762404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f788e34f9fe4389dd1ee727b8556d5c2.png",
+          "sha256": "a47c521eccb6addee5ecae0c863f2c1e7d2bcea305f99d54c993188279ba7930"
+        },
+        {
+          "view": "front_mid",
+          "id": "a01130e8666d35d7a5dd0e7463b8ce0a",
+          "sample_data_token": "43c475d1fc2b4673973e7e86a6c7ad36",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153688862404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/a01130e8666d35d7a5dd0e7463b8ce0a.png",
+          "sha256": "70b220bc80049335fe85541e6d141c0ef2b76de2dfeb85c12a106c0ccb5cd2b3"
+        },
+        {
+          "view": "front_end",
+          "id": "f41e41f1df780daf24de288c26951ed0",
+          "sample_data_token": "0573ef934fa74a3a969cde3d902f2f61",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533153689662404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f41e41f1df780daf24de288c26951ed0.png",
+          "sha256": "c2bf7d703f9979a1443523972e0039b423cd783873da457555cba44c94bce900"
+        },
+        {
+          "view": "back_mid",
+          "id": "c503685dd303517f82201a437771883c",
+          "sample_data_token": "8376ccb54ba743ef9715eec178cb8535",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533153688787558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/c503685dd303517f82201a437771883c.png",
+          "sha256": "137e8137e2d1bdb5806a1b73058204fbc316af0f7d345f4e344bc20ec56e22a0"
+        }
+      ],
+      "official_description": "Parked scooter, flock of pigeons, person sitting on top of bench, two trucks passing, turn right"
+    },
+    {
+      "scene": "scene-0103",
+      "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "连续砖石楼宇街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "784d50bf85bb9693a4c1341df8b550a9",
+          "sample_data_token": "387723be2040413cb41810dda96bb426",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533151606762404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/784d50bf85bb9693a4c1341df8b550a9.png",
+          "sha256": "612e9f54965505e5d147a3ba36b6e49401348a45cb6497cec17df3acfc6f4bdf"
+        },
+        {
+          "view": "front_mid",
+          "id": "54a8adef8889f3c8396bdc5d10986bef",
+          "sample_data_token": "d0cc04478549462bafcbeae471881c7d",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533151615612404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/54a8adef8889f3c8396bdc5d10986bef.png",
+          "sha256": "4f3e5adf396522191ab49437e36a628694ae4df32c56f47fa0026344b9e58712"
+        },
+        {
+          "view": "front_end",
+          "id": "2d3ecb147a5e3caa19e93db19ca19252",
+          "sample_data_token": "1afba7064f794174a68582db8e099c80",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533151622912404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/2d3ecb147a5e3caa19e93db19ca19252.png",
+          "sha256": "cf9678be427eae067d9d6149181dea1c688bf141e3af7aed488786c18053600d"
+        },
+        {
+          "view": "back_mid",
+          "id": "bb3df37cb98d851b1a77e592673cb055",
+          "sample_data_token": "ec314682ac8c43f4866a39c08fa908a1",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533151615637558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/bb3df37cb98d851b1a77e592673cb055.png",
+          "sha256": "2e2ca20fcc21eccc77979fde11977dcdc61e52a2319179592fb3b43df9a0bb77"
+        }
+      ],
+      "official_description": "Many peds right, wait for turning car, long bike rack left, cyclist"
+    },
+    {
+      "scene": "scene-0133",
+      "log_token": "343d984344e440c7952d1e403b572b2a",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "多层建筑之间的停车通道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "2df746d7979efb3b9e2f5483ec22a903",
+          "sample_data_token": "1730b5ed3bac474fbdb61d0d329b9f8c",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533112992762460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/2df746d7979efb3b9e2f5483ec22a903.png",
+          "sha256": "19b39c9e64381fd5773356338386c1b21116bd34003b5030ccc2fcc6bdea7ef0"
+        },
+        {
+          "view": "front_mid",
+          "id": "856c27b2818f219a1aa07d8b9f8c5bdb",
+          "sample_data_token": "787de95d5a07483bbdc92e2a4c7180f6",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533112994512460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/856c27b2818f219a1aa07d8b9f8c5bdb.png",
+          "sha256": "b96644b25e27c84f338b1c5b3f198182b1b188753a3f19926e20a24e78f2e54e"
+        },
+        {
+          "view": "front_end",
+          "id": "ca696f1028d26eb6d8222b6cf9777a8c",
+          "sample_data_token": "2c03c870df304619bfcdc10c13dcc756",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533112998512460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/ca696f1028d26eb6d8222b6cf9777a8c.png",
+          "sha256": "5208e350392967a3166356618a61bf68057a4e5c6eb33381de7951cc790557e0"
+        },
+        {
+          "view": "back_mid",
+          "id": "794329d68bbff117479b284b2cc58e8d",
+          "sample_data_token": "ad75ff7c227242f3a780a6e29184d651",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533112994537525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/794329d68bbff117479b284b2cc58e8d.png",
+          "sha256": "3cb4b0aac83e03e3b8f192df6287fda0a152e7ac7089b0944722aeb88bdc35c9"
+        }
+      ],
+      "official_description": "Drive through parking lot, stopped bus, parked scooters, parked motorcycles, peds, parked trucks, approach barrier"
+    },
+    {
+      "scene": "scene-0159",
+      "log_token": "d0450edaed4a46f898403f45fa9e5f0d",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "高层办公建筑附近道路和施工区域。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "f95b23e454a9fa12f6ef647cc5a0cb55",
+          "sample_data_token": "bdd4ca9a76944d8da88c33201eadd755",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533115190262460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f95b23e454a9fa12f6ef647cc5a0cb55.png",
+          "sha256": "df80ea20d55cc82184b23b9df5c71bb0decbe7392cd63895b4f2758f059b14e0"
+        },
+        {
+          "view": "front_mid",
+          "id": "7eec8ab6f8c1dc9f28276bcbff08e03b",
+          "sample_data_token": "2c969498f5b74bd58436c613cf3d530b",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533115192862460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/7eec8ab6f8c1dc9f28276bcbff08e03b.png",
+          "sha256": "7efb1782777bd58d679c1f04f88da84891ca082fdca7d6747ab0d2838df7741a"
+        },
+        {
+          "view": "front_end",
+          "id": "b86a7c90b54cb0bef0b2d204176bc50c",
+          "sample_data_token": "cf0c95928a2b4020a2ffaeba2ec54f27",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533115196162460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b86a7c90b54cb0bef0b2d204176bc50c.png",
+          "sha256": "c655c294d1f6d7c6ed0fac80cea1cb41f1ca7d32e3b5626b605351ca44080dab"
+        },
+        {
+          "view": "back_mid",
+          "id": "91ce825b133f3123870bcb4b699f3b3b",
+          "sample_data_token": "70a0256bbfd345e0a98db7876326aa96",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533115192937525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/91ce825b133f3123870bcb4b699f3b3b.png",
+          "sha256": "7dd3922931a32b1907a51a08ea8b460664b690b1105d294e0de0b1921d3abedf"
+        }
+      ],
+      "official_description": "Peds crossing crosswalk, barrier being pushed across crosswalk, turn left, peds"
+    },
+    {
+      "scene": "scene-0220",
+      "log_token": "3313a6a85b264e4c86ee44d6e6329cf3",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "多层建筑间十字路口。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "3c122c40c9a2c7782360a6b2434e9036",
+          "sample_data_token": "1eb014a75c7c4070b1a4c9a72f2579c3",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532707826862404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/3c122c40c9a2c7782360a6b2434e9036.png",
+          "sha256": "5dd1ba3152d245e7422554d54f3238e3f3699ce038c4b6bb76a582ee91a44e6f"
+        },
+        {
+          "view": "front_mid",
+          "id": "1a9e0f155dbd8ba943230d6a96c4eba9",
+          "sample_data_token": "8d98c7540689404d90404f47847592f1",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532707829512404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/1a9e0f155dbd8ba943230d6a96c4eba9.png",
+          "sha256": "67271758da6ba364195311685ddf2278dc636511a15c8dd8d547a646bf5152c2"
+        },
+        {
+          "view": "front_end",
+          "id": "537801c64b8359f57c2b3dde9cf2c627",
+          "sample_data_token": "6a4f3689ae5b4097bc1e41cdff3b0991",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532707830262404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/537801c64b8359f57c2b3dde9cf2c627.png",
+          "sha256": "32073bbe5b7c0308420094516a154ab10db8903f180ec84b52264f520d6f8f8d"
+        },
+        {
+          "view": "back_mid",
+          "id": "e3d23b39fefc97c0717c2ef904e86411",
+          "sample_data_token": "f42e0496b1f54e2db1a9422a766c43ed",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532707827787558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/e3d23b39fefc97c0717c2ef904e86411.png",
+          "sha256": "9d195ef0aa42636c4405a23357625fda7155d3e22eb6818b020ea15a3fb1eef8"
+        }
+      ],
+      "official_description": "Parking lot, parked bikes in bike rack, peds"
+    },
+    {
+      "scene": "scene-0225",
+      "log_token": "3313a6a85b264e4c86ee44d6e6329cf3",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "open_industrial_service",
+      "class_id": "day__weather_unverified__open_industrial_service",
+      "evidence": "宽阔交叉口、货车/集装箱和停车服务空间，建筑退让较大。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "4b5c40c74bbcba38ab53d25346534c18",
+          "sample_data_token": "5ec2f024c98c4cd18f81814a013f5446",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532707975362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/4b5c40c74bbcba38ab53d25346534c18.png",
+          "sha256": "6d9e2e8f3294caee549154f2bed657200f1adb25b01cd7d34c007ddb6871978b"
+        },
+        {
+          "view": "front_mid",
+          "id": "5d4afce088444bbf012edb68eacb5fb5",
+          "sample_data_token": "2f548796dfe5411787652a8e5785ba99",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532707977362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/5d4afce088444bbf012edb68eacb5fb5.png",
+          "sha256": "0bc786d639a19f437a38af84872ee8fc2fa9b4b31de6cd9da903c080cd9d6557"
+        },
+        {
+          "view": "front_end",
+          "id": "61eab82998faeea72c70ad8f56d1206b",
+          "sample_data_token": "0da2af73690646b0a46ae320f0c725bf",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532707979362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/61eab82998faeea72c70ad8f56d1206b.png",
+          "sha256": "afd98570a9ea7ca6b254885e144a302778a70679717257cf606a1b6b0c678fd5"
+        },
+        {
+          "view": "back_mid",
+          "id": "0ee755bf4a3318dab462b85eaf23d576",
+          "sample_data_token": "1ccd2a3827bd4f40ae44762a2327a18c",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532707977387558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/0ee755bf4a3318dab462b85eaf23d576.png",
+          "sha256": "9d01e79ae8005bf01be32cea1bf43053b40b4e534624c8715d290f5629a86aaa"
+        }
+      ],
+      "official_description": "Wait at intersection, construction, peds crossing crosswalk, turn right, parking lot"
+    },
+    {
+      "scene": "scene-0238",
+      "log_token": "3313a6a85b264e4c86ee44d6e6329cf3",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "连续城市楼宇之间的路口。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "0065aa062679e476e3db44ec73bd3c80",
+          "sample_data_token": "0f6500f77396431597c28ad8b96f8ebd",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532708632412404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/0065aa062679e476e3db44ec73bd3c80.png",
+          "sha256": "db77742f160f8740b60ad5e9bf278d1d29502e4afd5c1e4dbd64c9f0722f424e"
+        },
+        {
+          "view": "front_mid",
+          "id": "6dcaed973bc090ee6a8fd60f94518c40",
+          "sample_data_token": "5c782b92d4cd4515b848a2b490efca9e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532708634862404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/6dcaed973bc090ee6a8fd60f94518c40.png",
+          "sha256": "b6faae5d1dea87e43774387d28e68db67e6c322e45639f2f87ceb7a01b1229d4"
+        },
+        {
+          "view": "front_end",
+          "id": "92f55f36922f43b90cd00ea02c8a292d",
+          "sample_data_token": "b0913b4536aa442e9ca13f14d691361b",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1532708637762404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/92f55f36922f43b90cd00ea02c8a292d.png",
+          "sha256": "8d027cff74c405ab9cdb6270800df31d232f096d08f3a73ad7590f9f6074fc8d"
+        },
+        {
+          "view": "back_mid",
+          "id": "c87ff5e9e1963cfa30eebc263e576edd",
+          "sample_data_token": "a658073fbda24bdc8b369e21c92ee780",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1532708634937558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/c87ff5e9e1963cfa30eebc263e576edd.png",
+          "sha256": "62c33c62f754cef2fda50e377708a5432a42b2c4d26768055a0c5a76bc41086f"
+        }
+      ],
+      "official_description": "Many peds, ped with pet, stopped bicycle, truck, cross intersection, car makes a u-turn, lane changing, peds crossing crosswalk, parked bicycle"
+    },
+    {
+      "scene": "scene-0246",
+      "log_token": "08ba46dd716d42a69d108638fef5bbb9",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "砖石多层楼宇沿线街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "91b0995a85569214dce54c9903024ecc",
+          "sample_data_token": "3688f955438e42a0818aab203d27766a",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1534867230112404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/91b0995a85569214dce54c9903024ecc.png",
+          "sha256": "6800d445d53f2b0fa0ed33dca3cdbdb140a253e471bdfa81877a647dcd6140d2"
+        },
+        {
+          "view": "front_mid",
+          "id": "65a2a983f1a45403b4d95112445d8055",
+          "sample_data_token": "b5f985540e4b4858a42b303fdce3199a",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1534867238912404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/65a2a983f1a45403b4d95112445d8055.png",
+          "sha256": "3a3ba5bb9235e9f34079fb4a8e29b776e5149a99466188c4ee73211f620f4031"
+        },
+        {
+          "view": "front_end",
+          "id": "9841d7a94587f6b2433ce0ccb4d81b91",
+          "sample_data_token": "a6c12f5a169c4dd8a2b8dc0c5ff5d27b",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1534867249362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/9841d7a94587f6b2433ce0ccb4d81b91.png",
+          "sha256": "d8be1ab167d5cd7d58124eaf4956dab8948dfcc2bfecee815813ed685ba7e204"
+        },
+        {
+          "view": "back_mid",
+          "id": "df6989e9ffd201d3fca2cd47fcb4d56a",
+          "sample_data_token": "97891551a50244d7b7cce760666c9cfc",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1534867239387558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/df6989e9ffd201d3fca2cd47fcb4d56a.png",
+          "sha256": "1587849ec68721271146d855f23fd749fda3b26b9533ae8d23ff535c066654ca"
+        }
+      ],
+      "official_description": "Traffic cones, overtake parked car, Construction zone in right, peds crossing"
+    },
+    {
+      "scene": "scene-0345",
+      "log_token": "92af2609d31445e5a71b2d895376fed6",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "高层办公楼旁施工道路。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "dce8223521a4b95d184acde5c77e3151",
+          "sample_data_token": "5036a25e21ec49b4ac98ae1832bbc487",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533201589912460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/dce8223521a4b95d184acde5c77e3151.png",
+          "sha256": "f11c3231eb7908f20edaacbfbc347dcb07bde494e1544ebd478e1af60dcb8e57"
+        },
+        {
+          "view": "front_mid",
+          "id": "ae511f87b34324820c8915186f4fb85d",
+          "sample_data_token": "5f42a22c05b94f01a88e22a28a45ec10",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533201592112738,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/ae511f87b34324820c8915186f4fb85d.png",
+          "sha256": "9aacceb48be0d9df0b4a56f781e6cd6e2621f0d66991c11fb8cbf98b033b1f2f"
+        },
+        {
+          "view": "front_end",
+          "id": "a019cd4bc6364daa973e49cd7db685a5",
+          "sample_data_token": "d2260579ab1244e696f0cb2ac8370927",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533201598162460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/a019cd4bc6364daa973e49cd7db685a5.png",
+          "sha256": "055eb4545456af452ece4fa16a0ad7a78bd000f33d2b4d0a18f48134368b567c"
+        },
+        {
+          "view": "back_mid",
+          "id": "8a08fc1cad6a92d6266b2597167d2908",
+          "sample_data_token": "4a48a612f2c44f8e8b4a5d07420b0252",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533201592137525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/8a08fc1cad6a92d6266b2597167d2908.png",
+          "sha256": "c30eef7f8c9607e70066b209bf8f3b11bfae10c720daeb791a9994cfaef6c7f4"
+        }
+      ],
+      "official_description": "Cross the intersection, construction, scooter, turn right, parked buses, navigated through traffic cones"
+    },
+    {
+      "scene": "scene-0356",
+      "log_token": "ddc03471df3e4c9bb9663629a4097743",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "办公楼、施工车辆与道路。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "7a0a415f021350bb7da9320619f041bd",
+          "sample_data_token": "f8d54d6eb4fa45799c5a43f09e85ac80",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533202629112460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/7a0a415f021350bb7da9320619f041bd.png",
+          "sha256": "836e785efdc2f9a094cd47e147793122bbec19524b74b8d7733171fa71e77f85"
+        },
+        {
+          "view": "front_mid",
+          "id": "82fb89b354ba81d0670c729bfaab8325",
+          "sample_data_token": "7a7af96543624e21865e973ef95d1040",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533202638862460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/82fb89b354ba81d0670c729bfaab8325.png",
+          "sha256": "a94686d5119538c89533fd298cc23fcb72de02706f95cf905f6f4b822e610a1b"
+        },
+        {
+          "view": "front_end",
+          "id": "b71219403b0adce593386c58b3aa0180",
+          "sample_data_token": "561c2a20984e4fb295fe2fe367e4a66f",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1533202648162460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b71219403b0adce593386c58b3aa0180.png",
+          "sha256": "1a566a37510cbee902179deb24e5a53a5644164b5c515a523bf954cadfa7ed19"
+        },
+        {
+          "view": "back_mid",
+          "id": "43a1fa911237d7db05e5a6f60f761a47",
+          "sample_data_token": "fe31219fc9184c368cd8e80fb9c17302",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1533202638637525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/43a1fa911237d7db05e5a6f60f761a47.png",
+          "sha256": "910b4a92e7c9abd4ed5a43dffc5f80fdfa47907f72b6d9ea449c4736c32b88ea"
+        }
+      ],
+      "official_description": "Arrive at intersection, construction, digger turning, peds crossing, bus"
+    },
+    {
+      "scene": "scene-0395",
+      "log_token": "efa31cf3cd2f452789ca7f3e7541ea69",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "多层建筑沿线街道；历史单人体组已从统一数据中排除。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "7ddc2a90097ba30eabd438ff27274469",
+          "sample_data_token": "0f8ccdd54c02439e84f25fe274d6041f",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535731315162404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/7ddc2a90097ba30eabd438ff27274469.png",
+          "sha256": "1cd4ccb373090267c8456d84c9b6cdd2452a5a849c78cd2bf1fa0ec2f5c7f304"
+        },
+        {
+          "view": "front_mid",
+          "id": "a09b46d6c1cd62dddab5b3a65f673796",
+          "sample_data_token": "37cbfef360bc42279dd0da9bf912c891",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535731316612404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/a09b46d6c1cd62dddab5b3a65f673796.png",
+          "sha256": "a23d1d05c24c3f200b5dd530a07a63d6bae6e98f3741a5de1a9b339c584e4b30"
+        },
+        {
+          "view": "front_end",
+          "id": "6c5f4ea96056f5fb2dc18e72a1d5e3de",
+          "sample_data_token": "58c73d9ab28a4e85817434a1a408c2e6",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535731317012404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/6c5f4ea96056f5fb2dc18e72a1d5e3de.png",
+          "sha256": "c5057f3f74e3d42e70a075c65252059df48547bee75fc989a7e541f523aa12f3"
+        },
+        {
+          "view": "back_mid",
+          "id": "26edcdc816393f849d413fb875d1c155",
+          "sample_data_token": "98387120b3944977b4185ebbc3265a5b",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1535731316537558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/26edcdc816393f849d413fb875d1c155.png",
+          "sha256": "98292d631cdefd4d95f3baf7f0cd93f18e667c26602ab160b92253b992769c52"
+        }
+      ],
+      "official_description": "Ped walking dog, peds, parking lot, truck, parked motorcycle"
+    },
+    {
+      "scene": "scene-0398",
+      "log_token": "efa31cf3cd2f452789ca7f3e7541ea69",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "密集楼宇和拥堵街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "3609222c66261db7e48eefc9250c8250",
+          "sample_data_token": "6281a7b935ad4ad6bd475c69a9a71bcf",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535731402512404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/3609222c66261db7e48eefc9250c8250.png",
+          "sha256": "d6c3e78ee91143c4703b07ebbf2eb01268364936acc9c775fcc4e05b38b2ba2b"
+        },
+        {
+          "view": "front_mid",
+          "id": "1449d7af6eb883fd42d468d2fd30d010",
+          "sample_data_token": "04df2a25988142a9a3a38f4e3c474827",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535731404912404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/1449d7af6eb883fd42d468d2fd30d010.png",
+          "sha256": "d8d34f6ec4d2d820f6c6e67e3c6434e79d96385e9061f07ffb66844ad762507f"
+        },
+        {
+          "view": "front_end",
+          "id": "9d82db89b617227a65322c188190d4b4",
+          "sample_data_token": "907025c82db0492d8ad7b1d07643ce85",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535731415162404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/9d82db89b617227a65322c188190d4b4.png",
+          "sha256": "97a9f6a56cc839fe2c1de957c2e06ebfc40f88385945f41e51d8509bd2725b39"
+        },
+        {
+          "view": "back_mid",
+          "id": "d324c6796ecaa159162f877f4ffc90c1",
+          "sample_data_token": "55a3d02c5ed249ea80a1e81206f621ac",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1535731404637558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/d324c6796ecaa159162f877f4ffc90c1.png",
+          "sha256": "c853f371704473d28e22e39570333fb2e2555dacd4fb80b1955b058e58227628"
+        }
+      ],
+      "official_description": "Very dense traffic, congestion, overtake car, peds"
+    },
+    {
+      "scene": "scene-0450",
+      "log_token": "b2685a235700404581dc7354dd5b4eda",
+      "light": "day",
+      "weather": "rain_reported",
+      "road_context": "building_lined_street",
+      "class_id": "day__rain_reported__building_lined_street",
+      "evidence": "建筑沿线街道/停车区域；镜头雨滴、积水反光，描述明确 Rain。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "fb34a1c5c11700bc05938624af96a466",
+          "sample_data_token": "871513a3b548457c86fe2911142e8614",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537287210862404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/fb34a1c5c11700bc05938624af96a466.png",
+          "sha256": "c42cd88477167ca43068ba851cc024d0472ee91c65c02e181fe8b2889ab0452b"
+        },
+        {
+          "view": "front_mid",
+          "id": "e514043d166f93633d9f00f6562b778e",
+          "sample_data_token": "d424f32710bb45cdb8155e4cf8ddd9a6",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537287215762404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/e514043d166f93633d9f00f6562b778e.png",
+          "sha256": "8a55915f2304d0f9939e96d1aafcb68de0159da29b4fac3ed4241ea4e8ed7cb2"
+        },
+        {
+          "view": "front_end",
+          "id": "7417a168a5132d9dfc89be74aeb8b153",
+          "sample_data_token": "e614ce8096584091ab2f42d64d9d9d3c",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537287230012404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/7417a168a5132d9dfc89be74aeb8b153.png",
+          "sha256": "1c224248c13141b7f5b044b8ccb9ac996141c1b864090fb1410aea16ea0aba99"
+        },
+        {
+          "view": "back_mid",
+          "id": "3c84f0e783f4c2ecfdc771b6fce162b1",
+          "sample_data_token": "688e5e70042b46be826a92aa67069973",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1537287216037558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/3c84f0e783f4c2ecfdc771b6fce162b1.png",
+          "sha256": "11a9a76502d1196550c9eccc9e0e2ba3f8da05ad871bb971535e083f9db5c7ee"
+        }
+      ],
+      "official_description": "Rain, parking lot, many trucks, peds"
+    },
+    {
+      "scene": "scene-0465",
+      "log_token": "69271ec7af1f446ca16820ac46d2047a",
+      "light": "day",
+      "weather": "rain_reported",
+      "road_context": "building_lined_street",
+      "class_id": "day__rain_reported__building_lined_street",
+      "evidence": "大型建筑路口；湿地反光和雨滴，描述明确 Rain。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "01d2a729e96b684d38f7e4793c27e430",
+          "sample_data_token": "bccc6402245a4239b82e2367829c0bfa",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537289927612404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/01d2a729e96b684d38f7e4793c27e430.png",
+          "sha256": "8d33f936181fce0b7e56b936b1f7e3adaa3e9d26a35d692824513c6169f96266"
+        },
+        {
+          "view": "front_mid",
+          "id": "817d2ea9739f760dc8d1eaa08b1eb721",
+          "sample_data_token": "0770793bc6284206962ac7eae3639adc",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537289935412404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/817d2ea9739f760dc8d1eaa08b1eb721.png",
+          "sha256": "c5b89bd49b1e76a1e5a19f7e45c0ca1376d929453e82b11820c982b97da2991d"
+        },
+        {
+          "view": "front_end",
+          "id": "d8afeb4d9f30cd1a815d5e3b426e17b6",
+          "sample_data_token": "cd80c021d8da4e769eb4afe967120c28",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537289945913053,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/d8afeb4d9f30cd1a815d5e3b426e17b6.png",
+          "sha256": "f4dcc66b0d29fbc9f8c1c8f77edcc3a81c55e448c16b656936cc355468dad22b"
+        },
+        {
+          "view": "back_mid",
+          "id": "aed7188d768f0c398194a7f15410b66b",
+          "sample_data_token": "72d50b8fb92c4f56bff482971bc50bc0",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1537289935537558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/aed7188d768f0c398194a7f15410b66b.png",
+          "sha256": "b6c6b1db845d137435fb37e8e965ea54b84e9d0dda40b29473710a4b36965b81"
+        }
+      ],
+      "official_description": "Rain, start at intersection, wet ground, traffic cone loaded on a truck, car overtaking us"
+    },
+    {
+      "scene": "scene-0504",
+      "log_token": "20db5722b62c4c17bbff2d7b265a3c51",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "建筑、桥下空间和路口。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "c958b79fad8c89d1795d9b2e8c0cbdd4",
+          "sample_data_token": "20fe6a4535944713a12ef5c1bda8db4d",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535478636262404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/c958b79fad8c89d1795d9b2e8c0cbdd4.png",
+          "sha256": "40817b1090d1bf4516387e2dce4c205faaddaa99fd57dd838c7a8e2474abc303"
+        },
+        {
+          "view": "front_mid",
+          "id": "f47f5a41fd3ad9b1d2f19b87cf3a0394",
+          "sample_data_token": "e9cc6d917b3648ca9b3d3a3166cf10ae",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535478646112404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f47f5a41fd3ad9b1d2f19b87cf3a0394.png",
+          "sha256": "8e6fe7d94380d1dc74a61787c4d14ed6a35879e5aec51c98272c32f343ea864e"
+        },
+        {
+          "view": "front_end",
+          "id": "38cc733c214a4079acef68cf25f2a111",
+          "sample_data_token": "417020b7ee614d0480a97279a2e0b8d6",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535478655662404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/38cc733c214a4079acef68cf25f2a111.png",
+          "sha256": "73aaa4cb30d6abba11957ad54a8e455993d25001446066996616e393222a8aeb"
+        },
+        {
+          "view": "back_mid",
+          "id": "7d7fc6cb6663bca017dc2997a61c43ec",
+          "sample_data_token": "7729b6a9a1604b04ac020fe47f3cc2f6",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1535478646287558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/7d7fc6cb6663bca017dc2997a61c43ec.png",
+          "sha256": "6a58fde39c8231f0bb3bf661e6202f4642481c8503e88fcbd13fdbd2894d5796"
+        }
+      ],
+      "official_description": "Construction zone, cross intersection, peds crossing crosswalk, oncoming bus at intersection, parked car entering the road, sign trailer, bridge"
+    },
+    {
+      "scene": "scene-0592",
+      "log_token": "8e0ced20b9d847608afcfbc23056460e",
+      "light": "day",
+      "weather": "rain_reported",
+      "road_context": "building_lined_street",
+      "class_id": "day__rain_reported__building_lined_street",
+      "evidence": "建筑沿线路口；湿地反光和雨滴，描述明确 Rain。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "83ac8f0fd2218668e5bfa60572a6f10a",
+          "sample_data_token": "c2ebc53b0bfb4da497e9af6c9f6846a7",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537292871362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/83ac8f0fd2218668e5bfa60572a6f10a.png",
+          "sha256": "5b861845584d58a84724e4a53fb673b48f1d3d0f1c7be9b738a8c1bf1c958582"
+        },
+        {
+          "view": "front_mid",
+          "id": "9f40dd60773600b528e8268cd87c59d1",
+          "sample_data_token": "eb7249832c66401eb91c353cbd1a7a6a",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537292880862404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/9f40dd60773600b528e8268cd87c59d1.png",
+          "sha256": "fea4873e49b28bb9a8af08d254a9e9fa60102741c1752e08738af55aaa2a3c78"
+        },
+        {
+          "view": "front_end",
+          "id": "24c52fae2e0122a9fbfe0cd70d2afb24",
+          "sample_data_token": "0b7aed143ebc444e99ab331d0ad46e3a",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537292891112404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/24c52fae2e0122a9fbfe0cd70d2afb24.png",
+          "sha256": "a61844d5cfeb62428892e7e7ae205a4905555684f94025bf7cc5f75f27de36f9"
+        },
+        {
+          "view": "back_mid",
+          "id": "f0e2cee83744576716b9e97f4a254991",
+          "sample_data_token": "493d3cac02ee431a83f316999458ef14",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1537292880137558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f0e2cee83744576716b9e97f4a254991.png",
+          "sha256": "7b5a5989d47fcc63b95bcdfb062921ce2321fb638374e1783a9891ed127aebbb"
+        }
+      ],
+      "official_description": "Rain, wait at intersection, turn left, huge truck, scooter"
+    },
+    {
+      "scene": "scene-0637",
+      "log_token": "01ebe4444f624b4699ec6bf58837b153",
+      "light": "day",
+      "weather": "rain_reported",
+      "road_context": "building_lined_street",
+      "class_id": "day__rain_reported__building_lined_street",
+      "evidence": "多层建筑路口；明显雨滴和积水，描述明确 Rain。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "bd8524e0ef376d96fc447b2d97888eea",
+          "sample_data_token": "41030f07a66445cc942e61f720fc3ed4",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537296176012404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/bd8524e0ef376d96fc447b2d97888eea.png",
+          "sha256": "d22ef89a873d4f6ace934dafd957bdbaf5d9b8b1394a5afc06b06baba6750e91"
+        },
+        {
+          "view": "front_mid",
+          "id": "9e9727d20680ff0227685a1175eebffb",
+          "sample_data_token": "9276c3c3ea3b438aaea30bc4efac0344",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537296183912404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/9e9727d20680ff0227685a1175eebffb.png",
+          "sha256": "ce310c19bca2f02202cd6d13b7552619796e125b1a758854e25a8561c173ecb1"
+        },
+        {
+          "view": "front_end",
+          "id": "96844d8ac9ebe28b3b6cde89a13e27c2",
+          "sample_data_token": "f59f67f8d1e642ba96ed29e091429910",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537296192162404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/96844d8ac9ebe28b3b6cde89a13e27c2.png",
+          "sha256": "ab9bd775e5ebdc3219eadac6cd6d8931da72e1e5cb9e2badbdd7c6bdad6f20d3"
+        },
+        {
+          "view": "back_mid",
+          "id": "eb9d22594724f68ebe96bc72a67a0ce8",
+          "sample_data_token": "b1915f976f11412e8bde52be84239dcc",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1537296184037558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/eb9d22594724f68ebe96bc72a67a0ce8.png",
+          "sha256": "878e66dd88aba2f2ba6d8fdfa4dec8bea1e37096a8347219ef8c146d844f811d"
+        }
+      ],
+      "official_description": "Rain, parked cars, peds, jaywalker, water reflections, parked bicycle, ped with umbrella, cross intersection"
+    },
+    {
+      "scene": "scene-0710",
+      "log_token": "4de1fda752ae4cf8b650a5245734eb4c",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "building_lined_street",
+      "class_id": "day__weather_unverified__building_lined_street",
+      "evidence": "多层建筑沿线街道。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "f842e8e7822688b2071ae221500ebb7e",
+          "sample_data_token": "c12162ebc29142b5b9a8a74117fb4a30",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535573407112404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/f842e8e7822688b2071ae221500ebb7e.png",
+          "sha256": "1ec4abe473a86e656d4e03099c929b03489996060536d5c8e42a236293bb0608"
+        },
+        {
+          "view": "front_mid",
+          "id": "b143279f08982f990baa53765ee82906",
+          "sample_data_token": "f87a346d972745b29a9529acdf97dbe4",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535573417612404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b143279f08982f990baa53765ee82906.png",
+          "sha256": "14376696796e08ed4d5fac9091cd6987525def3f111c500f1bd87b2bc7b0a697"
+        },
+        {
+          "view": "front_end",
+          "id": "3020e79e87d0e7bf57417d8562b70d4e",
+          "sample_data_token": "a3e9a452972e45d5ba59526bc0d7814f",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535573426512404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/3020e79e87d0e7bf57417d8562b70d4e.png",
+          "sha256": "8d3f2b326993d3e36efb48c7ffe605416937d65d24c3dad7ba9a9c93d1b9c4e5"
+        },
+        {
+          "view": "back_mid",
+          "id": "d9306f76e19b0a48dcf2ac4c67eee875",
+          "sample_data_token": "974997f228884d6c9873b4afd067e674",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1535573417787577,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/d9306f76e19b0a48dcf2ac4c67eee875.png",
+          "sha256": "f633b58a696fcb793ff680d67dc3639198711162d00f23130b549ee2e69b7f32"
+        }
+      ],
+      "official_description": "Cones, parked cars, peds on sidewalk, truck, peds crossing road, wait, car overtaking us, ped crossing crosswalk"
+    },
+    {
+      "scene": "scene-0741",
+      "log_token": "3a43824b84534c98bda1d07548db5817",
+      "light": "day",
+      "weather": "weather_unverified",
+      "road_context": "open_industrial_service",
+      "class_id": "day__weather_unverified__open_industrial_service",
+      "evidence": "开敞停车服务道路、路边车辆；远处有建筑，不能判为郊区。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "8c0aba96d892b7ec5190234c96e1c505",
+          "sample_data_token": "16d00cbbbc284929aa9294ff0ed95603",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535656663262404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/8c0aba96d892b7ec5190234c96e1c505.png",
+          "sha256": "835178823c57918e501bcaa4029eb0440cf71a658c1a0d582a31f812422727b8"
+        },
+        {
+          "view": "front_mid",
+          "id": "dae2d99b1ba7a969c85be772fdd0331a",
+          "sample_data_token": "4b3c6408997f4f38aeea4d070d45b5bb",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535656664012404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/dae2d99b1ba7a969c85be772fdd0331a.png",
+          "sha256": "522d3061081f664c493cd5e8be417c7c8be8da3b72391201b63c024dfdbdc148"
+        },
+        {
+          "view": "front_end",
+          "id": "d611c51a8788157ff50ecfc38544877c",
+          "sample_data_token": "25e705b241b9467884fbbe5d6bef86f6",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1535656665662404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/d611c51a8788157ff50ecfc38544877c.png",
+          "sha256": "0996516a2d46d8d14a7716e56f17eff9c7aba25d6df53f55ac4515777c6a8676"
+        },
+        {
+          "view": "back_mid",
+          "id": "eaa0811a88c693115f62d4d367ff848d",
+          "sample_data_token": "f75251f81373431381df83388a1e7b77",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1535656664037558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/eaa0811a88c693115f62d4d367ff848d.png",
+          "sha256": "5222145d70e68aaf39740d6c09413526d7a42eba72ee1d869a0366d4969e1a2c"
+        }
+      ],
+      "official_description": "Parked cars, parking lot, peds on side walk"
+    },
+    {
+      "scene": "scene-0816",
+      "log_token": "246e7da6bb344941bac92be421a545e2",
+      "light": "day",
+      "weather": "rain_reported",
+      "road_context": "open_industrial_service",
+      "class_id": "day__rain_reported__open_industrial_service",
+      "evidence": "工业服务道路、仓库与停车区域；雨滴/湿地，描述明确 Rain。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "fd2c20ecf06b2756b811318be17b5f0c",
+          "sample_data_token": "b3726ad717d34174922c73914591ac63",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537299231362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/fd2c20ecf06b2756b811318be17b5f0c.png",
+          "sha256": "d51f6a86f62a8b52520a59bd5b03f5c523359709b140c87292235497fe7499d7"
+        },
+        {
+          "view": "front_mid",
+          "id": "079a8d1bcf26b7f807e80003dd01fda9",
+          "sample_data_token": "9548450e2b544a25b0bd01c8b06ec39d",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537299237362404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/079a8d1bcf26b7f807e80003dd01fda9.png",
+          "sha256": "bbeff9026a3af828153a1b777fd716e8802fa7eeebd394679f1014ad175c7118"
+        },
+        {
+          "view": "front_end",
+          "id": "38945b4c26232c9f20c828a80977e202",
+          "sample_data_token": "7d8ec77895584ade8f8bd766178b01b1",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1537299239512404,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/38945b4c26232c9f20c828a80977e202.png",
+          "sha256": "81fa18b641078e5137f7128daddce4e04e7087f532ea4a239a6d4ccae5e022e8"
+        },
+        {
+          "view": "back_mid",
+          "id": "e343fad17c266aa9251314fb09e076a3",
+          "sample_data_token": "dc7c24aa454a4db6acd36595aeb0a263",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1537299237287558,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/e343fad17c266aa9251314fb09e076a3.png",
+          "sha256": "b42c02432c8a2aba82444c6d7a014d2dfa820e29c28f98387252725dab5d3328"
+        }
+      ],
+      "official_description": "Rain, cones, cars, barrier, trailers, trucks, peds on sidewalk, cross roundabout, bird"
+    },
+    {
+      "scene": "scene-1081",
+      "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+      "light": "night",
+      "weather": "rain_reported",
+      "road_context": "unresolved_at_night",
+      "class_id": "night__rain_reported__unresolved_at_night",
+      "evidence": "夜间路灯与黑暗天空，湿地/雨滴；道路周边建筑密度无法可靠判断。",
+      "examples": [
+        {
+          "view": "front_start",
+          "id": "b9b0de47a5a2d2e97fb85fb45909126d",
+          "sample_data_token": "78f3679b5373489db6e4af88ae24011a",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1542800453912460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/b9b0de47a5a2d2e97fb85fb45909126d.png",
+          "sha256": "aa0174f8271f0f09d036f79a92cce230e308976bca2c8ca64dbbfc25eff54018"
+        },
+        {
+          "view": "front_mid",
+          "id": "2ad8ffae5ac4ba34b4ddc04ebd067077",
+          "sample_data_token": "18f3d6828c2347f7b07a76cdc6a0082e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1542800456112460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/2ad8ffae5ac4ba34b4ddc04ebd067077.png",
+          "sha256": "5784d4ca02239844a3a8b72a503ac06c4a76131dbac0437ab60c66e27d95e700"
+        },
+        {
+          "view": "front_end",
+          "id": "35c377da4bdde11b649a2d1d8fc9a5e9",
+          "sample_data_token": "7697d336813a4a14aec231e2e711274e",
+          "camera": "CAM_FRONT",
+          "timestamp_us": 1542800460912460,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/35c377da4bdde11b649a2d1d8fc9a5e9.png",
+          "sha256": "ebeabc611b1347af8a10da140328c295940c9d7b076458509e3fe01531e8e0b0"
+        },
+        {
+          "view": "back_mid",
+          "id": "dc9b7f7e194d99a78f49821d1059adcd",
+          "sample_data_token": "d0cd611076454a68a637f1ea5a5af353",
+          "camera": "CAM_BACK",
+          "timestamp_us": 1542800455937525,
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/data/driveharm_unified/versions/merged_20261205_v2/images/production/gt/dc9b7f7e194d99a78f49821d1059adcd.png",
+          "sha256": "ccded1c867b2d53fb9f6162307a5c1911e430df7f3f65c899fdb042c13baec15"
+        }
+      ],
+      "official_description": "Night, rain, big street, congestion, cars, scooter, arrive at intersection"
+    }
+  ],
+  "evidence_selection_sha256": "2b762ad8840a203e9664f5834d68b2186c3cb9c6c89e6b2b626d2f2baf4c663b",
+  "evidence_sheets_sha256": {
+    "scene_evidence_00.jpg": "2375fee62df1c0f270bcdd2c1cf2419418a679de656c25e4843d66b9a789ebe2",
+    "scene_evidence_01.jpg": "db2e01fe0f84f1d05cd35b6220013926767fcd1d68f184aae34d614bdbc10c7b",
+    "scene_evidence_02.jpg": "c999854e3acac2bddae63de5f9802a4435f091e073bc3e36b0d3a4e095a9d5d1",
+    "scene_evidence_03.jpg": "566273a449fe51229356c083c92d1a2dcc9c94f9c401042b8fec6c4590000f03",
+    "scene_evidence_04.jpg": "c3d75d24722b7249be069413bfd1eecb012b642b795e60d1f4103eefac043b32",
+    "scene_evidence_05.jpg": "634d02183e0ac86d0aa6f66f46f8f096936bb97f4de7b18326350304d7d41aa1",
+    "scene_evidence_06.jpg": "53ca30ef93d73a570ba565365451d556cf0c99c4e7bb9258f722988277ac8601"
+  },
+  "source_sha256": "49422fc9446dea3865f208954de829daf973156a854c9453fac43a84ecfca366",
+  "dataset_release_sha256": "43e129bc83a7da5335a3c66702a8708418d7b5889f31812df8f0983753dff744"
+}

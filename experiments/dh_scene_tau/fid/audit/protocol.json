@@ -1,0 +1,95 @@
+{
+  "status": "locked",
+  "created_utc": "2026-12-03T08:19:19.847026+00:00",
+  "grid": [
+    100,
+    175,
+    250,
+    350,
+    400
+  ],
+  "variants": [
+    "gt",
+    "input",
+    "100",
+    "175",
+    "250",
+    "350",
+    "400"
+  ],
+  "purpose": "Post hoc full-data FID addendum to scene-type timestep experiment; no training; old LPIPS results unchanged",
+  "sources": {
+    "main_protocol": {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/audit/protocol.json",
+      "sha256": "6faf79f76d9de5130efa03804a81cce77b589adc4fa2c4fdad9b4f4795fcc4ee"
+    },
+    "main_table": {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/tables/metrics.jsonl",
+      "sha256": "b59d67f58c1a4b8d85d4359bef125f107fbdc3cbf84b1461cbf283b1bd5732d3"
+    },
+    "main_summary": {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/reports/summary.json",
+      "sha256": "55f47f8f1863ab199d2ec8cab042b3bdfadd5f51ee23e277b1bbd7ca3d8b8471"
+    },
+    "groups": {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/audit/groups.jsonl",
+      "sha256": "553e633c795e44c3c4ecfea8fbd31d756af8a00be5c9ff064b0bbf0007edbc7f"
+    },
+    "aliases": {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/audit/aliases.jsonl",
+      "sha256": "af7d0bd0c7be8f9ea791e5aca8f5893a1e7cb89ad0ce1cf256cc03122ffa754e"
+    },
+    "reuse": {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/audit/reuse.json",
+      "sha256": "9295133131a3da2e0f2cf6a5d09529c35fdecd37ec31a0258d22dafcc2edae07"
+    },
+    "scene_metadata": {
+      "path": "/mnt/ojc/workplace2/dh_scene_tau/fid/audit/scenes.json",
+      "sha256": "75b77083319412aaaa1911a571b0b954ceb0ed3d2cf55a038b9b93012e079408"
+    }
+  },
+  "counts": {
+    "paired_records": 48700,
+    "unique_input_gt_groups": 48651,
+    "predictions_represented": 243500,
+    "unique_predictions_to_extract": 243255,
+    "reused_output_features": 13080,
+    "reused_raw_features": 12691,
+    "saved_png_candidates": 322
+  },
+  "weights_path": "/mnt/ojc/workplace2/dh_tau/cache/fid/weights-inception-2015-12-05-6726825d.pth",
+  "weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "feature_library": "torch-fidelity",
+  "feature_library_version": "0.4.0",
+  "feature_extractor": "inception-v3-compat",
+  "feature_dim": 2048,
+  "image_preprocessing": "Pillow11.1.0 RGB LANCZOS1024x576 for input/GT; prediction round/clamp uint8 exactly matching stored RGB SHA; no crop/augmentation/JPEG",
+  "inception_preprocessing": "uint8 direct; internal TF-compatible bilinear299x299 and (x-128)/128",
+  "feature_precision": "FP32; autocast and TF32 off; deterministic cuDNN; batch32 and retained last batch",
+  "diffusion": "Frozen original BF16 model; history0; batch1; one DiT per output; input VAE encoding may be cached across taus only if every output RGB hash matches original record",
+  "reuse": "Only content-exact images/previous FP32 feature caches under the same Inception protocol; verify hashes and source lineage",
+  "aggregation": "Standard pooled FID over paired manifest records; repeated edit variants and corresponding GT keep the same weights; no averaging feature vectors across variants or per-scene FIDs",
+  "statistics": "float64 mean and unbiased sample covariance ddof1; stable PSD symmetric formulation or cross-Gram equivalent, checked against torch-fidelity standard within1e-3; no ridge/epsilon",
+  "selection": "Exploratory leave-one-acquisition-log-out, separate experiment/version. Select FID-global from all other logs; FID-type from same-tag other logs with >=2 donor logs; nearest250 then smaller tau tie. Score corresponding heldout images against GT; eligible-only type comparison plus explicit fallback. Also evaluate already-frozen LPIPS log policies and LPIPS exposure-oracle output collection (not a FID oracle).",
+  "reports": [
+    "full pooled five-point curves and input baseline",
+    "official scene-description types and per-scene curves with n",
+    "production/5k minima shifts and cross-use penalty",
+    "out-of-log FID-global versus FID-type and original LPIPS-type policy",
+    "rain excluding night",
+    "A on B-visible exposures",
+    "Next50 edited/un-edited and main-log-independent sensitivity"
+  ],
+  "limitations": [
+    "All existing splits used exploratorily; not untouched external confirmation",
+    "FID is distributional, not per-frame additive or an image fidelity guarantee",
+    "Small scene/type samples and correlated frames; report n and logs, no IID confidence claim",
+    "One night log cannot establish night generalization",
+    "Different pooling from scene-equal LPIPS; compare policies within the same FID population",
+    "400 is the candidate upper boundary"
+  ],
+  "research_sources": [
+    "https://github.com/toshas/torch-fidelity/tree/v0.4.0",
+    "https://arxiv.org/abs/1911.07023"
+  ]
+}

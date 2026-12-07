@@ -1,0 +1,443 @@
+GitHub - sonhm3029/FreqOrtho-SR: [ECCV 2026] Official code repository for "FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution" · GitHub (https://github.com/sonhm3029/FreqOrtho-SR)
+citeturn97search0 [wordlim: 200] Crawled: 3 weeks ago; [ECCV 2026] Official code repository for "FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution"
+
+FreqOrtho-SR
+
+Public
+
+  * NotificationsYou must be signed in to change notification settings
+  * Fork 2 (2)
+  * Star 16 (16)You must be signed in to star a repository
+
+## About
+
+[ECCV 2026] Official code repository for "FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution"
+
+### Topics
+
+diffusionmixture-of-expertsorthogonal-projectionsuper-resolution
+
+### Resources
+
+Readme
+
+Apache-2.0 license
+
+master
+
+BranchesTags
+
+[Input: Go to file]
+
+Go to file
+
+Code
+
+Open more actions menu
+
+## Latest commit
+
+ 
+
+## History
+
+6 Commits
+
+## Folders and files
+
+Name  | Name  | Last commit message  | Last commit date
+--- | --- | --- | ---
+figs  | figs  |    |  
+ram  | ram  |    |  
+scripts  | scripts  |    |  
+src  | src  |    |  
+vendor/peft  | vendor/peft  |    |  
+.gitignore  | .gitignore  |    |  
+LICENSE  | LICENSE  |    |  
+README.md  | README.md  |    |  
+config.yml  | config.yml  |    |  
+environment.yaml  | environment.yaml  |    |  
+pisasr.py  | pisasr.py  |    |  
+remove_pyc.sh  | remove_pyc.sh  |    |  
+requirements.txt  | requirements.txt  |    |  
+test_metrics.py  | test_metrics.py  |    |  
+test_pisasr.py  | test_pisasr.py  |    |  
+train_pisasr.py  | train_pisasr.py  |    |  
+
+## FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution
+
+Accepted to ECCV 2026
+
+Minh Son Hoang (sonhm2910@kaist.ac.kr)^{*}, Dinh Phu Tran (phutx2000@kaist.ac.kr)^{*}, Quyen Nguyen Duc (nguyenducquyen2311@kaist.ac.kr), Dam Hoang Phuong (hoangphuong1211@kaist.ac.kr), Daeyoung Kim (kimd@kaist.ac.kr)^{†}
+
+School of Computing, KAIST, Republic of Korea
+
+^{*} Equal contribution. ^{†} Corresponding author.
+
+[Paper] [PDF] [Code]
+
+## Updates
+
+  * 2026.08.27: Test results on DIV2K, DrealSR, and RealSR released on Google Drive.
+  * 2026.08.21: Pretrained checkpoint released on Google Drive.
+  * 2026.06.27: Paper is available on arXiv: arXiv:2606.28745.
+  * 2026.06.26: Initial code release for FreqOrtho-SR. Pretrained checkpoints and project links will be added once they are public.
+
+## Overview
+
+FreqOrtho-SR is a one-step diffusion framework for real-world image super-resolution. It builds on the dual-LoRA paradigm of PiSA-SR and introduces two components:
+
+  * Frequency-guided Mixture of LoRA Experts (FreqMoE): routes low-quality inputs to specialized pixel-level LoRA experts using lightweight FFT-based degradation features.
+  * Orthogonal Gradient Projection (OGP): extracts the pixel-fidelity LoRA subspace with SVD and projects semantic LoRA gradients onto its null space, reducing interference between fidelity and perceptual objectives.
+
+## Framework
+
+FreqOrtho-SR trains in two phases:
+
+  1. Pixel phase: train FreqMoE with an L2 objective and optional load-balancing loss for degradation-adaptive restoration.
+  2. Semantic phase: freeze the pixel FreqMoE, extract its SVD subspace, and train the semantic LoRA with OGP under L2, LPIPS, and CSD losses.
+
+At inference time, the default mode uses a single forward pass. The adjustable mode uses separate pixel and semantic guidance scales, `lambda_pix` and `lambda_sem`, to control the fidelity-perception trade-off.
+
+## Evaluation
+
+Run inference first, then compute metrics against ground truth:
+    
+    python test_metrics.py \
+      --inp_imgs experiments/test \
+      --gt_imgs preset/testfolder/test_HR \
+      --log experiments/logs
+
+For batch evaluation, edit dataset paths in `scripts/test/eval_metrics.sh` and run:
+    
+    bash scripts/test/eval_metrics.sh
+
+The metric script reports PSNR, SSIM, LPIPS, DISTS, FID, CLIPIQA, NIQE, MUSIQ, and MANIQA.
+
+## Repository Structure
+    
+    `pisasr.py                              # FreqOrtho-SR model and inference wrapper
+    train_pisasr.py                        # two-phase training with FreqMoE and OGP
+    test_pisasr.py                         # inference entry point
+    test_metrics.py                        # image quality evaluation
+    src/models/degradation_features.py     # FFT-based degradation feature extractor
+    src/ortho_utils/                       # SVD extraction and gradient projection hooks
+    vendor/peft/                           # local PEFT extension for mixture LoRA experts
+    scripts/train/train_pisasr_mole_freq_ortho.sh
+    scripts/test/test_default.sh
+    scripts/test/eval_metrics.sh
+    `
+
+## Citation
+
+If this repository helps your research, please cite our paper:
+    
+    @misc{hoang2026freqorthosrfrequencyguidedorthogonalexpert,
+      title={FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution},
+      author={Minh Son Hoang and Dinh Phu Tran and Quyen Nguyen Duc and Dam Hoang Phuong and Daeyoung Kim},
+      year={2026},
+      eprint={2606.28745},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2606.28745}
+    }
+
+## License
+
+This project is released under the Apache 2.0 license.
+
+## Acknowledgement
+
+This project is based on PiSA-SR and OSEDiff. We thank the authors for their excellent open-source work.--------------------------------------------------------------------------------
+List of Accepted Papers (https://eccv.ecva.net/Conferences/2026/AcceptedPapers)
+citeturn97search1 [wordlim: 200] Crawled: today; FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution Project Page ↗ Minh Son Hoang ⋅ Dinh Tran ⋅ Quyen Nguyen Duc ⋅ Phuong Dam ⋅ Daeyoung Kim  | Low-Level Vision, Restoration & Generative Priors  | In Room: ExHall Poster Location: # 91 at 10:30 AM CEST (Europe/Stockholm) in Poster Session 5.
+Trajectory Forcing: Structure-First Generation with Controllable Semantic Trajectories Project Page ↗ Merve Kocabas ⋅ Gege Gao ⋅ Bernhard Schölkopf ⋅ Andreas Geiger  | Low-Level Vision, Restoration & Generative Priors  | In Room: ExHall Poster Location: # 145 at 10:30 AM CEST (Europe/Stockholm) in Poster Session 5.
+TanGO: Training-Free 3D Editing via Tangent-Space Guidance and Optimization Project Page ↗ Siwoo Lim ⋅ Sunjae Yoon ⋅ Gwanhyeong Koo ⋅ Hyeonseo Yun ⋅ Chang D. Yoo  | Low-Level Vision, Restoration & Generative Priors  | In Room: ExHall Poster Location: # 147 at 10:30 AM CEST (Europe/Stockholm) in Poster Session 5.
+Spectral Consistent Flow for One-step 3D Medical Image Translation Haoqing Li ⋅ Jun Shi ⋅ Mingchao Li ⋅ Zehua Zhu ⋅ Qiwei Jia ⋅ Jiong SHI ⋅ Hong An  | Low-Level Vision, Restoration & Generative Priors  | In Room: ExHall Poster Location: # 41 at 10:30 AM CEST (Europe/Stockholm) in Poster Session 5.
+FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution Project Page ↗ Minh Son Hoang ⋅ Dinh Tran ⋅ Quyen Nguyen Duc ⋅ Phuong Dam ⋅ Daeyoung Kim  | Low-Level Vision, Restoration & Generative Priors  | In Room: ExHall Poster Location: # 91 at 10:30 AM CEST (Europe/Stockholm) in Poster Session 5.
+--------------------------------------------------------------------------------
+Den2MoEE · GitHub (https://github.com/Den2MoEE)
+citeturn97search2 [wordlim: 200] Crawled: 3 months ago; Coversion code is availabel in `dense2moe/`, and see `dense2moe/README.md` for details.
+
+Image: @Den2MoEE Den2MoEE Follow
+
+Overview Repositories 1 Projects 0 Packages 0 Stars 0
+
+More
+
+# Den2MoEE
+
+
+Overview Repositories 1 Projects 0 Packages 0 Stars 0
+
+More
+
+Den2MoEE/README.md
+
+# Den2MoEE
+
+Open-source anonymous code for paper Den2MoEE: Reconstructing Dense LLMs into Expert-Specialized Mixture-of-Experts for Efficient Embedding Models
+
+## Training
+
+Training code is available in `ms-swift/`, and the scripts are located in `ms-swift/scripts/den2moee`.
+
+## Den-to-Moe Conversion
+
+Coversion code is availabel in `dense2moe/`, and see `dense2moe/README.md` for details.
+
+## Evaluation
+
+Evaluation code is available in `dense2moe/evaluation/`, and the script is `dense2moe/evaluation/run_mteb.sh`.
+    
+    bash run_mteb.sh --benchmark=[XXX] --model-path=[XXX] --batch-size=[XX]
+--------------------------------------------------------------------------------
+GitHub - yanq095/InstructMoLE · GitHub (https://github.com/yanq095/InstructMoLE)
+citeturn97search3 [wordlim: 200] Crawled: 2 months ago; To train InstructMoLE, use the provided training script: ... If you find InstructMoLE useful for your research and applications, please cite InstructMoLE using this BibTeX:
+
+yanq095 / InstructMoLE Public
+
+## Latest commit
+
+ 
+
+## History
+
+7 Commits
+
+## Folders and files
+
+Name  | Name  | Last commit message  | Last commit date
+--- | --- | --- | ---
+assets  | assets  |    |  
+eval  | eval  |    |  
+src  | src  |    |  
+.gitignore  | .gitignore  |    |  
+README.md  | README.md  |    |  
+eval.sh  | eval.sh  |    |  
+eval_edit.sh  | eval_edit.sh  |    |  
+eval_kontext.py  | eval_kontext.py  |    |  
+eval_spatial.sh  | eval_spatial.sh  |    |  
+eval_spatial_align.py  | eval_spatial_align.py  |    |  
+eval_xbench.sh  | eval_xbench.sh  |    |  
+install_env.sh  | install_env.sh  |    |  
+lora_config.json  | lora_config.json  |    |  
+omni_id.py  | omni_id.py  |    |  
+run.sh  | run.sh  |    |  
+train_config.json  | train_config.json  |    |  
+train_kontext.py  | train_kontext.py  |    |  
+
+## InstructMoLE: Instruction-Guided Mixture of Low-rank Experts
+for Multi-Conditional Image Generation
+
+Jinqi Xiao^{1,2} · Qing Yan^{1} · Liming Jiang^{1} · Zichuan Liu^{1} · Hao Kang^{1} · Shen Sang^{1} · Tiancheng Zhi^{1} · Jing Liu^{1} · Cheng Yang^{1} · Xin Lu^{1} · Bo Yuan^{2}
+^{1}ByteDance Inc.  ^{2}Rutgers University  
+
+InstructMoLE (Instruction-Guided Mixture of Low-rank Experts) addresses task interference in multi-conditional image generation by aligning expert selection with global user intent. Unlike standard per-token routing mechanisms that can cause semantic and spatial artifacts, InstructMoLE introduces a unified routing strategy that ensures consistent expert choices across the entire image, enabling effective handling of diverse conditional generation tasks including single image editing, multi-subject generation, and spatial alignment.
+
+## Key Contributions
+
+InstructMoLE solves task interference in multi-conditional image generation through two key innovations:
+
+  * Instruction-Guided Routing (IGR): Replaces standard per-token routing with a single, global signal derived from the user's instruction. This enforces a consistent expert choice across the entire image, preventing semantic and spatial artifacts that arise from inconsistent routing decisions.
+
+  * Output-Space Orthogonality Loss: A novel regularizer that forces experts to be functionally distinct. It directly prevents expert collapse by penalizing redundant outputs, ensuring effective specialization across different conditional generation tasks.
+
+### Configuration Parameters
+
+MoE Configuration:
+
+  * `num_experts`: Number of experts in the mixture (default: 8)
+  * `num_experts_per_tok`: Number of experts activated per token (default: 4)
+  * `rank`: Low-rank decomposition rank for experts (default: 32)
+  * `alpha`: Scaling factor for expert outputs (default: 32)
+  * `type_aux_loss_alpha`: Weight for type-based auxiliary loss (default: 0.1)
+  * `token_aux_loss_alpha`: Weight for token-based auxiliary loss (default: 0.01)
+  * `orthogonal_reg_alpha`: Weight for orthogonality regularization (default: 0.01)
+  * `use_type_embedding`: Whether to use instruction-guided routing (default: true)
+
+LoRA Configuration:
+
+  * `r`: LoRA rank (default: 256)
+  * `lora_alpha`: LoRA alpha scaling factor (default: 256)
+  * `target_modules`: List of modules to apply LoRA
+
+For more details on training, refer to `train_kontext.py` and `train_config.json`.
+
+## Evaluation
+
+InstructMoLE supports evaluation on multiple benchmarks:
+
+  * XVerseBench: Multi-subject conditional generation benchmark
+  * OmniContext: Image editing benchmark
+  * Spatial Alignment: Pose, depth, and canny edge evaluation
+
+Evaluation scripts are provided in the `eval/` directory. Please refer to the respective evaluation scripts for detailed usage instructions.
+
+## BibTeX
+
+If you find InstructMoLE useful for your research and applications, please cite InstructMoLE using this BibTeX:
+    
+    @misc{xiao2025instructmoleinstructionguidedmixturelowrank,
+          title={InstructMoLE: Instruction-Guided Mixture of Low-rank Experts for Multi-Conditional Image Generation}, 
+          author={Jinqi Xiao and Qing Yan and Liming Jiang and Zichuan Liu and Hao Kang and Shen Sang and Tiancheng Zhi and Jing Liu and Cheng Yang and Xin Lu and Bo Yuan},
+          year={2025},
+          eprint={2512.21788},
+          archivePrefix={arXiv},
+          primaryClass={cs.CV},
+          url={https://arxiv.org/abs/2512.21788}, 
+    }
+
+## About
+
+No description, website, or topics provided.
+
+### Stars
+
+6 stars
+
+### Watchers
+
+0 watching
+
+## Releases
+
+## Packages
+
+## Contributors
+
+## Languages
+
+You can’t perform that action at this time.--------------------------------------------------------------------------------
+[Paper Note] FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution (https://en.papernotes.org/ECCV2026/image_restoration/freqortho-sr_frequency-guided_orthogonal_expert_learning_for_real-world_image_su/)
+citeturn97search4 [wordlim: 200] Crawled: last month; [ECCV2026][Image Restoration][Image Super-Resolution] FreqOrtho-SR proposes two core modules: Frequency-Guided LoRA Mixture-of-Experts (FreqMoE) and Orthogonal Gradient Projection (OGP).
+
+[Paper Note] FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution
+
+[ECCV2026][Image Restoration][Image Super-Resolution] FreqOrtho-SR proposes two core modules: Frequency-Guided LoRA Mixture-of-Experts (FreqMoE) and Orthogonal Gradient Projection (OGP). Driven by adaptive expert routing based on FFT degradation features and orthogonal constraints on pixel-semantic subspaces, it achieves degradation-adaptive real-world image super-resolut
+
+Tags: ECCV2026 · Image Restoration · Image Super-Resolution
+
+ECCV2026 Image Restoration Image Super-Resolution
+
+# FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution¶
+
+Conference: ECCV 2026
+arXiv: 2606.28745
+Code: https://github.com/sonhm3029/FreqOrtho-SR
+Area: Image Restoration
+Keywords: Image Super-Resolution, Frequency-Guided, Orthogonal Gradient Projection, LoRA Mixture-of-Experts, Diffusion Prior
+
+## TL;DR¶
+
+FreqOrtho-SR proposes two core modules: Frequency-Guided LoRA Mixture-of-Experts (FreqMoE) and Orthogonal Gradient Projection (OGP). 
+## Key Experimental Results¶
+
+### Main Results¶
+
+Comparison with 6 single-step diffusion methods (AddSR, SinSR, OSEDiff, MoR-DASR, PiSA-SR, TVT) across three datasets (RealSR, DRealSR real-world, and DIV2K synthetic). The table below lists the core metrics on RealSR:
+
+Method  | PSNR↑  | SSIM↑  | LPIPS↓  | DISTS↓  | FID↓  | NIQE↓  | MANIQA↑
+--- | --- | --- | --- | --- | --- | --- | ---
+AddSR  | 23.12  | 0.6550  | 0.3090  | 0.2703  | 154.14  | 6.66  | 0.4880
+SinSR  | 26.30  | 0.7354  | 0.3212  | 0.2346  | 137.05  | 6.31  | 0.5389
+OSEDiff  | 25.15  | 0.7341  | 0.2921  | 0.2128  | 123.50  | 5.65  | 0.6339
+PiSA-SR  | 25.50  | 0.7417  | 0.2672  | 0.2044  | 124.09  | 5.50  | 0.6560
+TVT  | 25.81  | 0.7596  | 0.2587  | 0.2061  | 109.93  | 5.92  | 0.6228
+FreqOrtho-SR  | 26.27  | 0.7481  | 0.2537  | 0.1951  | 108.91  | 5.32  | 0.6586
+
+FreqOrtho-SR ranks first or second across six metrics: PSNR, LPIPS, DISTS, FID, NIQE, and MANIQA, demonstrating a highly balanced performance. Notably, no single method consistently outperforms others on all metrics—TVT dominates SSIM and MUSIQ, while PiSA-SR is slightly higher on CLIPIQA—yet FreqOrtho-SR excels across the highest number of metrics.
+--------------------------------------------------------------------------------
+ai-conferences/ECCV2026 · Data Studio · Datasets at Hugging Face (https://huggingface.co/datasets/ai-conferences/ECCV2026/viewer/default/train?p=13)
+citeturn97search5 [wordlim: 200] Crawled: 2 days ago; 4909  | FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution  | [ "Minh Son Hoang", "Dinh Tran", "Quyen Nguyen Duc", "Phuong Dam", "Daeyoung Kim" ]  | https://eccv.ecva.net/virtual/2026/poster/4909  | null  | null  | null  | https://github.com/sonhm3029/FreqOrtho-SR  | [ "Low-Level Vision, Restoration & Generative Priors" ]  | Poster  | 2606.28745  | title_snapshot  | Diffusion prior-based methods have shown impressive results in real-world image super-resolution (ISR), yet two key challenges persist: balancing pixel-level fidelity with semantic quality, and adapting to diverse degradations.
+4266  | Parsimonious Flow Matching for Efficient Image Generation  | [ "Tianjiao Ding", "Ziqing Xu", "Benjamin Haeffele", "Hongkang Li", "Rene Vidal" ]  | https://eccv.ecva.net/virtual/2026/poster/4266  | null  | null  | null  | null  | [ "Video Understanding, Generation and Multimodal Learning", "Low-Level Vision, Restoration & Generative Priors" ]  | Poster  | null  | null  | null
+3369  | SSBP: Stage-Specialized Block Pruning for Video Diffusion Models  | [ "Mengmeng Ge", "Takashi Isobe", "Dong Zhou", "Dong Li", "Emad Barsoum" ]  | https://eccv.ecva.net/virtual/2026/poster/3369  | null  | null  | null  | null  | [ "Low-Level Vision, Restoration & Generative Priors" ]  | Poster  | null  | null  | null
+4909  | FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution  | [ "Minh Son Hoang", "Dinh Tran", "Quyen Nguyen Duc", "Phuong Dam", "Daeyoung Kim" ]  | https://eccv.ecva.net/virtual/2026/poster/4909  | null  | null  | null  | https://github.com/sonhm3029/FreqOrtho-SR  | [ "Low-Level Vision, Restoration & Generative Priors" ]  | Poster  | 2606.28745  | title_snapshot  | Diffusion prior-based methods have shown impressive results in real-world image super-resolution (ISR), yet two key challenges persist: balancing pixel-level fidelity with semantic quality, and adapting to diverse degradations. Existing dual-branch approaches freeze the pixel module during semantic training, but the se...
+3320  | Self-transcendence: Is External Feature Guidance Indispensable for Accelerating Diffusion Transformer Training?  | [ "Lingchen Sun", "Rongyuan Wu", "zhengqiang ZHANG", "Ruibin LI", "Yujing Sun", "Shuaizheng LIU", "Lei Zhang" ]  | https://eccv.ecva.net/virtual/2026/poster/3320  | null  | null  | null  | null  | [ "Low-Level Vision, Restoration & Generative Priors" ]  | Poster  | 2601.07773  | title_snapshot  | Recent works such as REPA have shown that guiding diffusion models with external semantic features (e.g., DINO) can significantly accelerate the training of diffusion transformers (DiTs). However, the use of pretrained external features as guidance signals introduces additional dependencies. We argue that DiTs actually...
+--------------------------------------------------------------------------------
+GitHub - PasaLab/Den2MoEE: "Den2MoEE: Domain-Aware Dense-to-MoE Reconstruction for Efficient LLM Embedding Models." · GitHub (https://github.com/PasaLab/Den2MoEE)
+citeturn97search6 [wordlim: 200] Crawled: 3 months ago; dense2moe  | dense2moe  |    | ...     git clone https://github.com/[YOUR_REPO]/Den2MoEE.git
+
+## Folders and files
+
+Name  | Name  | Last commit message  | Last commit date
+--- | --- | --- | ---
+
+## Latest commit
+
+ 
+
+## History
+
+3 Commits
+dense2moe  | dense2moe  |    |  
+ms-swift  | ms-swift  |    |  
+README.md  | README.md  |    |  
+
+
+# Den2MoEE
+
+Official code for Den2MoEE: Reconstructing Dense LLMs into Expert-Specialized Mixture-of-Experts for Efficient Embedding Models.
+
+Den2MoEE is a unified Dense-to-MoE reconstruction framework that transforms dense LLM embedding models into efficient MoE embedding architectures through domain-aware expert specialization and routing-aware adaptation, enabling strong embedding performance with substantially reduced activated computation.
+
+* * *
+
+## 📖 Introduction
+
+Training large-scale MoE embedding models from scratch is often prohibitively expensive. Den2MoEE addresses this challenge by reconstructing dense LLM embedding models into efficient MoE embedding models while preserving near-dense representation quality.
+--------------------------------------------------------------------------------
+dblp: ECCV 2026 - Part XIII (https://dblp1.uni-trier.de/db/conf/eccv/eccv2026-13.html)
+citeturn97search7 [wordlim: 200] Crawled: yesterday; Shih-Yu Yang Image: 0009-0008-4540-8946, Yen-Chun Chou Image: 0009-0003-8375-8713, Pei-Kai Huang Image: 0000-0002-5198-5386, Chiou-Ting Hsu Image: 0000-0001-8857-2481: ... FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution.
+
+Alexander Pondaven, Ziyi Wu, Igor Gilitschenski, Philip Torr, Sergey Tulyakov, Fabio Pizzati, Aliaksandr Siarohin:
+ActionParty: Multi-subject Action Binding in Generative Video Games. 74-92
+
+Xianghui Wang, Feng Chen, Wenbo Zhang, Hua Yan, Zixuan Wang, Changsheng Li, Yinjie Lei:
+PolicyTrim: Boosting Intrinsic Policy Efficiency of Vision-Language-Action Models. 93-110
+
+Shih-Yu YangImage: 0009-0008-4540-8946, Yen-Chun ChouImage: 0009-0003-8375-8713, Pei-Kai HuangImage: 0000-0002-5198-5386, Chiou-Ting HsuImage: 0000-0001-8857-2481:
+SHINE-PPG: Non-lambertian Intrinsic Decomposition for Illumination-Robust rPPG. 111-128
+
+Minh Son Hoang, Dinh Phu Tran, Quyen Nguyen Duc, Dam Hoang PhuongImage: 0009-0004-8422-3881, Daeyoung Kim:
+FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution. 129-149
+--------------------------------------------------------------------------------
+ECCV | 2022–2026 LIVE | TopCsUniv (https://topcsuniv.org/japan/conferences/eccv/2026/page/9/)
+citeturn97search8 [wordlim: 200] Crawled: 3 weeks ago; 2026 · ECCV ... FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution
+--------------------------------------------------------------------------------
+InstructMoLE: Instruction-Guided Mixture of Low-rank Experts for Multi-Conditional Image Generation (https://arxiv.org/abs/2512.21788)
+citeturn97academia12 [wordlim: 200] Published: 11 months ago; Title: InstructMoLE: Instruction-Guided Mixture of Low-rank Experts for Multi-Conditional Image Generation
+--------------------------------------------------------------------------------
+FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution (https://arxiv.org/abs/2606.28745)
+citeturn97academia13 [wordlim: 200] Published: 5 months ago; Title: FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution ... Date: Sat Jun 27 05:51:23 2026
+--------------------------------------------------------------------------------
+sonhm3029/freqortho-sr — GitHub Signals (https://githubsignals.io/repo/sonhm3029/freqortho-sr/)
+citeturn97search9 [wordlim: 200] Crawled: last month; [ECCV 2026] Official code repository for "FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution"
+--------------------------------------------------------------------------------
+FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution (https://atlas.scime.ai/paper/123519/freqortho-sr-frequency-guided-orthogonal-expert-learning-for-real-world-image)
+citeturn97search10 [wordlim: 200] Crawled: 4 days ago; # FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution ... ECCV 2026 Image generation › Super-resolution approach: Perceptual and real-world SR 0 citations (OpenAlex)
+--------------------------------------------------------------------------------
+Dense2MoE: Pushing the Pareto Frontier of On-Device LLMs via Unified Pruning and Upcycling (https://arxiv.org/abs/2605.26496)
+citeturn97academia14 [wordlim: 200] Published: 6 months ago; The Mixture of Experts MoE architecture is highly promising for resource constrained on device deployments yet training these models from scratch incurs prohibitive costs Current methods attempt to alleviate this by upcycling dense models into MoEs however they often introduce parameter redundancy that degrades inference efficiency Alternatively standard layer pruning mitigates redundancy but inevitably compromises model accuracy To resolve this dilemma we propose Dense2MoE a novel framework that unifies pruning and upcycling through Layer Fusion UpCycling LF UC Guided by hardware Roofline theory Dense2MoE systematically overcomes the inference memory wall by pruning bandwidth heavy attention modules from redundant layers while repurposing their Multi Layer Perceptrons MLPs into MoE experts This structural innovation preserves the models core capabilities and strictly limits active parameters via selective token routing With a modest continual pre training budget Dense2MoE efficiently converts publicly available dense LLMs into on device ready MoE models Extensive experiments demonstrate that Dense2MoE significantly advances the Pareto frontier for on device inference latency versus model accuracy outperforming dense baselines state of the art compression and standard upcycling methods
+--------------------------------------------------------------------------------
+GitHub - auroracapital/Awesome-Super-Resolution-1: Collect super-resolution related papers, data, repositories · GitHub (https://github.com/auroracapital/Awesome-Super-Resolution-1)
+citeturn97search11 [wordlim: 200] Crawled: 2 months ago; FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution  | FreqOrtho-SR  | ECCV 2026  | code  | diffusion, frequency, mixture-of-experts, real-world, image, super-resolution
+--------------------------------------------------------------------------------
+83. Fang, H.; Wu, J.; Yue, Y.; Zhou, B.; Zeng, D. Detail Continuation over a Trustworthy Coarse Scale for Autoregressive Super-Resolution. In Proceedings of the Proc. ACM MM 2026, 2026. arXiv:2608.01823. (https://www.preprints.org/frontend/manuscript/6d67b753cc983566bab6cb15d34e4328/download_pub#page=33)
+citeturn97search15 [wordlim: 200] Published: yesterday; Crawled: today; FreqOrtho-SR: Frequency-Guided Orthogonal Expert Learning for Real-World Image Super-Resolution. ... ECCV 2026, 2026. arXiv:2606.28745.
+--------------------------------------------------------------------------------
+Under review as a conference paper at ICLR 2026 (https://openreview.net/pdf?id=hYGPetyGSr#page=1)
+citeturn97search16 [wordlim: 200] Published: 1.2 years ago; Figure 1: Overview of Dense2MoE. (a) inter-layer similarity analysis: we analyze the output similarity of each
+--------------------------------------------------------------------------------
+Under review as a conference paper at ICLR 2026 (https://openreview.net/pdf/99b1115d1132a42ab119078c8c9b32d8cd9a9e7c.pdf#page=1)
+citeturn97search17 [wordlim: 200] Published: 1.1 years ago; INSTRUCTMOLE: INSTRUCTION-GUIDED MIXTURE
+--------------------------------------------------------------------------------
+Dense2MoE: Restructuring Diffusion Transformer to MoE for Efficient Text-to-Image Generation (https://openaccess.thecvf.com/content/ICCV2025/papers/Zheng_Dense2MoE_Restructuring_Diffusion_Transformer_to_MoE_for_Efficient_Text-to-Image_Generation_ICCV_2025_paper.pdf#page=8)
+citeturn97search18 [wordlim: 200] Crawled: last year; Figure 8: Comparison image grid for FLUX.1-MoE-L under different Top-K settings. ... These findings suggest that our sparse model distilled from a dense network offers strong network interpretability and aligns with previous observations [44]. ... In this paper, we propose Dense2MoE, a novel paradigm for efficient diffusion models that transforms a dense DiT into a sparse MoE.
+--------------------------------------------------------------------------------
+Dense2MoE: Restructuring Diffusion Transformer to MoE for Efficient Text-to-Image Generation (https://openaccess.thecvf.com/content/ICCV2025/papers/Zheng_Dense2MoE_Restructuring_Diffusion_Transformer_to_MoE_for_Efficient_Text-to-Image_Generation_ICCV_2025_paper.pdf#page=3)
+citeturn97search19 [wordlim: 200] Crawled: last year; - We present FLUX.1-MoE, the first text-to-image model that transitions from a dense architecture to MoE. ... Model Designs of Dense2MoE
+--------------------------------------------------------------------------------
+Under review as a conference paper at ICLR 2026 (https://openreview.net/pdf?id=I5KWojfXxW#page=3)
+citeturn97search20 [wordlim: 200] Published: last year; InstructMoLE ... Figure 1: Illustration of the InstructMoLE framework.
+

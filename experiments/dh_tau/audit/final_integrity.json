@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "started_utc": "2026-12-02T08:17:56.623238+00:00",
+  "validator_sha256": "d72f21235f5d1e66bf79c3b7b21beda1dfb6aad4bc6dcb58a8aa38881adc5ad9",
+  "checks": {
+    "queue_completion": {
+      "status": "passed",
+      "complete_job_markers": 292,
+      "controlled_validation_prefill": {
+        "scheduling_audit_sha256": "a386c307b72f5dfb6d5884f6f57b9ff7b879534f4d0c37c3fa724491b13071c0",
+        "finished_before_main_test_tail": true,
+        "main_worker_identity_unchanged": true
+      },
+      "process_cleanup": "Parent separately verifies no active experiment workers; this CPU audit checks completion markers and immutable outputs."
+    },
+    "protocol_and_sources": {
+      "status": "passed",
+      "source_file_checks": 13360,
+      "fixed_pair_count": 3340,
+      "weights_sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524",
+      "parameter_state_evidence": "before/after accepted smoke; weight bytes now rehashed, no model instantiated",
+      "lpips_pinned_image_weight_probe": {
+        "path": "/usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth",
+        "sha256": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868"
+      },
+      "smoke_actual_conditions": {
+        "50": {
+          "sigma_actual": [
+            0.050048828125
+          ],
+          "dit_time_actual": [
+            [
+              0.0478515625
+            ]
+          ]
+        },
+        "100": {
+          "sigma_actual": [
+            0.10009765625
+          ],
+          "dit_time_actual": [
+            [
+              0.0908203125
+            ]
+          ]
+        },
+        "175": {
+          "sigma_actual": [
+            0.1748046875
+          ],
+          "dit_time_actual": [
+            [
+              0.1494140625
+            ]
+          ]
+        },
+        "250": {
+          "sigma_actual": [
+            0.25
+          ],
+          "dit_time_actual": [
+            [
+              0.2001953125
+            ]
+          ]
+        },
+        "350": {
+          "sigma_actual": [
+            0.349609375
+          ],
+          "dit_time_actual": [
+            [
+              0.2578125
+            ]
+          ]
+        },
+        "500": {
+          "sigma_actual": [
+            0.5
+          ],
+          "dit_time_actual": [
+            [
+              0.333984375
+            ]
+          ]
+        },
+        "750": {
+          "sigma_actual": [
+            0.75390625
+          ],
+          "dit_time_actual": [
+            [
+              0.431640625
+            ]
+          ]
+        }
+      }
+    },
+    "main_rows": {
+      "status": "passed",
+      "rows": 23380,
+      "per_split_rows": {
+        "val": 11935,
+        "test": 11445
+      },
+      "row_set_sha256": {
+        "val": "7b84b7e91aab5b5bb9de9f1b085064b58b82947b454f9364ffc81a91c5616cdc",
+        "test": "316c8995a812e3ce7c29c46400c583b31d398501f6adeec1b993b7b1472e2064"
+      },
+      "png_crc_and_dimensions_checked": 23380
+    },
+    "main_runtime_hooks": {
+      "status": "passed",
+      "preserved_without_per_frame_hooks": 2355,
+      "new_rows_bound_to_live_sigma_and_DiT_time": 21025,
+      "live_producing_runs": 30,
+      "completed_live_runs": 30,
+      "interrupted_producing_runs": [],
+      "runtime_log_count": 257,
+      "interrupted_producer_evidence": [],
+      "historical_limit": "Prior 2355 rows have exact retained bytes and seven-tau smoke evidence, not individual live hooks."
+    },
+    "main_selection_and_reports": {
+      "status": "passed",
+      "independent_global_tau": 250,
+      "validation_scene_equal_curves": {
+        "50": {
+          "lpips": 0.36310107624835986,
+          "psnr": 24.950870210120264,
+          "ssim": 0.7969949948278738
+        },
+        "100": {
+          "lpips": 0.3445724713014561,
+          "psnr": 25.001770753383337,
+          "ssim": 0.7978560434715843
+        },
+        "175": {
+          "lpips": 0.3202261447569845,
+          "psnr": 24.965862642476367,
+          "ssim": 0.7960007576669388
+        },
+        "250": {
+          "lpips": 0.3125040671142873,
+          "psnr": 24.76891768474089,
+          "ssim": 0.7899380996587417
+        },
+        "350": {
+          "lpips": 0.31555386100282423,
+          "psnr": 24.43925255577668,
+          "ssim": 0.7795168080025174
+        },
+        "500": {
+          "lpips": 0.3286446485154353,
+          "psnr": 23.947730221514476,
+          "ssim": 0.7623028590265805
+        },
+        "750": {
+          "lpips": 0.3490995954994396,
+          "psnr": 23.444492658811434,
+          "ssim": 0.7439990615207177
+        }
+      },
+      "independent_test_policies": {
+        "default_250": {
+          "lpips": 0.32284192139884466,
+          "psnr": 25.231038841688775,
+          "ssim": 0.8123965514220435,
+          "asset_lpips": 0.40832788608744863,
+          "asset_psnr": 17.180574317806983,
+          "asset_ssim": 0.5712186062509059,
+          "input_lpips": 0.38685628999001476,
+          "input_psnr": 25.594181090874567,
+          "input_ssim": 0.8201582842725372
+        },
+        "global_fixed": {
+          "lpips": 0.32284192139884466,
+          "psnr": 25.231038841688775,
+          "ssim": 0.8123965514220435,
+          "asset_lpips": 0.40832788608744863,
+          "asset_psnr": 17.180574317806983,
+          "asset_ssim": 0.5712186062509059,
+          "input_lpips": 0.38685628999001476,
+          "input_psnr": 25.594181090874567,
+          "input_ssim": 0.8201582842725372
+        },
+        "frame_oracle": {
+          "lpips": 0.3207350329621669,
+          "psnr": 25.214527758204753,
+          "ssim": 0.8119626581951522,
+          "asset_lpips": 0.4080440448461024,
+          "asset_psnr": 17.16168749879834,
+          "asset_ssim": 0.5703327651257315,
+          "input_lpips": 0.38685628999001476,
+          "input_psnr": 25.594181090874567,
+          "input_ssim": 0.8201582842725372
+        },
+        "input": {
+          "lpips": 0.38685628999001476,
+          "psnr": 25.594181090874567,
+          "ssim": 0.8201582842725372
+        }
+      },
+      "selection_source_rows_sha256": "7b84b7e91aab5b5bb9de9f1b085064b58b82947b454f9364ffc81a91c5616cdc",
+      "test_source_rows_sha256": "316c8995a812e3ce7c29c46400c583b31d398501f6adeec1b993b7b1472e2064"
+    },
+    "temporal": {
+      "status": "passed",
+      "rows": 11844,
+      "A250_B250_exact_image_and_metric_pairs": 846,
+      "non_reused_rows_bound_to_live_sigma_and_DiT_time": 3198,
+      "reused_rows_verified_by_source_and_history": 8646,
+      "live_producing_runs": 208,
+      "completed_live_runs": 208,
+      "interrupted_producing_runs": [],
+      "interrupted_producer_evidence": [],
+      "runtime_coverage": [
+        {
+          "split": "test",
+          "protocol": "A",
+          "evidence": "actual_live_hook",
+          "rows": 468
+        },
+        {
+          "split": "test",
+          "protocol": "A",
+          "evidence": "reused_source_and_history",
+          "rows": 1422
+        },
+        {
+          "split": "test",
+          "protocol": "B",
+          "evidence": "actual_live_hook",
+          "rows": 546
+        },
+        {
+          "split": "test",
+          "protocol": "B",
+          "evidence": "reused_source_and_history",
+          "rows": 1344
+        },
+        {
+          "split": "val",
+          "protocol": "A",
+          "evidence": "actual_live_hook",
+          "rows": 1008
+        },
+        {
+          "split": "val",
+          "protocol": "A",
+          "evidence": "reused_source_and_history",
+          "rows": 3024
+        },
+        {
+          "split": "val",
+          "protocol": "B",
+          "evidence": "actual_live_hook",
+          "rows": 1176
+        },
+        {
+          "split": "val",
+          "protocol": "B",
+          "evidence": "reused_source_and_history",
+          "rows": 2856
+        }
+      ],
+      "engineering_hook_scope": "Only formal complete sequences are audited; historical engineering outputs have no retroactive hook requirement.",
+      "full_history_references_per_candidate": {
+        "val": 168,
+        "test": 78
+      },
+      "independent_validation_choices": {
+        "A": 250,
+        "B": 250
+      },
+      "validator": "Independent stdlib identity/history/completion/parity validation"
+    },
+    "controlled": {
+      "status": "passed",
+      "matched_views": 56,
+      "new_predictions": 392,
+      "reused_primary_predictions": 392,
+      "row_set_sha256": {
+        "val": "122c2ea57c9dfc881a1f4f07a1dec67181a55bc97fbd8ae384c40869a21a0130",
+        "test": "bc7ed9dd5df036d5faf548a9efce4fcd2c24ae614149a88734a4730fb55422d7"
+      },
+      "independent_stagewise_val_tau": {
+        "production": 250,
+        "step5000": 350
+      },
+      "helper_reuse": "controlled.py source/nominal/low-stage identity and live-condition validators; selection independently recomputed"
+    },
+    "regions": {
+      "status": "passed",
+      "frames": 1635,
+      "candidates": 11445,
+      "background_covered": 1584,
+      "paired_regions": 693,
+      "current_mask_files_hashed": 14164,
+      "mask_geometry_limit": "Hashes, plan, source lineage, bbox support and metric availability checked; numerical region metrics and mask morphology not recomputed."
+    },
+    "extended_and_temporal_diagnostics": {
+      "status": "passed",
+      "extended_primary_scene_resamples": 256,
+      "flow_unique_pairs": 696,
+      "flow_npz_hashes_verified": 696,
+      "limit": "Report coverage/provenance verified; classical flow and diagnostic metric arithmetic not recomputed."
+    }
+  },
+  "errors": [],
+  "scope": "Frozen files, full candidate coverage, row/PNG identity, runtime hooks, independent validation selection and main test policy arithmetic; not fresh model inference.",
+  "finished_utc": "2026-12-02T08:19:00.555138+00:00",
+  "elapsed_seconds": 63.931928254663944,
+  "verified_artifacts": 102924,
+  "inventory": {
+    "path": "/mnt/ojc/workplace2/dh_tau/audit/final_integrity_inventory.jsonl",
+    "sha256": "8a00d25974797d5a0b9cb929867d393ed3bb94f57d5ad7bd1924ebfae1028242"
+  }
+}

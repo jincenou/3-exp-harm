@@ -1,0 +1,2061 @@
+{
+  "observed_utc": "2026-12-02T14:51:31.202064+00:00",
+  "status": "review_complete",
+  "scope": "Read-only source/config/audit review plus CPU execution of region functions; no GPU, no original data or manifests modified.",
+  "conclusion": "A uses the same documented native RGB interface/full-frame geometry and equal model configuration. Aggregate source hash differences are not sufficient to infer a changed target algorithm, but complete historical numerical equivalence is unverified.",
+  "production_renderer_group_counts": {
+    "97cf119ec16f4f90da90034d2b4d3eb50b61c6dc63a938e810b2fc235604f050": 2174,
+    "3b9ba7f789825f7ad907fca02d90b7d1f7510385e38c262de88f24f629441d4e": 529,
+    "f33d16d1e2601b49f2869c9b2eefc89b12628897247b34d2b2052551859655af": 178,
+    "df0888c2871f785aa656cda07376d0f04b24d563bfcc731cd2a2d105a9617b27": 17,
+    "89d5ad3fd6f65f665e80b987fd404ba8d03bb7a38cdb17ea49eb10a9bda1869d": 1
+  },
+  "low_renderer_sha256": [
+    "5dbdaddb71999b2b044428d7f56b1bf7d1df376bbb2c43c1c53372cc0ed01ed6"
+  ],
+  "source_evidence": [
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/native.py",
+      "sha256": "ddc1810119f6b00baa39d4c2dd6004cedfba7611ca4d4e12aeef9aa4df1de206",
+      "lines": [
+        {
+          "line": 52,
+          "text": "model.to(device).eval()"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/image_geometry.py",
+      "sha256": "d04417d1341c17b906fe6a443b6a57d4c507b2a1fca6bc286ee2a23c28223075",
+      "lines": []
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_degraded_subsets.py",
+      "sha256": "9d497ccb4386d82a60159d66c851e423521668b1b4028fc2bb4958b9f555a7f8",
+      "lines": [
+        {
+          "line": 218,
+          "text": "code = [Path(__file__), ROOT/'tools/degraded_render_contract.py', ROOT/'tools/probe_degraded_native.py', ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'temporal_subsets.py', ROOT/'delta_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 228,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 260,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 321,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 453,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(temporary, format='PNG')"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/degraded_render_contract.py",
+      "sha256": "6b3a82c30155834c63dcdcfa6b5e619dc0e751d7db474f82e47c72002c9ea3f8",
+      "lines": []
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/probe_degraded_native.py",
+      "sha256": "aa0e99ed0f99a8f47783237436ba101750976a7ff01db41a1747bbd67d8bdba7",
+      "lines": [
+        {
+          "line": 70,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'capture_groups.py', ROOT/'tools/degraded_render_contract.py',"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/source/snapshot.json",
+      "sha256": "45891ca4fa568126a2f4e729b9e43bc8745fbb4ed8e3d65302049fabfe0b1054",
+      "lines": []
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/source/nerfstudio/models/splatad.py",
+      "sha256": "87698f9f83e1457231332dddcec50a95cdc32485da77b7f2b63545f1c2944d13",
+      "lines": [
+        {
+          "line": 811,
+          "text": "def _get_downscale_factor(self) -> int:"
+        },
+        {
+          "line": 1020,
+          "text": "rgb = self.rgb_decoder(rendered_features, ray_dirs.unsqueeze(0))"
+        },
+        {
+          "line": 1021,
+          "text": "rgb = rgb + (1 - alpha) * background"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/code/worker.py",
+      "sha256": "712d52f6cb41f14f390731ba9ae2691b600caa0760a85bf72f74bf494f7e5d56",
+      "lines": []
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/code/engine.py",
+      "sha256": "03d39a659b70c021fa3492231b9c4b381e23c91429df0d8d24132bafd87f6dc4",
+      "lines": []
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_object_subsets.py",
+      "sha256": "10982f33992995467ed2be86a282bd39b71826ce7fd2a5919cc34880eeba4b3e",
+      "lines": [
+        {
+          "line": 192,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 200,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 224,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 270,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 350,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(directory/f'{name}_{suffix}.png')"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_object_subsets_v2.py",
+      "sha256": "0a1412c4a860f87db10f82a048f8e6922fb81f9cb5cf15a7e66228d1e8d76e3f",
+      "lines": [
+        {
+          "line": 192,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 200,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 224,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 276,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 397,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(directory/f'{name}_{suffix}.png')"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_object_subsets_v3.py",
+      "sha256": "2ac62203770a4cf6e3cc4b983641d9ee15539823e5fb107a75b7c9de6693e05c",
+      "lines": [
+        {
+          "line": 192,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 200,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 224,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 276,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 398,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(directory/f'{name}_{suffix}.png')"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_object_subsets_v4.py",
+      "sha256": "2e0fcd9c7e262915bca9df2bef13e17a5505a7b6ed68d4afb7f892b32b7e7863",
+      "lines": [
+        {
+          "line": 216,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'temporal_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 224,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 249,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 305,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 426,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(directory/f'{name}_{suffix}.png')"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_object_subsets_v5.py",
+      "sha256": "122415b73f893de14edba9b562eb5c32dac67e7552dbc22d38bd590d5a8ef745",
+      "lines": [
+        {
+          "line": 217,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'temporal_subsets.py', ROOT/'delta_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 225,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 250,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 306,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 427,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(directory/f'{name}_{suffix}.png')"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_object_subsets_v6.py",
+      "sha256": "f7e72bb24e5c356dc15d6a4e462fb22722c3ce9d88f53034d21650b825b61cab",
+      "lines": [
+        {
+          "line": 217,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'temporal_subsets.py', ROOT/'delta_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 225,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 250,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 309,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 430,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(directory/f'{name}_{suffix}.png')"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_object_subsets_v7.py",
+      "sha256": "4c2cc3e438afed4bc2f71c0f171988b19ec9a71d5763810eed38b8362ac64df9",
+      "lines": [
+        {
+          "line": 217,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'temporal_subsets.py', ROOT/'delta_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 225,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 250,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 309,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 430,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(directory/f'{name}_{suffix}.png')"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_object_subsets_v8.py",
+      "sha256": "c287ca60a7c986110518fa0b49ffc55e4828d7be95dc96205e72e40865a8dcc2",
+      "lines": [
+        {
+          "line": 219,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'temporal_subsets.py', ROOT/'delta_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 228,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 253,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 312,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 433,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(directory/f'{name}_{suffix}.png')"
+        }
+      ]
+    },
+    {
+      "path": "/mnt/ojc/workplace2/splatad_pair/tools/render_object_subsets_v9.py",
+      "sha256": "7f3aa75814001ddb34b3ca05cd5a05f2b7b3b43d7df461918f3815a805c2cf89",
+      "lines": [
+        {
+          "line": 238,
+          "text": "code = [Path(__file__), ROOT/'native.py', ROOT/'object_subsets.py', ROOT/'temporal_subsets.py', ROOT/'delta_subsets.py', ROOT/'image_geometry.py', Path(helper.__file__), Path(projected.__file__)]"
+        },
+        {
+          "line": 248,
+          "text": "code_sha256=canonical({str(p): sha(p) for p in code}),"
+        },
+        {
+          "line": 278,
+          "text": "model = load_model(state, config.pipeline.model, saved['step'], 'cuda:0')"
+        },
+        {
+          "line": 339,
+          "text": "target = model.get_camera_outputs(camera)['rgb']"
+        },
+        {
+          "line": 460,
+          "text": "Image.fromarray(np.uint8(np.clip(value.cpu().numpy()*255+.5, 0, 255))).save(directory/f'{name}_{suffix}.png')"
+        }
+      ]
+    }
+  ],
+  "scene_checks": [
+    {
+      "scene": "scene-0002",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/consolidated_preparation_20261128/multiobject_rebuild_v1/manual_screening_20261129/full_timelines/handoff_resume_20261130/registration03/registration_models/scene-0002/splatad/reconstruction/config.yml",
+      "production_config_sha256": "e8b49032f7374642d4ac9f44206efb0fbb648527f3d303e2c7dd99f15c29c927",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0002/splatad/reconstruction/config.yml",
+      "low_config_sha256": "07c4a108489a82b0534979a0b4d17c82822cbf03482b91ac8a285a6104d46848",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0002/native.json",
+      "capture_metadata_sha256": "f7442d80cf38a75ab23f066c599522280b6824cb0ada08d8663d86d1d6ba39d6",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "0c372da9f648446e8131e06e8cb08c83e67d4cee907c3f04a29fa97a8907bd3e",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0002/recipe.json",
+      "recipe_sha256": "631f87302e99cec39210b9f5959d15544bda3039b044504a3e3f1507e4b0e346",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0004",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0004/splatad/reconstruction/config.yml",
+      "production_config_sha256": "a279f6a102635b0f9cd5d8ad7db56cdf4a41d3ba8dd62bf5da3c8f3e2d2ecad8",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0004/splatad/reconstruction/config.yml",
+      "low_config_sha256": "b699c6325c9f3de700ddcf32bb083f41549038f9395717616e62f299ba4b470e",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0004/native.json",
+      "capture_metadata_sha256": "7cc796537e8311c60314a180e8285d57d9cedfeb85876fdb81ddf50a54fb914c",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "e5e490c7ba51c97e54035740e997919aa1007128fa08720c380c39e7ef0df674",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0004/recipe.json",
+      "recipe_sha256": "65a3e8104b7a8c573cd32e6742ebd1d610ca5abfc5015438f2c7af5472e2eed2",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0006",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0006/splatad/reconstruction/config.yml",
+      "production_config_sha256": "e3d478aee4c581ad4560cbf44ceb8f82065b7cb20ef06516d49fa9c447900da6",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0006/splatad/reconstruction/config.yml",
+      "low_config_sha256": "5545c8525027a467fa1e16afa05facfbf14170c9c945dfe6aecf5fea6bd86b36",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0006/native.json",
+      "capture_metadata_sha256": "fa5fb8143748df334e16555fb5cb43fdb2bea093a1b8463f4c4583d938cf9f16",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "b40abd77a1e6b8d99e412cf7a9785e2b36091d265cb6ee3848cce2650dbfcb2a",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0006/recipe.json",
+      "recipe_sha256": "092095864b274ba60994b9dbc6435d1b9736316d0d589aa0a9ec51e8d13ed975",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0018",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0018/splatad/reconstruction/config.yml",
+      "production_config_sha256": "af089c4fadbf3c86bbe6ef7eba6060d5dc918670777eee7c648728f5664e0262",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0018/splatad/reconstruction/config.yml",
+      "low_config_sha256": "f8a330bdb1c291b1b34406a306c4cf703577b2e2da0d4189c95750b34bb95f33",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0018/native.json",
+      "capture_metadata_sha256": "22c4cc57940d7619c9a5522955b1ce61fd98c2c6c9ae0ec31ac4d4ef4ed9903d",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "31d7076ce6e8402d16563acbf5805c82f35574e0bf1dafc34e84bc2fc9429d25",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0018/recipe.json",
+      "recipe_sha256": "913148d8dcd6fa6c906520d1206044ebb767b8de8642f2e89847af5b0e6ca6a1",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0019",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0019/splatad/reconstruction/config.yml",
+      "production_config_sha256": "ae51770c5dc9e0b75b6ef159fce7d70870f8c67884d168cc41cb723112a8e6fa",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0019/splatad/reconstruction/config.yml",
+      "low_config_sha256": "c9a5560762cec8bda457aa2bac2e75cd2f2aa73075f020963fb5039aef87d441",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0019/native.json",
+      "capture_metadata_sha256": "08d6f99f9665d70cfae0c5374c287a481bc588f89955010e7dedc3634073976a",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "05ad2c870061eaa416096802bbc1621c321605e7bffc48f2d65d73b9180127bc",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0019/recipe.json",
+      "recipe_sha256": "bc40e93301473a6a43995df44aaa6b5e1c318b6ae4541187e2bb5c5e6f448992",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0045",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0045/splatad/reconstruction/config.yml",
+      "production_config_sha256": "faea6c4a422750dff03aa52c20ee855a5ef89ee9d3bd8e46fade92d9154d7bc1",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0045/splatad/reconstruction/config.yml",
+      "low_config_sha256": "9cc345560befa705d54b950f91f0ed083eb324536348dc910c8bc2d2abea8f5c",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0045/native.json",
+      "capture_metadata_sha256": "abe4b02c2b2bffb392ed0fe213a4ae7e813c41fa84514f370efc77f3716c62ce",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "d6ac18560848e8ab932ad3aafea52d399875a5a90a4e770fc6f002f801406506",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0045/recipe.json",
+      "recipe_sha256": "0caaf07976ed07affaac712574a8545d0a7acc2ad91c785acf5050f38abe029b",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0046",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0046/splatad/reconstruction/config.yml",
+      "production_config_sha256": "8546cb0f4cd7a604fd5719e04f76ed9907ed1d2d1bf85d2456cf79f6229f2ab2",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0046/splatad/reconstruction/config.yml",
+      "low_config_sha256": "ad4317052540ec09c1eb627245887c7dbbd8ea941adea0b58ffd452e2dab29f7",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0046/native.json",
+      "capture_metadata_sha256": "278934b93abdc1c2242d0535f53666e0caa2fb41c3c8b65c8063abe3e5f47b24",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "e33146e54eb409c69d8322994060ead31015bb5998daea69ff17530f402f12d2",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0046/recipe.json",
+      "recipe_sha256": "e66f7a37f980175c78191a33382e40d5a878e4aee5bec90f28bf00dbdf7b9477",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0047",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/consolidated_preparation_20261128/multiobject_rebuild_v1/manual_screening_20261129/registration02/registration_models/scene-0047/splatad/reconstruction/config.yml",
+      "production_config_sha256": "47cf45b42b50d36381cafce452b990deac27fd31a9d708ca619ff00e8f200a41",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0047/splatad/reconstruction/config.yml",
+      "low_config_sha256": "7889f768457c7c44188e52bb9732c054248e0a0b9b2329c97bb5a9f87218bdbc",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0047/native.json",
+      "capture_metadata_sha256": "9f62dc10b146aaf1c67a0a2c6b5f350b8c0d4a12df9acca4016552dfd395b875",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "aceb113be9b8e4fce5801b301038e7725e3e49336a4eaa9b69a82ad5828ef759",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0047/recipe.json",
+      "recipe_sha256": "8f144cdaa2f36e27b466d5dd45466fe754e52249a60b40952864059e77f5491b",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0048",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/consolidated_preparation_20261128/multiobject_rebuild_v1/manual_screening_20261129/registration02/registration_models/scene-0048/splatad/reconstruction/config.yml",
+      "production_config_sha256": "54ab09c5e6b821b350514f08a0d3bdcd54e927c493197e2ee12b12b5058644a2",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0048/splatad/reconstruction/config.yml",
+      "low_config_sha256": "80f06e9e4587cbec8fda3dfc946a7e249099d387b57e4dc5d968a073cf37d6c3",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0048/native.json",
+      "capture_metadata_sha256": "cc7f468b6680fd75f007e21cdb93ca8b7d8be925b444d45dd35d0dc535fb55e7",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "11571e531599cc4e43bc42b50c15ce20c66fc5c0c036ad432949f643b3953046",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0048/recipe.json",
+      "recipe_sha256": "dd2f4ed7cb4a032b6b6dee2a603eeb87ea503fb74eae3209d2cc20cb8886b455",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0061",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0061/splatad/reconstruction/config.yml",
+      "production_config_sha256": "3620fc6b0c0aa6c2cc7452c4d794fe37330bd16066ef27b1d0803b85c1abe823",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0061/splatad/reconstruction/config.yml",
+      "low_config_sha256": "6ef312591d83b1d5b75d4728504071a6bc25518b500afb3d61bd88acaaf2eef2",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0061/native.json",
+      "capture_metadata_sha256": "bbc206f3c57860ee94506d187d067363af5fced2b5e54563fce429656c51091b",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "90c4a26b3b53b206c85203300ecd36a79baea56e3e7f25bcf3b5dbadcd3396f9",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0061/recipe.json",
+      "recipe_sha256": "4bb8163ed38b840bf150c2739b8843539bbb2c92e31aaa63c149645222c1c444",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0064",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0064/splatad/reconstruction/config.yml",
+      "production_config_sha256": "4556daac9b5cd47c7e0d68612c542c27af029d703807a1c13e8522b795cdb864",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0064/splatad/reconstruction/config.yml",
+      "low_config_sha256": "7e1a7234b474f5f5b095e51e1dbaadc9b1fc412fdea69b3f2a9d5e0aef4fd8d8",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0064/native.json",
+      "capture_metadata_sha256": "662a2cdb21782f848067f197d64c79707a7cbac549822ebe5465e707ed5d71c9",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "72785c3482d252154752d1055ac6688a0904f37c9576917f3f2a3b6d98ec7758",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0064/recipe.json",
+      "recipe_sha256": "0d1946b409e316213a5a78ca5ea8917b4f19d96d78e19aecfb144c7be9c849c2",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0066",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0066/splatad/reconstruction/config.yml",
+      "production_config_sha256": "6f5588056cdf1ac3d2bbc18a79cd000fc5cd32426f9a74a0284eb7f25017cc7b",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0066/splatad/reconstruction/config.yml",
+      "low_config_sha256": "c6e18c8c6f788d55ffe622044a24e6e740ebdada94331af880207a53180b3313",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0066/native.json",
+      "capture_metadata_sha256": "5947c2fe2a77da121b6215976ae6bf06c741237137e03e4aae250cebaa0f90c8",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "3a3c9f1ab4d6b5b5dd12dfc749ef35f476e9ad76f2c393bb4b94fb4503351952",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0066/recipe.json",
+      "recipe_sha256": "cd3676b691946fe00bf2d4e0c9025c3ef08d338af43d0406fbba08e9caab609c",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0068",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0068/splatad/reconstruction/config.yml",
+      "production_config_sha256": "3ba9358da8ef85149c47153c174786a48878ddf1194468f094a78973016a4324",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0068/splatad/reconstruction/config.yml",
+      "low_config_sha256": "32ce67a7bccb1f6554d61dcae393c717b39ee34561efaf6f1bcfbdfee4fcfd32",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0068/native.json",
+      "capture_metadata_sha256": "07a5009592fd9ccea4be793be3fb7e8b4e79d9b1927876a9ec269c6860cc6cac",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "f656fd85c97d979955e16b435d4f4f995f517b496aa52c8f3fdb97dd5d1a33dc",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0068/recipe.json",
+      "recipe_sha256": "c4d54e7c7c0aa50d71d474d03379e85b45b2c298315706900efbc4c0f467cdd7",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0073",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0073/splatad/reconstruction/config.yml",
+      "production_config_sha256": "48ba393e660ba801423ad8478d2cfe1abd85192634c8de07636531841e67c3f4",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0073/splatad/reconstruction/config.yml",
+      "low_config_sha256": "c9fbe40137a8832ed3abf191409677171a0ca7b74874a1f30679fb8bb0349747",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0073/native.json",
+      "capture_metadata_sha256": "76c09d87f86264bd36c72a74ba21560ac2a7e4f6a96706a2d4376ee864ac4fb5",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "4a408ccb54597d01b9443842aa84db9d12d10bfc828860539f737ed1e9992252",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0073/recipe.json",
+      "recipe_sha256": "9933d8394c90ad2f8d1c4766e98317e8c0a53ef91f10f642bbc83dee1e130608",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0103",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/consolidated_preparation_20261128/multiobject_rebuild_v1/manual_screening_20261129/registration01/registration_models/scene-0103/splatad/reconstruction/config.yml",
+      "production_config_sha256": "da19829dbfacb7f343a6040dcb0d41a30eda6bc74976fa49bd503f9d3119f560",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0103/splatad/reconstruction/config.yml",
+      "low_config_sha256": "9f8dafe2409076edb95048bf734b71781e26a24524f2fc37c475af000100449a",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0103/native.json",
+      "capture_metadata_sha256": "ea04dccc5367ff3be6831c7e9786251a3ea146b79d11de130df5b976af85198e",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "b2f74a914168572ebab911049537727d804acf5822fd9938a04998ef788c84a6",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0103/recipe.json",
+      "recipe_sha256": "609991e8d86a11103afb2fbdc871c442354b79537ee2f23f156c5524e239f938",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0133",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0133/splatad/reconstruction/config.yml",
+      "production_config_sha256": "1e85e77cdaf76226b912b14f4924a4bf08ec95060cf6368a6a8320feefa40c17",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0133/splatad/reconstruction/config.yml",
+      "low_config_sha256": "7b84b150c4a6234f7c6421d5527d4d3e33bd7e9e37297e83630f88fa9785c6e6",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0133/native.json",
+      "capture_metadata_sha256": "563d28f50b4af686b2d92446d4065d4a90370878264c201545868608c0f3f42a",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "39c1449ecc3c5d8090373f46a767e5ba856a68929385780249ff1013285b195a",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0133/recipe.json",
+      "recipe_sha256": "aa5f87d9e5d14626682ae9f6562a5af33c4490fa5b3e4d64c15d74834bef125d",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0159",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0159/splatad/reconstruction/config.yml",
+      "production_config_sha256": "db1e93aaca4e36ce49d59a241828c71229b51339283453acb7c9a650b763d81f",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0159/splatad/reconstruction/config.yml",
+      "low_config_sha256": "b5ef4acc475e52bc64404275f9fdb4811ba937a6656de740f3cb671f36c592dc",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0159/native.json",
+      "capture_metadata_sha256": "e092ba92815421ce5a3f0528b44fb573030cc91294dcaef003380a96ac1a11c0",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "35cb62ce05261ec1d2c8448d90a4828d489d3b50249f711f7984419e799405b8",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0159/recipe.json",
+      "recipe_sha256": "2b980c9fdd301692df769ad98d4107d97783367f795cc96c10de555f0ef2ce0c",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0220",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0220/splatad/reconstruction/config.yml",
+      "production_config_sha256": "cefc2b6c189f12412e65a76dc42aab5c2346fc73c11c43d38a11c2284330a688",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0220/splatad/reconstruction/config.yml",
+      "low_config_sha256": "48964a7111e706c1fe24e4621849c1ee6c9de566da6985407c18ef2e64d39a6b",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0220/native.json",
+      "capture_metadata_sha256": "3f3de4d43dde16a561196cb10d613786af52928ebfd9fbb5ae45a0ced0df8ad9",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "00d9f686dfd50af683a3c7414edb9f31e63acd2bdaaffc064d7d7802509c9d81",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0220/recipe.json",
+      "recipe_sha256": "b1bbec3744eb29355476e08e1f21adbbc3818bf38aa0309ba41918ba211280f4",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0225",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0225/splatad/reconstruction/config.yml",
+      "production_config_sha256": "2790241ff4f8e9edfd89a40f751f44090ed1ed68363ef239dac6492ca3bb6550",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0225/splatad/reconstruction/config.yml",
+      "low_config_sha256": "2fcde61e31160814b4bcf88dade35a894a053d4bbee480d581bac90090f0bee9",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0225/native.json",
+      "capture_metadata_sha256": "688368665c3e5c680f140c2103cce9ca59701cecec671dfb9314fe239780e1a1",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "6e6e06ba6ce8eed50983e18c5d81da0caeef991157eaba4cc59eddae5dc70f45",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0225/recipe.json",
+      "recipe_sha256": "f1fbe9f9b89bd85b68b17be63145f135a3f36e55fa6d80c93441cc69815ee91d",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0238",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0238/splatad/reconstruction/config.yml",
+      "production_config_sha256": "8ad5039c853b554e236b2f0067605b37802bfc1a6dfbf172e8bec1f9c72fe9eb",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0238/splatad/reconstruction/config.yml",
+      "low_config_sha256": "667f3c86718d66666cb2e7f13f706f8d6c41239b6d7a8d39af9fecef82181ec5",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0238/native.json",
+      "capture_metadata_sha256": "75cfda4415f80931e48048dfeb404f50b1de5834cec15e52f031f3cad70dcc20",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "f92166e4a979a2acd8cf59a5e2492681db1e9c0b44696a70e1f8eb110fdcd092",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0238/recipe.json",
+      "recipe_sha256": "18b93be76f39493f3e46bc05ce2c6a17f7f6dea4d20a9bc80511cb8152afcf33",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0246",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/consolidated_preparation_20261128/multiobject_rebuild_v1/manual_screening_20261129/registration01/registration_models/scene-0246/splatad/reconstruction/config.yml",
+      "production_config_sha256": "148147de9ca6ec8b7f930e1db051003671650dbb918a19c669180fe775194b33",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0246/splatad/reconstruction/config.yml",
+      "low_config_sha256": "1a245837885ba39b8989d15aa0d41ae1e11e471c33e4582cc00d0fafbc52baa9",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0246/native.json",
+      "capture_metadata_sha256": "24631a40eaa346efa0488be8433481852aec22022ef54f7d5f9508ec2d2fb22a",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "8b08004174cac5db8ffa63589738d130c0d0cca16692b10ab189b3a0e1eba167",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0246/recipe.json",
+      "recipe_sha256": "da90b7b9886ee1d41b8bcfddbf845d0f202007c2f875fefa7a99e0c46c0b4c1a",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0345",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0345/splatad/reconstruction/config.yml",
+      "production_config_sha256": "10aa78bfd0a05a36d428cb5819b8adf58a0bb6003f609d20e51cc2c19668cd7f",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0345/splatad/reconstruction/config.yml",
+      "low_config_sha256": "49f008b654dbf4cf0eec2ac87b2e9d3ef979ab0d74760e8f2ad2b5322dd4f8bb",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0345/native.json",
+      "capture_metadata_sha256": "d61798d1de68450b3c25d6e29b884dd1c555c060cb3f177ebcdb66c6b09cc40a",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "36f7da4c9b99845248f5602fabb1b2fd3f5f7f1654be60062a15ec0a9d00a652",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0345/recipe.json",
+      "recipe_sha256": "4321c11f60fb2d9f182965a866a817691d8e448bcecb649d632837ba5b399aff",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0356",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0356/splatad/reconstruction/config.yml",
+      "production_config_sha256": "1adae46e14a23df1b28efc9d62b6da5e556a56ecbe6a3356da7f1968992b6757",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0356/splatad/reconstruction/config.yml",
+      "low_config_sha256": "788a227df3c444edbdf27b8c121361201adf1491940fc431774e5ac864772ed5",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0356/native.json",
+      "capture_metadata_sha256": "107d59e21536fca6853722fc03e826cb9046ed08d189bb638c6e1cccfb16813a",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "28fe3e861c01156ecc2f338e69afeceacc82f0a5f6d0038c32fa7d20a85feb96",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0356/recipe.json",
+      "recipe_sha256": "204859e18c9b20b2f4507d8fd5493c2d0e04a7327de5a5a613294d4775b8ff6f",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0395",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0395/splatad/reconstruction/config.yml",
+      "production_config_sha256": "57e2eb166ad1219c10c89a559e40b52d3495e06af14c5fd0ef86207a7a2542c7",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0395/splatad/reconstruction/config.yml",
+      "low_config_sha256": "975f2000848be353769e275928ca424af40702694d09e0b84b66991185e2dcf3",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0395/native.json",
+      "capture_metadata_sha256": "dafec07898613f9a113dac80611b05df3d7c317c4f289c8518c78b20d3c1f25f",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "24a6be73ed04fbfd926badfec05083a9b045aae7e04201df429deaf341324082",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0395/recipe.json",
+      "recipe_sha256": "bec6029288afbc4c3d6c3705be00c116c9348ad4d5c9bfa8bb61fc7f6448f4b6",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0398",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0398/splatad/reconstruction/config.yml",
+      "production_config_sha256": "62f63fc82bc0e5ce60a60562e79d591f4276c8640984c71f3f8d8289e174304b",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0398/splatad/reconstruction/config.yml",
+      "low_config_sha256": "ba5246193cfdf40bd631863a7dfdcb5fafa1f6e384896df5a86d3d77cabc8dee",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0398/native.json",
+      "capture_metadata_sha256": "65ee8f0d38059b77130d59c482f34596cd4712200db1cf238ffd08645a88a27e",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "f3a90e79ef00c4cad87f4e06fcf6f2ff4a1246a3f38c1d5534db73270bc93e10",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0398/recipe.json",
+      "recipe_sha256": "6b89f7d4f811b2967ae6e80b1177fbcc89953e58c59b4aea2684a7d02ca48567",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0450",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/extensions/complex_environment30_20261125/models/scene-0450/splatad/reconstruction/config.yml",
+      "production_config_sha256": "17b4792ab1fb878eda2dbc059405597e9bcadcd8a27f79e1bfbf708fb3d305e7",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0450/splatad/reconstruction/config.yml",
+      "low_config_sha256": "b06996a697186bff1a3596b2094af1f1ddd5ed250f03abe86943492679d8e47f",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0450/native.json",
+      "capture_metadata_sha256": "a39a4ae47bb991490fe8ce3a6bfc1da9de39156d008d7647eaf2c8f0490bc088",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "c6f1ae7cf1c4cbb7dcf1194e54e1df578002d2abf6b5d600b60758b8649e783e",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0450/recipe.json",
+      "recipe_sha256": "f96e87ba226d309f52ba3baaf6f6a1ef022d565d7216637398ba4d399b965f77",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0465",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/extensions/complex_environment30_20261125/models/scene-0465/splatad/reconstruction/config.yml",
+      "production_config_sha256": "fd24ecb702cb60101776ca18639a47f3e49db82dbcdcf6e84e9c6bca2ea0fe1f",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0465/splatad/reconstruction/config.yml",
+      "low_config_sha256": "0bc80dc9dcdf58d20a608bfe88dae020f342eaf41702dab21404833773fe3849",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0465/native.json",
+      "capture_metadata_sha256": "ffe86c15005762ba964201dfd3f6f5533cc105782644b8823d1ee00a1988da44",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "99209265ca32fec99766847f1cfdd91a45a86b82a680a9cddfe35d0422998847",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0465/recipe.json",
+      "recipe_sha256": "64064fd05f577c9e4b311239a9674427393b6a266dfd34f0b43cd4b73ed2a0e4",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0504",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0504/splatad/reconstruction/config.yml",
+      "production_config_sha256": "c387cd324fa06d5fc93c060034298dfee20d7540f21d9ccb3a52f045c40f0951",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0504/splatad/reconstruction/config.yml",
+      "low_config_sha256": "29102570de4a47197b65768c500ecc3d0df5b44c7d3e88fb231bacac54507cf9",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0504/native.json",
+      "capture_metadata_sha256": "ba3364b38bc7e53c7ccfe3b0f8d38015293a714a329103df00fe8ec9b7675f02",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "33ea0c9976e99f6ca54bd8623ef6af13783df56104d81504de119969f554cdf0",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0504/recipe.json",
+      "recipe_sha256": "0002a7478f7d02067904006c691f73cb156a7a42b777087fb32a6baf05c24933",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0592",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/extensions/complex_environment30_20261125/models/scene-0592/splatad/reconstruction/config.yml",
+      "production_config_sha256": "d8828f6ce984a6b68d85f7fefe386370e8600ab949deae813a215cda4c8d70e0",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0592/splatad/reconstruction/config.yml",
+      "low_config_sha256": "c6d9503efd1b06e1d74f55b6956f9face3489cfef5726c58c00e5a8b69e00323",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0592/native.json",
+      "capture_metadata_sha256": "bdaaab0036aa20c0d4c70d33b7b6e33dad04c45f3b64222776956e11c8ad8cba",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "302ea24b44ad8906d7d295913809807244420674beda11b46dee6c94a7dab43e",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0592/recipe.json",
+      "recipe_sha256": "19efde5a8e5b680dc05e66e5dd30f469e3093754c8ff6c63b554906957419b43",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0637",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/extensions/complex_environment30_20261125/models/scene-0637/splatad/reconstruction/config.yml",
+      "production_config_sha256": "d03d891da95f20c49f5b2c19be9ccb190ab463560f1d56ea19a573a963e476ae",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0637/splatad/reconstruction/config.yml",
+      "low_config_sha256": "ed3fd8c17cc188651738a0739bfaa0e896c934a6f408a776318448d545c16cb1",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0637/native.json",
+      "capture_metadata_sha256": "318b25d0f2d50ca966187f65a62b32c8116c139f72ae7fc16f1a179bf6098e3d",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "624e440073ae45bbd3b5d25c033dda302ae8bbd9644ea671f6022d6b62599aef",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0637/recipe.json",
+      "recipe_sha256": "d7ddb7a659b7e0fd2c184f81171c3458b14161960a41f3f1f5499222c907eb58",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0710",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0710/splatad/reconstruction/config.yml",
+      "production_config_sha256": "5a14e0cf634f6b20f44b29a3ed8ab6c9e092caf3e8b9e9421cee3dc74f717385",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0710/splatad/reconstruction/config.yml",
+      "low_config_sha256": "c300dfae1421d956b5798c8d74aa5e303374a43982d0865b65a0802408d0a693",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0710/native.json",
+      "capture_metadata_sha256": "95d51dab0ea6e221153549806f4cd2c2322d273264880068671ff2c92cb3df29",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "177672ced264182e52d12cf14a1e27936d87dccdda659f7833e2b67a3b487754",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0710/recipe.json",
+      "recipe_sha256": "b579df71530d6f269482d0a52483d2bb98ade823069167f3c02f9cbeea36f752",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0741",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/models/scene-0741/splatad/reconstruction/config.yml",
+      "production_config_sha256": "3ebf05b9767495397eb2064171565352511cd0bb4e3f9a3c949a8f2b11996378",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0741/splatad/reconstruction/config.yml",
+      "low_config_sha256": "a2bfaa1f23f1e5de4391284ca716575aacc5c71cae5cf8213811754843f164f7",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0741/native.json",
+      "capture_metadata_sha256": "5a5cca8b84863c23d1a5d84ffffd9e8fbd29d11ce4a8791060e01bf81f518d9d",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "d86450bd75d1c773a897c51af8a88e7ef35337cee10caabd59fcb61637bc3612",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0741/recipe.json",
+      "recipe_sha256": "1ae31b8c2ce41b795bbc1bc423d01ad01f54eb45003ece2db6954e04803e3d98",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-0816",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/extensions/complex_environment30_20261125/models/scene-0816/splatad/reconstruction/config.yml",
+      "production_config_sha256": "8d2113a88cfec314df6d5faa8840e18dd86f4fa32831b906d7552fc68d91c74a",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-0816/splatad/reconstruction/config.yml",
+      "low_config_sha256": "581a43a582aa11acfe32e863f96ffb6f72bfbfc8a6575323e8745ed67ca3e6c1",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-0816/native.json",
+      "capture_metadata_sha256": "850bd47beafd3adfacfc72d56ca2817f83d40d9989a681d870f9406a297f5ad5",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "5f9d434d9ff81250ad82c17bb3ce2c7dfd5e163faf8f0f3ca6b1d11a9024ca20",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-0816/recipe.json",
+      "recipe_sha256": "1932f079ea080d095d45a71c617ea546cf522cf69adad81f2d64894446008eb3",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    },
+    {
+      "scene": "scene-1081",
+      "production_config": "/mnt/ojc/workplace2/splatad_pair/experiments/full_frame_20261124/extensions/complex_environment30_20261125/models/scene-1081/splatad/reconstruction/config.yml",
+      "production_config_sha256": "e87cb7e4c6afd75f54978fb6a206e7a48d2549804d5a5d3ed0d1d5c6f7464a3c",
+      "low_config": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/models_quality_candidates/scene-1081/splatad/reconstruction/config.yml",
+      "low_config_sha256": "573d14232b0f1b040e91506835b900dce6db0922ba5f4f603e2b745bec099876",
+      "model_config_ast_equal": true,
+      "capture_metadata": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/captures/step5000/scene-1081/native.json",
+      "capture_metadata_sha256": "11b18284dc19918d2d59ae1cf4bdb7e9fbc58ea6987fe1f63dd6425325b25989",
+      "source_physical_registration_verified": true,
+      "production_capture_sha256": "20e9845cebbfd88dbaef2872c68dbdcfe531b5004b3e6984c3fa762debdcead3",
+      "capture_reference_matches_all_production_groups": true,
+      "recipe": "/mnt/ojc/workplace2/splatad_pair/experiments/degraded_splatad_20261201/renders/full/step5000/scene-1081/recipe.json",
+      "recipe_sha256": "b755d2d6936f7708f8c7e553a15ab0778e6078c92ebb7df53340c1d95a8dcd82",
+      "image_geometry": {
+        "mode": "full_frame",
+        "height": 900,
+        "width": 1600,
+        "crop_xyxy": [
+          0,
+          0,
+          1600,
+          900
+        ],
+        "resize": false,
+        "padding": false
+      }
+    }
+  ],
+  "render_audit_geometry": [
+    {
+      "version": "production",
+      "width": 1600,
+      "height": 900,
+      "crop": "[0, 0, 1600, 900]",
+      "view_refs": 17394
+    },
+    {
+      "version": "5k",
+      "width": 1600,
+      "height": 900,
+      "crop": "[0, 0, 1600, 900]",
+      "view_refs": 17394
+    }
+  ],
+  "hash_definition": "SHA256 of canonical {absolute source path: file SHA}; includes main entrypoint, helpers, and every Python file under nerfstudio and gsplat. Replay adds contract and capture-check helpers, so differing code_sha256 is expected even when target math is unchanged.",
+  "historical_boundary": "Current render_object_subsets variants and render_degraded_subsets are untracked in project git; HEAD is 0e5dd6c (2026-11-03). The production aggregate hashes do not carry per-file hash inventories in group audits. A complete immutable file-by-file mapping for all five historical hashes was not found in inspected releases/source snapshot. This review cannot certify exact historical executable equality.",
+  "target_path": "model.get_camera_outputs(camera)[rgb] before actor removal; native.load_model uses eval(); SplatAD eval downscale is 1, uses RGBDecoderCNN and configured background; target uint8 quantization is the same clip(value*255+.5) expression in inspected entrypoints.",
+  "b_changes": [
+    "Replay fixes input membership/source GT and adds preflight/hash checks, atomic PNG writes and optional removed-image storage.",
+    "Replay adds outside-envelope/background invariants; current production and replay both use local edit envelope and combined depth-sorted asset composition.",
+    "These checks and orchestration changes do not prove historical B pixel equivalence; B remains a paired published-version comparison."
+  ],
+  "worker_review": {
+    "worker_sha256": "712d52f6cb41f14f390731ba9ae2691b600caa0760a85bf72f74bf494f7e5d56",
+    "engine_sha256": "03d39a659b70c021fa3492231b9c4b381e23c91429df0d8d24132bafd87f6dc4",
+    "compatible": [
+      "A input role points to target and A ignores edit masks for full-image main metrics",
+      "Both version input/GT hashes are checked before scoring",
+      "Both versions support alpha/envelope/native masks are hash verified and unioned for a common crop",
+      "prior_semantic_exclusion is copied without losing its dict of reasons",
+      "scene, log_token, split and exposure_token are copied for exposure-first weighted aggregation"
+    ],
+    "cpu_region_checks": [
+      {
+        "key": "B_000761934c2b86763747eb5c282d84a3",
+        "scene": "scene-0504",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            72,
+            272,
+            598,
+            432
+          ],
+          "support_paths": 10,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.6342281765407987
+        }
+      },
+      {
+        "key": "B_000968c268ba39921ce1db701800e561",
+        "scene": "scene-0064",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            344,
+            261,
+            803,
+            553
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.7737630208333334
+        }
+      },
+      {
+        "key": "B_000c54e77ba75ec469579a34f1cf29d6",
+        "scene": "scene-0068",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            256,
+            192,
+            512,
+            384
+          ],
+          "asset_box": [
+            903,
+            298,
+            1024,
+            429
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.10812886555989583
+        }
+      },
+      {
+        "key": "B_0022907b57fb5df43122ab912a7499f8",
+        "scene": "scene-0019",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            0,
+            0,
+            256,
+            192
+          ],
+          "asset_box": [
+            522,
+            244,
+            655,
+            356
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.2450934516059028
+        }
+      },
+      {
+        "key": "B_0027217d1669d8fced6b49ce4cd57a63",
+        "scene": "scene-0238",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            512,
+            192,
+            768,
+            384
+          ],
+          "asset_box": [
+            0,
+            293,
+            98,
+            484
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.14363606770833334
+        }
+      },
+      {
+        "key": "B_004085bcc457b13efc23557fe4ffb88e",
+        "scene": "scene-0061",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            264,
+            215,
+            631,
+            420
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.4985944959852431
+        }
+      },
+      {
+        "key": "B_00414e0ae1d5844a28677b20db965e94",
+        "scene": "scene-0710",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            256,
+            192,
+            512,
+            384
+          ],
+          "asset_box": [
+            960,
+            307,
+            1024,
+            386
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.039057413736979164
+        }
+      },
+      {
+        "key": "B_0057d7329b8b8e8f5388861ec6ec11e5",
+        "scene": "scene-0592",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            768,
+            0,
+            1024,
+            192
+          ],
+          "asset_box": [
+            220,
+            284,
+            433,
+            423
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.5745578342013888
+        }
+      },
+      {
+        "key": "B_0073d4564a1331053a6d78f523c0b7cc",
+        "scene": "scene-0073",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            414,
+            225,
+            696,
+            426
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.4585384792751736
+        }
+      },
+      {
+        "key": "B_0077c6115806f60e08e6d0c2388933fb",
+        "scene": "scene-0398",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            768,
+            192,
+            1024,
+            384
+          ],
+          "asset_box": [
+            180,
+            195,
+            395,
+            409
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.5747578938802084
+        }
+      },
+      {
+        "key": "B_0085ca2ee97d2d0b6bbc10255d194a8e",
+        "scene": "scene-0159",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            0,
+            0,
+            256,
+            192
+          ],
+          "asset_box": [
+            485,
+            280,
+            712,
+            450
+          ],
+          "support_paths": 10,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.4270850287543403
+        }
+      },
+      {
+        "key": "B_00873a33272347831fda2f009c94e9f8",
+        "scene": "scene-0225",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            256,
+            192,
+            512,
+            384
+          ],
+          "asset_box": [
+            622,
+            257,
+            840,
+            365
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.1279754638671875
+        }
+      },
+      {
+        "key": "B_008f8abe8abb1920af0413a58d95fbf5",
+        "scene": "scene-0816",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            0,
+            0,
+            256,
+            192
+          ],
+          "asset_box": [
+            419,
+            273,
+            658,
+            450
+          ],
+          "support_paths": 10,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.3052334255642361
+        }
+      },
+      {
+        "key": "B_009e362c721edcf0572a6dd5d29705dd",
+        "scene": "scene-0002",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            768,
+            0,
+            1024,
+            192
+          ],
+          "asset_box": [
+            165,
+            286,
+            519,
+            441
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.4485643174913194
+        }
+      },
+      {
+        "key": "B_00a10c5de789c93b816e1be908265011",
+        "scene": "scene-0018",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            172,
+            295,
+            1024,
+            461
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.5314754909939237
+        }
+      },
+      {
+        "key": "B_00b6e456ac1887c532570241a204531b",
+        "scene": "scene-0045",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            768,
+            384,
+            1024,
+            576
+          ],
+          "asset_box": [
+            8,
+            224,
+            662,
+            454
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.4746229383680556
+        }
+      },
+      {
+        "key": "B_00c4fd3670657405a1265c9287f4604e",
+        "scene": "scene-0356",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            512,
+            192,
+            768,
+            384
+          ],
+          "asset_box": [
+            262,
+            291,
+            431,
+            399
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.11591593424479167
+        }
+      },
+      {
+        "key": "B_00c52589edc7aeb6d39f4cc111cd6b9a",
+        "scene": "scene-0004",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            0,
+            192,
+            256,
+            384
+          ],
+          "asset_box": [
+            677,
+            267,
+            966,
+            457
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.4516008165147569
+        }
+      },
+      {
+        "key": "B_00f6395e325e390ccbe89e5c17e9b3cd",
+        "scene": "scene-0246",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            768,
+            0,
+            1024,
+            192
+          ],
+          "asset_box": [
+            104,
+            261,
+            457,
+            495
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.5817650689019097
+        }
+      },
+      {
+        "key": "B_0123f40f60a2a9eba67efb71c587ee6e",
+        "scene": "scene-0066",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            768,
+            192,
+            1024,
+            384
+          ],
+          "asset_box": [
+            167,
+            270,
+            578,
+            452
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.3004964192708333
+        }
+      },
+      {
+        "key": "B_0156b5cfcaa843da23f1b91027e89d22",
+        "scene": "scene-0465",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            371,
+            280,
+            942,
+            549
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.9931488037109375
+        }
+      },
+      {
+        "key": "B_018168f7fe115dd6be2520786525b9f1",
+        "scene": "scene-0103",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            256,
+            0,
+            512,
+            192
+          ],
+          "asset_box": [
+            743,
+            325,
+            944,
+            489
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.22865804036458334
+        }
+      },
+      {
+        "key": "B_01cecb4650be519f5f6cdb15135cc743",
+        "scene": "scene-0450",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            731,
+            281,
+            941,
+            383
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.3697865804036458
+        }
+      },
+      {
+        "key": "B_01f4daa48cc2ae20d117817141ce7b7f",
+        "scene": "scene-0047",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            346,
+            324,
+            450,
+            457
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.4788275824652778
+        }
+      },
+      {
+        "key": "B_0289146ed1a5301ba56f3ba299a8708c",
+        "scene": "scene-0220",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            145,
+            269,
+            496,
+            470
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.5205874972873263
+        }
+      },
+      {
+        "key": "B_02f2e802a50c0905bdf183aefd9e6ffd",
+        "scene": "scene-0345",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            330,
+            284,
+            499,
+            427
+          ],
+          "support_paths": 10,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.3381398518880208
+        }
+      },
+      {
+        "key": "B_031f714dc85479cfc89adea88c347667",
+        "scene": "scene-1081",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            371,
+            277,
+            525,
+            424
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.5822058783637153
+        }
+      },
+      {
+        "key": "B_038855866442cf3c9e6ca5d472eccfd4",
+        "scene": "scene-0637",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            302,
+            293,
+            624,
+            454
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.5638563368055556
+        }
+      },
+      {
+        "key": "B_03e2a34ecd62556ebf5b9c7ae5f3e547",
+        "scene": "scene-0006",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            420,
+            288,
+            1024,
+            470
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.6682942708333334
+        }
+      },
+      {
+        "key": "B_041683829b34284aca8792242f4ed72f",
+        "scene": "scene-0046",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            256,
+            0,
+            512,
+            192
+          ],
+          "asset_box": [
+            601,
+            294,
+            772,
+            419
+          ],
+          "support_paths": 10,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.14119127061631945
+        }
+      },
+      {
+        "key": "B_08420bdcd5b9adb3a6a2918be010096a",
+        "scene": "scene-0048",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            512,
+            192,
+            768,
+            384
+          ],
+          "asset_box": [
+            870,
+            356,
+            976,
+            493
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.17555067274305555
+        }
+      },
+      {
+        "key": "B_0ca6df8df29fca0e178553423a6ec877",
+        "scene": "scene-0133",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            0,
+            0,
+            256,
+            192
+          ],
+          "asset_box": [
+            282,
+            263,
+            719,
+            518
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.5352511935763888
+        }
+      },
+      {
+        "key": "B_0f2e5a7ab887976defb1b828b4dcd7cb",
+        "scene": "scene-0741",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": false,
+        "regions": {
+          "background_box": null,
+          "asset_box": [
+            447,
+            266,
+            858,
+            422
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.8416595458984375
+        }
+      },
+      {
+        "key": "B_26edcdc816393f849d413fb875d1c155",
+        "scene": "scene-0395",
+        "version_order_invariant": true,
+        "bg_clear_of_every_source_support": true,
+        "regions": {
+          "background_box": [
+            0,
+            192,
+            256,
+            384
+          ],
+          "asset_box": [
+            618,
+            274,
+            777,
+            397
+          ],
+          "support_paths": 6,
+          "reason": "union_both_versions_all_support_dilated16",
+          "support_fraction": 0.2742258707682292
+        }
+      }
+    ],
+    "issues": [
+      {
+        "severity": "operational",
+        "item": "Same row/version output filename is shared across manifest filenames; changing A_all to A_val or B_visible to B_all on resume is rejected by manifest SHA assertion.",
+        "action": "Keep one canonical manifest per experiment and filter with --split."
+      },
+      {
+        "severity": "analysis_contract",
+        "item": "visibility_class, b_visible_exposure, and a_key are not copied to metric records.",
+        "action": "Join original manifests by key for visibility classes and A/B exposure subsets."
+      },
+      {
+        "severity": "provenance",
+        "item": "--require-selection checks only that a JSON object exists and is nonempty; records do not include its hash.",
+        "action": "Use launcher selection lock and retain the exact selection JSON/hash in run evidence. Do not treat the worker truthiness assertion as proof that chosen taus match the lock."
+      }
+    ]
+  }
+}

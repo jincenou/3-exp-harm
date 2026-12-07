@@ -1,0 +1,721 @@
+{
+  "checked_utc": "2026-12-05T05:15:04.325538+00:00",
+  "status": "metadata_research_only_not_frozen_classification",
+  "source_scene_sha256": "bdc3211bfbfda652d5e9dab73c45c7132925ca84f869bf45e8e14edeafb1d20b",
+  "candidate_records": 19831,
+  "scenes": 51,
+  "logs": 25,
+  "excluded_legacy_records": 42,
+  "rules": {
+    "night": "\\bnight\\b",
+    "rain": "\\brain(?:y|ing)?\\b",
+    "fog_or_mist": "\\bfog(?:gy)?\\b|\\bmist(?:y)?\\b",
+    "explicit_daytime": "\\bdaytime\\b|\\bdaylight\\b",
+    "explicit_urban": "\\burban\\b",
+    "explicit_suburban": "\\bsuburb(?:an|s)?\\b",
+    "residential": "\\bresidential\\b",
+    "intersection": "\\bintersection\\b",
+    "parking": "\\bparking lots?\\b|\\bcar park\\b",
+    "construction": "\\bconstruction\\b"
+  },
+  "counts": {
+    "night": {
+      "scenes": 1,
+      "logs": 1,
+      "scene_names": [
+        "scene-1081"
+      ],
+      "initial_merge_splits": {
+        "train": 1
+      }
+    },
+    "rain": {
+      "scenes": 6,
+      "logs": 6,
+      "scene_names": [
+        "scene-0450",
+        "scene-0465",
+        "scene-0592",
+        "scene-0637",
+        "scene-0816",
+        "scene-1081"
+      ],
+      "initial_merge_splits": {
+        "train": 5,
+        "test": 1
+      }
+    },
+    "fog_or_mist": {
+      "scenes": 0,
+      "logs": 0,
+      "scene_names": [],
+      "initial_merge_splits": {}
+    },
+    "explicit_daytime": {
+      "scenes": 0,
+      "logs": 0,
+      "scene_names": [],
+      "initial_merge_splits": {}
+    },
+    "explicit_urban": {
+      "scenes": 0,
+      "logs": 0,
+      "scene_names": [],
+      "initial_merge_splits": {}
+    },
+    "explicit_suburban": {
+      "scenes": 0,
+      "logs": 0,
+      "scene_names": [],
+      "initial_merge_splits": {}
+    },
+    "residential": {
+      "scenes": 0,
+      "logs": 0,
+      "scene_names": [],
+      "initial_merge_splits": {}
+    },
+    "intersection": {
+      "scenes": 19,
+      "logs": 15,
+      "scene_names": [
+        "scene-0002",
+        "scene-0004",
+        "scene-0029",
+        "scene-0041",
+        "scene-0043",
+        "scene-0046",
+        "scene-0047",
+        "scene-0060",
+        "scene-0061",
+        "scene-0065",
+        "scene-0225",
+        "scene-0238",
+        "scene-0345",
+        "scene-0356",
+        "scene-0465",
+        "scene-0504",
+        "scene-0592",
+        "scene-0637",
+        "scene-1081"
+      ],
+      "initial_merge_splits": {
+        "val": 3,
+        "train": 14,
+        "test": 2
+      }
+    },
+    "parking": {
+      "scenes": 14,
+      "logs": 9,
+      "scene_names": [
+        "scene-0002",
+        "scene-0003",
+        "scene-0045",
+        "scene-0064",
+        "scene-0065",
+        "scene-0066",
+        "scene-0067",
+        "scene-0070",
+        "scene-0133",
+        "scene-0220",
+        "scene-0225",
+        "scene-0395",
+        "scene-0450",
+        "scene-0741"
+      ],
+      "initial_merge_splits": {
+        "val": 2,
+        "test": 1,
+        "train": 11
+      }
+    },
+    "construction": {
+      "scenes": 16,
+      "logs": 11,
+      "scene_names": [
+        "scene-0005",
+        "scene-0006",
+        "scene-0011",
+        "scene-0031",
+        "scene-0043",
+        "scene-0046",
+        "scene-0047",
+        "scene-0048",
+        "scene-0061",
+        "scene-0066",
+        "scene-0067",
+        "scene-0225",
+        "scene-0246",
+        "scene-0345",
+        "scene-0356",
+        "scene-0504"
+      ],
+      "initial_merge_splits": {
+        "train": 13,
+        "val": 2,
+        "test": 1
+      }
+    }
+  },
+  "scene_evidence": [
+    {
+      "scene": "scene-0002",
+      "log_token": "6b6513e6c8384cec88775cae30b78c0e",
+      "description": "Intersection, peds, waiting vehicle, parked motorcycle at parking lot",
+      "records_after_legacy_exclusion": 628,
+      "physical_exposures": 624,
+      "split_initial_merge": "val",
+      "description_mentions": [
+        "intersection",
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0003",
+      "log_token": "92af2609d31445e5a71b2d895376fed6",
+      "description": "Parking lot, barrier, exit parking lot",
+      "records_after_legacy_exclusion": 394,
+      "physical_exposures": 394,
+      "split_initial_merge": "test",
+      "description_mentions": [
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0004",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "description": "Random scene, arrive at intersection, cross intersection, jaywalkers",
+      "records_after_legacy_exclusion": 210,
+      "physical_exposures": 210,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection"
+      ]
+    },
+    {
+      "scene": "scene-0005",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "description": "Overtaken by taxi, construction site",
+      "records_after_legacy_exclusion": 178,
+      "physical_exposures": 178,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0006",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "description": "Sitting construction worker, parked bicycle, ped walking along road, construction vehicle, worker sitting on back of van",
+      "records_after_legacy_exclusion": 62,
+      "physical_exposures": 62,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0009",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "description": "Peds crossing, parked cars, garbage, peds waiting",
+      "records_after_legacy_exclusion": 44,
+      "physical_exposures": 44,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0011",
+      "log_token": "47620afea3c443f6a761e885273cb531",
+      "description": "Turn left, pass trucks on both sides, construction workers, sleeping construction workers, garbage, parked cars",
+      "records_after_legacy_exclusion": 67,
+      "physical_exposures": 67,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0013",
+      "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+      "description": "Follow bus, parked cars, trash cans, parked bicycles, nature",
+      "records_after_legacy_exclusion": 211,
+      "physical_exposures": 211,
+      "split_initial_merge": "test",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0018",
+      "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+      "description": "Merge left, turn into unloading zone",
+      "records_after_legacy_exclusion": 444,
+      "physical_exposures": 436,
+      "split_initial_merge": "test",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0019",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "description": "Turn left, waiting peds, turn left",
+      "records_after_legacy_exclusion": 384,
+      "physical_exposures": 384,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0023",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "description": "Overtake parked car, bus turning, motorcycle",
+      "records_after_legacy_exclusion": 84,
+      "physical_exposures": 84,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0029",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "description": "Waiting, peds crossing intersection",
+      "records_after_legacy_exclusion": 86,
+      "physical_exposures": 86,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection"
+      ]
+    },
+    {
+      "scene": "scene-0030",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "description": "Two parked motorcycles, overtake",
+      "records_after_legacy_exclusion": 195,
+      "physical_exposures": 195,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0031",
+      "log_token": "bc41a49366734ebf978d6a71981537dc",
+      "description": "Construction, workers sitting on grass, garbage",
+      "records_after_legacy_exclusion": 170,
+      "physical_exposures": 170,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0041",
+      "log_token": "d7fd2bb9696d43af901326664e42340b",
+      "description": "Turn left, arrive at busy intersection, red light",
+      "records_after_legacy_exclusion": 278,
+      "physical_exposures": 278,
+      "split_initial_merge": "val",
+      "description_mentions": [
+        "intersection"
+      ]
+    },
+    {
+      "scene": "scene-0043",
+      "log_token": "d7fd2bb9696d43af901326664e42340b",
+      "description": "Busy intersection, oncoming traffic, construction zone on the left",
+      "records_after_legacy_exclusion": 92,
+      "physical_exposures": 92,
+      "split_initial_merge": "val",
+      "description_mentions": [
+        "intersection",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0045",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "description": "Full parking lot, peds, exiting from car park",
+      "records_after_legacy_exclusion": 224,
+      "physical_exposures": 224,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0046",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "description": "Busy intersection, ped crossing, waiting for traffic light, construction zone on the left",
+      "records_after_legacy_exclusion": 252,
+      "physical_exposures": 252,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0047",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "description": "Construction workers close to road, vehicle turn out, cross intersection",
+      "records_after_legacy_exclusion": 406,
+      "physical_exposures": 402,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0048",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "description": "Construction, narrow road, construction workers, heavy construction vehicles, right turn",
+      "records_after_legacy_exclusion": 48,
+      "physical_exposures": 48,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0052",
+      "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+      "description": "Oncoming car in the same lane, overtake parked car, turn left",
+      "records_after_legacy_exclusion": 155,
+      "physical_exposures": 155,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0060",
+      "log_token": "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+      "description": "Wait at intersection, bike on sidewalk, worker blowing leaves, bicycle crossing",
+      "records_after_legacy_exclusion": 138,
+      "physical_exposures": 138,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection"
+      ]
+    },
+    {
+      "scene": "scene-0061",
+      "log_token": "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+      "description": "Parked truck, construction, intersection, turn left, following a van",
+      "records_after_legacy_exclusion": 338,
+      "physical_exposures": 338,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0062",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "description": "Change lane, parked cars, overhead walkways",
+      "records_after_legacy_exclusion": 56,
+      "physical_exposures": 56,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0064",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "description": "Parking lots, oncoming special electrical vehicle",
+      "records_after_legacy_exclusion": 538,
+      "physical_exposures": 536,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0065",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "description": "Wait at intersection, truck, peds, turn right, parking lot",
+      "records_after_legacy_exclusion": 607,
+      "physical_exposures": 592,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection",
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0066",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "description": "Parking lots, parked truck, construction, congestion, worker directing traffic, passing cars",
+      "records_after_legacy_exclusion": 1138,
+      "physical_exposures": 1138,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "parking",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0067",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "description": "Exit construction, ped on crosswalk, construction workers, parking lot",
+      "records_after_legacy_exclusion": 587,
+      "physical_exposures": 584,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "parking",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0068",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "description": "Two turning trucks, wait, turn left",
+      "records_after_legacy_exclusion": 756,
+      "physical_exposures": 756,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0070",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "description": "Peds, ped with bag, bus stop, parking lot, turn right, follow cyclist, trailers, turn left",
+      "records_after_legacy_exclusion": 426,
+      "physical_exposures": 426,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0073",
+      "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+      "description": "Parked scooter, flock of pigeons, person sitting on top of bench, two trucks passing, turn right",
+      "records_after_legacy_exclusion": 110,
+      "physical_exposures": 110,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0103",
+      "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+      "description": "Many peds right, wait for turning car, long bike rack left, cyclist",
+      "records_after_legacy_exclusion": 877,
+      "physical_exposures": 877,
+      "split_initial_merge": "test",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0133",
+      "log_token": "343d984344e440c7952d1e403b572b2a",
+      "description": "Drive through parking lot, stopped bus, parked scooters, parked motorcycles, peds, parked trucks, approach barrier",
+      "records_after_legacy_exclusion": 134,
+      "physical_exposures": 134,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0159",
+      "log_token": "d0450edaed4a46f898403f45fa9e5f0d",
+      "description": "Peds crossing crosswalk, barrier being pushed across crosswalk, turn left, peds",
+      "records_after_legacy_exclusion": 315,
+      "physical_exposures": 315,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0220",
+      "log_token": "3313a6a85b264e4c86ee44d6e6329cf3",
+      "description": "Parking lot, parked bikes in bike rack, peds",
+      "records_after_legacy_exclusion": 110,
+      "physical_exposures": 110,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0225",
+      "log_token": "3313a6a85b264e4c86ee44d6e6329cf3",
+      "description": "Wait at intersection, construction, peds crossing crosswalk, turn right, parking lot",
+      "records_after_legacy_exclusion": 256,
+      "physical_exposures": 254,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection",
+        "parking",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0238",
+      "log_token": "3313a6a85b264e4c86ee44d6e6329cf3",
+      "description": "Many peds, ped with pet, stopped bicycle, truck, cross intersection, car makes a u-turn, lane changing, peds crossing crosswalk, parked bicycle",
+      "records_after_legacy_exclusion": 250,
+      "physical_exposures": 250,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection"
+      ]
+    },
+    {
+      "scene": "scene-0246",
+      "log_token": "08ba46dd716d42a69d108638fef5bbb9",
+      "description": "Traffic cones, overtake parked car, Construction zone in right, peds crossing",
+      "records_after_legacy_exclusion": 1066,
+      "physical_exposures": 1064,
+      "split_initial_merge": "val",
+      "description_mentions": [
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0345",
+      "log_token": "92af2609d31445e5a71b2d895376fed6",
+      "description": "Cross the intersection, construction, scooter, turn right, parked buses, navigated through traffic cones",
+      "records_after_legacy_exclusion": 220,
+      "physical_exposures": 220,
+      "split_initial_merge": "test",
+      "description_mentions": [
+        "intersection",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0356",
+      "log_token": "ddc03471df3e4c9bb9663629a4097743",
+      "description": "Arrive at intersection, construction, digger turning, peds crossing, bus",
+      "records_after_legacy_exclusion": 1019,
+      "physical_exposures": 1015,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0395",
+      "log_token": "efa31cf3cd2f452789ca7f3e7541ea69",
+      "description": "Ped walking dog, peds, parking lot, truck, parked motorcycle",
+      "records_after_legacy_exclusion": 34,
+      "physical_exposures": 34,
+      "split_initial_merge": "val",
+      "description_mentions": [
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0398",
+      "log_token": "efa31cf3cd2f452789ca7f3e7541ea69",
+      "description": "Very dense traffic, congestion, overtake car, peds",
+      "records_after_legacy_exclusion": 306,
+      "physical_exposures": 306,
+      "split_initial_merge": "val",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0450",
+      "log_token": "b2685a235700404581dc7354dd5b4eda",
+      "description": "Rain, parking lot, many trucks, peds",
+      "records_after_legacy_exclusion": 585,
+      "physical_exposures": 579,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "rain",
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0465",
+      "log_token": "69271ec7af1f446ca16820ac46d2047a",
+      "description": "Rain, start at intersection, wet ground, traffic cone loaded on a truck, car overtaking us",
+      "records_after_legacy_exclusion": 964,
+      "physical_exposures": 956,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "rain",
+        "intersection"
+      ]
+    },
+    {
+      "scene": "scene-0504",
+      "log_token": "20db5722b62c4c17bbff2d7b265a3c51",
+      "description": "Construction zone, cross intersection, peds crossing crosswalk, oncoming bus at intersection, parked car entering the road, sign trailer, bridge",
+      "records_after_legacy_exclusion": 1004,
+      "physical_exposures": 1004,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "intersection",
+        "construction"
+      ]
+    },
+    {
+      "scene": "scene-0592",
+      "log_token": "8e0ced20b9d847608afcfbc23056460e",
+      "description": "Rain, wait at intersection, turn left, huge truck, scooter",
+      "records_after_legacy_exclusion": 1174,
+      "physical_exposures": 1166,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "rain",
+        "intersection"
+      ]
+    },
+    {
+      "scene": "scene-0637",
+      "log_token": "01ebe4444f624b4699ec6bf58837b153",
+      "description": "Rain, parked cars, peds, jaywalker, water reflections, parked bicycle, ped with umbrella, cross intersection",
+      "records_after_legacy_exclusion": 604,
+      "physical_exposures": 594,
+      "split_initial_merge": "test",
+      "description_mentions": [
+        "rain",
+        "intersection"
+      ]
+    },
+    {
+      "scene": "scene-0710",
+      "log_token": "4de1fda752ae4cf8b650a5245734eb4c",
+      "description": "Cones, parked cars, peds on sidewalk, truck, peds crossing road, wait, car overtaking us, ped crossing crosswalk",
+      "records_after_legacy_exclusion": 953,
+      "physical_exposures": 953,
+      "split_initial_merge": "train",
+      "description_mentions": []
+    },
+    {
+      "scene": "scene-0741",
+      "log_token": "3a43824b84534c98bda1d07548db5817",
+      "description": "Parked cars, parking lot, peds on side walk",
+      "records_after_legacy_exclusion": 104,
+      "physical_exposures": 104,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "parking"
+      ]
+    },
+    {
+      "scene": "scene-0816",
+      "log_token": "246e7da6bb344941bac92be421a545e2",
+      "description": "Rain, cones, cars, barrier, trailers, trucks, peds on sidewalk, cross roundabout, bird",
+      "records_after_legacy_exclusion": 273,
+      "physical_exposures": 270,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "rain"
+      ]
+    },
+    {
+      "scene": "scene-1081",
+      "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+      "description": "Night, rain, big street, congestion, cars, scooter, arrive at intersection",
+      "records_after_legacy_exclusion": 277,
+      "physical_exposures": 277,
+      "split_initial_merge": "train",
+      "description_mentions": [
+        "night",
+        "rain",
+        "intersection"
+      ]
+    }
+  ],
+  "limitations": [
+    "Regex mentions are evidence candidates, not exhaustive frame labels. Absence is unknown.",
+    "These tags may overlap; the formal exclusive class mapping and branch log split are not yet created.",
+    "Do not inspect metric scores when defining categories or splits.",
+    "Frame review and map/context evidence are still needed for daytime, fog and urban/suburban labels."
+  ]
+}

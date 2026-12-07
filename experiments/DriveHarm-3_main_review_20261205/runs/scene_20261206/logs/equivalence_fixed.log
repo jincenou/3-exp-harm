@@ -1,0 +1,23 @@
+[12-06 04:16:31|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-06 04:16:32|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-06 04:16:32|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-06 04:16:32|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-06 04:16:34|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+{"baseline_repeat_max_abs": 0.0, "zero_increment_max_abs": 0.0, "rank16_prediction_max_abs": 0.0, "rank16_matrix_max_abs": {"unet.dit.blocks.14._checkpoint_wrapped_module.mlp.layer2": 0.0, "unet.dit.blocks.19._checkpoint_wrapped_module.mlp.layer2": 0.0, "unet.dit.blocks.4._checkpoint_wrapped_module.mlp.layer2": 0.0, "unet.dit.blocks.9._checkpoint_wrapped_module.mlp.layer2": 0.0}, "bank_0_prediction_max_abs": 0.0, "bank_1_prediction_max_abs": 0.0, "status": "passed", "actual_forward": {"sigma": 0.25, "sigma_dtype": "torch.bfloat16", "latent_shape": [1, 16, 1, 72, 128], "grad_enabled": false, "denoise_calls": 1, "dit_calls": 1, "timestep": 250, "history_frames": 0}, "bank_gradient_norms": {"0": {"unet.dit.blocks.4.mlp.layer2": 0.001419240259565413, "unet.dit.blocks.9.mlp.layer2": 0.0012870561331510544, "unet.dit.blocks.14.mlp.layer2": 0.0008106926688924432, "unet.dit.blocks.19.mlp.layer2": 0.00021062976156827062}, "1": {"unet.dit.blocks.4.mlp.layer2": 0.0014186243060976267, "unet.dit.blocks.9.mlp.layer2": 0.0012868274934589863, "unet.dit.blocks.14.mlp.layer2": 0.000810784287750721, "unet.dit.blocks.19.mlp.layer2": 0.0002106329775415361}}, "backbone_unchanged": true, "scope": "one real training input; all four real projection matrices; both whole-image routes; actual single-step forward/backward"}

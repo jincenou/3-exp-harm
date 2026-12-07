@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "utc_epoch": 1796287154.4628716,
+  "code_path": "/mnt/ojc/workplace2/dh_scene/code/distribution.py",
+  "code_sha256": "3650674cce0c0641f82b10a707fa046e2670f83b3165f9d244db3f7a768becf9",
+  "protocol_path": "/mnt/ojc/workplace2/dh_scene/configs/distribution.json",
+  "protocol_sha256": "0c109eae2e9fcc35b3dd80f5a7e605932c540ef506cf98a0c64885a8385377d9",
+  "weights_path": "/mnt/ojc/workplace2/dh_scene/models/inception.pt",
+  "weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+    "packages": {
+      "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+      "torchvision": "0.22.0a0",
+      "torch-fidelity": "0.4.0",
+      "numpy": "1.26.4",
+      "Pillow": "11.1.0"
+    },
+    "library_sha256": {
+      "feature_extractor_inceptionv3": "41308fd162a3571d8bf052e2dbf7b25f946daa5a74a591d1b85b76ca7ba0262f",
+      "interpolate_compat_tensorflow": "e90a965f0c4f6e13b9d216308ba34f8162296bf4a440d82988f453a935ccee11",
+      "feature_extractor_base": "0ac0ac8aa4459941889e70fb0ac6dee6ad2df48da16c8b800255e0c25e6b66cd",
+      "metric_fid": "8caf90f0969932cabc66588b919f0519a68c411c52554272840218275a1bfbb8",
+      "metric_kid": "304cc125efd0d0e7059c1ef7e0efbe4a5f0e0f5533ceaad9d444bb621463fb68"
+    }
+  },
+  "evidence": [
+    {
+      "name": "core_equivalence.json",
+      "path": "/mnt/ojc/workplace2/dh_scene/audit/distribution_engineering/core_equivalence.json",
+      "sha256": "7c376690f5521807c087e3ec2e0e161ad611331e9d50b548b97d9b5b095c417b"
+    },
+    {
+      "name": "math.json",
+      "path": "/mnt/ojc/workplace2/dh_scene/audit/distribution_engineering/math.json",
+      "sha256": "78c1bd08cb37327ca22d913548a4b00db93866ed2ce407b7636f61d3016e3a7e"
+    },
+    {
+      "name": "inception.json",
+      "path": "/mnt/ojc/workplace2/dh_scene/audit/distribution_engineering/inception.json",
+      "sha256": "b7394c1da023b0a5613761427a1e823232c3567747e7dc86e0a1259558d7ddab"
+    },
+    {
+      "name": "integrity.json",
+      "path": "/mnt/ojc/workplace2/dh_scene/audit/distribution_engineering/integrity.json",
+      "sha256": "3041c975d7cd01e742a169986bfba58d35b8f720e8e976d4957fb9639b4ebb84"
+    }
+  ],
+  "new_evaluator_path": "/mnt/ojc/workplace2/dh_scene/code/evaluate_test.py",
+  "new_evaluator_sha256": "a6cad060f3793c79d0448e089dcd64515abbc83dc3a52688a248dc917c00154d",
+  "old_evaluator_sha256": "fdfd0477f7ce85e01393e9a193cfaf9fae9e7943493a473301efaa44cc637f79",
+  "guarantees": {
+    "core_metric_max_absolute_error": 0,
+    "core_png_byte_equal": true,
+    "actual_inception_max_absolute_error": 0,
+    "actual_kid_mean_error": 0,
+    "actual_kid_subset_std_error": 0,
+    "cpu_integrity_tests_passed": 7,
+    "inception_engineering_samples": 8,
+    "engineering_shards": 4,
+    "test_pixels_accessed": false
+  },
+  "official_sources": [
+    "https://github.com/toshas/torch-fidelity/blob/v0.4.0/torch_fidelity/metric_fid.py",
+    "https://github.com/toshas/torch-fidelity/blob/v0.4.0/torch_fidelity/metric_kid.py"
+  ],
+  "schema": {
+    "extract_receipt": "runs/distribution/{split}/{label}/shard_XX/receipt.json: status=complete",
+    "aggregate_summary": "--out/summary.json: status=passed",
+    "aggregate_audit": "--out/audit.json: status=passed"
+  },
+  "scope": "Ready for separately locked full-test FID/KID. Engineering scores are not formal test results. No diffusion rerun or new training is part of distribution extraction."
+}

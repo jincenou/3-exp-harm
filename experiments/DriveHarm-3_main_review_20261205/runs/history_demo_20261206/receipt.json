@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "composition": "same-exposure 2x3 white panels; three full 30k multi test clips concatenated",
+  "methods": [
+    [
+      "Input",
+      "Input"
+    ],
+    [
+      "official_A0",
+      "Original A0"
+    ],
+    [
+      "trained3000_A0",
+      "Fine-tuned A0"
+    ],
+    [
+      "GT",
+      "Real GT"
+    ],
+    [
+      "official_A3",
+      "Original A3"
+    ],
+    [
+      "trained3000_A3",
+      "Fine-tuned A3"
+    ]
+  ],
+  "sources": [
+    {
+      "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/seven_metrics_512x288_20261206/media/history_scene-0018_30k.mp4",
+      "sha256": "c5d363551dae20bd62e47989c947f3a5703074d5335386c7465a99840b4773e9",
+      "duration_seconds": 19.051
+    },
+    {
+      "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/seven_metrics_512x288_20261206/media/history_scene-0103_30k.mp4",
+      "sha256": "c40a2d0554a5d7e096a79d979d3c5402b175f12b0a9601ca75a4229da94b450e",
+      "duration_seconds": 19.101
+    },
+    {
+      "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/seven_metrics_512x288_20261206/media/history_scene-0637_30k.mp4",
+      "sha256": "bef60d79ffac6c8d1ba4089cbf25654f85eaf08cfa7153d869cbda19a60be1de",
+      "duration_seconds": 19.301
+    }
+  ],
+  "video": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/history_demo_20261206/历史反馈修复对比_demo.mp4",
+  "sha256": "c9be4f73607f58a7d7c69161f10d688cc389f015505ca64cbcdbd46e81d6b07c",
+  "bytes": 36203921,
+  "duration_seconds": 58.002,
+  "frames": 686,
+  "all_decoded_frames_equal_source_concatenation": true,
+  "max_intrascene_timing_error_seconds": 4.440892098500626e-15,
+  "scene_boundary_hold_seconds": 0.25,
+  "codec": "H264/avc1 yuv420p; stream copy; faststart",
+  "self_rollout_B_training_result": false,
+  "command": [
+    "/mnt/ojc/miniconda3/envs/splatad/bin/ffmpeg",
+    "-v",
+    "warning",
+    "-y",
+    "-f",
+    "concat",
+    "-safe",
+    "0",
+    "-i",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/history_demo_20261206/sources.ffconcat",
+    "-map",
+    "0:v:0",
+    "-c",
+    "copy",
+    "-an",
+    "-movflags",
+    "+faststart",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/history_demo_20261206/历史反馈修复对比_demo.mp4"
+  ]
+}

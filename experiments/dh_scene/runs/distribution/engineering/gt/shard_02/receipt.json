@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "identity": {
+    "schema": 1,
+    "split": "engineering",
+    "label": "gt",
+    "shard": 2,
+    "shards": 4,
+    "manifest_path": "/mnt/ojc/workplace2/dh_scene/audit/distribution_engineering/manifest.jsonl",
+    "manifest_sha256": "715e310a9bfb6a079a30b671605b0d863ace27e99d3728cb32b4b3e314ee946d",
+    "protocol_path": "/mnt/ojc/workplace2/dh_scene/configs/distribution.json",
+    "protocol_sha256": "0c109eae2e9fcc35b3dd80f5a7e605932c540ef506cf98a0c64885a8385377d9",
+    "freeze_sha256": null,
+    "extractor_sha256": "3650674cce0c0641f82b10a707fa046e2670f83b3165f9d244db3f7a768becf9",
+    "weights_sha256": "6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2",
+    "environment": {
+      "python": "3.12.3",
+      "torch": "2.7.0a0+7c8ec84dab.nv25.03",
+      "packages": {
+        "torch": "2.7.0a0+7c8ec84dab.nv25.3",
+        "torchvision": "0.22.0a0",
+        "torch-fidelity": "0.4.0",
+        "numpy": "1.26.4",
+        "Pillow": "11.1.0"
+      },
+      "library_sha256": {
+        "feature_extractor_inceptionv3": "41308fd162a3571d8bf052e2dbf7b25f946daa5a74a591d1b85b76ca7ba0262f",
+        "interpolate_compat_tensorflow": "e90a965f0c4f6e13b9d216308ba34f8162296bf4a440d82988f453a935ccee11",
+        "feature_extractor_base": "0ac0ac8aa4459941889e70fb0ac6dee6ad2df48da16c8b800255e0c25e6b66cd",
+        "metric_fid": "8caf90f0969932cabc66588b919f0519a68c411c52554272840218275a1bfbb8",
+        "metric_kid": "304cc125efd0d0e7059c1ef7e0efbe4a5f0e0f5533ceaad9d444bb621463fb68"
+      }
+    },
+    "evaluation_identity": {
+      "manifest_sha256": "715e310a9bfb6a079a30b671605b0d863ace27e99d3728cb32b4b3e314ee946d",
+      "config_sha256": "1a7c9bb7a67d5f060c4083b287342a79192db61ff24f1b19584a3f11d1504c66",
+      "checkpoint_sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55",
+      "bank_sha256": null,
+      "router_sha256": null,
+      "freeze_sha256": null,
+      "assignments_sha256": "8d84f3053c0f5a5ecbc6818a384b3757d3fa304d9d2c675ee0a7c882b91d9a7f",
+      "mode": "single",
+      "expert": 0,
+      "label": "dist_new_U",
+      "split": "engineering",
+      "shards": 1,
+      "limit": 0,
+      "evaluator_sha256": "a6cad060f3793c79d0448e089dcd64515abbc83dc3a52688a248dc917c00154d",
+      "image_protocol_sha256": "0c109eae2e9fcc35b3dd80f5a7e605932c540ef506cf98a0c64885a8385377d9",
+      "image_protocol_path": "/mnt/ojc/workplace2/dh_scene/configs/distribution.json",
+      "manifest_path": "/mnt/ojc/workplace2/dh_scene/audit/distribution_engineering/manifest.jsonl",
+      "config_path": "/mnt/ojc/workplace2/dh_scene/configs/base.json",
+      "checkpoint_path": "/mnt/ojc/workplace2/dh_scene/runs/G_continue/final.pt",
+      "bank_paths": null,
+      "router_path": null,
+      "assignments_path": "/mnt/ojc/workplace2/dh_scene/features/selection_single/val_assignments.jsonl",
+      "implementation_sha256": {
+        "model.py": "4aa593d9039fd81263a9d26fbde444a3bc7b1eb691bd5b73c669ffcd2208aeed",
+        "adapters.py": "834dc55f78f505d44a8ac74f72f52d48e3d2266454ffd702dc1b661fc0be71e0",
+        "routing.py": "6508db6100be44d82175d3bf53834d103a9e866b35e2d37dc468c58bead70c8c",
+        "features.py": "e2bd9d255c34838134843e1eec28963d82bc3f7ffb40d2f1d0cad116f4816684",
+        "pix2pix_turbo_harmonizer.py": "b1fa8c47cf318543e1773ac774edd4a469b63efed8bea5fedcb3fce6265aa664"
+      }
+    },
+    "source_lineage_sha256": "48696525ff31a0ce1abd2aadde5ad3d608488cbbd90f369703561b251218140b",
+    "feature_shape": [
+      2,
+      2048
+    ],
+    "feature_dtype": "float32",
+    "input_dtype": "uint8",
+    "batch_size": 32,
+    "device_kind": "cuda",
+    "source_label": "dist_new_U"
+  },
+  "identity_sha256": "4f1f349b587024311967b54e5827a11e70e2aa596696e28e7ea03d4c378c5a2f",
+  "npz_sha256": "f6040d07e9c73704b18489ae799b41fe90ffa3ade524c56a78f0293f1d531202",
+  "sources": [
+    {
+      "pair_id": "cf685b6c69b88df906c09b36233e021d",
+      "scene": "scene-0029",
+      "log": "bc41a49366734ebf978d6a71981537dc",
+      "camera": "CAM_BACK",
+      "exposure_key": "c36041cb2ce94f989571caf3f86fcf76",
+      "edited": true,
+      "source_version": "production_105302f8eeb46efd",
+      "manifest_index": 2,
+      "condition_label": "daylight_rain_unconfirmed",
+      "group": 0,
+      "image_path": "/mnt/ojc/workplace2/dh_scene/visuals/engineering/gt/cf685b6c69b88df906c09b36233e021d.png",
+      "image_sha256": "0cf1da4f8c7282fdb5913a44d7bf3c1917406d0543b5076bb837b2077bbff073",
+      "row_path": "/mnt/ojc/workplace2/dh_scene/runs/evaluation/engineering/dist_new_U/shard_00/records/cf685b6c69b88df906c09b36233e021d.json",
+      "row_sha256": "11bf09c92a0a8ecc6b265c684d309e3529acd0308daacd3e827bc0bbeb4701d8",
+      "run_identity_sha256": "f33749146283212ac0f4195b84167ae2095d2af7fe2fc62f2d111a4ab8917456",
+      "input_sha256": "8737f8023c1c9c7a10a5706cde34e8021c8da9365808bf0fd5bdd0090d64ac06",
+      "gt_sha256": "0cf1da4f8c7282fdb5913a44d7bf3c1917406d0543b5076bb837b2077bbff073"
+    },
+    {
+      "pair_id": "7ddc2a90097ba30eabd438ff27274469",
+      "scene": "scene-0395",
+      "log": "efa31cf3cd2f452789ca7f3e7541ea69",
+      "camera": "CAM_FRONT",
+      "exposure_key": "0f8ccdd54c02439e84f25fe274d6041f",
+      "edited": true,
+      "source_version": "production_f9c0698a8bcf40db",
+      "manifest_index": 6,
+      "condition_label": "daylight_rain_unconfirmed",
+      "group": 1,
+      "image_path": "/mnt/ojc/workplace2/dh_scene/visuals/engineering/gt/7ddc2a90097ba30eabd438ff27274469.png",
+      "image_sha256": "59497d822ce16209ef33785a045087f00d098727e00da2189b561319ffdbbe83",
+      "row_path": "/mnt/ojc/workplace2/dh_scene/runs/evaluation/engineering/dist_new_U/shard_00/records/7ddc2a90097ba30eabd438ff27274469.json",
+      "row_sha256": "e207fff06346c3158a85c71f3f37460c90ac1926cfda91eaeca32d895b70690d",
+      "run_identity_sha256": "f33749146283212ac0f4195b84167ae2095d2af7fe2fc62f2d111a4ab8917456",
+      "input_sha256": "09c61fda15f3cba312bfcc70ca5aef53f5d0662f4a95291ebc7a1a1eefcfac72",
+      "gt_sha256": "59497d822ce16209ef33785a045087f00d098727e00da2189b561319ffdbbe83"
+    }
+  ],
+  "samples": 2,
+  "finite": true,
+  "dtype": "float32",
+  "runtime": {
+    "device": "cuda",
+    "seconds": 0.05407567694783211,
+    "batches": [
+      {
+        "first": 0,
+        "samples": 2,
+        "input_dtype": "torch.uint8",
+        "output_dtype": "torch.float32",
+        "autocast": false,
+        "finite": true
+      }
+    ],
+    "tf32": false,
+    "autocast": false,
+    "inference": true,
+    "parameter_dtype": "float32",
+    "gpu_uuid": "e3be373d-e235-e8d2-76bf-3559bea96b58",
+    "peak_gpu_bytes": 211981312
+  },
+  "utc_epoch": 1796286863.86283
+}

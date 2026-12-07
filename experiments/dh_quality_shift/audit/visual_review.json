@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-03T01:24:49.401239+00:00",
+  "review_round": "final_after_presentation_revision",
+  "scope": "实际逐个查看8幅分析PNG、4个更新后整图panel与1个资产裁剪panel，共13幅。仅对应本轮列出的SHA。未修改报告、代码、统计或原图；未运行GPU推理。",
+  "numerical_scope": "审阅图轴、图例、单位、趋势、标签、GT视角/裁剪一致性；24张单独输出PNG按receipt验证文件SHA，receipt报告prediction RGB与原指标完全匹配。完整统计复算由独立核验负责。",
+  "items": [
+    {
+      "path": "reports/figures/A_development_test_curves.png",
+      "sha256": "97a484bab8772eb5b0fac7e257877aa7e2cd0a676a359d6023bbc85e1d6ea230",
+      "dimensions_px": [
+        3056,
+        1622
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "六子图开发/历史测试划分、版本图例与时间步轴清晰；LPIPS谷底250，PSNR单位dB；SSIM与PSNR在较小时间步较高，无截断或标签遮挡。"
+    },
+    {
+      "path": "reports/figures/B_development_test_curves.png",
+      "sha256": "823e25e8116c03a7a1ab98f557eb0894cac9d85ad947161b84c8b93f349b6eba",
+      "dimensions_px": [
+        3056,
+        1622
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "六子图A/B角色正确，版本颜色一致，官方250虚线有图例；LPIPS与像素指标的不同趋势清楚可辨。"
+    },
+    {
+      "path": "reports/figures/A_B_same_exposures.png",
+      "sha256": "20b6117ddae18ec5361f1907c58d9274871066a23941dcbcd78e88eddbc150c2",
+      "dimensions_px": [
+        1736,
+        1028
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "标题明确同一物理曝光支持；颜色区分版本、虚实线区分A/B，四条图例完整，未发现支持集角色混淆。"
+    },
+    {
+      "path": "reports/figures/all_scene_coarse_curves.png",
+      "sha256": "e75c4bd45edf9b7fed343b788b076f6e84cf7a93c220de9a6bbfbd29ec94e2b7",
+      "dimensions_px": [
+        2616,
+        984
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "明确all-scene descriptive；两版本两实验的七点曲线最低点均250。250虚线位置可辨，单图未另列虚线图例不影响阅读。"
+    },
+    {
+      "path": "reports/figures/development_selection_stability.png",
+      "sha256": "bf204b525311f58ac547ba91853a615ac9ddad2f9b61ae51e32798c797ea0a0e",
+      "dimensions_px": [
+        2396,
+        962
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "选择频率轴0到1与log resampling标题清晰；A的250/350频率和B两版本总选250显示正常。"
+    },
+    {
+      "path": "reports/figures/locked_policy_effects.png",
+      "sha256": "f2068dd1b6d14d28c1f1b9474b1da27a16b527285f93edae8348b6e5f61a4c03",
+      "dimensions_px": [
+        2389,
+        964
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "全零效应图现已明确a=b=c=250: identical-policy comparison，结构性零的含义清楚；纵轴LPIPS reduction正值更好。"
+    },
+    {
+      "path": "reports/figures/next50_250_opportunity.png",
+      "sha256": "28ef2f0947ad4ba97fe9c6c899cede176ca374a27173430ee5ef46a958f03cca",
+      "dimensions_px": [
+        2179,
+        1513
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "17场景、最优tau标签和D_s绝对LPIPS差轴清晰；已添加与main34共享/独立log的内部颜色图例，无覆盖数据。"
+    },
+    {
+      "path": "reports/figures/raw_input_quality_by_scene.png",
+      "sha256": "ddc001641de3a356abb53ed5c53754a3a88f0a5923ee8fe03c619c6d543e3e92",
+      "dimensions_px": [
+        2835,
+        1733
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "34场景A/B输入质量PSNR差，dB单位及production减5k方向明确；scene0048唯一负值保留，其CSV为A=-0.715889/B=-1.627300 dB，图未截断。"
+    },
+    {
+      "path": "reports/visual_cases/01_A_panel.png",
+      "sha256": "421d2493e44fc737157a80592df74ccd93e7e646297a4a0c0039d7b91b7a8d19",
+      "dimensions_px": [
+        2586,
+        702
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "scene0103 CAM_BACK_RIGHT，双版本Input/175/250/350/RealGT五列对应正确，标题已改固定示例且策略相同；指标标注清晰。"
+    },
+    {
+      "path": "reports/visual_cases/02_A_panel.png",
+      "sha256": "db0b5354070e8cc8524e9e05ab77ba5409b1ac08d1b90eef07fb491582ae202b",
+      "dimensions_px": [
+        2586,
+        702
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "scene0103 CAM_BACK，双版本五列对应正确；5k单例350 LPIPS略优于250的实际标注保留，未据此改策略。"
+    },
+    {
+      "path": "reports/visual_cases/03_A_panel.png",
+      "sha256": "64d6fcaeae4587d64957632f1816bbabfc05b3467c7001743c077526b68bbb7a",
+      "dimensions_px": [
+        2586,
+        702
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "scene0103 CAM_FRONT_RIGHT，双版本五列视角/目标一致；固定示例标题避免误称负收益代表。"
+    },
+    {
+      "path": "reports/visual_cases/04_B_panel.png",
+      "sha256": "bf65d2405126a5631f6ab9b91e2d0bbbc8c9f5e25e5cb583a157751ee901b877",
+      "dimensions_px": [
+        2586,
+        702
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "scene0018 CAM_FRONT_RIGHT，回插资产与背景在两个版本五列间对应正确；GT资产外观差异确实存在，应按参考差异解释。"
+    },
+    {
+      "path": "reports/visual_cases/04_B_asset_panel.png",
+      "sha256": "03de21159084603ee4a0373383ea892d125158b98f2df56d6331be3c4889451d",
+      "dimensions_px": [
+        2984,
+        649
+      ],
+      "status": "passed",
+      "visually_inspected_with": "functions.exec -> tools.view_image",
+      "observations": "共同crop[172,295,1024,461]与五列标签对应；标题明确generated appearance may differ；纵向白边仍偏多但无裁切或遮挡。"
+    }
+  ],
+  "resolved_issues": [
+    {
+      "id": "V1",
+      "resolution": "全零策略图已在图内说明a=b=c=250，明确同一策略比较。"
+    },
+    {
+      "id": "V2",
+      "resolution": "Next50图内已加入共享/独立log颜色图例。"
+    },
+    {
+      "id": "V3",
+      "resolution": "四案例标题已改固定示例/策略相同，展示175/250/350而不更改锁定策略；policy gain标识与模型输入到输出变化分开。"
+    }
+  ],
+  "remaining_blocking_issues": [],
+  "optional_presentation_notes": [
+    {
+      "id": "V4",
+      "path": "reports/visual_cases/04_B_asset_panel.png",
+      "note": "资产裁剪图仍有较多纵向白边；可继续压缩画布高度，当前可正常阅读，不影响交付。"
+    }
+  ],
+  "interpretation_notes": [
+    "三张A案例均来自scene0103，固定ID并列示例只用于图像说明，不能代表跨场景收益类别。",
+    "175与350为同四案例的说明性对照，不是新选择策略；所有锁定策略依旧250。",
+    "资产外观与实拍GT可能不同，ROI LPIPS表达参考差异，不独立证明资产和谐化质量。"
+  ],
+  "visual_receipt": {
+    "path": "reports/visual_cases/receipt.json",
+    "sha256": "c80e444087a75c1b5be6abca350bb204dc3cc456c5235194694f583e730442d5",
+    "status": "passed",
+    "recorded_exact_rgb_match": true,
+    "output_file_sha_verified_count": 24
+  },
+  "no_observed_data_plot_mismatch": true,
+  "no_observed_GT_view_mismatch": true
+}

@@ -1,0 +1,4597 @@
+{
+  "status": "complete",
+  "manifest_sha256": "1975431c2faf74f001f866c9c26edd420c0cf3d4abd4d400a78bc7acf8faec3c",
+  "longseq_selection_sha256": "c58d068caca8401be262cf365720717da5f6188685a8420cf569941672806421",
+  "analysis_code_sha256": "1d27e2521020742867bbb3b06ca3e99d22aff5dd7a52ab47c98ec48e247bf202",
+  "shared_analysis_code_sha256": "01078ace79b2a5695a63316c4d74a206014a17f5e6eedf5c38af38077d478064",
+  "metrics_receipt_sha256": "31820e65fb3ba4403ea67d4a34a696fe7fdd25a314d0c298a9d95787fe905510",
+  "source_record_inventory_sha256": "64368dfda3f1bfdae625cfa5712746eb1580f6566ff29574cef6c147ec8d035f",
+  "coverage": {
+    "train": {
+      "physical_exposures": 235,
+      "scenes": 1,
+      "logs": 1,
+      "visible_edit_exposures": 234,
+      "zero_visible_exposures": 1,
+      "no_active_object_exposures": 1,
+      "active_but_invisible_exposures": 0,
+      "old_test_overlap_exposures": 0
+    },
+    "test": {
+      "physical_exposures": 695,
+      "scenes": 3,
+      "logs": 3,
+      "visible_edit_exposures": 508,
+      "zero_visible_exposures": 187,
+      "no_active_object_exposures": 186,
+      "active_but_invisible_exposures": 1,
+      "old_test_overlap_exposures": 254
+    },
+    "all": {
+      "physical_exposures": 930,
+      "scenes": 4,
+      "logs": 4,
+      "visible_edit_exposures": 742,
+      "zero_visible_exposures": 188,
+      "no_active_object_exposures": 187,
+      "active_but_invisible_exposures": 1,
+      "old_test_overlap_exposures": 254
+    }
+  },
+  "manifest_mode_rows": 1860,
+  "complete_version_records": 3720,
+  "prediction_count": 3720,
+  "input_baseline_count": 3720,
+  "history": 0,
+  "locked_taus": [
+    250
+  ],
+  "external_policies": {
+    "none": {
+      "experiment": "A",
+      "selection_split": "val",
+      "grid": [
+        50,
+        100,
+        175,
+        250,
+        350,
+        500,
+        750
+      ],
+      "a": 250,
+      "b": 250,
+      "c": 250,
+      "ties": {
+        "a": [
+          250
+        ],
+        "b": [
+          250
+        ],
+        "c": [
+          250
+        ]
+      },
+      "signed_tau_shift": 0,
+      "absolute_tau_shift": 0,
+      "signed_grid_displacement": 0,
+      "absolute_grid_displacement": 0,
+      "signed_effective_u_shift": 0.0,
+      "manifest_sha256": "e0d7beaff0e3916690c9402189dddcf7d01a304a08463502d9c3481dfdcafe8a",
+      "development_metrics_receipt_sha256": "9278c09ec37eead441123dac22592dc64e37dceb6c538eeea94d6fba5a14c848",
+      "preregistered_plan_sha256": "fb09fc723b71f66b5390739f667dd0072a599a6a2834253202c2ee977f835589",
+      "locked_utc": "2026-12-02T15:41:06.558740+00:00",
+      "n_development_logs": 3,
+      "confirmation_status": "historical test scenes previously observed; new paired-version responses not yet analyzed by this command"
+    },
+    "multi": {
+      "experiment": "B",
+      "selection_split": "val",
+      "grid": [
+        50,
+        100,
+        175,
+        250,
+        350,
+        500,
+        750
+      ],
+      "a": 250,
+      "b": 250,
+      "c": 250,
+      "ties": {
+        "a": [
+          250
+        ],
+        "b": [
+          250
+        ],
+        "c": [
+          250
+        ]
+      },
+      "signed_tau_shift": 0,
+      "absolute_tau_shift": 0,
+      "signed_grid_displacement": 0,
+      "absolute_grid_displacement": 0,
+      "signed_effective_u_shift": 0.0,
+      "manifest_sha256": "c10bb20ad74a5b0d373ca630091f1dd406d14f3823dc0db720b9fe06e4644a03",
+      "development_metrics_receipt_sha256": "94b6f04d5ff891f2c7defc39107db45e602764db3eac7214c0313467319a2891",
+      "preregistered_plan_sha256": "fb09fc723b71f66b5390739f667dd0072a599a6a2834253202c2ee977f835589",
+      "locked_utc": "2026-12-02T16:04:34.755392+00:00",
+      "n_development_logs": 3,
+      "confirmation_status": "historical test scenes previously observed; new paired-version responses not yet analyzed by this command"
+    }
+  },
+  "version_label_mapping": {
+    "30k": "production only for external policy formula",
+    "5k": "5k"
+  },
+  "selected_on_longseq": false,
+  "candidate_scope": "Only externally locked tau union evaluated; no seven-point or continuous optimum claim, and no longseq reselection.",
+  "aggregation": "separate mode and train/test; exposure means within scene, then equal-weight scenes; none/multi are not independent exposures",
+  "independence": "Three existing test scenes/logs and one training scene/log in the real dataset. Nonoverlapping test exposures remain in previously observed scenes, not new independent scenes. No frame-level significance or independent-sample confidence intervals.",
+  "regional_metric_scope": "Regions are common across quality versions within a row; none/multi regional crops may differ, so direct mode-response comparison uses full-image metrics only.",
+  "baseline_tau_label": "input",
+  "cohorts": [
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.5183873844907639,
+          "psnr": 23.739406942813954,
+          "ssim": 0.5576345882517226
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.48891221234138976,
+          "psnr": 23.30146646702543,
+          "ssim": 0.5203106355159841
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.48891221234138976,
+          "psnr": 23.30146646702543,
+          "ssim": 0.5203106355159841
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.48891221234138976,
+          "psnr": 23.30146646702543,
+          "ssim": 0.5203106355159841
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.48891221234138976,
+          "psnr": 23.30146646702543,
+          "ssim": 0.5203106355159841
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.48891221234138976,
+          "psnr": 23.30146646702543,
+          "ssim": 0.5203106355159841
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.594464477452826,
+          "psnr": 21.521034240722656,
+          "ssim": 0.4944566325938448
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5338711908523073,
+          "psnr": 21.16019563877836,
+          "ssim": 0.4852732020489713
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5338711908523073,
+          "psnr": 21.16019563877836,
+          "ssim": 0.4852732020489713
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5338711908523073,
+          "psnr": 21.16019563877836,
+          "ssim": 0.4852732020489713
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5338711908523073,
+          "psnr": 21.16019563877836,
+          "ssim": 0.4852732020489713
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5338711908523073,
+          "psnr": 21.16019563877836,
+          "ssim": 0.4852732020489713
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.5113917015968485,
+        "joint_fixed_lpips": 0.5113917015968485,
+        "official250_lpips": 0.5113917015968485,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-1081",
+          "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.5113917015968485,
+          "joint_fixed_lpips": 0.5113917015968485,
+          "official250_lpips": 0.5113917015968485,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "train",
+      "edit_mode": "none",
+      "cohort": "all",
+      "status": "complete",
+      "n_exposures": 235,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.5178353331792049,
+          "psnr": 23.74801533853906,
+          "ssim": 0.5580807021285734
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.48848588446266633,
+          "psnr": 23.307728759243957,
+          "ssim": 0.5206025512809427
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.48848588446266633,
+          "psnr": 23.307728759243957,
+          "ssim": 0.5206025512809427
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.48848588446266633,
+          "psnr": 23.307728759243957,
+          "ssim": 0.5206025512809427
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.48848588446266633,
+          "psnr": 23.307728759243957,
+          "ssim": 0.5206025512809427
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.48848588446266633,
+          "psnr": 23.307728759243957,
+          "ssim": 0.5206025512809427
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.5941133339945067,
+          "psnr": 21.525288720416206,
+          "ssim": 0.49472643409529304
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5336868859763838,
+          "psnr": 21.16320759210831,
+          "ssim": 0.48552303933180296
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5336868859763838,
+          "psnr": 21.16320759210831,
+          "ssim": 0.48552303933180296
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5336868859763838,
+          "psnr": 21.16320759210831,
+          "ssim": 0.48552303933180296
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5336868859763838,
+          "psnr": 21.16320759210831,
+          "ssim": 0.48552303933180296
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5336868859763838,
+          "psnr": 21.16320759210831,
+          "ssim": 0.48552303933180296
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.5110863852195251,
+        "joint_fixed_lpips": 0.5110863852195251,
+        "official250_lpips": 0.5110863852195251,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-1081",
+          "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.5110863852195251,
+          "joint_fixed_lpips": 0.5110863852195251,
+          "official250_lpips": 0.5110863852195251,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "train",
+      "edit_mode": "none",
+      "cohort": "visible_edit_exposures",
+      "status": "complete",
+      "n_exposures": 234,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.6475673913955688,
+          "psnr": 21.72504234313965,
+          "ssim": 0.4532439410686493
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.6766320466995239,
+          "psnr": 20.52548599243164,
+          "ssim": 0.4313230812549591
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.5828357338905334,
+        "joint_fixed_lpips": 0.5828357338905334,
+        "official250_lpips": 0.5828357338905334,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-1081",
+          "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.5828357338905334,
+          "joint_fixed_lpips": 0.5828357338905334,
+          "official250_lpips": 0.5828357338905334,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "train",
+      "edit_mode": "none",
+      "cohort": "zero_visible_exposures",
+      "status": "complete",
+      "n_exposures": 1,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.6475673913955688,
+          "psnr": 21.72504234313965,
+          "ssim": 0.4532439410686493
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.6766320466995239,
+          "psnr": 20.52548599243164,
+          "ssim": 0.4313230812549591
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.5828357338905334,
+        "joint_fixed_lpips": 0.5828357338905334,
+        "official250_lpips": 0.5828357338905334,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-1081",
+          "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.5828357338905334,
+          "joint_fixed_lpips": 0.5828357338905334,
+          "official250_lpips": 0.5828357338905334,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "train",
+      "edit_mode": "none",
+      "cohort": "no_active_object_exposures",
+      "status": "complete",
+      "n_exposures": 1,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "split": "train",
+      "edit_mode": "none",
+      "cohort": "active_but_invisible_exposures",
+      "status": "empty",
+      "n_exposures": 0
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.5433862495929637,
+          "psnr": 19.587865642791098,
+          "ssim": 0.5281068096769617
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5171512575859719,
+          "psnr": 19.416636909322534,
+          "ssim": 0.49257064525117267
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5171512575859719,
+          "psnr": 19.416636909322534,
+          "ssim": 0.49257064525117267
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5171512575859719,
+          "psnr": 19.416636909322534,
+          "ssim": 0.49257064525117267
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5171512575859719,
+          "psnr": 19.416636909322534,
+          "ssim": 0.49257064525117267
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5171512575859719,
+          "psnr": 19.416636909322534,
+          "ssim": 0.49257064525117267
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.610469418637296,
+          "psnr": 18.288937933901522,
+          "ssim": 0.472108579062401
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5597867714597824,
+          "psnr": 18.20856990814209,
+          "ssim": 0.4635895727796758
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5597867714597824,
+          "psnr": 18.20856990814209,
+          "ssim": 0.4635895727796758
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5597867714597824,
+          "psnr": 18.20856990814209,
+          "ssim": 0.4635895727796758
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5597867714597824,
+          "psnr": 18.20856990814209,
+          "ssim": 0.4635895727796758
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5597867714597824,
+          "psnr": 18.20856990814209,
+          "ssim": 0.4635895727796758
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.5384690145228772,
+        "joint_fixed_lpips": 0.5384690145228772,
+        "official250_lpips": 0.5384690145228772,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-1081",
+          "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.5384690145228772,
+          "joint_fixed_lpips": 0.5384690145228772,
+          "official250_lpips": 0.5384690145228772,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "train",
+      "edit_mode": "multi",
+      "cohort": "all",
+      "status": "complete",
+      "n_exposures": 235,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.5429410310382516,
+          "psnr": 19.578732409028927,
+          "ssim": 0.5284267364658861
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5168456093877809,
+          "psnr": 19.406297365824383,
+          "ssim": 0.49274401404918766
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5168456093877809,
+          "psnr": 19.406297365824383,
+          "ssim": 0.49274401404918766
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5168456093877809,
+          "psnr": 19.406297365824383,
+          "ssim": 0.49274401404918766
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5168456093877809,
+          "psnr": 19.406297365824383,
+          "ssim": 0.49274401404918766
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5168456093877809,
+          "psnr": 19.406297365824383,
+          "ssim": 0.49274401404918766
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.6101866723635258,
+          "psnr": 18.279380036215496,
+          "ssim": 0.4722828760615781
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5597132169283353,
+          "psnr": 18.198968076298378,
+          "ssim": 0.46374674498016
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5597132169283353,
+          "psnr": 18.198968076298378,
+          "ssim": 0.46374674498016
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5597132169283353,
+          "psnr": 18.198968076298378,
+          "ssim": 0.46374674498016
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5597132169283353,
+          "psnr": 18.198968076298378,
+          "ssim": 0.46374674498016
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5597132169283353,
+          "psnr": 18.198968076298378,
+          "ssim": 0.46374674498016
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.5382794131580582,
+        "joint_fixed_lpips": 0.5382794131580582,
+        "official250_lpips": 0.5382794131580582,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-1081",
+          "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.5382794131580582,
+          "joint_fixed_lpips": 0.5382794131580582,
+          "official250_lpips": 0.5382794131580582,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "train",
+      "edit_mode": "multi",
+      "cohort": "visible_edit_exposures",
+      "status": "complete",
+      "n_exposures": 234,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.6475673913955688,
+          "psnr": 21.72504234313965,
+          "ssim": 0.4532439410686493
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.6766320466995239,
+          "psnr": 20.52548599243164,
+          "ssim": 0.4313230812549591
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.5828357338905334,
+        "joint_fixed_lpips": 0.5828357338905334,
+        "official250_lpips": 0.5828357338905334,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-1081",
+          "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.5828357338905334,
+          "joint_fixed_lpips": 0.5828357338905334,
+          "official250_lpips": 0.5828357338905334,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "train",
+      "edit_mode": "multi",
+      "cohort": "zero_visible_exposures",
+      "status": "complete",
+      "n_exposures": 1,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.6475673913955688,
+          "psnr": 21.72504234313965,
+          "ssim": 0.4532439410686493
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.588672935962677,
+          "psnr": 21.836090087890625,
+          "ssim": 0.4520023465156555
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.6766320466995239,
+          "psnr": 20.52548599243164,
+          "ssim": 0.4313230812549591
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.5769985318183899,
+          "psnr": 20.455398559570312,
+          "ssim": 0.4268112778663635
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.5828357338905334,
+        "joint_fixed_lpips": 0.5828357338905334,
+        "official250_lpips": 0.5828357338905334,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-1081",
+          "log_token": "8fefc430cbfa4c2191978c0df302eb98",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.5828357338905334,
+          "joint_fixed_lpips": 0.5828357338905334,
+          "official250_lpips": 0.5828357338905334,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "train",
+      "edit_mode": "multi",
+      "cohort": "no_active_object_exposures",
+      "status": "complete",
+      "n_exposures": 1,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "split": "train",
+      "edit_mode": "multi",
+      "cohort": "active_but_invisible_exposures",
+      "status": "empty",
+      "n_exposures": 0
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.3846568479407222,
+          "psnr": 27.03048649507315,
+          "ssim": 0.8461725341088867
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.3238913049332928,
+          "psnr": 26.352231656496986,
+          "ssim": 0.8382901846901688
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.3238913049332928,
+          "psnr": 26.352231656496986,
+          "ssim": 0.8382901846901688
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.3238913049332928,
+          "psnr": 26.352231656496986,
+          "ssim": 0.8382901846901688
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.3238913049332928,
+          "psnr": 26.352231656496986,
+          "ssim": 0.8382901846901688
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.3238913049332928,
+          "psnr": 26.352231656496986,
+          "ssim": 0.8382901846901688
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.48068931223114086,
+          "psnr": 23.07074744690792,
+          "ssim": 0.768388927204176
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.3863789193393583,
+          "psnr": 22.96294853528839,
+          "ssim": 0.7698115992899331
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.3863789193393583,
+          "psnr": 22.96294853528839,
+          "ssim": 0.7698115992899331
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.3863789193393583,
+          "psnr": 22.96294853528839,
+          "ssim": 0.7698115992899331
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.3863789193393583,
+          "psnr": 22.96294853528839,
+          "ssim": 0.7698115992899331
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.3863789193393583,
+          "psnr": 22.96294853528839,
+          "ssim": 0.7698115992899331
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.35513511213632554,
+        "joint_fixed_lpips": 0.35513511213632554,
+        "official250_lpips": 0.35513511213632554,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3743987750439417,
+          "joint_fixed_lpips": 0.3743987750439417,
+          "official250_lpips": 0.3743987750439417,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.301377262155562,
+          "joint_fixed_lpips": 0.301377262155562,
+          "official250_lpips": 0.301377262155562,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.389629299209473,
+          "joint_fixed_lpips": 0.389629299209473,
+          "official250_lpips": 0.389629299209473,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "none",
+      "cohort": "all",
+      "status": "complete",
+      "n_exposures": 695,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.3709101897869247,
+          "psnr": 27.3711023518577,
+          "ssim": 0.8571878341104683
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.3103072410967828,
+          "psnr": 26.65941893638659,
+          "ssim": 0.8489275296474167
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.3103072410967828,
+          "psnr": 26.65941893638659,
+          "ssim": 0.8489275296474167
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.3103072410967828,
+          "psnr": 26.65941893638659,
+          "ssim": 0.8489275296474167
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.3103072410967828,
+          "psnr": 26.65941893638659,
+          "ssim": 0.8489275296474167
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.3103072410967828,
+          "psnr": 26.65941893638659,
+          "ssim": 0.8489275296474167
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4685927427165825,
+          "psnr": 23.38418195017387,
+          "ssim": 0.7774581393423116
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.3725947072126076,
+          "psnr": 23.337248697647066,
+          "ssim": 0.7787028723199603
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.3725947072126076,
+          "psnr": 23.337248697647066,
+          "ssim": 0.7787028723199603
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.3725947072126076,
+          "psnr": 23.337248697647066,
+          "ssim": 0.7787028723199603
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.3725947072126076,
+          "psnr": 23.337248697647066,
+          "ssim": 0.7787028723199603
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.3725947072126076,
+          "psnr": 23.337248697647066,
+          "ssim": 0.7787028723199603
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.3414509741546952,
+        "joint_fixed_lpips": 0.3414509741546952,
+        "official250_lpips": 0.3414509741546952,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.33256404521599625,
+          "joint_fixed_lpips": 0.33256404521599625,
+          "official250_lpips": 0.33256404521599625,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3006647698847311,
+          "joint_fixed_lpips": 0.3006647698847311,
+          "official250_lpips": 0.3006647698847311,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.39112410736335834,
+          "joint_fixed_lpips": 0.39112410736335834,
+          "official250_lpips": 0.39112410736335834,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "none",
+      "cohort": "visible_edit_exposures",
+      "status": "complete",
+      "n_exposures": 508,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.42004101977462205,
+          "psnr": 26.61927597121483,
+          "ssim": 0.8263020023606958
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.35119265016881124,
+          "psnr": 26.061865133350278,
+          "ssim": 0.8202944527980685
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.35119265016881124,
+          "psnr": 26.061865133350278,
+          "ssim": 0.8202944527980685
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.35119265016881124,
+          "psnr": 26.061865133350278,
+          "ssim": 0.8202944527980685
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.35119265016881124,
+          "psnr": 26.061865133350278,
+          "ssim": 0.8202944527980685
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.35119265016881124,
+          "psnr": 26.061865133350278,
+          "ssim": 0.8202944527980685
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.5230809475157034,
+          "psnr": 22.461930177556557,
+          "ssim": 0.748609741295989
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.4233341107402171,
+          "psnr": 22.318358270072807,
+          "ssim": 0.7537226488916601
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.4233341107402171,
+          "psnr": 22.318358270072807,
+          "ssim": 0.7537226488916601
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.4233341107402171,
+          "psnr": 22.318358270072807,
+          "ssim": 0.7537226488916601
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.4233341107402171,
+          "psnr": 22.318358270072807,
+          "ssim": 0.7537226488916601
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.4233341107402171,
+          "psnr": 22.318358270072807,
+          "ssim": 0.7537226488916601
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.38726338045451414,
+        "joint_fixed_lpips": 0.38726338045451414,
+        "official250_lpips": 0.38726338045451414,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.44114632151100075,
+          "joint_fixed_lpips": 0.44114632151100075,
+          "official250_lpips": 0.44114632151100075,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3332969158887863,
+          "joint_fixed_lpips": 0.3332969158887863,
+          "official250_lpips": 0.3332969158887863,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.38734690396375554,
+          "joint_fixed_lpips": 0.38734690396375554,
+          "official250_lpips": 0.38734690396375554,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "none",
+      "cohort": "zero_visible_exposures",
+      "status": "complete",
+      "n_exposures": 187,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.42005572737165936,
+          "psnr": 26.62133467897416,
+          "ssim": 0.8262789205223822
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.5231154754173094,
+          "psnr": 22.463829333462673,
+          "ssim": 0.7485749922223247
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.3873140509190738,
+        "joint_fixed_lpips": 0.3873140509190738,
+        "official250_lpips": 0.3873140509190738,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.44114632151100075,
+          "joint_fixed_lpips": 0.44114632151100075,
+          "official250_lpips": 0.44114632151100075,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3332969158887863,
+          "joint_fixed_lpips": 0.3332969158887863,
+          "official250_lpips": 0.3332969158887863,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.38749891535743425,
+          "joint_fixed_lpips": 0.38749891535743425,
+          "official250_lpips": 0.38749891535743425,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "none",
+      "cohort": "no_active_object_exposures",
+      "status": "complete",
+      "n_exposures": 186,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4219726324081421,
+          "psnr": 26.560630798339844,
+          "ssim": 0.8834240436553955
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.35256072878837585,
+          "psnr": 26.00756072998047,
+          "ssim": 0.8799571394920349
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.35256072878837585,
+          "psnr": 26.00756072998047,
+          "ssim": 0.8799571394920349
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.35256072878837585,
+          "psnr": 26.00756072998047,
+          "ssim": 0.8799571394920349
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.35256072878837585,
+          "psnr": 26.00756072998047,
+          "ssim": 0.8799571394920349
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.35256072878837585,
+          "psnr": 26.00756072998047,
+          "ssim": 0.8799571394920349
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4910705089569092,
+          "psnr": 22.971759796142578,
+          "ssim": 0.8397326469421387
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.39416298270225525,
+          "psnr": 23.128870010375977,
+          "ssim": 0.8456465005874634
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.39416298270225525,
+          "psnr": 23.128870010375977,
+          "ssim": 0.8456465005874634
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.39416298270225525,
+          "psnr": 23.128870010375977,
+          "ssim": 0.8456465005874634
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.39416298270225525,
+          "psnr": 23.128870010375977,
+          "ssim": 0.8456465005874634
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.39416298270225525,
+          "psnr": 23.128870010375977,
+          "ssim": 0.8456465005874634
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.37336185574531555,
+        "joint_fixed_lpips": 0.37336185574531555,
+        "official250_lpips": 0.37336185574531555,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.37336185574531555,
+          "joint_fixed_lpips": 0.37336185574531555,
+          "official250_lpips": 0.37336185574531555,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "none",
+      "cohort": "active_but_invisible_exposures",
+      "status": "complete",
+      "n_exposures": 1,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.36310282591137527,
+          "psnr": 27.883684456607043,
+          "ssim": 0.8626991748410937
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.30336247315708514,
+          "psnr": 27.179435720500777,
+          "ssim": 0.8545128983841325
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.30336247315708514,
+          "psnr": 27.179435720500777,
+          "ssim": 0.8545128983841325
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.30336247315708514,
+          "psnr": 27.179435720500777,
+          "ssim": 0.8545128983841325
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.30336247315708514,
+          "psnr": 27.179435720500777,
+          "ssim": 0.8545128983841325
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.30336247315708514,
+          "psnr": 27.179435720500777,
+          "ssim": 0.8545128983841325
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4632497736966552,
+          "psnr": 23.58636861720235,
+          "ssim": 0.7829276395413363
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.3656784754734741,
+          "psnr": 23.604850050233598,
+          "ssim": 0.7849139811749977
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.3656784754734741,
+          "psnr": 23.604850050233598,
+          "ssim": 0.7849139811749977
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.3656784754734741,
+          "psnr": 23.604850050233598,
+          "ssim": 0.7849139811749977
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.3656784754734741,
+          "psnr": 23.604850050233598,
+          "ssim": 0.7849139811749977
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.3656784754734741,
+          "psnr": 23.604850050233598,
+          "ssim": 0.7849139811749977
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.33452047431527965,
+        "joint_fixed_lpips": 0.33452047431527965,
+        "official250_lpips": 0.33452047431527965,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.33238217961273075,
+          "joint_fixed_lpips": 0.33238217961273075,
+          "official250_lpips": 0.33238217961273075,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.28037734239179396,
+          "joint_fixed_lpips": 0.28037734239179396,
+          "official250_lpips": 0.28037734239179396,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3908019009413142,
+          "joint_fixed_lpips": 0.3908019009413142,
+          "official250_lpips": 0.3908019009413142,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "none",
+      "cohort": "old_test_overlap",
+      "status": "complete",
+      "n_exposures": 254,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.3994129246393138,
+          "psnr": 26.36353916264052,
+          "ssim": 0.8343208794918954
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.3372594721284515,
+          "psnr": 25.704883794455316,
+          "ssim": 0.8264424065661866
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.3372594721284515,
+          "psnr": 25.704883794455316,
+          "ssim": 0.8264424065661866
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.3372594721284515,
+          "psnr": 25.704883794455316,
+          "ssim": 0.8264424065661866
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.3372594721284515,
+          "psnr": 25.704883794455316,
+          "ssim": 0.8264424065661866
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.3372594721284515,
+          "psnr": 25.704883794455316,
+          "ssim": 0.8264424065661866
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.49238735517661364,
+          "psnr": 22.69661940411594,
+          "ssim": 0.7579346321532778
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.40011007535135884,
+          "psnr": 22.5085533497986,
+          "ssim": 0.7588117720564632
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.40011007535135884,
+          "psnr": 22.5085533497986,
+          "ssim": 0.7588117720564632
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.40011007535135884,
+          "psnr": 22.5085533497986,
+          "ssim": 0.7588117720564632
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.40011007535135884,
+          "psnr": 22.5085533497986,
+          "ssim": 0.7588117720564632
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.40011007535135884,
+          "psnr": 22.5085533497986,
+          "ssim": 0.7588117720564632
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.36868477373990516,
+        "joint_fixed_lpips": 0.36868477373990516,
+        "official250_lpips": 0.36868477373990516,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3970877365767956,
+          "joint_fixed_lpips": 0.3970877365767956,
+          "official250_lpips": 0.3970877365767956,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.31979522457132575,
+          "joint_fixed_lpips": 0.31979522457132575,
+          "official250_lpips": 0.31979522457132575,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3891713600715942,
+          "joint_fixed_lpips": 0.3891713600715942,
+          "official250_lpips": 0.3891713600715942,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "none",
+      "cohort": "old_test_nonoverlap",
+      "status": "complete",
+      "n_exposures": 441,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.36385063192087497,
+          "psnr": 27.863095564825617,
+          "ssim": 0.8631520750062984
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.30511866436670404,
+          "psnr": 27.153835390851103,
+          "ssim": 0.8550776552002088
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.30511866436670404,
+          "psnr": 27.153835390851103,
+          "ssim": 0.8550776552002088
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.30511866436670404,
+          "psnr": 27.153835390851103,
+          "ssim": 0.8550776552002088
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.30511866436670404,
+          "psnr": 27.153835390851103,
+          "ssim": 0.8550776552002088
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.30511866436670404,
+          "psnr": 27.153835390851103,
+          "ssim": 0.8550776552002088
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4621421776242594,
+          "psnr": 23.514011605837254,
+          "ssim": 0.7827238005549706
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.3666413283007984,
+          "psnr": 23.55899795136447,
+          "ssim": 0.784997060970439
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.3666413283007984,
+          "psnr": 23.55899795136447,
+          "ssim": 0.784997060970439
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.3666413283007984,
+          "psnr": 23.55899795136447,
+          "ssim": 0.784997060970439
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.3666413283007984,
+          "psnr": 23.55899795136447,
+          "ssim": 0.784997060970439
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.3666413283007984,
+          "psnr": 23.55899795136447,
+          "ssim": 0.784997060970439
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.3358799963337512,
+        "joint_fixed_lpips": 0.3358799963337512,
+        "official250_lpips": 0.3358799963337512,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.33238217961273075,
+          "joint_fixed_lpips": 0.33238217961273075,
+          "official250_lpips": 0.33238217961273075,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.27955442659843427,
+          "joint_fixed_lpips": 0.27955442659843427,
+          "official250_lpips": 0.27955442659843427,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.39570338279008865,
+          "joint_fixed_lpips": 0.39570338279008865,
+          "official250_lpips": 0.39570338279008865,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "none",
+      "cohort": "visible_old_test_overlap",
+      "status": "complete",
+      "n_exposures": 225,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.3768447667542319,
+          "psnr": 26.926666893300478,
+          "ssim": 0.8518589980675965
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.31496699746348084,
+          "psnr": 26.208487896483444,
+          "ssim": 0.8432324944203925
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.31496699746348084,
+          "psnr": 26.208487896483444,
+          "ssim": 0.8432324944203925
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.31496699746348084,
+          "psnr": 26.208487896483444,
+          "ssim": 0.8432324944203925
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.31496699746348084,
+          "psnr": 26.208487896483444,
+          "ssim": 0.8432324944203925
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.31496699746348084,
+          "psnr": 26.208487896483444,
+          "ssim": 0.8432324944203925
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4743567321653485,
+          "psnr": 23.24921914687893,
+          "ssim": 0.7727143868182896
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.37909583766793725,
+          "psnr": 23.137449078369304,
+          "ssim": 0.7729572881641821
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.37909583766793725,
+          "psnr": 23.137449078369304,
+          "ssim": 0.7729572881641821
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.37909583766793725,
+          "psnr": 23.137449078369304,
+          "ssim": 0.7729572881641821
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.37909583766793725,
+          "psnr": 23.137449078369304,
+          "ssim": 0.7729572881641821
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.37909583766793725,
+          "psnr": 23.137449078369304,
+          "ssim": 0.7729572881641821
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.34703141756570904,
+        "joint_fixed_lpips": 0.34703141756570904,
+        "official250_lpips": 0.34703141756570904,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.33280553888590614,
+          "joint_fixed_lpips": 0.33280553888590614,
+          "official250_lpips": 0.33280553888590614,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.31896040073285503,
+          "joint_fixed_lpips": 0.31896040073285503,
+          "official250_lpips": 0.31896040073285503,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3893283130783661,
+          "joint_fixed_lpips": 0.3893283130783661,
+          "official250_lpips": 0.3893283130783661,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "none",
+      "cohort": "visible_old_test_nonoverlap",
+      "status": "complete",
+      "n_exposures": 283,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.3902954709872997,
+          "psnr": 25.05450676114346,
+          "ssim": 0.8298122140329202
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.3334789290221403,
+          "psnr": 24.5472579280966,
+          "ssim": 0.8216679865221371
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.3334789290221403,
+          "psnr": 24.5472579280966,
+          "ssim": 0.8216679865221371
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.3334789290221403,
+          "psnr": 24.5472579280966,
+          "ssim": 0.8216679865221371
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.3334789290221403,
+          "psnr": 24.5472579280966,
+          "ssim": 0.8216679865221371
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.3334789290221403,
+          "psnr": 24.5472579280966,
+          "ssim": 0.8216679865221371
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4802812317288301,
+          "psnr": 22.067859355770036,
+          "ssim": 0.7553803307500792
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.39178598384214375,
+          "psnr": 21.987203395148835,
+          "ssim": 0.7561804523744685
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.39178598384214375,
+          "psnr": 21.987203395148835,
+          "ssim": 0.7561804523744685
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.39178598384214375,
+          "psnr": 21.987203395148835,
+          "ssim": 0.7561804523744685
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.39178598384214375,
+          "psnr": 21.987203395148835,
+          "ssim": 0.7561804523744685
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.39178598384214375,
+          "psnr": 21.987203395148835,
+          "ssim": 0.7561804523744685
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.36263245643214204,
+        "joint_fixed_lpips": 0.36263245643214204,
+        "official250_lpips": 0.36263245643214204,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3821580400972655,
+          "joint_fixed_lpips": 0.3821580400972655,
+          "official250_lpips": 0.3821580400972655,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.311391313198352,
+          "joint_fixed_lpips": 0.311391313198352,
+          "official250_lpips": 0.311391313198352,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3943480160008086,
+          "joint_fixed_lpips": 0.3943480160008086,
+          "official250_lpips": 0.3943480160008086,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "multi",
+      "cohort": "all",
+      "status": "complete",
+      "n_exposures": 695,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.3785942301702561,
+          "psnr": 24.951604502461723,
+          "ssim": 0.8360150459926453
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.32325195128099377,
+          "psnr": 24.444360016897008,
+          "ssim": 0.8272283448344865
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.32325195128099377,
+          "psnr": 24.444360016897008,
+          "ssim": 0.8272283448344865
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.32325195128099377,
+          "psnr": 24.444360016897008,
+          "ssim": 0.8272283448344865
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.32325195128099377,
+          "psnr": 24.444360016897008,
+          "ssim": 0.8272283448344865
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.32325195128099377,
+          "psnr": 24.444360016897008,
+          "ssim": 0.8272283448344865
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.46860131686447176,
+          "psnr": 22.068120323996027,
+          "ssim": 0.7599209544831659
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.38009559374120233,
+          "psnr": 22.04238789514117,
+          "ssim": 0.7601251743576477
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.38009559374120233,
+          "psnr": 22.04238789514117,
+          "ssim": 0.7601251743576477
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.38009559374120233,
+          "psnr": 22.04238789514117,
+          "ssim": 0.7601251743576477
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.38009559374120233,
+          "psnr": 22.04238789514117,
+          "ssim": 0.7601251743576477
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.38009559374120233,
+          "psnr": 22.04238789514117,
+          "ssim": 0.7601251743576477
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.35167377251109805,
+        "joint_fixed_lpips": 0.35167377251109805,
+        "official250_lpips": 0.35167377251109805,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.34518651160555824,
+          "joint_fixed_lpips": 0.34518651160555824,
+          "official250_lpips": 0.34518651160555824,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.31090234885258333,
+          "joint_fixed_lpips": 0.31090234885258333,
+          "official250_lpips": 0.31090234885258333,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.39893245707515257,
+          "joint_fixed_lpips": 0.39893245707515257,
+          "official250_lpips": 0.39893245707515257,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "multi",
+      "cohort": "visible_edit_exposures",
+      "status": "complete",
+      "n_exposures": 508,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.42004071908093915,
+          "psnr": 26.619279656020968,
+          "ssim": 0.8263021046926845
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.35119328296077484,
+          "psnr": 26.06184407731519,
+          "ssim": 0.8202945662391666
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.35119328296077484,
+          "psnr": 26.06184407731519,
+          "ssim": 0.8202945662391666
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.35119328296077484,
+          "psnr": 26.06184407731519,
+          "ssim": 0.8202945662391666
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.35119328296077484,
+          "psnr": 26.06184407731519,
+          "ssim": 0.8202945662391666
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.35119328296077484,
+          "psnr": 26.06184407731519,
+          "ssim": 0.8202945662391666
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.5230809009428986,
+          "psnr": 22.4619284137718,
+          "ssim": 0.7486096306321682
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.42333428645641896,
+          "psnr": 22.318360587603944,
+          "ssim": 0.7537225997552146
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.42333428645641896,
+          "psnr": 22.318360587603944,
+          "ssim": 0.7537225997552146
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.42333428645641896,
+          "psnr": 22.318360587603944,
+          "ssim": 0.7537225997552146
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.42333428645641896,
+          "psnr": 22.318360587603944,
+          "ssim": 0.7537225997552146
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.42333428645641896,
+          "psnr": 22.318360587603944,
+          "ssim": 0.7537225997552146
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.3872637847085969,
+        "joint_fixed_lpips": 0.3872637847085969,
+        "official250_lpips": 0.3872637847085969,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.44114632151100075,
+          "joint_fixed_lpips": 0.44114632151100075,
+          "official250_lpips": 0.44114632151100075,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3332969158887863,
+          "joint_fixed_lpips": 0.3332969158887863,
+          "official250_lpips": 0.3332969158887863,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.38734811672600367,
+          "joint_fixed_lpips": 0.38734811672600367,
+          "official250_lpips": 0.38734811672600367,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "multi",
+      "cohort": "zero_visible_exposures",
+      "status": "complete",
+      "n_exposures": 187,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.42005572737165936,
+          "psnr": 26.62133467897416,
+          "ssim": 0.8262789205223822
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.35122724644229497,
+          "psnr": 26.062013415439264,
+          "ssim": 0.8202575201481372
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.5231154754173094,
+          "psnr": 22.463829333462673,
+          "ssim": 0.7485749922223247
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.42340085539585254,
+          "psnr": 22.32010465588404,
+          "ssim": 0.7536692562616332
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.3873140509190738,
+        "joint_fixed_lpips": 0.3873140509190738,
+        "official250_lpips": 0.3873140509190738,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.44114632151100075,
+          "joint_fixed_lpips": 0.44114632151100075,
+          "official250_lpips": 0.44114632151100075,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3332969158887863,
+          "joint_fixed_lpips": 0.3332969158887863,
+          "official250_lpips": 0.3332969158887863,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.38749891535743425,
+          "joint_fixed_lpips": 0.38749891535743425,
+          "official250_lpips": 0.38749891535743425,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "multi",
+      "cohort": "no_active_object_exposures",
+      "status": "complete",
+      "n_exposures": 186,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4218887388706207,
+          "psnr": 26.56165885925293,
+          "ssim": 0.8834525942802429
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.35273727774620056,
+          "psnr": 26.001686096191406,
+          "ssim": 0.8799887895584106
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.35273727774620056,
+          "psnr": 26.001686096191406,
+          "ssim": 0.8799887895584106
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.35273727774620056,
+          "psnr": 26.001686096191406,
+          "ssim": 0.8799887895584106
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.35273727774620056,
+          "psnr": 26.001686096191406,
+          "ssim": 0.8799887895584106
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.35273727774620056,
+          "psnr": 26.001686096191406,
+          "ssim": 0.8799887895584106
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.49105751514434814,
+          "psnr": 22.971267700195312,
+          "ssim": 0.839701771736145
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.394212007522583,
+          "psnr": 23.1295166015625,
+          "ssim": 0.845632791519165
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.394212007522583,
+          "psnr": 23.1295166015625,
+          "ssim": 0.845632791519165
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.394212007522583,
+          "psnr": 23.1295166015625,
+          "ssim": 0.845632791519165
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.394212007522583,
+          "psnr": 23.1295166015625,
+          "ssim": 0.845632791519165
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.394212007522583,
+          "psnr": 23.1295166015625,
+          "ssim": 0.845632791519165
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.3734746426343918,
+        "joint_fixed_lpips": 0.3734746426343918,
+        "official250_lpips": 0.3734746426343918,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3734746426343918,
+          "joint_fixed_lpips": 0.3734746426343918,
+          "official250_lpips": 0.3734746426343918,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "multi",
+      "cohort": "active_but_invisible_exposures",
+      "status": "complete",
+      "n_exposures": 1,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.3709613025293375,
+          "psnr": 25.171402851484604,
+          "ssim": 0.842746729121032
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.31560890861602825,
+          "psnr": 24.625039637551634,
+          "ssim": 0.8334809517243423
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.31560890861602825,
+          "psnr": 24.625039637551634,
+          "ssim": 0.8334809517243423
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.31560890861602825,
+          "psnr": 24.625039637551634,
+          "ssim": 0.8334809517243423
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.31560890861602825,
+          "psnr": 24.625039637551634,
+          "ssim": 0.8334809517243423
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.31560890861602825,
+          "psnr": 24.625039637551634,
+          "ssim": 0.8334809517243423
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4638035342028875,
+          "psnr": 22.22736653650382,
+          "ssim": 0.7663078558379081
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.3736173598283094,
+          "psnr": 22.21958710490257,
+          "ssim": 0.7663997912369952
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.3736173598283094,
+          "psnr": 22.21958710490257,
+          "ssim": 0.7663997912369952
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.3736173598283094,
+          "psnr": 22.21958710490257,
+          "ssim": 0.7663997912369952
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.3736173598283094,
+          "psnr": 22.21958710490257,
+          "ssim": 0.7663997912369952
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.3736173598283094,
+          "psnr": 22.21958710490257,
+          "ssim": 0.7663997912369952
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.3446131342221688,
+        "joint_fixed_lpips": 0.3446131342221688,
+        "official250_lpips": 0.3446131342221688,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3442427225318956,
+          "joint_fixed_lpips": 0.3442427225318956,
+          "official250_lpips": 0.3442427225318956,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.29300304711143543,
+          "joint_fixed_lpips": 0.29300304711143543,
+          "official250_lpips": 0.29300304711143543,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3965936330231753,
+          "joint_fixed_lpips": 0.3965936330231753,
+          "official250_lpips": 0.3965936330231753,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "multi",
+      "cohort": "old_test_overlap",
+      "status": "complete",
+      "n_exposures": 254,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4036468633428643,
+          "psnr": 24.94147271282647,
+          "ssim": 0.819984352612269
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.34524912351298287,
+          "psnr": 24.460220482514444,
+          "ssim": 0.8123683664800175
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.34524912351298287,
+          "psnr": 24.460220482514444,
+          "ssim": 0.8123683664800175
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.34524912351298287,
+          "psnr": 24.460220482514444,
+          "ssim": 0.8123683664800175
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.34524912351298287,
+          "psnr": 24.460220482514444,
+          "ssim": 0.8123683664800175
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.34524912351298287,
+          "psnr": 24.460220482514444,
+          "ssim": 0.8123683664800175
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4913760083093622,
+          "psnr": 21.936593622173167,
+          "ssim": 0.7470443367317188
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.40383225512132487,
+          "psnr": 21.810306540583237,
+          "ssim": 0.7480794451570425
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.40383225512132487,
+          "psnr": 21.810306540583237,
+          "ssim": 0.7480794451570425
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.40383225512132487,
+          "psnr": 21.810306540583237,
+          "ssim": 0.7480794451570425
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.40383225512132487,
+          "psnr": 21.810306540583237,
+          "ssim": 0.7480794451570425
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.40383225512132487,
+          "psnr": 21.810306540583237,
+          "ssim": 0.7480794451570425
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.3745406893171539,
+        "joint_fixed_lpips": 0.3745406893171539,
+        "official250_lpips": 0.3745406893171539,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.4026323115825653,
+          "joint_fixed_lpips": 0.4026323115825653,
+          "official250_lpips": 0.4026323115825653,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3275187268975328,
+          "joint_fixed_lpips": 0.3275187268975328,
+          "official250_lpips": 0.3275187268975328,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.39347102947136353,
+          "joint_fixed_lpips": 0.39347102947136353,
+          "official250_lpips": 0.39347102947136353,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "multi",
+      "cohort": "old_test_nonoverlap",
+      "status": "complete",
+      "n_exposures": 441,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.3726266207027828,
+          "psnr": 24.970869866138997,
+          "ssim": 0.840906960625896
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.31894402060340515,
+          "psnr": 24.42503145135781,
+          "ssim": 0.8314192945565102
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.31894402060340515,
+          "psnr": 24.42503145135781,
+          "ssim": 0.8314192945565102
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.31894402060340515,
+          "psnr": 24.42503145135781,
+          "ssim": 0.8314192945565102
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.31894402060340515,
+          "psnr": 24.42503145135781,
+          "ssim": 0.8314192945565102
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.31894402060340515,
+          "psnr": 24.42503145135781,
+          "ssim": 0.8314192945565102
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4631351498638708,
+          "psnr": 21.980444759898415,
+          "ssim": 0.7635977615261802
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.37575384446052135,
+          "psnr": 21.985321315386205,
+          "ssim": 0.7635429871170986
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.37575384446052135,
+          "psnr": 21.985321315386205,
+          "ssim": 0.7635429871170986
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.37575384446052135,
+          "psnr": 21.985321315386205,
+          "ssim": 0.7635429871170986
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.37575384446052135,
+          "psnr": 21.985321315386205,
+          "ssim": 0.7635429871170986
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.37575384446052135,
+          "psnr": 21.985321315386205,
+          "ssim": 0.7635429871170986
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.34734893253196325,
+        "joint_fixed_lpips": 0.34734893253196325,
+        "official250_lpips": 0.34734893253196325,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3442427225318956,
+          "joint_fixed_lpips": 0.3442427225318956,
+          "official250_lpips": 0.3442427225318956,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.29254433433883464,
+          "joint_fixed_lpips": 0.29254433433883464,
+          "official250_lpips": 0.29254433433883464,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.40525974072515963,
+          "joint_fixed_lpips": 0.40525974072515963,
+          "official250_lpips": 0.40525974072515963,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "multi",
+      "cohort": "visible_old_test_overlap",
+      "status": "complete",
+      "n_exposures": 225,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    },
+    {
+      "external_a": 250,
+      "external_b": 250,
+      "external_c": 250,
+      "selected_on_longseq": false,
+      "policy_scores": [
+        {
+          "version": "30k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.38391823316248214,
+          "psnr": 24.891632003675866,
+          "ssim": 0.831058183078353
+        },
+        {
+          "version": "30k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.327594325964442,
+          "psnr": 24.39750549233025,
+          "ssim": 0.8224428082204103
+        },
+        {
+          "version": "30k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.327594325964442,
+          "psnr": 24.39750549233025,
+          "ssim": 0.8224428082204103
+        },
+        {
+          "version": "30k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.327594325964442,
+          "psnr": 24.39750549233025,
+          "ssim": 0.8224428082204103
+        },
+        {
+          "version": "30k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.327594325964442,
+          "psnr": 24.39750549233025,
+          "ssim": 0.8224428082204103
+        },
+        {
+          "version": "30k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.327594325964442,
+          "psnr": 24.39750549233025,
+          "ssim": 0.8224428082204103
+        },
+        {
+          "version": "5k",
+          "policy": "input",
+          "tau": "input",
+          "lpips": 0.4739445276939989,
+          "psnr": 22.090634084680286,
+          "ssim": 0.7561294665303272
+        },
+        {
+          "version": "5k",
+          "policy": "official250",
+          "tau": 250,
+          "lpips": 0.38554136549346857,
+          "psnr": 22.043512089904144,
+          "ssim": 0.7562167833555323
+        },
+        {
+          "version": "5k",
+          "policy": "a_from_external_production",
+          "tau": 250,
+          "lpips": 0.38554136549346857,
+          "psnr": 22.043512089904144,
+          "ssim": 0.7562167833555323
+        },
+        {
+          "version": "5k",
+          "policy": "b_from_external_5k",
+          "tau": 250,
+          "lpips": 0.38554136549346857,
+          "psnr": 22.043512089904144,
+          "ssim": 0.7562167833555323
+        },
+        {
+          "version": "5k",
+          "policy": "c_external_joint",
+          "tau": 250,
+          "lpips": 0.38554136549346857,
+          "psnr": 22.043512089904144,
+          "ssim": 0.7562167833555323
+        },
+        {
+          "version": "5k",
+          "policy": "version_conditioned",
+          "tau": 250,
+          "lpips": 0.38554136549346857,
+          "psnr": 22.043512089904144,
+          "ssim": 0.7562167833555323
+        }
+      ],
+      "effects": {
+        "E_5k": 0.0,
+        "dedicated_lpips": 0.3565678457289553,
+        "joint_fixed_lpips": 0.3565678457289553,
+        "official250_lpips": 0.3565678457289553,
+        "gain_vs_joint": 0.0,
+        "relative_gain_vs_joint": 0.0,
+        "gain_vs_250": 0.0,
+        "relative_gain_vs_250": 0.0,
+        "5k_gain_vs_joint": 0.0,
+        "5k_gain_vs_250": 0.0,
+        "E_30k": 0.0,
+        "30k_gain_vs_joint": 0.0,
+        "30k_gain_vs_250": 0.0
+      },
+      "per_scene_effects": [
+        {
+          "scene": "scene-0018",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3464397397197661,
+          "joint_fixed_lpips": 0.3464397397197661,
+          "official250_lpips": 0.3464397397197661,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0103",
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3268126280978322,
+          "joint_fixed_lpips": 0.3268126280978322,
+          "official250_lpips": 0.3268126280978322,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        },
+        {
+          "scene": "scene-0637",
+          "log_token": "01ebe4444f624b4699ec6bf58837b153",
+          "E_5k": 0.0,
+          "dedicated_lpips": 0.3964511693692675,
+          "joint_fixed_lpips": 0.3964511693692675,
+          "official250_lpips": 0.3964511693692675,
+          "gain_vs_joint": 0.0,
+          "relative_gain_vs_joint": 0.0,
+          "gain_vs_250": 0.0,
+          "relative_gain_vs_250": 0.0,
+          "5k_gain_vs_joint": 0.0,
+          "5k_gain_vs_250": 0.0,
+          "E_30k": 0.0,
+          "30k_gain_vs_joint": 0.0,
+          "30k_gain_vs_250": 0.0
+        }
+      ],
+      "split": "test",
+      "edit_mode": "multi",
+      "cohort": "visible_old_test_nonoverlap",
+      "status": "complete",
+      "n_exposures": 283,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "interpretation": "descriptive within existing scenes; adjacent frames are not independent confirmations"
+    }
+  ],
+  "same_visible_exposure_mode_comparison": [
+    {
+      "split": "train",
+      "version": "30k",
+      "tau": "input",
+      "n_exposures": 234,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "lpips_multi_minus_none": 0.025105697859046705,
+      "psnr_multi_minus_none": -4.169282929510132,
+      "ssim_multi_minus_none": -0.0296539656626873
+    },
+    {
+      "split": "train",
+      "version": "30k",
+      "tau": 250,
+      "n_exposures": 234,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "lpips_multi_minus_none": 0.02835972492511457,
+      "psnr_multi_minus_none": -3.901431393419575,
+      "ssim_multi_minus_none": -0.02785853723175502
+    },
+    {
+      "split": "train",
+      "version": "5k",
+      "tau": "input",
+      "n_exposures": 234,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "lpips_multi_minus_none": 0.01607333836901903,
+      "psnr_multi_minus_none": -3.2459086842007103,
+      "ssim_multi_minus_none": -0.02244355803371495
+    },
+    {
+      "split": "train",
+      "version": "5k",
+      "tau": 250,
+      "n_exposures": 234,
+      "n_scenes": 1,
+      "n_logs": 1,
+      "lpips_multi_minus_none": 0.026026330951951504,
+      "psnr_multi_minus_none": -2.9642395158099326,
+      "ssim_multi_minus_none": -0.021776294351642966
+    },
+    {
+      "split": "test",
+      "version": "30k",
+      "tau": "input",
+      "n_exposures": 508,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "lpips_multi_minus_none": 0.007684040383331425,
+      "psnr_multi_minus_none": -2.4194978493959773,
+      "ssim_multi_minus_none": -0.02117278811782297
+    },
+    {
+      "split": "test",
+      "version": "30k",
+      "tau": 250,
+      "n_exposures": 508,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "lpips_multi_minus_none": 0.01294471018421095,
+      "psnr_multi_minus_none": -2.2150589194895822,
+      "ssim_multi_minus_none": -0.021699184812930206
+    },
+    {
+      "split": "test",
+      "version": "5k",
+      "tau": "input",
+      "n_exposures": 508,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "lpips_multi_minus_none": 8.574147889239825e-06,
+      "psnr_multi_minus_none": -1.3160616261778415,
+      "ssim_multi_minus_none": -0.017537184859145682
+    },
+    {
+      "split": "test",
+      "version": "5k",
+      "tau": 250,
+      "n_exposures": 508,
+      "n_scenes": 3,
+      "n_logs": 3,
+      "lpips_multi_minus_none": 0.007500886528594708,
+      "psnr_multi_minus_none": -1.2948608025058945,
+      "ssim_multi_minus_none": -0.018577697962312567
+    }
+  ],
+  "artifacts": {
+    "curves.csv": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/reports/longseq/curves.csv",
+      "sha256": "54ad0ab6699dd61eda681b0b2bcfaeef1ba2d8b2798489ed8a7c6fe7d26c7797"
+    },
+    "per_scene.csv": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/reports/longseq/per_scene.csv",
+      "sha256": "5ddef89af5170c90f85f856b4fc733c46d741817159db15d98c907f778c3c517"
+    },
+    "per_exposure.csv": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/reports/longseq/per_exposure.csv",
+      "sha256": "f2cc2333627a4405ebe419bf7609a6952e2e32c27a5200cfdf50717d4be7e5fe"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "evaluation_identity_sha256": "8947e62d816fcd959e55ee7ea86878ec3a70c129995d668a15451501151e84f2",
+  "stage": "all",
+  "groups": 1,
+  "methods": [
+    "input",
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "restart",
+    "clean",
+    "sham",
+    "perturb"
+  ],
+  "missing_predictions": [],
+  "diagnostics": [
+    {
+      "group": [
+        "scene-1081_CAM_FRONT_1542800447912463_1542800467412460",
+        5000,
+        "multi"
+      ],
+      "comparison": "A3_minus_restart",
+      "complete": true,
+      "rows": 118,
+      "all_native_rgb_equal": false
+    },
+    {
+      "group": [
+        "scene-1081_CAM_FRONT_1542800447912463_1542800467412460",
+        5000,
+        "multi"
+      ],
+      "comparison": "A3_minus_clean",
+      "complete": true,
+      "rows": 48,
+      "all_native_rgb_equal": true
+    },
+    {
+      "group": [
+        "scene-1081_CAM_FRONT_1542800447912463_1542800467412460",
+        5000,
+        "multi"
+      ],
+      "comparison": "clean_minus_sham",
+      "complete": true,
+      "rows": 48,
+      "all_native_rgb_equal": true
+    },
+    {
+      "group": [
+        "scene-1081_CAM_FRONT_1542800447912463_1542800467412460",
+        5000,
+        "multi"
+      ],
+      "comparison": "perturb_minus_clean",
+      "complete": true,
+      "rows": 48,
+      "all_native_rgb_equal": false
+    },
+    {
+      "group": [
+        "scene-1081_CAM_FRONT_1542800447912463_1542800467412460",
+        5000,
+        "multi"
+      ],
+      "comparison": "perturb_minus_sham",
+      "complete": true,
+      "rows": 48,
+      "all_native_rgb_equal": false
+    }
+  ],
+  "engineering_only": false,
+  "complete_requested_stage": true,
+  "fvd": {
+    "value": null,
+    "reason": "4 windows and 3 independent test scenes cannot support reliable distributional video ranking"
+  }
+}

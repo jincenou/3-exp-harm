@@ -1,0 +1,986 @@
+[
+  {
+    "model_id": "official_A0",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A0",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A0/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_extensions_512x288_20261205/methods/official_A0",
+    "model_card": {
+      "model_id": "official_A0",
+      "checkpoint_identity": "official",
+      "method": "no history",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 4,
+        "cold_start": "first four frames of every source sequence use no history",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A0"
+      },
+      "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+    },
+    "model_card_sha256": "139a5f3fe7f8cda1f8020d7b035ba454c645669456dea4d94da2c56dc1dd7ffe",
+    "manifest_sha256": "52d8e7e5f9615e6be119d5696d4f81d0508d7daefb0c52ec0be98313ff623f84",
+    "core_summary_sha256": "c93978d1be523166e7611a746550bd0e0fb5bfb39e6ee3c49234e0afcf63edb0",
+    "core_features_sha256": "75279328675d845f5fdd5dffa9ec5a8283741a5d572d2e9e745190f959a62ebb",
+    "extensions_summary_sha256": "450432f6a74f662246314f9f3491c1f47df3e0a1bc2b5a4ce78cf03cbca2ca44",
+    "lpips_sha256": "005c53015a6c586124695ad91d442256d9e204cea9a93462f047ff5fe812cf74",
+    "fvd_sha256": "55b5cc0aeb57154355bfe076b711b56b4b0e6614592b6d5ecdacaa33f891b7be"
+  },
+  {
+    "model_id": "official_A1",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A1",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A1/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_extensions_512x288_20261205/methods/official_A1",
+    "model_card": {
+      "model_id": "official_A1",
+      "checkpoint_identity": "official",
+      "method": "four past real GTs; oracle reference only",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 4,
+        "cold_start": "first four frames of every source sequence use no history",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A1"
+      },
+      "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+    },
+    "model_card_sha256": "03a8c5a289ce918d76970edb49426d993f95d4570ef04f96bedaed3bef87d354",
+    "manifest_sha256": "f00a3574c5aa50c09e36bb0d487516559c52b40ecd5e03a0f67b84d64c1288d8",
+    "core_summary_sha256": "41a428267a400fec8f727ec703adaf08981b0f673daa753d90704d1579a4fcac",
+    "core_features_sha256": "ba9cd477832f7b67a6e14de04a019a8564bf75f5b59798394ac66d46555fe766",
+    "extensions_summary_sha256": "33731a8bf4349157f801a101b96c21c2b0c61fb81ee091cd201a10958a6e3d31",
+    "lpips_sha256": "a1ec0bb7334454c3fa3e3de9b43953cfb8f7401d569964791adad2fd930ea9d8",
+    "fvd_sha256": "d9dd62d16de0734777001ad58778f6ea3b8a24dc64e688e4725b00d2b4a0a942"
+  },
+  {
+    "model_id": "official_A2",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A2",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A2/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_extensions_512x288_20261205/methods/official_A2",
+    "model_card": {
+      "model_id": "official_A2",
+      "checkpoint_identity": "official",
+      "method": "four past original inputs",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 4,
+        "cold_start": "first four frames of every source sequence use no history",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A2"
+      },
+      "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+    },
+    "model_card_sha256": "37be700d73181c22520f0e23a481cc4d4b2daa939a5e51cdae4f38eefe87a79a",
+    "manifest_sha256": "3ae1cc362793a1a3db83d7884dcee25b9fa1ee0d50feaa03864cce79975706f2",
+    "core_summary_sha256": "f31697cb38748dcb386e905e586b824cff19aaea0e7d4d3eef9fdb863c7ad41e",
+    "core_features_sha256": "2784b88d49417cf939ee54d7e17908461d0b3c3998017592c36fa2e02658d6a7",
+    "extensions_summary_sha256": "fbe419f4ed63cacb7053a99f18c45a06c8f9b0ed58cbb1bd19290941c6cae9c4",
+    "lpips_sha256": "1f323bfab7c8b10d140d634b5f09abc76c56c345e522cd95358b7ad6459e61d3",
+    "fvd_sha256": "d9fa06ba09f0cd7ba7c751dc21aca5428019facd2156320fbdfed8766bb6d8b3"
+  },
+  {
+    "model_id": "official_A3",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A3",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/official_A3/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_extensions_512x288_20261205/methods/official_A3",
+    "model_card": {
+      "model_id": "official_A3",
+      "checkpoint_identity": "official",
+      "method": "four past own quantized predictions",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 4,
+        "cold_start": "first four frames of every source sequence use no history",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A3"
+      },
+      "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+    },
+    "model_card_sha256": "3c1bb8fe96994095d330961331e24b545aaac93e7c2349221e82fedef660c06c",
+    "manifest_sha256": "55bec4855467134937e827508c544e35ccb7ab1c70c078073a3d9df89b55ca65",
+    "core_summary_sha256": "36924071855624820aaf746fe50a74ba00ac4ce2d911c6226f200110ba9b5a60",
+    "core_features_sha256": "fee3906cf1027f5a499338dd6a85afb411898c5eb72e61efcc9228a60af459f9",
+    "extensions_summary_sha256": "15925fc44e6b3348072461e91b63d4814aa0849e2b4a596640e5aadf7958df8a",
+    "lpips_sha256": "b1391e521f12e865cb5af574075de1097d592d938e93d8e1d10a1c82bd815b97",
+    "fvd_sha256": "1cf5ae95734505f303683f6733f9e33e49e2fbc5b3e7028a2f588ff9d9bf752d"
+  },
+  {
+    "model_id": "trained3000_A0",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/trained3000_A0",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/trained3000_A0/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_extensions_512x288_20261205/methods/trained3000_A0",
+    "model_card": {
+      "model_id": "trained3000_A0",
+      "checkpoint_identity": "trained3000",
+      "method": "no history",
+      "checkpoints": [
+        {
+          "path": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+          "sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 4,
+        "cold_start": "first four frames of every source sequence use no history",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A0"
+      },
+      "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+    },
+    "model_card_sha256": "e7b3dedf64b244416df418080ed2e39c5cc260b5fff3646b95c369237c064d54",
+    "manifest_sha256": "39cea8735af26b1bd5daa8df54e643d5b645ab136f4da4a5f8594a7ae3edec3b",
+    "core_summary_sha256": "08844b49c8d04f0e5e0382a1378fecf83d1ad088ef5ecf1d207b513b809ff2f8",
+    "core_features_sha256": "2799600471ce3a284cfca91467352b6359dd5c6ae23b431227bc0ce15b424abb",
+    "extensions_summary_sha256": "74ce0081f61e6ffbf8f93840782b0a6d9e708612328f9d3a601596f083faf3cb",
+    "lpips_sha256": "337258c136f2d1195a13f6cef43378461b5197238603bb191c61e86b2b32e317",
+    "fvd_sha256": "8464ffe0ac821e94751c9d6935c61f80785f4ca400e75d55c93e4030ee30137b"
+  },
+  {
+    "model_id": "trained3000_A1",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/trained3000_A1",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/trained3000_A1/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_extensions_512x288_20261205/methods/trained3000_A1",
+    "model_card": {
+      "model_id": "trained3000_A1",
+      "checkpoint_identity": "trained3000",
+      "method": "four past real GTs; oracle reference only",
+      "checkpoints": [
+        {
+          "path": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+          "sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 4,
+        "cold_start": "first four frames of every source sequence use no history",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A1"
+      },
+      "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+    },
+    "model_card_sha256": "721dd877e8dbfb294e94da95c2d2d83e4fb8f427857ee2da50809b4164881fab",
+    "manifest_sha256": "56582d61002a43322ed4d5c4a9447de7ca3f4da96d0396743efe79836e4f28d6",
+    "core_summary_sha256": "cc0604d7656c67788efc59ce4a9bb23d3c3f4bb300145479b0e2eb5c4beab7d8",
+    "core_features_sha256": "7d6c1209921e75b4614c1a17a221c13771a4f406e597cae1decde55531daff8a",
+    "extensions_summary_sha256": "30b307d4865ac377099f91200a96ab0150b87fa17ae296fda075d8a8e29e1260",
+    "lpips_sha256": "f091bec921bf66999c2ea58a2ad931c118047501b4fdf655285227e1ddb4adbf",
+    "fvd_sha256": "d680ed05309a34266f528e660fe93c8b52baa24f694d62e73e99087e9eacd52f"
+  },
+  {
+    "model_id": "trained3000_A2",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/trained3000_A2",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/trained3000_A2/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_extensions_512x288_20261205/methods/trained3000_A2",
+    "model_card": {
+      "model_id": "trained3000_A2",
+      "checkpoint_identity": "trained3000",
+      "method": "four past original inputs",
+      "checkpoints": [
+        {
+          "path": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+          "sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 4,
+        "cold_start": "first four frames of every source sequence use no history",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A2"
+      },
+      "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+    },
+    "model_card_sha256": "c2f13478735201f9d6cdc25c32e660bc6e00d90808b5e58da6235137d07f6b76",
+    "manifest_sha256": "1a817592d8bcd6f05d18ca8a6f1d703e7dfb454c04a7a186e542e4a9ae0bb25a",
+    "core_summary_sha256": "12497789d5c1514769d2e1a97009a2601fec2f4ed816cd99b48b784462447d0c",
+    "core_features_sha256": "9e47047a64010fdcf570fd7cf448078954d692976488ecc170912ed1e7b04f22",
+    "extensions_summary_sha256": "46c563a34689980570563f538981147e5a011cc9757ac6a03c7ff36103123df2",
+    "lpips_sha256": "855034577349d29885f93e98c4373419f36c9ba1cb8212ff157884f5cb2a1b55",
+    "fvd_sha256": "ba9c7da3f4233106a738347aac4010c58738348e3459c88388624a77d7d48fb2"
+  },
+  {
+    "model_id": "trained3000_A3",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/trained3000_A3",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_long_512x288_20261205/methods/trained3000_A3/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_extensions_512x288_20261205/methods/trained3000_A3",
+    "model_card": {
+      "model_id": "trained3000_A3",
+      "checkpoint_identity": "trained3000",
+      "method": "four past own quantized predictions",
+      "checkpoints": [
+        {
+          "path": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+          "sha256": "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 4,
+        "cold_start": "first four frames of every source sequence use no history",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "A3 uses saved 512x288 uint8 PNG pixels without native-resolution upsampling",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A3"
+      },
+      "benchmark_protocol_sha256": "1e2461eb5c72e4735f8557e6e51b60f6aa703a8e6d6cd0f3652466ac69f77836",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown"
+    },
+    "model_card_sha256": "de3a4043d6b1fbec694904e2c69c2882bbba8e7820ef87421da9acd037948cc5",
+    "manifest_sha256": "74980a1d98e4d80d447b3118d33671ac733baf5e0341c9da1cda5658f885693b",
+    "core_summary_sha256": "05f428730e4237e4e85ab9e3de35277f166ab147d2da7070ff9199d74ec22994",
+    "core_features_sha256": "249d0df1237d6165f29d9214b47c592103ed4d51d58921c9876e7a97b9d90bcc",
+    "extensions_summary_sha256": "37db3c30047753f57022af8858182c76816eae383f4326daa8b682683ce51aa0",
+    "lpips_sha256": "53305e09251e1195b8f9b2429efae6b8dd486a3e9fc16c408c3abfe7bf72c4f6",
+    "fvd_sha256": "b9da338ca0b1fb1134b4c84d15151c15c68dc98a4fa18409d751131a3764189f"
+  },
+  {
+    "model_id": "moe_B1",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/methods/moe_B1",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/methods/moe_B1/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/methods/moe_B1/extensions",
+    "model_card": {
+      "model_id": "moe_B1",
+      "checkpoint_identity": "moe_B1",
+      "method": "two rank4 experts, constant half gates",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        },
+        {
+          "path": "/mnt/ojc/workplace2/dh_moe/runs/B1/final.pt",
+          "sha256": "fddb480c2b0be8205cd95512cdec196b8eb1c70b3a37832fafc2335a6c7fd7f0"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 0,
+        "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "none",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A0",
+        "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+      },
+      "benchmark_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown",
+      "training_exposure": {
+        "train": {
+          "path": "/mnt/ojc/workplace2/dh_moe/audit/train.jsonl",
+          "sha256": "2e4351477908e7b3aacab7ae3e63c8aba440b6ac8a8d6296830e3f6ba699a9bb",
+          "logs": [
+            "20db5722b62c4c17bbff2d7b265a3c51",
+            "246e7da6bb344941bac92be421a545e2",
+            "3313a6a85b264e4c86ee44d6e6329cf3",
+            "343d984344e440c7952d1e403b572b2a",
+            "3a43824b84534c98bda1d07548db5817",
+            "47620afea3c443f6a761e885273cb531",
+            "4de1fda752ae4cf8b650a5245734eb4c",
+            "69271ec7af1f446ca16820ac46d2047a",
+            "7a0fde44c3504eaeb18f9ad83bed65bc",
+            "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+            "8e0ced20b9d847608afcfbc23056460e",
+            "8fefc430cbfa4c2191978c0df302eb98",
+            "b2685a235700404581dc7354dd5b4eda",
+            "d0450edaed4a46f898403f45fa9e5f0d",
+            "ddc03471df3e4c9bb9663629a4097743",
+            "f38ef5a1e9c941aabb2155768670b92a"
+          ],
+          "common_overlap_logs": []
+        },
+        "val": {
+          "path": "/mnt/ojc/workplace2/dh_moe/audit/val.jsonl",
+          "sha256": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+          "logs": [
+            "08ba46dd716d42a69d108638fef5bbb9",
+            "6b6513e6c8384cec88775cae30b78c0e",
+            "efa31cf3cd2f452789ca7f3e7541ea69"
+          ],
+          "common_overlap_logs": []
+        },
+        "test": {
+          "path": "/mnt/ojc/workplace2/dh_moe/audit/test.jsonl",
+          "sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0",
+          "logs": [
+            "01ebe4444f624b4699ec6bf58837b153",
+            "53cf9c55dd8644bea67b9f009fc1ee38",
+            "92af2609d31445e5a71b2d895376fed6",
+            "d31dc715d1c34b99bd5afb0e3aea26ed"
+          ],
+          "common_overlap_logs": [
+            "01ebe4444f624b4699ec6bf58837b153",
+            "53cf9c55dd8644bea67b9f009fc1ee38",
+            "d31dc715d1c34b99bd5afb0e3aea26ed"
+          ]
+        }
+      },
+      "base_preserved": "official frozen checkpoint, not trained3000"
+    },
+    "model_card_sha256": "300053c80fc7eaee2a1d2b0a196211bdb2810c6839a459894bb6b77c6d90b474",
+    "manifest_sha256": "7473d8548ccbde7fe53bbc8c1971db69efb101e2bae160fad4bc8671e2e4451a",
+    "core_summary_sha256": "a463da7c51c7a36ea4252b2ac1ea13917c4171fcfb09c6d753a4f5bb0f1a3e0e",
+    "core_features_sha256": "4553c4fa7359b8f49c4c20657187a8ed3ad8a1542567868c8db84bff11898d93",
+    "extensions_summary_sha256": "3f60003e6c4e9e0039e48cede05bc34e0224df09cd45feda7d08e8b1d85c6594",
+    "lpips_sha256": "3d5c73baa88bdedaadd88b13e2c148f71d3e349f2e21adf6fd4f2902c9707240",
+    "fvd_sha256": "ef71a8f84e0635c776caecfed17fa2b86cebb9522448541b5370d9be18bb32ee"
+  },
+  {
+    "model_id": "moe_B2",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/methods/moe_B2",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/methods/moe_B2/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/methods/moe_B2/extensions",
+    "model_card": {
+      "model_id": "moe_B2",
+      "checkpoint_identity": "moe_B2",
+      "method": "two rank4 experts, shared sigmoid mean gate",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        },
+        {
+          "path": "/mnt/ojc/workplace2/dh_moe/runs/B2/final.pt",
+          "sha256": "421008b8764b66c6c345ecd599c9f1331271be85a71928185d784f9a536f49d9"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 0,
+        "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "none",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A0",
+        "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+      },
+      "benchmark_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown",
+      "training_exposure": {
+        "train": {
+          "path": "/mnt/ojc/workplace2/dh_moe/audit/train.jsonl",
+          "sha256": "2e4351477908e7b3aacab7ae3e63c8aba440b6ac8a8d6296830e3f6ba699a9bb",
+          "logs": [
+            "20db5722b62c4c17bbff2d7b265a3c51",
+            "246e7da6bb344941bac92be421a545e2",
+            "3313a6a85b264e4c86ee44d6e6329cf3",
+            "343d984344e440c7952d1e403b572b2a",
+            "3a43824b84534c98bda1d07548db5817",
+            "47620afea3c443f6a761e885273cb531",
+            "4de1fda752ae4cf8b650a5245734eb4c",
+            "69271ec7af1f446ca16820ac46d2047a",
+            "7a0fde44c3504eaeb18f9ad83bed65bc",
+            "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+            "8e0ced20b9d847608afcfbc23056460e",
+            "8fefc430cbfa4c2191978c0df302eb98",
+            "b2685a235700404581dc7354dd5b4eda",
+            "d0450edaed4a46f898403f45fa9e5f0d",
+            "ddc03471df3e4c9bb9663629a4097743",
+            "f38ef5a1e9c941aabb2155768670b92a"
+          ],
+          "common_overlap_logs": []
+        },
+        "val": {
+          "path": "/mnt/ojc/workplace2/dh_moe/audit/val.jsonl",
+          "sha256": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+          "logs": [
+            "08ba46dd716d42a69d108638fef5bbb9",
+            "6b6513e6c8384cec88775cae30b78c0e",
+            "efa31cf3cd2f452789ca7f3e7541ea69"
+          ],
+          "common_overlap_logs": []
+        },
+        "test": {
+          "path": "/mnt/ojc/workplace2/dh_moe/audit/test.jsonl",
+          "sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0",
+          "logs": [
+            "01ebe4444f624b4699ec6bf58837b153",
+            "53cf9c55dd8644bea67b9f009fc1ee38",
+            "92af2609d31445e5a71b2d895376fed6",
+            "d31dc715d1c34b99bd5afb0e3aea26ed"
+          ],
+          "common_overlap_logs": [
+            "01ebe4444f624b4699ec6bf58837b153",
+            "53cf9c55dd8644bea67b9f009fc1ee38",
+            "d31dc715d1c34b99bd5afb0e3aea26ed"
+          ]
+        }
+      },
+      "base_preserved": "official frozen checkpoint, not trained3000"
+    },
+    "model_card_sha256": "39aec88ef180219feccb2c1d8502c0534936a3dd211094349497d3bb59ff20c7",
+    "manifest_sha256": "ca53f66044b274b3bf8bd6cfa36bd6b7702250bdaaac8cf7e26d3b9db50da0be",
+    "core_summary_sha256": "9a605480c31894fc1c73869673e79ad14e1f1ac4d28f2a6cf7e3ff8ef70e8490",
+    "core_features_sha256": "4eb312967d6b464b91f416481ba382b9a3c739b581576581fd296e18da8ab18c",
+    "extensions_summary_sha256": "688e894d33af241498eaf1406912855ba122ebda1c8c80bba20cfd402f97d0f3",
+    "lpips_sha256": "6b8f30aca29dd4b92c4921f194688829af22ec70927271ac75b3171b71bb908a",
+    "fvd_sha256": "04eec85d6240440d7955901abb90e60b3eec155db23c49ff1b3b16368107243d"
+  },
+  {
+    "model_id": "moe_B3",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/methods/moe_B3",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/methods/moe_B3/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/shared_moe_512x288_20261205/methods/moe_B3/extensions",
+    "model_card": {
+      "model_id": "moe_B3",
+      "checkpoint_identity": "moe_B3",
+      "method": "two rank4 experts, separate sigmoid gates",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        },
+        {
+          "path": "/mnt/ojc/workplace2/dh_moe/runs/B3/final.pt",
+          "sha256": "d2aa536c15e499e8b4994462db60f021604f8863fc5239135d33d0b65bb79216"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 0,
+        "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "none",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A0",
+        "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+      },
+      "benchmark_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+      "data_qualification": "No overlap with audited local training/development logs; historical test viewing retained; official pretraining exposure unknown",
+      "training_exposure": {
+        "train": {
+          "path": "/mnt/ojc/workplace2/dh_moe/audit/train.jsonl",
+          "sha256": "2e4351477908e7b3aacab7ae3e63c8aba440b6ac8a8d6296830e3f6ba699a9bb",
+          "logs": [
+            "20db5722b62c4c17bbff2d7b265a3c51",
+            "246e7da6bb344941bac92be421a545e2",
+            "3313a6a85b264e4c86ee44d6e6329cf3",
+            "343d984344e440c7952d1e403b572b2a",
+            "3a43824b84534c98bda1d07548db5817",
+            "47620afea3c443f6a761e885273cb531",
+            "4de1fda752ae4cf8b650a5245734eb4c",
+            "69271ec7af1f446ca16820ac46d2047a",
+            "7a0fde44c3504eaeb18f9ad83bed65bc",
+            "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+            "8e0ced20b9d847608afcfbc23056460e",
+            "8fefc430cbfa4c2191978c0df302eb98",
+            "b2685a235700404581dc7354dd5b4eda",
+            "d0450edaed4a46f898403f45fa9e5f0d",
+            "ddc03471df3e4c9bb9663629a4097743",
+            "f38ef5a1e9c941aabb2155768670b92a"
+          ],
+          "common_overlap_logs": []
+        },
+        "val": {
+          "path": "/mnt/ojc/workplace2/dh_moe/audit/val.jsonl",
+          "sha256": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+          "logs": [
+            "08ba46dd716d42a69d108638fef5bbb9",
+            "6b6513e6c8384cec88775cae30b78c0e",
+            "efa31cf3cd2f452789ca7f3e7541ea69"
+          ],
+          "common_overlap_logs": []
+        },
+        "test": {
+          "path": "/mnt/ojc/workplace2/dh_moe/audit/test.jsonl",
+          "sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0",
+          "logs": [
+            "01ebe4444f624b4699ec6bf58837b153",
+            "53cf9c55dd8644bea67b9f009fc1ee38",
+            "92af2609d31445e5a71b2d895376fed6",
+            "d31dc715d1c34b99bd5afb0e3aea26ed"
+          ],
+          "common_overlap_logs": [
+            "01ebe4444f624b4699ec6bf58837b153",
+            "53cf9c55dd8644bea67b9f009fc1ee38",
+            "d31dc715d1c34b99bd5afb0e3aea26ed"
+          ]
+        }
+      },
+      "base_preserved": "official frozen checkpoint, not trained3000"
+    },
+    "model_card_sha256": "b09e293379ba0226941cfb5be73c75c1b212dbc79d2c63db3c14e88f799d9eec",
+    "manifest_sha256": "602e50ea86cdd9c4bddf381ad8cda077ad5b5ad66725bd54756a4e25c1060d1b",
+    "core_summary_sha256": "0e109311c4d9d35b66db77de30b6bd91a960bc5bdeffe9ac86c1f12195e39122",
+    "core_features_sha256": "39064b96fe8fa3f4625629e59f7a8fd6cffb1509162fd7949327f7bbab6e9b45",
+    "extensions_summary_sha256": "f6bc9085a2cf5c2a56c210e060ee49d507a771adc57854f8d09b96b712451fa3",
+    "lpips_sha256": "a6e32a026e81baf155e87b0fbf11614e887e7c774d0d523ff516881a5cfc3165",
+    "fvd_sha256": "e13dc3284677d005e41ff57a2fef1ddb5273d34e66d39a3def9567f37d94c1cb"
+  },
+  {
+    "model_id": "rankstudy_U",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/U",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/U/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/U/extensions",
+    "model_card": {
+      "model_id": "rankstudy_U",
+      "checkpoint_identity": "rankstudy_U",
+      "method": "U",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        },
+        {
+          "path": "/mnt/ojc/workplace2/dh_scene/runs/G_continue/final.pt",
+          "sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 0,
+        "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "none",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A0",
+        "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+      },
+      "benchmark_protocol_sha256": "c61de06445c470bcd38475f7ed6b360f3181f2b7eaa8b65a9c45c9debd4c28b6",
+      "shared_reference_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+      "data_qualification": "Shared three logs disjoint from original study train/val; historical test viewing retained; official pretraining unknown",
+      "training": {
+        "size_wh": [
+          1024,
+          576
+        ],
+        "extra_updates": 0,
+        "initial_adapter_sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55",
+        "train_manifest_sha256": "b6f3d48c4476280ff0d09c70cf1966593a02b38b5cccc5ac4543700948142f5e",
+        "val_manifest_sha256": "98853bd01232a348479ece5188b78db9fc90a6bd17250e1456827e9632233802",
+        "ledger_sha256": "7c5732cc10677806591a9ddccc24d0c6cfb9535a034c939cd1881d7d694cf657",
+        "base": "official Harmonizer; no trained3000 rebasing"
+      },
+      "source_sha256": {
+        "shared_worker.py": "88067229f1d5a7664d33efa107a9fc5a78635ee255092c6c8e851a8a70f51ef5",
+        "shared_runtime.py": "a1ad5cb2e30ae62f498ebead9e6fc829816e17622ad448983a558b89425da35e",
+        "adapters.py": "7a5362d1f0e4210db7e5699c38623e01ed7e8fe6f9981742f8e843625fa38cd7"
+      },
+      "records_sha256": "a0dce9b04cc47b5a3e853d7624eeb2f8308e5b3fd87bd7ee62bff261d57517bf"
+    },
+    "model_card_sha256": "9c976f5ece7ba48337dfbf8e81538cde746c006e4124ff71210bf957f7d7c8db",
+    "manifest_sha256": "574f8dda9575d10e85f2131cfc259337451101ee310b78a5cc0f6cd2ef0d0162",
+    "core_summary_sha256": "aff645f266c4137819d6c2ab9fcddaec2d64f6ba549418670804e88d9505090c",
+    "core_features_sha256": "85dc7e199f6630b8a4bbdba8087d0aa6f92b11373d5e9bafcdef7bc3f91b1da5",
+    "extensions_summary_sha256": "a954e546429ef80bd88d1301d6bcc17dea2a0799fa5208c5afffef997d118c05",
+    "lpips_sha256": "7a77bc7e462a717f2ddfa16dccd2da43ad991bab0b2a66b0b552aa0d4ccd35b0",
+    "fvd_sha256": "7b851b85f257efcfeb7ba7306b25811c40f04b312aa840f010802d067489e32c"
+  },
+  {
+    "model_id": "rankstudy_static",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/static",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/static/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/static/extensions",
+    "model_card": {
+      "model_id": "rankstudy_static",
+      "checkpoint_identity": "rankstudy_static",
+      "method": "static",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        },
+        {
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/training/static/final.pt",
+          "sha256": "5d57b89631741dbd925044a9768d6cd08633b50c15326661825318c9785c0ab9"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 0,
+        "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "none",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A0",
+        "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+      },
+      "benchmark_protocol_sha256": "c61de06445c470bcd38475f7ed6b360f3181f2b7eaa8b65a9c45c9debd4c28b6",
+      "shared_reference_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+      "data_qualification": "Shared three logs disjoint from original study train/val; historical test viewing retained; official pretraining unknown",
+      "training": {
+        "size_wh": [
+          1024,
+          576
+        ],
+        "extra_updates": 3208,
+        "initial_adapter_sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55",
+        "train_manifest_sha256": "b6f3d48c4476280ff0d09c70cf1966593a02b38b5cccc5ac4543700948142f5e",
+        "val_manifest_sha256": "98853bd01232a348479ece5188b78db9fc90a6bd17250e1456827e9632233802",
+        "ledger_sha256": "7c5732cc10677806591a9ddccc24d0c6cfb9535a034c939cd1881d7d694cf657",
+        "base": "official Harmonizer; no trained3000 rebasing"
+      },
+      "source_sha256": {
+        "shared_worker.py": "88067229f1d5a7664d33efa107a9fc5a78635ee255092c6c8e851a8a70f51ef5",
+        "shared_runtime.py": "a1ad5cb2e30ae62f498ebead9e6fc829816e17622ad448983a558b89425da35e",
+        "adapters.py": "7a5362d1f0e4210db7e5699c38623e01ed7e8fe6f9981742f8e843625fa38cd7"
+      },
+      "records_sha256": "a0dce9b04cc47b5a3e853d7624eeb2f8308e5b3fd87bd7ee62bff261d57517bf"
+    },
+    "model_card_sha256": "3b95fb6bb6fc3e00b6dffc7484a6b18503c3d6a2f877d369331a5bd469264968",
+    "manifest_sha256": "012a796d7772c18cbfda14591126bd6b12f03dc08ca734026a50c2b0a091848b",
+    "core_summary_sha256": "7e858bff15459246624c69be5916a7cb48879fdbef39381316a0fbda6f87326a",
+    "core_features_sha256": "be88a9eb180e451783152d748e2a7c31810ef22214edfed61e7ba6a7111908d5",
+    "extensions_summary_sha256": "9a09d9463e94548ff2caf68691b5086d8ccc5579d8833c4ad42ce5cd3f4cd614",
+    "lpips_sha256": "19c8c02dcbc85e1ae95089d531322f8ebc857ad074ab4314f690049178adf800",
+    "fvd_sha256": "7d4d0e2ad2e28863d1b8aafedda5e94fba79dfc9bf41a9d087258ff926e2839c"
+  },
+  {
+    "model_id": "rankstudy_strength",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/strength",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/strength/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/strength/extensions",
+    "model_card": {
+      "model_id": "rankstudy_strength",
+      "checkpoint_identity": "rankstudy_strength",
+      "method": "strength",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        },
+        {
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/training/strength/final.pt",
+          "sha256": "76c2f076819813c3eadafe27ba0fea0aa828f6017ab84f41d223e496b1e008fb"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 0,
+        "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "none",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A0",
+        "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+      },
+      "benchmark_protocol_sha256": "c61de06445c470bcd38475f7ed6b360f3181f2b7eaa8b65a9c45c9debd4c28b6",
+      "shared_reference_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+      "data_qualification": "Shared three logs disjoint from original study train/val; historical test viewing retained; official pretraining unknown",
+      "training": {
+        "size_wh": [
+          1024,
+          576
+        ],
+        "extra_updates": 3208,
+        "initial_adapter_sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55",
+        "train_manifest_sha256": "b6f3d48c4476280ff0d09c70cf1966593a02b38b5cccc5ac4543700948142f5e",
+        "val_manifest_sha256": "98853bd01232a348479ece5188b78db9fc90a6bd17250e1456827e9632233802",
+        "ledger_sha256": "7c5732cc10677806591a9ddccc24d0c6cfb9535a034c939cd1881d7d694cf657",
+        "base": "official Harmonizer; no trained3000 rebasing"
+      },
+      "source_sha256": {
+        "shared_worker.py": "88067229f1d5a7664d33efa107a9fc5a78635ee255092c6c8e851a8a70f51ef5",
+        "shared_runtime.py": "a1ad5cb2e30ae62f498ebead9e6fc829816e17622ad448983a558b89425da35e",
+        "adapters.py": "7a5362d1f0e4210db7e5699c38623e01ed7e8fe6f9981742f8e843625fa38cd7"
+      },
+      "records_sha256": "a0dce9b04cc47b5a3e853d7624eeb2f8308e5b3fd87bd7ee62bff261d57517bf"
+    },
+    "model_card_sha256": "9081838ed59bcfa73c0945bbe84ec2530b3e1bd1da171cdc4b58284d0eebf988",
+    "manifest_sha256": "b9d18a490098cefcc6b45e46d7d5c09e74d92c858534f62f3d93378daff122e8",
+    "core_summary_sha256": "e3a8c51e3a66b7b8d891c95dc96726961550b11144ca078c4a9c098ac496f3a1",
+    "core_features_sha256": "d20fb3e6945482f0358b1132fbbece6ad942222df013e6bee3c6cd474caa8ecc",
+    "extensions_summary_sha256": "d6160d8311ef669ae017eedc75cd843dd2762e8548bc6cb65c8abfc34742da5c",
+    "lpips_sha256": "0d908f3a065b26d85680b259a5cf3644153f1cf22d90f215f5d80bf38fcd8b7e",
+    "fvd_sha256": "2c08d0ab720798995fec72c84230070ac40799caa7ad38f3ece5bc3ddac2db11"
+  },
+  {
+    "model_id": "rankstudy_rank",
+    "directory": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/rank",
+    "core": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/rank/scores",
+    "extensions": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/shared_512/rank/extensions",
+    "model_card": {
+      "model_id": "rankstudy_rank",
+      "checkpoint_identity": "rankstudy_rank",
+      "method": "rank",
+      "checkpoints": [
+        {
+          "path": "/mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl",
+          "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+        },
+        {
+          "path": "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/rank_20261205/training/rank/final.pt",
+          "sha256": "97228579b58382370fcc88f7116a3f44fc96d0c205a4a8b6562389a49d1e723b"
+        }
+      ],
+      "inference": {
+        "size_wh": [
+          512,
+          288
+        ],
+        "timestep": 250,
+        "timestep_selection": "Pre-existing trained3000 and long baseline setting; no tuning on this test cohort",
+        "input_preprocessing": "Pillow_RGB_LANCZOS_512x288",
+        "output_quantization": "clamp_0_1_times255_truncate_uint8",
+        "prediction_format": "RGB_uint8_PNG",
+        "history_order": "current slot0 then newest to oldest",
+        "history_length": 0,
+        "cold_start": "Every frame has no history; exclude first4 only to match the common long comparison cohort",
+        "history_max_gap_us": 200000,
+        "reset": "new scene/camera/source sequence; larger or undeclared gaps are rejected",
+        "history_feedback": "none",
+        "seed": 42,
+        "dtype": "BF16",
+        "dit_calls_per_prediction": 1,
+        "frozen": true,
+        "history_branch": "A0",
+        "adapter_precision": "FP32 parameters; BF16 autocast scoped to original adapter forward"
+      },
+      "benchmark_protocol_sha256": "c61de06445c470bcd38475f7ed6b360f3181f2b7eaa8b65a9c45c9debd4c28b6",
+      "shared_reference_protocol_sha256": "013fd7fd0eaf31260d822dc036376da62dd174c78acfaf3e60116c8b10a95741",
+      "data_qualification": "Shared three logs disjoint from original study train/val; historical test viewing retained; official pretraining unknown",
+      "training": {
+        "size_wh": [
+          1024,
+          576
+        ],
+        "extra_updates": 3208,
+        "initial_adapter_sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55",
+        "train_manifest_sha256": "b6f3d48c4476280ff0d09c70cf1966593a02b38b5cccc5ac4543700948142f5e",
+        "val_manifest_sha256": "98853bd01232a348479ece5188b78db9fc90a6bd17250e1456827e9632233802",
+        "ledger_sha256": "7c5732cc10677806591a9ddccc24d0c6cfb9535a034c939cd1881d7d694cf657",
+        "base": "official Harmonizer; no trained3000 rebasing"
+      },
+      "source_sha256": {
+        "shared_worker.py": "88067229f1d5a7664d33efa107a9fc5a78635ee255092c6c8e851a8a70f51ef5",
+        "shared_runtime.py": "a1ad5cb2e30ae62f498ebead9e6fc829816e17622ad448983a558b89425da35e",
+        "adapters.py": "7a5362d1f0e4210db7e5699c38623e01ed7e8fe6f9981742f8e843625fa38cd7"
+      },
+      "records_sha256": "a0dce9b04cc47b5a3e853d7624eeb2f8308e5b3fd87bd7ee62bff261d57517bf"
+    },
+    "model_card_sha256": "a7aa0e5e94d1f10d807e2b67f6a46a94281a7788a5cb3f3e15132b08bd7ae9e1",
+    "manifest_sha256": "1fba4aeea74765ad6b6a8aa3087dabf98c56cb8c90b9e515f6392e3dd8ca3155",
+    "core_summary_sha256": "81e4cf9187361211146317b8d1c91e419c4c2ca172c312bcda3c374b261aa43d",
+    "core_features_sha256": "e2113c30c3cadebbd4a43fb2caca3a27dd3a469d5923a26f20fdf4c881519e76",
+    "extensions_summary_sha256": "c5d123d4621b2dbdf5c7f10c09a4057ba5456eb127cbc8a25dd3227ab626ad94",
+    "lpips_sha256": "47b856eb77417123cc4648bae2882b70e9dc83f5724957f55103caad9580aabb",
+    "fvd_sha256": "bd6dce888496075aae8b0f664d64eb6f4ce732c1b16b45300fde5379c7f510c4"
+  }
+]

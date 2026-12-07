@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_scene/code/finish.py", line 26, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/ojc/miniconda3/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/ojc/workplace2/dh_scene/code/finish.py", line 18, in main
+    await phase('benchmark')
+  File "/mnt/ojc/workplace2/dh_scene/code/finish.py", line 9, in phase
+    await execute('finish_' + stage,
+    ...<2 lines>...
+                   '--wait-for-benchmark-gpu'], [], container=False)
+  File "/mnt/ojc/workplace2/dh_scene/code/jobs.py", line 257, in execute
+    raise RuntimeError(f'{name} failed with return code {returncode}; see {log_path}')
+RuntimeError: finish_benchmark failed with return code 1; see /mnt/ojc/workplace2/dh_scene/logs/finish_benchmark.log

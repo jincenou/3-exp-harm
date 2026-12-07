@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-12-02T06:57:25.426285+00:00",
+  "approval": "audit/execution_approval.json",
+  "main_unchanged": true,
+  "added_checks": {
+    "live_time_conditions": "logs/runtime/*.jsonl + audit/resume_instrumentation_equivalence.json",
+    "existing_record_audit": "audit/review_preserved_audit.json",
+    "training_condition_provenance": "audit/review_training_conditions.json",
+    "asset_identity_and_masks": "audit/review_masks.json",
+    "group_explanatory_ratio_ci_confound": "code/extended_analysis.py",
+    "spatial_regions": "code/region_diagnostics.py",
+    "temporal_flow_and_accumulation": "code/temporal_diagnostics.py",
+    "existing_same_content_variants": "audit/controlled_plan.json"
+  },
+  "supplement_entrypoint": "code/supplements.py",
+  "selection_scope": "Main and supplemental stage-policy selection use their own validation records only; test posthoc oracle labeled.",
+  "not_undertaken": [
+    "new rendering",
+    "training any module",
+    "new experts",
+    "changing main fixed pair count"
+  ],
+  "final_interpretation": "Feasibility study of frozen model, no claim router realizes oracle. Single exact checkpoint training distribution incompletely documented; public recipe fixed250."
+}

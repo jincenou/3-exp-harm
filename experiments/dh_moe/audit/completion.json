@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-02T06:37:34.986599+00:00",
+  "status": "passed",
+  "blocking_issues": [],
+  "scope": "Independent read-only CPU verification of locked input identities, checkpoint contents, result coverage and reported metric aggregation; only this completion JSON is newly written.",
+  "locked_inputs": {
+    "config_sha256": "0e30fdaa97d73a0f6cb82334dccb86e43072547f66c79d42f4bea0599fa61531",
+    "initial_sha256": "f83b6b624774c7336b9c1ebef02ebc9c99c86d0fa1aaae4106d8e2019ab6f95c",
+    "manifest_sha256": {
+      "train": "2e4351477908e7b3aacab7ae3e63c8aba440b6ac8a8d6296830e3f6ba699a9bb",
+      "val": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1",
+      "test": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0"
+    }
+  },
+  "original_model_weight_files_rehashed": [
+    {
+      "weight": "diffusion_harmonizer.pkl",
+      "current_sha256_matches": true,
+      "sha256": "6e65e9ec33019a49f7f0d15f81f5e089c2527e131bd5339d6a14f9b3531db524"
+    },
+    {
+      "weight": "model.pt",
+      "current_sha256_matches": true,
+      "sha256": "566cf8b4eb8409a645cffc1f550974608170cc7ba2f5ba7a05a85adeb379029d"
+    },
+    {
+      "weight": "tokenizer/tokenizer.pth",
+      "current_sha256_matches": true,
+      "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"
+    }
+  ],
+  "evaluations": {
+    "test/B0": {
+      "validated": true,
+      "frames": 1635,
+      "scenes": 4,
+      "complete_unique_ids": true,
+      "metadata_matches": true,
+      "prediction_png_ids_complete": true,
+      "finite_metrics": true,
+      "recomputed_from_per_image": [
+        "per_scene_all_metrics",
+        "scene_equal_all_metrics",
+        "edited_unedited_scene_equal",
+        "latency_median",
+        "latency_p95",
+        "peak_gpu_bytes"
+      ],
+      "checkpoint_step": null,
+      "checkpoint_sha256": null,
+      "scene_equal": {
+        "lpips": 0.3228419213988447,
+        "psnr": 25.231038841688775,
+        "ssim": 0.8123965514220435,
+        "asset_lpips": 0.40832788608744863,
+        "asset_psnr": 17.180574317806986,
+        "asset_ssim": 0.5712186062509059,
+        "input_lpips": 0.38685628999001476,
+        "input_psnr": 25.594181090874567,
+        "input_ssim": 0.8201582842725372
+      },
+      "summary_sha256": "d89ec18e1a2599d49b9325e41c7f3d03616268b022292ede263628742528410c",
+      "per_image_sha256": "612be3da622e43411427eec7efa7880a4a5cd7a714c6cd9535726eaea8091048",
+      "per_scene_sha256": "13a61d40951fb82c092283a2a10a85605714290873080fcf153e130120666939"
+    },
+    "test/B1": {
+      "validated": true,
+      "frames": 1635,
+      "scenes": 4,
+      "complete_unique_ids": true,
+      "metadata_matches": true,
+      "prediction_png_ids_complete": true,
+      "finite_metrics": true,
+      "recomputed_from_per_image": [
+        "per_scene_all_metrics",
+        "scene_equal_all_metrics",
+        "edited_unedited_scene_equal",
+        "latency_median",
+        "latency_p95",
+        "peak_gpu_bytes"
+      ],
+      "checkpoint_step": 1500,
+      "checkpoint_sha256": "fddb480c2b0be8205cd95512cdec196b8eb1c70b3a37832fafc2335a6c7fd7f0",
+      "scene_equal": {
+        "lpips": 0.30202685207460983,
+        "psnr": 25.92562667274838,
+        "ssim": 0.8160519464280523,
+        "asset_lpips": 0.3678473332991633,
+        "asset_psnr": 19.77556964514791,
+        "asset_ssim": 0.6282003432576013,
+        "input_lpips": 0.38685628999001476,
+        "input_psnr": 25.594181090874567,
+        "input_ssim": 0.8201582842725372
+      },
+      "summary_sha256": "43d83bd43c2b51ddb1b43e1739fa3dd36ab901776c08acf2795387020833168d",
+      "per_image_sha256": "d3ed8346fdb55950586879757fede017a5d005c68f92df35d94a3adafed12e60",
+      "per_scene_sha256": "8bb6cfd37c171a028a4561cb3992d755450ea872690c0252f676ac62a53385c3"
+    },
+    "test/B2": {
+      "validated": true,
+      "frames": 1635,
+      "scenes": 4,
+      "complete_unique_ids": true,
+      "metadata_matches": true,
+      "prediction_png_ids_complete": true,
+      "finite_metrics": true,
+      "recomputed_from_per_image": [
+        "per_scene_all_metrics",
+        "scene_equal_all_metrics",
+        "edited_unedited_scene_equal",
+        "latency_median",
+        "latency_p95",
+        "peak_gpu_bytes"
+      ],
+      "checkpoint_step": 1500,
+      "checkpoint_sha256": "421008b8764b66c6c345ecd599c9f1331271be85a71928185d784f9a536f49d9",
+      "scene_equal": {
+        "lpips": 0.2999362475893589,
+        "psnr": 26.027305548642683,
+        "ssim": 0.8167251136353711,
+        "asset_lpips": 0.3667137844839293,
+        "asset_psnr": 20.22470172280381,
+        "asset_ssim": 0.6423215337761182,
+        "input_lpips": 0.38685628999001476,
+        "input_psnr": 25.594181090874567,
+        "input_ssim": 0.8201582842725372
+      },
+      "summary_sha256": "11779755de522b26d1f44e73321941b83a2b2874fdba8de239874242a5fb46d7",
+      "per_image_sha256": "7d943aed75fc54bfb90e7b5d695f00c9cc9d750f1b37f24be16d01041296eb4c",
+      "per_scene_sha256": "554c844db9a7ab9297afe5db6930fefc2fbfc050d1e9f6a5e2f42baa330edf97"
+    },
+    "test/B3": {
+      "validated": true,
+      "frames": 1635,
+      "scenes": 4,
+      "complete_unique_ids": true,
+      "metadata_matches": true,
+      "prediction_png_ids_complete": true,
+      "finite_metrics": true,
+      "recomputed_from_per_image": [
+        "per_scene_all_metrics",
+        "scene_equal_all_metrics",
+        "edited_unedited_scene_equal",
+        "latency_median",
+        "latency_p95",
+        "peak_gpu_bytes"
+      ],
+      "checkpoint_step": 1500,
+      "checkpoint_sha256": "d2aa536c15e499e8b4994462db60f021604f8863fc5239135d33d0b65bb79216",
+      "scene_equal": {
+        "lpips": 0.2997772430557504,
+        "psnr": 26.030488879599513,
+        "ssim": 0.8167688057324111,
+        "asset_lpips": 0.36682929866782155,
+        "asset_psnr": 20.238809874609245,
+        "asset_ssim": 0.6430629381801797,
+        "input_lpips": 0.38685628999001476,
+        "input_psnr": 25.594181090874567,
+        "input_ssim": 0.8201582842725372
+      },
+      "summary_sha256": "4affb4f2102c79c02b572b7b99161dde619d533db46b74c3a2c1be49c2f7a881",
+      "per_image_sha256": "e53d0dd875fbee2644e01492c9724024a50cc612ba759c73cd1922734f7a5a33",
+      "per_scene_sha256": "97605282503904e9f1d95b7550ca95eb01e4730a70dd0c17b9a5c9e06c9100dd"
+    },
+    "val/B3": {
+      "validated": true,
+      "frames": 1705,
+      "scenes": 4,
+      "complete_unique_ids": true,
+      "metadata_matches": true,
+      "prediction_png_ids_complete": true,
+      "finite_metrics": true,
+      "recomputed_from_per_image": [
+        "per_scene_all_metrics",
+        "scene_equal_all_metrics",
+        "edited_unedited_scene_equal",
+        "latency_median",
+        "latency_p95",
+        "peak_gpu_bytes"
+      ],
+      "checkpoint_step": 1500,
+      "checkpoint_sha256": "d2aa536c15e499e8b4994462db60f021604f8863fc5239135d33d0b65bb79216",
+      "scene_equal": {
+        "lpips": 0.2884415205872629,
+        "psnr": 25.427188994423947,
+        "ssim": 0.7943386401261374,
+        "asset_lpips": 0.37209159064864594,
+        "asset_psnr": 18.704193183928453,
+        "asset_ssim": 0.5919554256930162,
+        "input_lpips": 0.3721966284814754,
+        "input_psnr": 24.95207854090782,
+        "input_ssim": 0.7969751323749862
+      },
+      "summary_sha256": "00f27c3676ec87796c4758684700eb7591b7b5d263349d28e3dc6ec783a4a553",
+      "per_image_sha256": "d6e3f043682747c8fd9afa69fe7ef09a070925f2a23d90b648364d2ba7fa6b53",
+      "per_scene_sha256": "a0a874e5a453699270036108477f329e35365eba78d440f088587fa8256d4176"
+    },
+    "val/B3_mean": {
+      "validated": true,
+      "frames": 1705,
+      "scenes": 4,
+      "complete_unique_ids": true,
+      "metadata_matches": true,
+      "prediction_png_ids_complete": true,
+      "finite_metrics": true,
+      "recomputed_from_per_image": [
+        "per_scene_all_metrics",
+        "scene_equal_all_metrics",
+        "edited_unedited_scene_equal",
+        "latency_median",
+        "latency_p95",
+        "peak_gpu_bytes"
+      ],
+      "checkpoint_step": 1500,
+      "checkpoint_sha256": "d2aa536c15e499e8b4994462db60f021604f8863fc5239135d33d0b65bb79216",
+      "scene_equal": {
+        "lpips": 0.2888675767093987,
+        "psnr": 25.427809291255254,
+        "ssim": 0.79454632910955,
+        "asset_lpips": 0.3721303459105632,
+        "asset_psnr": 18.682232313006068,
+        "asset_ssim": 0.5911479916183215,
+        "input_lpips": 0.3721966284814754,
+        "input_psnr": 24.95207854090782,
+        "input_ssim": 0.7969751323749862
+      },
+      "summary_sha256": "1daf0aebfae37d5898c9e2f16138b78ad307c893f91dedfa85de886b4641061d",
+      "per_image_sha256": "08acce0d2118a4d36c899e156bfd8d28f2f29bb1fe8671a35508d60cb6590cea",
+      "per_scene_sha256": "64b17a2fd8c6f13697d8c201112ae8ef4334f466d5fc086d227b1a5aed36526c"
+    }
+  },
+  "checkpoint_cpu_inspection": {
+    "torch_version": "2.7.0a0+7c8ec84dab.nv25.03",
+    "device": "cpu",
+    "cuda_visible_devices": "-1",
+    "checkpoints": {
+      "B1": {
+        "method": "B1",
+        "step": 1500,
+        "world_size": 1,
+        "config_sha256": "0e30fdaa97d73a0f6cb82334dccb86e43072547f66c79d42f4bea0599fa61531",
+        "train_sha256": "2e4351477908e7b3aacab7ae3e63c8aba440b6ac8a8d6296830e3f6ba699a9bb",
+        "adapter_tensors": 16,
+        "adapter_parameters": 204800,
+        "adapter_finite": true,
+        "adapter_schema_matches_init": true,
+        "all_optimizer_steps": 1500,
+        "final_latest_content_identical": true,
+        "final_sha256": "fddb480c2b0be8205cd95512cdec196b8eb1c70b3a37832fafc2335a6c7fd7f0",
+        "latest_sha256": "299107f09212354f53dae52556ef08557c7992c09ab74ba72b7a02369673fdf7"
+      },
+      "B2": {
+        "method": "B2",
+        "step": 1500,
+        "world_size": 1,
+        "config_sha256": "0e30fdaa97d73a0f6cb82334dccb86e43072547f66c79d42f4bea0599fa61531",
+        "train_sha256": "2e4351477908e7b3aacab7ae3e63c8aba440b6ac8a8d6296830e3f6ba699a9bb",
+        "adapter_tensors": 24,
+        "adapter_parameters": 245768,
+        "adapter_finite": true,
+        "adapter_schema_matches_init": true,
+        "all_optimizer_steps": 1500,
+        "final_latest_content_identical": true,
+        "final_sha256": "421008b8764b66c6c345ecd599c9f1331271be85a71928185d784f9a536f49d9",
+        "latest_sha256": "e0c56df943b0cd31c5df559c628da361159643cab5ad01509acc88af870c19d2"
+      },
+      "B3": {
+        "method": "B3",
+        "step": 1500,
+        "world_size": 1,
+        "config_sha256": "0e30fdaa97d73a0f6cb82334dccb86e43072547f66c79d42f4bea0599fa61531",
+        "train_sha256": "2e4351477908e7b3aacab7ae3e63c8aba440b6ac8a8d6296830e3f6ba699a9bb",
+        "adapter_tensors": 24,
+        "adapter_parameters": 245768,
+        "adapter_finite": true,
+        "adapter_schema_matches_init": true,
+        "all_optimizer_steps": 1500,
+        "final_latest_content_identical": true,
+        "final_sha256": "d2aa536c15e499e8b4994462db60f021604f8863fc5239135d33d0b65bb79216",
+        "latest_sha256": "751787a1e3ad51d1afa338b808615672f1071952c27bec265b03a3391fb87071"
+      }
+    }
+  },
+  "training": {
+    "B1": {
+      "status": {
+        "status": "complete",
+        "method": "B1",
+        "world_size": 1,
+        "step": 1500,
+        "frozen_unchanged": true
+      },
+      "train_log_rows": 155,
+      "last_train_step": 1500,
+      "validation_steps": [
+        250,
+        500,
+        750,
+        1000,
+        1250,
+        1500
+      ],
+      "effective_batch": 8,
+      "initial_sha256": "f83b6b624774c7336b9c1ebef02ebc9c99c86d0fa1aaae4106d8e2019ab6f95c",
+      "frozen_sha256": "ca96732f48728b44e4cc11de375fbb9a4cf64c311d40a04ce328966127c2d4f1",
+      "frozen_evidence": "Recorded training-time parameter hash assertion at final save and complete status; same hash as engineering baseline. No model reload/hash recomputation in this audit.",
+      "effective_sha256": "fe7e0c7022aa040b1a8636f6f961bbf97f7995b913c2a4f41eda8b625ea4343b",
+      "status_sha256": "0aaf9b822521f98461848692b9cef7857f3f95bc42163dd4dd88a65e651fb9e4"
+    },
+    "B2": {
+      "status": {
+        "status": "complete",
+        "method": "B2",
+        "world_size": 1,
+        "step": 1500,
+        "frozen_unchanged": true
+      },
+      "train_log_rows": 155,
+      "last_train_step": 1500,
+      "validation_steps": [
+        250,
+        500,
+        750,
+        1000,
+        1250,
+        1500
+      ],
+      "effective_batch": 8,
+      "initial_sha256": "f83b6b624774c7336b9c1ebef02ebc9c99c86d0fa1aaae4106d8e2019ab6f95c",
+      "frozen_sha256": "ca96732f48728b44e4cc11de375fbb9a4cf64c311d40a04ce328966127c2d4f1",
+      "frozen_evidence": "Recorded training-time parameter hash assertion at final save and complete status; same hash as engineering baseline. No model reload/hash recomputation in this audit.",
+      "effective_sha256": "26a71b9c4719139438aa5aa44e3b880e972b85ae98043d4a146329c72c1483d5",
+      "status_sha256": "f22e22486f5a46b689b948dae6ca7f524324ee9cc947c0a39b5be72b5a7d8c96"
+    },
+    "B3": {
+      "status": {
+        "status": "complete",
+        "method": "B3",
+        "world_size": 1,
+        "step": 1500,
+        "frozen_unchanged": true
+      },
+      "train_log_rows": 155,
+      "last_train_step": 1500,
+      "validation_steps": [
+        250,
+        500,
+        750,
+        1000,
+        1250,
+        1500
+      ],
+      "effective_batch": 8,
+      "initial_sha256": "f83b6b624774c7336b9c1ebef02ebc9c99c86d0fa1aaae4106d8e2019ab6f95c",
+      "frozen_sha256": "ca96732f48728b44e4cc11de375fbb9a4cf64c311d40a04ce328966127c2d4f1",
+      "frozen_evidence": "Recorded training-time parameter hash assertion at final save and complete status; same hash as engineering baseline. No model reload/hash recomputation in this audit.",
+      "effective_sha256": "33fc20e16959cc1a6f8c47ed4d0fb7aa52312743c2217db9b09798993f2935b6",
+      "status_sha256": "8191ba154650512a56b9fdf05dfc0bbcf81bc8c4bf3599052df679376e4da978"
+    }
+  },
+  "comparison_recomputed": {
+    "test_B3_minus": {
+      "B0": {
+        "lpips_delta": -0.023064678343094308,
+        "wins": 4,
+        "scenes": 4,
+        "by_scene": {
+          "scene-0018": -0.023988965126845212,
+          "scene-0103": -0.023637170846615433,
+          "scene-0345": -0.022001268782398917,
+          "scene-0637": -0.022631308616517663
+        }
+      },
+      "B1": {
+        "lpips_delta": -0.002249609018859461,
+        "wins": 4,
+        "scenes": 4,
+        "by_scene": {
+          "scene-0018": -0.001923547503915993,
+          "scene-0103": -0.0017433465509084736,
+          "scene-0345": -0.0025297452103007923,
+          "scene-0637": -0.0028017968103125853
+        }
+      },
+      "B2": {
+        "lpips_delta": -0.00015900453360850523,
+        "wins": 4,
+        "scenes": 4,
+        "by_scene": {
+          "scene-0018": -0.00013077678578393953,
+          "scene-0103": -0.00018690047782571155,
+          "scene-0345": -0.00017074929042295976,
+          "scene-0637": -0.00014759158040141012
+        }
+      }
+    },
+    "val_mean_gate_minus_adaptive_by_scene": {
+      "scene-0002": 0.00030140176447627354,
+      "scene-0246": 0.00021974702764244672,
+      "scene-0395": 0.0005814362974727855,
+      "scene-0398": 0.0006016393989519356
+    },
+    "val_scene_equal_delta": 0.0004260561221358603,
+    "comparisons_sha256": "dec024f3e069492307c33875e0f60d9544494611feac18828a9cbe8130eb9950",
+    "scene_deltas_sha256": "596b29a6386a2b6ae9c07e070c22703c887df9ac18254621f157f2fb83d64b71",
+    "report_exists": true,
+    "report_sha256": "20baf9a6f6089e0b75805e114bd8e7b07b4410db8e7c1d1e51d5ef49b5b33895"
+  },
+  "queue": {
+    "stage": "complete",
+    "completed_utc": "2026-12-01T20:14:12.039307+00:00",
+    "required_jobs_present": [
+      "compare",
+      "eval_test_B0",
+      "eval_test_B1",
+      "eval_test_B2",
+      "eval_test_B3",
+      "eval_val_B3",
+      "eval_val_B3_mean",
+      "train_B1",
+      "train_B2",
+      "train_B3"
+    ],
+    "failed_events": 0,
+    "queue_sha256": "2108fa1647224e4eab9020df1b5c0b2982eff4ba9f04380a013de45b511ae99f",
+    "launch_log_sha256": "4ca8efc28a8358192b3011613f9a8673f8d1c9d37a386f946885f098c2296065"
+  },
+  "code_provenance": {
+    "review_sha256": "ad2ce2256a8ebfa02618743d6ac6ddf634df6e0a57ebb878c0825013b834551f",
+    "current_code_hashes": {
+      "evaluate.py": "ff40c7addbbb303d940c56077f3d46d6562ddedae7e1da96f6b9507b725f6f4c",
+      "compare.py": "a66f419160ca83ee1ebbc8f2211147968bc6d88be7889e117cb08d51c165ee86",
+      "baseline.py": "719baead7c6b1ec8a480157a208df36ca4ebdc3f8224bd25810bbc469214e76e",
+      "provenance.py": "ba91c0701cf3f545186fa7dd417e2fb2f30f10fd4af3147f4444783f08646916",
+      "checkpoints.py": "ba90ff78f88f02b2153d6aaaa223a10416101af80dff00a26adc13ae31f55a1c",
+      "train.py": "ac681e2a2346acbd213fc9e4f2c917bd269d15e5108b20e6a284c57812073342",
+      "launch.py": "84b3ca7a21904d1782ecd91ccee7b1cf0b51bc1cfca80e331a8fb604a9a04711"
+    },
+    "match_review": true,
+    "match_evaluation_code_record": true,
+    "training_processes": "Existing train and launch processes retained pre-review modules already loaded in memory. Current train.py/launch.py hashes describe disk files after recovery/check changes, not a captured hash of executing training code.",
+    "evaluation_processes": "Future evaluate/compare subprocesses loaded reviewed disk code; all current eval/check modules match recorded hashes.",
+    "training_restart_recorded": false,
+    "training_arithmetic_change_recorded": false,
+    "initial_training_source_hash_independently_available": false
+  },
+  "not_performed": [
+    "GPU/model inference",
+    "recompute LPIPS/PSNR/SSIM from pixels",
+    "prediction PNG decoding or visual inspection",
+    "latency remeasurement",
+    "reconstruction of full frozen model to recompute end-of-training parameter hash"
+  ],
+  "limitations": [
+    "Pixel metrics were independently aggregated from saved finite per-image values, not re-evaluated with metric networks.",
+    "Full-frame/ROI conclusions require visual inspection by the main task.",
+    "Recorded latency is from shared GPU workloads; this audit verifies arithmetic only.",
+    "Single seed and four test scenes remain the scope of scientific conclusions.",
+    "Final/latest file hashes differ; CPU inspection verified every nested tensor and metadata item equal, consistent with separate torch.save archive names."
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "date_utc": "2026-12-02",
+  "reviewer": "AI visual review, unblinded",
+  "scope": {
+    "fixed_reviewed": 16,
+    "regressions_reviewed": 7,
+    "total_reviewed": 23,
+    "full_test_visual_audit": false
+  },
+  "human_preference_rate": null,
+  "protocol": "Existing 1920x210 six-column sheets reviewed via view_image; selected existing ROI PNGs also reviewed. No image generation, training, metric recomputation or manifest edits.",
+  "columns": [
+    "Input",
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "GT"
+  ],
+  "additional_roi_views": {
+    "24234f489233ef51a80236e25d5a3471": [
+      "/mnt/ojc/workplace2/dh_moe/results/asset_crops/24234f489233ef51a80236e25d5a3471/Input.png",
+      "/mnt/ojc/workplace2/dh_moe/results/asset_crops/24234f489233ef51a80236e25d5a3471/B0.png",
+      "/mnt/ojc/workplace2/dh_moe/results/asset_crops/24234f489233ef51a80236e25d5a3471/B1.png",
+      "/mnt/ojc/workplace2/dh_moe/results/asset_crops/24234f489233ef51a80236e25d5a3471/B2.png",
+      "/mnt/ojc/workplace2/dh_moe/results/asset_crops/24234f489233ef51a80236e25d5a3471/B3.png",
+      "/mnt/ojc/workplace2/dh_moe/results/asset_crops/24234f489233ef51a80236e25d5a3471/GT.png"
+    ],
+    "5152d83cf94ffff354fd77377f0fd6d9": [
+      "/mnt/ojc/workplace2/dh_moe/results/asset_crops/5152d83cf94ffff354fd77377f0fd6d9/comparison.png"
+    ],
+    "22d221e510c5ecd4cee013ddd26eb720": [
+      "/mnt/ojc/workplace2/dh_moe/results/asset_crops/22d221e510c5ecd4cee013ddd26eb720/comparison.png"
+    ],
+    "4523caf39e5e1fa61941df8b918397cf": [
+      "/mnt/ojc/workplace2/dh_moe/results/asset_crops/4523caf39e5e1fa61941df8b918397cf/comparison.png"
+    ]
+  },
+  "conclusions": [
+    "B2/B3 differences are too small for confident visual separation in these inspected examples; this is not proof of identical predictions.",
+    "Adaptation often lowers foreground contrast and softens contours; perceptual metric gains must not be described as universally sharper reconstruction.",
+    "Baseline B0 already repairs some gross rendering defects and grounding; the incremental adapter benefit varies by region.",
+    "Retained examples contain asset-to-GT identity/texture/shape/projection differences; full-reference metrics mix restoration with content mismatch.",
+    "No evidence from these views alone establishes semantic background-versus-asset expert division; not a blinded human preference study."
+  ],
+  "records": [
+    {
+      "category": "fixed",
+      "scene": "scene-0018",
+      "sample_id": "0f8eaee03f35625699ff715f2cba199d",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0018_0f8eaee03f35625699ff715f2cba199d.jpg",
+      "observation": "蓝色车在 B1–B3 中比 B0 降低对比、边缘变软；道路和护栏大结构接近，未见 B3 单独恢复的新细节。",
+      "tags": [
+        "asset_softening"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0018",
+      "sample_id": "1eddc32e9aaa4688beec826218c8fb49",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0018_1eddc32e9aaa4688beec826218c8fb49.jpg",
+      "observation": "蓝色车和白色 MPV 在 B1–B3 中色调更灰、轮缘更软；GT 车身外观、细节与回插资产并非精确一致。",
+      "tags": [
+        "asset_softening",
+        "asset_gt_mismatch"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0018",
+      "sample_id": "6f20d6747e4945a27ffe784c2bd2c1ff",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0018_6f20d6747e4945a27ffe784c2bd2c1ff.jpg",
+      "observation": "道路、树木、工程车和白货车的结构在四模型间总体近似，B0 相对输入有边缘整理，B2/B3 未见稳定可辨差别。",
+      "tags": [
+        "small_visible_difference"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0018",
+      "sample_id": "88a2585b101611dd70b625b13fb35de1",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0018_88a2585b101611dd70b625b13fb35de1.jpg",
+      "observation": "建筑标牌和草地主要呈细微色调及纹理变化；未见 B3 相对 B2 明确的结构修复优势。",
+      "tags": [
+        "small_visible_difference"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0103",
+      "sample_id": "5152d83cf94ffff354fd77377f0fd6d9",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0103_5152d83cf94ffff354fd77377f0fd6d9.jpg",
+      "observation": "前方黑车在 B0 中较锐，B1–B3 中变灰变软；原分辨率 ROI 显示车头轮廓、车窗和 GT 存在差异，不能把趋向灰暗等同于细节恢复。",
+      "tags": [
+        "asset_softening",
+        "asset_gt_mismatch"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0103",
+      "sample_id": "6c1f7035a8a0fdec80b833780bbfc859",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0103_6c1f7035a8a0fdec80b833780bbfc859.jpg",
+      "observation": "白 SUV 在 B0 中边缘鲜明，B1–B3 车窗、车尾和轮缘更柔；右前景原有车辆重建模糊仍可见，GT 的反光、轮廓更清楚。",
+      "tags": [
+        "asset_softening",
+        "remaining_reconstruction_blur"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0103",
+      "sample_id": "b69770d8e3260a0abac0b78a5bbf506f",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0103_b69770d8e3260a0abac0b78a5bbf506f.jpg",
+      "observation": "前景银色 MPV 在所有输出中仍偏软，右侧白车残影未消除；背景较细微的改动不足以区分 B2/B3，GT 前景车身细节更清楚。",
+      "tags": [
+        "remaining_reconstruction_blur",
+        "remaining_ghosting"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0103",
+      "sample_id": "c06a891f7466675e268781fcc405dbd5",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0103_c06a891f7466675e268781fcc405dbd5.jpg",
+      "observation": "左侧银色车在 B1–B3 中明显降低对比并柔化，建筑和道路主结构稳定；GT 车身反光和细节未被完整恢复。",
+      "tags": [
+        "asset_softening"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0345",
+      "sample_id": "18145f51037ce8c28248984da82c4b59",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0345_18145f51037ce8c28248984da82c4b59.jpg",
+      "observation": "B0 相对输入整理了大巴表面和轮廓；B1–B3 更软，右侧小车也变灰；GT 大巴与右侧车的外观和位置不能由这组输出视为精确还原。",
+      "tags": [
+        "baseline_cleanup",
+        "asset_softening",
+        "asset_gt_mismatch"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0345",
+      "sample_id": "24234f489233ef51a80236e25d5a3471",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0345_24234f489233ef51a80236e25d5a3471.jpg",
+      "observation": "原分辨率 ROI 确认 B0 为悬浮感棕色 SUV 补出车底暗部并整理轮缘；B1 变软，B2/B3 车头、车顶、前后轮周出现更明显的灰色晕边。GT 的投影轮廓和轮距比例仍不同。",
+      "tags": [
+        "baseline_grounding",
+        "asset_softening",
+        "halo",
+        "asset_gt_mismatch"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0345",
+      "sample_id": "6d249cbe4df2a9781f42d7482d0dd528",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0345_6d249cbe4df2a9781f42d7482d0dd528.jpg",
+      "observation": "B0 相对输入使前景黑车轮廓较完整，B1–B3 降低对比；远处跑车与 GT 的位置及外观仍有差别，B2/B3 难分。",
+      "tags": [
+        "baseline_cleanup",
+        "asset_softening",
+        "asset_gt_mismatch"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0345",
+      "sample_id": "7c5b74d197ce9abe8b30e7721ec65e4f",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0345_7c5b74d197ce9abe8b30e7721ec65e4f.jpg",
+      "observation": "B0 清理右侧大巴的脏污式渲染纹理；适配组左侧轿车更灰且边缘变软，未见 B3 独有的车身或背景细节恢复。",
+      "tags": [
+        "baseline_cleanup",
+        "asset_softening"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0637",
+      "sample_id": "4523caf39e5e1fa61941df8b918397cf",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0637_4523caf39e5e1fa61941df8b918397cf.jpg",
+      "observation": "原分辨率 ROI 显示 B0 明显整理邮政车车身和车轮，B1–B3 又出现较柔的轮缘与半透明残影；输入驾驶室、logo 和车身投影轮廓与 GT 不同。",
+      "tags": [
+        "baseline_cleanup",
+        "remaining_ghosting",
+        "asset_gt_mismatch"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0637",
+      "sample_id": "454683c1bf6858d531742bd682687765",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0637_454683c1bf6858d531742bd682687765.jpg",
+      "observation": "左侧白厢货在适配组比 B0 更软；GT 湿路面反光和近景细节在四模型中均未充分还原，不能据此认定背景已修好。",
+      "tags": [
+        "asset_softening",
+        "missing_wet_road_detail"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0637",
+      "sample_id": "5d63ed0447208df1f2a501cc94949168",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0637_5d63ed0447208df1f2a501cc94949168.jpg",
+      "observation": "车身输入和所有输出的红黑标识明显不同于 GT 的 Ryder 标识；B0 较锐，适配组柔化，背景门窗仍模糊。身份/纹理不一致会影响全参考误差的解释。",
+      "tags": [
+        "asset_gt_identity_texture_mismatch",
+        "asset_softening",
+        "remaining_reconstruction_blur"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "fixed",
+      "scene": "scene-0637",
+      "sample_id": "b488346d90a0ea3d2ee9cd4e6bc07e45",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/fixed/scene-0637_b488346d90a0ea3d2ee9cd4e6bc07e45.jpg",
+      "observation": "输入的大块雨滴式遮挡和近景车重影在输出仍明显；GT 湿路面反射、车辆结构更具体，B2/B3 无可稳定辨认的差异。",
+      "tags": [
+        "remaining_reconstruction_blur",
+        "remaining_ghosting",
+        "missing_wet_road_detail"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "regressions",
+      "scene": "scene-0018",
+      "sample_id": "0f9f9c024280a0be46c6eade0affd514",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/regressions/scene-0018_0f9f9c024280a0be46c6eade0affd514.jpg",
+      "observation": "工程车、护栏和白货车之间主要是轻微纹理/亮度变化；B2/B3 在拼图上难分，不能将微小指标退化描述为明显视觉损坏。",
+      "tags": [
+        "small_visible_difference"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "regressions",
+      "scene": "scene-0018",
+      "sample_id": "22d221e510c5ecd4cee013ddd26eb720",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/regressions/scene-0018_22d221e510c5ecd4cee013ddd26eb720.jpg",
+      "observation": "原分辨率 ROI 显示输入为较高车身和方窗的黑色资产，GT 车身更低、窗线和前部轮廓不同；B0 整理接地，B1–B3 变灰变软，B2/B3 难分。",
+      "tags": [
+        "asset_gt_mismatch",
+        "baseline_grounding",
+        "asset_softening"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "regressions",
+      "scene": "scene-0018",
+      "sample_id": "2e7e2a0834464aa85e7cdc555944c0f5",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/regressions/scene-0018_2e7e2a0834464aa85e7cdc555944c0f5.jpg",
+      "observation": "与同场景工程车视角近似，四输出主结构接近；B2/B3 无明显可辨差别，GT 的工程细节仍更具体。",
+      "tags": [
+        "small_visible_difference"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "regressions",
+      "scene": "scene-0018",
+      "sample_id": "34fa711404f3028733ca801460e970dc",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/regressions/scene-0018_34fa711404f3028733ca801460e970dc.jpg",
+      "observation": "黑色资产和右侧蓝车在适配组较 B0 暗且软，主路面保持；B2/B3 难以肉眼稳定区分。",
+      "tags": [
+        "asset_softening"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "regressions",
+      "scene": "scene-0018",
+      "sample_id": "692f64c4b9010c09248b8bb50f37fc8b",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/regressions/scene-0018_692f64c4b9010c09248b8bb50f37fc8b.jpg",
+      "observation": "蓝色车和白 MPV 的适配组更灰且边缘更柔；GT 中相应车辆的外观细节不同，B2/B3 难分。",
+      "tags": [
+        "asset_softening",
+        "asset_gt_mismatch"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "regressions",
+      "scene": "scene-0018",
+      "sample_id": "9b8932cf8562437410c31563ff2b6ca0",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/regressions/scene-0018_9b8932cf8562437410c31563ff2b6ca0.jpg",
+      "observation": "左侧白 MPV 在 B1–B3 中车身和轮周变软，前景护栏及挖掘机形状大致保持；GT 车辆细节不同，B2/B3 无稳定可辨差别。",
+      "tags": [
+        "asset_softening",
+        "asset_gt_mismatch"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    },
+    {
+      "category": "regressions",
+      "scene": "scene-0018",
+      "sample_id": "b7165afeb23d3ea88c8e1c368acca12e",
+      "image": "/mnt/ojc/workplace2/dh_moe/results/regressions/scene-0018_b7165afeb23d3ea88c8e1c368acca12e.jpg",
+      "observation": "蓝车、黑车及白 MPV 在适配组降对比并柔化，GT 对应车身细节和投影并非完全一致；B2/B3 在拼图上近似。",
+      "tags": [
+        "asset_softening",
+        "asset_gt_mismatch"
+      ],
+      "b2_b3_visible_difference": "not confidently distinguishable at reviewed display scale"
+    }
+  ]
+}

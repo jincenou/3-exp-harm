@@ -1,0 +1,43 @@
+{"event": "pending", "records": 67, "version_records": 134, "predictions": 938, "manifest_sha256": "e0d7beaff0e3916690c9402189dddcf7d01a304a08463502d9c3481dfdcafe8a"}
+[12-02 16:12:49|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-02 16:12:50|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-02 16:12:50|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-02 16:12:50|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-02 16:12:52|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 10, "total": 134, "predictions": 70, "seconds": 44.46244144439697, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228021.1486144}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 20, "total": 134, "predictions": 140, "seconds": 87.47675514221191, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228064.1629167}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 30, "total": 134, "predictions": 210, "seconds": 130.2100305557251, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228106.896195}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 40, "total": 134, "predictions": 280, "seconds": 173.35964465141296, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228150.0458112}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 50, "total": 134, "predictions": 350, "seconds": 216.29263377189636, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228192.978801}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 60, "total": 134, "predictions": 420, "seconds": 258.933082818985, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228235.6192493}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 70, "total": 134, "predictions": 490, "seconds": 301.90251541137695, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228278.5886757}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 80, "total": 134, "predictions": 560, "seconds": 344.54844212532043, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228321.2346003}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 90, "total": 134, "predictions": 630, "seconds": 387.1269977092743, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228363.8131607}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 100, "total": 134, "predictions": 700, "seconds": 430.2512962818146, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228406.9374526}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 110, "total": 134, "predictions": 770, "seconds": 467.36038994789124, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228444.046555}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 120, "total": 134, "predictions": 840, "seconds": 506.22024297714233, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228482.9064078}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 130, "total": 134, "predictions": 910, "seconds": 549.361631155014, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228526.0477962}
+{"event": "progress", "manifest": "A_all.jsonl", "split": "test", "shard": 12, "shard_count": 32, "done": 134, "total": 134, "predictions": 938, "seconds": 566.5263438224792, "gpu_uuid": "32040e1a-df6d-0776-5420-fae47bc11248", "time": 1796228543.2124915}

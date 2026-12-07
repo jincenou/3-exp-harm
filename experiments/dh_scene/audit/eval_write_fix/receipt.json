@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "utc_epoch": 1796283862.06771,
+  "evaluator_before_sha256": "f2db4752a26f7d48c474a2359ccd33d986bea2fe310a16ccf5ff4a6706fd4c5c",
+  "evaluator_after_sha256": "fdfd0477f7ce85e01393e9a193cfaf9fae9e7943493a473301efaa44cc637f79",
+  "test_code_sha256": "38f2adb1ef9c31358c65a9364912565dcfc0683fcc9012407fce0fecc1aedf3d",
+  "cpu": {
+    "tests_passed": 3,
+    "old_code_collision_reproduced": true,
+    "actual_writer_processes": 8,
+    "writes": 192,
+    "complete_concurrent_reads": 201,
+    "failure_keeps_old_image_and_cleans_temp": true
+  },
+  "gpu": {
+    "job": "eval_write_check_G_continue",
+    "device": 0,
+    "status": "complete",
+    "actual_failed_pair_ids": [
+      "00f6395e325e390ccbe89e5c17e9b3cd",
+      "a2efc435fece3160a4920f02e2118324"
+    ],
+    "samples": 2,
+    "dit_calls_each": 1,
+    "finite_metrics": true,
+    "seconds_total": 27.919265270233154,
+    "identity_path": "/mnt/ojc/workplace2/dh_scene/runs/evaluation/engineering/write_fix_G_continue/shard_00/identity.json",
+    "identity_sha256": "c9d9c72d72586823766d3e9166b87680118d8837bf9f878a308ac6f5202f2293",
+    "checkpoint_sha256": "e82f07aa2854f97f91289e41c538c2c3aab23ed98fa456e93fad0f7495315a55",
+    "gpu_released": true
+  },
+  "visuals": [
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene/visuals/engineering/write_fix_G_continue/00f6395e325e390ccbe89e5c17e9b3cd.png",
+      "sha256": "56a581499900b37e87d501a308bce19e492c0d5209871d108a72a88a72e4816c"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene/visuals/engineering/input/00f6395e325e390ccbe89e5c17e9b3cd.png",
+      "sha256": "4bde31e93ebf114cee52968422b7ab8e67784d82824a3ea1697f4080660e26f3"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene/visuals/engineering/gt/00f6395e325e390ccbe89e5c17e9b3cd.png",
+      "sha256": "7a019158cac62e2d6fd56340157a73cc47061bc6661e55729a8600b5f815d332"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene/visuals/engineering/write_fix_G_continue/a2efc435fece3160a4920f02e2118324.png",
+      "sha256": "c70a771f595b69c12695b01a5232bc90021236b30099eca1769f46b1c86bbd5f"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene/visuals/engineering/input/a2efc435fece3160a4920f02e2118324.png",
+      "sha256": "6dc35e973fe9ee7039299b237e187cc8fa59b8f0b041fdb0984c06317b5da75a"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_scene/visuals/engineering/gt/a2efc435fece3160a4920f02e2118324.png",
+      "sha256": "1b35a79a451af7f30327fd2a75297231e837afb5e011b26a99b86ba21dab3e29"
+    }
+  ],
+  "shared_writer_review": {
+    "shared_across_methods": [
+      "visuals/{split}/input/{pair_id}.png",
+      "visuals/{split}/gt/{pair_id}.png"
+    ],
+    "fix": "exclusive random temporary file on the destination filesystem, close completely before atomic replacement, clean temporary file on failure",
+    "private_per_method_and_shard": [
+      "identity.json",
+      "status.json",
+      "records/{pair_id}.json",
+      "per_image.csv"
+    ],
+    "json_helper": "model.save_json uses a fixed temporary name; the declared queue has one writer per method/shard and named job exclusion, so these destinations are disjoint. A manually launched duplicate output owner must be avoided.",
+    "router_inference": "does not call feature extraction artifact writers or checkpoint writers"
+  },
+  "formal_restart": "Archive old val records and visuals under their original identity; rerun complete validation with new evaluator SHA; do not relabel old records. Existing training checkpoints are reused.",
+  "not_run": "No full validation or retraining started by this repair task."
+}

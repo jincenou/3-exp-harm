@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "scope": "Metric engineering parity only; no method choice. Official LPIPS forward reused; author TorchScript preprocessing checked, no independent TensorFlow runtime comparison.",
+  "source_sha256": {
+    "harmonizer_eval/extension_metrics.py": "e4305a5d6cc8d27587c1ce02630b2c38334622116f9e537559d3b3993774521e",
+    "harmonizer_eval/statistics.py": "2e7171d8876c3f179ca402372887fd1bfc297fe59a74e712b4692aca6fba0c03",
+    "vendor/lpips/__init__.py": "6034b507017935ef8f5502e20a3055879c95010ba5c841f20cb0686632a8cf93",
+    "vendor/lpips/lpips.py": "780d09b907cb9b661e0ae28b2d163ddfba92f9e870d7feba34d4790cc6590658",
+    "vendor/lpips/pretrained_networks.py": "6a27f714c51796db466e86bebba6a617c1bfc4d566f3a1756497629c1248686e"
+  },
+  "preflight_code_sha256": "448671417962e7c1de564435aa56be9359aac6834bbb27992999b42cc1c505dd",
+  "weights": {
+    "/mnt/ojc/models/torch_cache/hub/checkpoints/vgg16-397923af.pth": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/models/metrics/lpips_v0.1_vgg.pth": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868",
+    "/mnt/ojc/workplace2/dh_scene/models/i3d_torchscript.pt": "bec6519f66ea534e953026b4ae2c65553c17bf105611c746d904657e5860a5e2"
+  },
+  "torch": "2.7.1+cu128",
+  "numpy": "1.26.4",
+  "lpips": {
+    "package": "0.1.4",
+    "variant": "VGG v0.1 calibrated, nonspatial",
+    "checks": [
+      {
+        "pair": "synthetic",
+        "size_wh": [
+          64,
+          48
+        ],
+        "value": 0.2991558611392975,
+        "manual_max_abs": 0.0,
+        "repeat_abs": 0.0,
+        "symmetry_abs": 0.0,
+        "identity_value": 0.0
+      },
+      {
+        "pair": "scene-0018_CAM_FRONT_1531885792013053_1531885811412468__30k__multi__000004",
+        "size_wh": [
+          512,
+          288
+        ],
+        "value": 0.2763996124267578,
+        "manual_max_abs": 0.0,
+        "repeat_abs": 0.0,
+        "symmetry_abs": 0.0,
+        "identity_value": 0.0
+      },
+      {
+        "pair": "scene-0018_CAM_FRONT_1531885792013053_1531885811412468__30k__multi__000005",
+        "size_wh": [
+          512,
+          288
+        ],
+        "value": 0.2720642685890198,
+        "manual_max_abs": 0.0,
+        "repeat_abs": 0.0,
+        "symmetry_abs": 0.0,
+        "identity_value": 0.0
+      }
+    ],
+    "real_witnesses": [
+      {
+        "id": "scene-0018_CAM_FRONT_1531885792013053_1531885811412468__30k__multi__000004",
+        "input_sha256": "e43cf3d2e7b7f6c3ebe0d5a98f8652ceee38c2fc9fd2b33fe47cbb3329cd1bfa",
+        "gt_sha256": "bdd18ed7d8d62d6e7d2e91e5b561984a31afb86aa17764e67322946672251dce"
+      },
+      {
+        "id": "scene-0018_CAM_FRONT_1531885792013053_1531885811412468__30k__multi__000005",
+        "input_sha256": "797e480a3900202c3de3cd421597898a19fdb719f463865810aaeba59bbc0545",
+        "gt_sha256": "6da1ec84a11d844102fd4e31abc49c3647ffd46b8f04c9bd8dff7ec69ce23e2b"
+      }
+    ],
+    "manifest_sha256": "52d8e7e5f9615e6be119d5696d4f81d0508d7daefb0c52ec0be98313ff623f84"
+  },
+  "fvd": {
+    "dimension": 400,
+    "frames": 16,
+    "pre_softmax": true,
+    "manual_resize_max_abs": 0.0,
+    "repeat_max_abs": 0.0,
+    "frechet_vs_legacy_svd_abs": 0.0,
+    "legacy_source_sha256": "0106b3729da94a8157eeb5fb5e81e74a49b1dab38ba59647f0ab15763f916b0d",
+    "forward_code_sha256": "cd08b9ce3dc38ae2216efa8c36f06e5a0cf842fe6ac14f93382165f8df2f3ec0",
+    "script_optimized_execution": false,
+    "reason": "Pin deterministic first/repeated numerical path; default-JIT engineering discrepancy retained separately."
+  }
+}

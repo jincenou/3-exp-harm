@@ -1,0 +1,117 @@
+{
+  "reviewed_utc": "2026-12-06T04:11:44.626190+00:00",
+  "goal_resume_review_ordinal": 2,
+  "prior_completed_phase": "seven metrics on 15 prediction configurations plus Input; all eight GPUs used; delivered and audited",
+  "formal_training_started": false,
+  "original_oom_evidence_hash_verified": true,
+  "current_gpu_capacity_mib": [
+    46068,
+    49140,
+    49140,
+    49140,
+    49140,
+    49140,
+    49140,
+    49140
+  ],
+  "current_gpu_used_mib": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "running_containers": [],
+  "host_available_memory_gib_observed": 677,
+  "common_single_frame_initialization": {
+    "status": "not_established",
+    "checked_weight_family": "user-supplied model_1000/model_2000/model_3000 with original temporal initialization and history-4 training; no new pure S1 in checked directories",
+    "engineering_runs": "not formal initialization"
+  },
+  "validation": {
+    "status": "partial_available_not_fully_qualified_for_requested_long_sequence_scope",
+    "independent_of_strict_B_train": true,
+    "sequences": [
+      {
+        "scene": "scene-0194",
+        "frames": 120,
+        "seconds_approx": 9.9
+      },
+      {
+        "scene": "scene-1109",
+        "frames": 107,
+        "seconds_approx": 8.9
+      }
+    ],
+    "conditions": "30k none only",
+    "baseline_diagnostic_inference": "1310 forwards previously completed and verified",
+    "new_score_or_inference_in_this_review": false,
+    "remaining": "Complete/freeze validation scope and selection rules; additional data required if retaining longer/more conditions; do not claim candidate data absent or invent an absolute minimum-log launch threshold."
+  },
+  "capacity": {
+    "status": "same_full_compute_capacity_blocker",
+    "original_failure_phase": "first supervised forward, VAE decode; before backward and optimizer update",
+    "repeated_oom_probe": false,
+    "data_parallel_does_not_pool_memory": true
+  },
+  "cpu_saved_tensor_offload": {
+    "status": "documented_API_only_not_validated_or_enabled_for_this_model",
+    "definition": "Moves saved forward tensors to CPU and restores them to original device for backward; does not itself remove frames or introduce recomputation.",
+    "limits": "Documentation is not evidence of full-model output, gradient, update, resume or DDP equivalence; nested hooks and in-place/state behavior need model-specific checks. No equivalence or final-result guarantee claimed.",
+    "sources": [
+      "https://docs.pytorch.org/docs/2.7/autograd.html#torch.autograd.graph.save_on_cpu",
+      "https://docs.pytorch.org/docs/2.7/notes/autograd.html#hooks-for-saved-tensors"
+    ]
+  },
+  "decision": "Preserve original computation and closed launch gate; no new training or low-memory variant launched. Need adequate full-compute resources or an established equivalent execution path before common S1 and B1/B2.",
+  "evidence": [
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/configs/full_compute_candidate.json",
+      "sha256": "f1e3ded086696b1609e94c2e27b4756d01e55cac79bca07f7181ae54f3d3d144"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/configs/launch_gate.json",
+      "sha256": "04b3e669e60b6e3459e483a7519096423977773eef0709aee6d593e90b4644f5"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/full_compute_capacity_20261203.json",
+      "sha256": "7d61861281c893672acd7c8ae34b54ad628916d965d5a8ad1112c8740202b928"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/logs/probe_b1_original_full_20261203.log",
+      "sha256": "40bfce7f54df48b586c846b774142d2d66269baacb76a0f8b9870bdafe73e4e1"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/holdout_val_inference_verification_v2.json",
+      "sha256": "982db377181366383abec6b3996b70a08c8cb9f76e75c952176de798d749a23b"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/holdout_val_contact_review.json",
+      "sha256": "76edc2edf3da39e8ab3f61b1cac0187dcef08ea8e4576c50959ba99fb6f0b62b"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/configs/holdout_extension_selection.json",
+      "sha256": "1d29e0a233ac1134c1bc24b36efd71f24dbb21f90689cf110cef194df64fbf3a"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/audit/ledger_v2_verification.json",
+      "sha256": "b0ac33201eacc87a8df6d89f9e446919313a9bdc525de76bb2a35ab0ca90ab9d"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/code/train.py",
+      "sha256": "74302f64d786bf77c52f98ecf0da6a328426dfc401f57c20ce77f83e894d095a"
+    },
+    {
+      "path": "/mnt/ojc/workplace2/dh_history_rollout/b_experiment/code/b_model.py",
+      "sha256": "5a1bcfd314267bd35f8f94dd56918849bb6403e3267cd6c447a39beb5111450a"
+    },
+    {
+      "path": "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/STATUS.json",
+      "sha256": "b10798683d980530d9b21b3d22faa056c7d362e2822d61868ea9c2fb2bcb39f9"
+    }
+  ],
+  "goal_state": "active; not complete; previous Dec3 blocker count not reused; this review does not mark blocked"
+}

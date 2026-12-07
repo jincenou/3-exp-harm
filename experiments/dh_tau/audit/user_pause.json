@@ -1,0 +1,87 @@
+{
+  "reason": "User requested research completion and pause until GPU availability",
+  "started": 1796140618.6016276,
+  "coordinators": [
+    {
+      "pid": 95604,
+      "entrypoint": "/mnt/ojc/workplace2/dh_tau/code/launch.py"
+    },
+    {
+      "pid": 105935,
+      "entrypoint": "/mnt/ojc/workplace2/dh_tau/code/accelerate_single.py"
+    }
+  ],
+  "containers": [
+    {
+      "id": "d25a4d13f4b5",
+      "workdir": "/mnt/ojc/workplace2/dh_tau",
+      "command": [
+        "-u",
+        "-B",
+        "code/scan.py",
+        "--split",
+        "val",
+        "--shard-index",
+        "2",
+        "--shard-count",
+        "16"
+      ]
+    },
+    {
+      "id": "9b9d77c294d3",
+      "workdir": "/mnt/ojc/workplace2/dh_tau",
+      "command": [
+        "-u",
+        "-B",
+        "code/scan.py",
+        "--split",
+        "val",
+        "--shard-index",
+        "15",
+        "--shard-count",
+        "16"
+      ]
+    }
+  ],
+  "status": "paused",
+  "finished": 1796140659.5901344,
+  "stop_results": [
+    {
+      "id": "d25a4d13f4b5",
+      "returncode": 0,
+      "stdout": "d25a4d13f4b5",
+      "stderr": ""
+    },
+    {
+      "id": "9b9d77c294d3",
+      "returncode": 0,
+      "stdout": "9b9d77c294d3",
+      "stderr": ""
+    }
+  ],
+  "remaining_own_containers": [],
+  "interrupted_jobs": [
+    "single_val_02",
+    "single_val_15"
+  ],
+  "preserved_records": {
+    "val": {
+      "50": 337,
+      "100": 337,
+      "175": 337,
+      "250": 337,
+      "350": 336,
+      "500": 336,
+      "750": 335
+    },
+    "test": {
+      "50": 0,
+      "100": 0,
+      "175": 0,
+      "250": 0,
+      "350": 0,
+      "500": 0,
+      "750": 0
+    }
+  }
+}

@@ -1,0 +1,63 @@
+[12-01 19:33:02|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-01 19:33:02|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-01 19:33:02|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-01 19:33:02|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-01 19:33:04|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/ojc/workplace2/diffusion_harmonizer/models/diffusion_harmonizer.pkl
+  unet load: 81 missing, 414 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 0.00M
+==================================================
+Setting up [LPIPS] perceptual loss: trunk [vgg], v[0.1], spatial [off]
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /usr/local/lib/python3.12/dist-packages/lpips/weights/v0.1/vgg.pth
+{"method": "B3", "split": "val", "done": 50, "total": 1705}
+{"method": "B3", "split": "val", "done": 100, "total": 1705}
+{"method": "B3", "split": "val", "done": 150, "total": 1705}
+{"method": "B3", "split": "val", "done": 200, "total": 1705}
+{"method": "B3", "split": "val", "done": 250, "total": 1705}
+{"method": "B3", "split": "val", "done": 300, "total": 1705}
+{"method": "B3", "split": "val", "done": 350, "total": 1705}
+{"method": "B3", "split": "val", "done": 400, "total": 1705}
+{"method": "B3", "split": "val", "done": 450, "total": 1705}
+{"method": "B3", "split": "val", "done": 500, "total": 1705}
+{"method": "B3", "split": "val", "done": 550, "total": 1705}
+{"method": "B3", "split": "val", "done": 600, "total": 1705}
+{"method": "B3", "split": "val", "done": 650, "total": 1705}
+{"method": "B3", "split": "val", "done": 700, "total": 1705}
+{"method": "B3", "split": "val", "done": 750, "total": 1705}
+{"method": "B3", "split": "val", "done": 800, "total": 1705}
+{"method": "B3", "split": "val", "done": 850, "total": 1705}
+{"method": "B3", "split": "val", "done": 900, "total": 1705}
+{"method": "B3", "split": "val", "done": 950, "total": 1705}
+{"method": "B3", "split": "val", "done": 1000, "total": 1705}
+{"method": "B3", "split": "val", "done": 1050, "total": 1705}
+{"method": "B3", "split": "val", "done": 1100, "total": 1705}
+{"method": "B3", "split": "val", "done": 1150, "total": 1705}
+{"method": "B3", "split": "val", "done": 1200, "total": 1705}
+{"method": "B3", "split": "val", "done": 1250, "total": 1705}
+{"method": "B3", "split": "val", "done": 1300, "total": 1705}
+{"method": "B3", "split": "val", "done": 1350, "total": 1705}
+{"method": "B3", "split": "val", "done": 1400, "total": 1705}
+{"method": "B3", "split": "val", "done": 1450, "total": 1705}
+{"method": "B3", "split": "val", "done": 1500, "total": 1705}
+{"method": "B3", "split": "val", "done": 1550, "total": 1705}
+{"method": "B3", "split": "val", "done": 1600, "total": 1705}
+{"method": "B3", "split": "val", "done": 1650, "total": 1705}
+{"method": "B3", "split": "val", "done": 1700, "total": 1705}
+{"method": "B3", "split": "val", "frames": 1705, "scenes": 4, "scene_equal": {"lpips": 0.2884415205872629, "psnr": 25.427188994423947, "ssim": 0.7943386401261374, "asset_lpips": 0.37209159064864594, "asset_psnr": 18.704193183928453, "asset_ssim": 0.5919554256930162, "input_lpips": 0.3721966284814754, "input_psnr": 24.95207854090782, "input_ssim": 0.7969751323749862}, "latency_median_seconds": 0.23706481978297234, "latency_p95_seconds": 0.23736569248139858, "peak_gpu_bytes": 5979927040, "timing": "VAE encode + one DiT + VAE decode; excludes disk, metrics and stats", "manifest_sha256": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1", "checkpoint_sha256": "d2aa536c15e499e8b4994462db60f021604f8863fc5239135d33d0b65bb79216", "config_sha256": "0e30fdaa97d73a0f6cb82334dccb86e43072547f66c79d42f4bea0599fa61531", "initial_sha256": "f83b6b624774c7336b9c1ebef02ebc9c99c86d0fa1aaae4106d8e2019ab6f95c", "checkpoint_step": 1500, "diffusion_forward_calls": 1, "checkpoint_source": "official Harmonizer pkl + optional adapter", "precision": "BF16", "batch": 1, "resolution": [576, 1024], "history_frames": 0, "gpu": "4e635188-f5de-33f9-6ecb-53555a0a7c9d", "engineering_only": false, "latency_context": "shared server; concurrent external GPU workloads are not controlled", "memory_scope": "includes resident LPIPS evaluator and GT tensor; not model-only memory", "by_edit_state": {"edited": {"frames": 698, "scenes": 4, "scene_equal": {"lpips": 0.25845004318938813, "psnr": 25.36478571180497, "ssim": 0.8195185250778863, "input_lpips": 0.3423392116328785, "input_psnr": 24.089166405944866, "input_ssim": 0.8200388281559576}}, "unedited": {"frames": 1007, "scenes": 4, "scene_equal": {"lpips": 0.3057291604094342, "psnr": 25.514197296736302, "ssim": 0.7806345288601294, "input_lpips": 0.38956783694809066, "input_psnr": 25.529161938375214, "input_ssim": 0.7847334101569703}}}}

@@ -1,0 +1,68 @@
+{
+  "scope": "Same script, physical GPU, input windows, seeds, model initialization, precision and optimizer. Two independent executions; two updates each.",
+  "comparisons": {
+    "B1": {
+      "status": "ordinary_gpu_path_not_bitwise_repeatable",
+      "initial_parameters_equal": true,
+      "samples_equal": true,
+      "steps": [
+        {
+          "step": 1,
+          "output_hashes_equal": true,
+          "max_absolute_loss_difference": 0.0,
+          "grad_norm_left": 3.0947322845458984,
+          "grad_norm_right": 3.0949249267578125,
+          "mismatch_counts": {
+            "gradients_after_clip": 433,
+            "parameters": 396,
+            "optimizer": 433
+          }
+        },
+        {
+          "step": 2,
+          "output_hashes_equal": false,
+          "max_absolute_loss_difference": 0.0001281946897506714,
+          "grad_norm_left": 10.27351188659668,
+          "grad_norm_right": 10.300667762756348,
+          "mismatch_counts": {
+            "gradients_after_clip": 433,
+            "parameters": 433,
+            "optimizer": 433
+          }
+        }
+      ]
+    },
+    "B2": {
+      "status": "ordinary_gpu_path_not_bitwise_repeatable",
+      "initial_parameters_equal": true,
+      "samples_equal": true,
+      "steps": [
+        {
+          "step": 1,
+          "output_hashes_equal": true,
+          "max_absolute_loss_difference": 0.0,
+          "grad_norm_left": 3.424344539642334,
+          "grad_norm_right": 3.4238474369049072,
+          "mismatch_counts": {
+            "gradients_after_clip": 433,
+            "parameters": 399,
+            "optimizer": 433
+          }
+        },
+        {
+          "step": 2,
+          "output_hashes_equal": false,
+          "max_absolute_loss_difference": 0.00014919042587280273,
+          "grad_norm_left": 5.384932518005371,
+          "grad_norm_right": 5.537225723266602,
+          "mismatch_counts": {
+            "gradients_after_clip": 433,
+            "parameters": 433,
+            "optimizer": 433
+          }
+        }
+      ]
+    }
+  },
+  "cpu_offload_equivalence_established": false
+}

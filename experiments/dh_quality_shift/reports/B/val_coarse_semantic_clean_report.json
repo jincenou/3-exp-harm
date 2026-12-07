@@ -1,0 +1,1354 @@
+{
+  "experiment": "B",
+  "split": "val",
+  "grid": [
+    50,
+    100,
+    175,
+    250,
+    350,
+    500,
+    750
+  ],
+  "manifest_sha256": "c10bb20ad74a5b0d373ca630091f1dd406d14f3823dc0db720b9fe06e4644a03",
+  "manifest_path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/B_visible.jsonl",
+  "rows_dir": "/mnt/ojc/workplace2/dh_quality_shift/runs/B",
+  "cohort_manifest_path": null,
+  "cohort_manifest_sha256": null,
+  "exclude_semantic": true,
+  "analysis_code_sha256": "01078ace79b2a5695a63316c4d74a206014a17f5e6eedf5c38af38077d478064",
+  "phase": "report",
+  "evaluation_role": "development_description",
+  "metrics_receipt_sha256": "33b95a3924cd22bab47389ac69984c9c2fa3475917097953db4a4ece7f73972c",
+  "n_manifest_rows": 791,
+  "n_exposure_versions": 1578,
+  "n_scenes": 4,
+  "n_logs": 3,
+  "created_utc": "2026-12-03T01:15:03.452515+00:00",
+  "curves": {
+    "5k": {
+      "100": 0.40257273065807075,
+      "175": 0.36603159183113515,
+      "250": 0.3582682876201676,
+      "350": 0.3625663032598959,
+      "50": 0.44382696385734943,
+      "500": 0.37374482800222614,
+      "750": 0.38837038849428906
+    },
+    "production": {
+      "100": 0.31466440923873373,
+      "175": 0.29298655835163445,
+      "250": 0.28844672089617507,
+      "350": 0.2943592446559146,
+      "50": 0.3339438235739084,
+      "500": 0.31071171524860414,
+      "750": 0.33220374549896703
+    }
+  },
+  "near_optimal_sets": {
+    "5k": {
+      "0.0005": [
+        250
+      ],
+      "0.001": [
+        250
+      ],
+      "0.002": [
+        250
+      ],
+      "0.005": [
+        250,
+        350
+      ]
+    },
+    "production": {
+      "0.0005": [
+        250
+      ],
+      "0.001": [
+        250
+      ],
+      "0.002": [
+        250
+      ],
+      "0.005": [
+        175,
+        250
+      ]
+    }
+  },
+  "metric_coverage": [
+    {
+      "region": "full",
+      "version": "5k",
+      "tau": "input",
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "5k",
+      "tau": "input",
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "5k",
+      "tau": "input",
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "5k",
+      "tau": 100,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "5k",
+      "tau": 100,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "5k",
+      "tau": 100,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "5k",
+      "tau": 175,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "5k",
+      "tau": 175,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "5k",
+      "tau": 175,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "5k",
+      "tau": 250,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "5k",
+      "tau": 250,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "5k",
+      "tau": 250,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "5k",
+      "tau": 350,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "5k",
+      "tau": 350,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "5k",
+      "tau": 350,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "5k",
+      "tau": 50,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "5k",
+      "tau": 50,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "5k",
+      "tau": 50,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "5k",
+      "tau": 500,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "5k",
+      "tau": 500,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "5k",
+      "tau": 500,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "5k",
+      "tau": 750,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "5k",
+      "tau": 750,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "5k",
+      "tau": 750,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "production",
+      "tau": "input",
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "production",
+      "tau": "input",
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "production",
+      "tau": "input",
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "production",
+      "tau": 100,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "production",
+      "tau": 100,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "production",
+      "tau": 100,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "production",
+      "tau": 175,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "production",
+      "tau": 175,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "production",
+      "tau": 175,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "production",
+      "tau": 250,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "production",
+      "tau": 250,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "production",
+      "tau": 250,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "production",
+      "tau": 350,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "production",
+      "tau": 350,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "production",
+      "tau": 350,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "production",
+      "tau": 50,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "production",
+      "tau": 50,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "production",
+      "tau": 50,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "production",
+      "tau": 500,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "production",
+      "tau": 500,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "production",
+      "tau": 500,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "full",
+      "version": "production",
+      "tau": 750,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    },
+    {
+      "region": "background",
+      "version": "production",
+      "tau": 750,
+      "n_variants": 572,
+      "n_exposures": 570,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "ec8a601eac088e5f87a75c8d1d089f56345ae1ecd63f16df4f4e2fc638451836",
+      "exposure_support_sha256": "895c789e4f2e6f0dd53ab4e0f0a9d3e0d5f408cf75ac296fd5d31b1ea26687e5"
+    },
+    {
+      "region": "asset",
+      "version": "production",
+      "tau": 750,
+      "n_variants": 791,
+      "n_exposures": 789,
+      "n_scenes": 4,
+      "n_logs": 3,
+      "valid_scenes": [
+        "scene-0002",
+        "scene-0246",
+        "scene-0395",
+        "scene-0398"
+      ],
+      "variant_support_sha256": "e61e73c16b0c6289ae15dc0a3603be1403e47fa6599ff835a1842ab3fa6cf118",
+      "exposure_support_sha256": "272154fb169b3efc76208c1d6bab9431dd25be15b7ca0cb5e5eba6f57f72dd6e"
+    }
+  ],
+  "paired_region_support_verified": true,
+  "regional_aggregation": "Missing crops remain null. Local means use available variants within exposure, available exposures within scene, then equal available scenes. Full-image LPIPS always selects policies.",
+  "preregistered_plan_sha256": "fb09fc723b71f66b5390739f667dd0072a599a6a2834253202c2ee977f835589",
+  "selection_source": {
+    "path": "/mnt/ojc/workplace2/dh_quality_shift/audit/refinement_B.json",
+    "sha256": "b9a812869d1843ac0b6e43008f65dd9ad93899a2265625641f4570a7eb49228f",
+    "field": "coarse_selection",
+    "stage": "coarse_development"
+  },
+  "final_development_selection": {
+    "experiment": "B",
+    "selection_split": "val",
+    "grid": [
+      50,
+      100,
+      175,
+      250,
+      350,
+      500,
+      750
+    ],
+    "a": 250,
+    "b": 250,
+    "c": 250,
+    "ties": {
+      "a": [
+        250
+      ],
+      "b": [
+        250
+      ],
+      "c": [
+        250
+      ]
+    },
+    "signed_tau_shift": 0,
+    "absolute_tau_shift": 0,
+    "signed_grid_displacement": 0,
+    "absolute_grid_displacement": 0,
+    "signed_effective_u_shift": 0.0,
+    "manifest_sha256": "c10bb20ad74a5b0d373ca630091f1dd406d14f3823dc0db720b9fe06e4644a03",
+    "development_metrics_receipt_sha256": "94b6f04d5ff891f2c7defc39107db45e602764db3eac7214c0313467319a2891",
+    "preregistered_plan_sha256": "fb09fc723b71f66b5390739f667dd0072a599a6a2834253202c2ee977f835589",
+    "locked_utc": "2026-12-02T16:04:34.755392+00:00",
+    "n_development_logs": 3,
+    "confirmation_status": "historical test scenes previously observed; new paired-version responses not yet analyzed by this command"
+  },
+  "locked_selection": {
+    "a": 250,
+    "b": 250,
+    "c": 250,
+    "ties": {
+      "a": [
+        250
+      ],
+      "b": [
+        250
+      ],
+      "c": [
+        250
+      ]
+    },
+    "signed_tau_shift": 0,
+    "absolute_tau_shift": 0,
+    "signed_grid_displacement": 0,
+    "absolute_grid_displacement": 0,
+    "grid": [
+      50,
+      100,
+      175,
+      250,
+      350,
+      500,
+      750
+    ],
+    "signed_effective_u_shift": 0.0,
+    "experiment": "B",
+    "selection_split": "val",
+    "manifest_sha256": "c10bb20ad74a5b0d373ca630091f1dd406d14f3823dc0db720b9fe06e4644a03",
+    "development_metrics_receipt_sha256": "94b6f04d5ff891f2c7defc39107db45e602764db3eac7214c0313467319a2891",
+    "preregistered_plan_sha256": "fb09fc723b71f66b5390739f667dd0072a599a6a2834253202c2ee977f835589",
+    "locked_utc": "2026-12-02T16:04:32.807758+00:00",
+    "selection_stage": "coarse_development"
+  },
+  "posthoc_evaluation_selection": {
+    "a": 250,
+    "b": 250,
+    "c": 250,
+    "ties": {
+      "a": [
+        250
+      ],
+      "b": [
+        250
+      ],
+      "c": [
+        250
+      ]
+    },
+    "signed_tau_shift": 0,
+    "absolute_tau_shift": 0,
+    "signed_grid_displacement": 0,
+    "absolute_grid_displacement": 0,
+    "grid": [
+      50,
+      100,
+      175,
+      250,
+      350,
+      500,
+      750
+    ],
+    "signed_effective_u_shift": 0.0
+  },
+  "cross_table": [
+    {
+      "version": "production",
+      "tau_a": 250,
+      "lpips_at_a": 0.28844672089617507,
+      "tau_b": 250,
+      "lpips_at_b": 0.28844672089617507
+    },
+    {
+      "version": "5k",
+      "tau_a": 250,
+      "lpips_at_a": 0.3582682876201676,
+      "tau_b": 250,
+      "lpips_at_b": 0.3582682876201676
+    }
+  ],
+  "fixed_strategy_effects": {
+    "E_prod": 0.0,
+    "E_5k": 0.0,
+    "dedicated_lpips": 0.32335750425817134,
+    "joint_fixed_lpips": 0.32335750425817134,
+    "official250_lpips": 0.32335750425817134,
+    "gain_vs_joint": 0.0,
+    "relative_gain_vs_joint": 0.0,
+    "gain_vs_250": 0.0,
+    "relative_gain_vs_250": 0.0,
+    "production_gain_vs_joint": 0.0,
+    "5k_gain_vs_joint": 0.0,
+    "production_gain_vs_250": 0.0,
+    "5k_gain_vs_250": 0.0
+  },
+  "fixed_strategy_resampling": {
+    "unit": "whole_log",
+    "n_logs": 3,
+    "replicates": 2000,
+    "seed": 20261202,
+    "interpretation": "descriptive sensitivity; few-log intervals do not establish robust statistical significance",
+    "percentile_95_intervals": {
+      "E_prod": [
+        0.0,
+        0.0
+      ],
+      "E_5k": [
+        0.0,
+        0.0
+      ],
+      "dedicated_lpips": [
+        0.28598331052265813,
+        0.3492020581313904
+      ],
+      "joint_fixed_lpips": [
+        0.28598331052265813,
+        0.3492020581313904
+      ],
+      "official250_lpips": [
+        0.28598331052265813,
+        0.3492020581313904
+      ],
+      "gain_vs_joint": [
+        0.0,
+        0.0
+      ],
+      "relative_gain_vs_joint": [
+        0.0,
+        0.0
+      ],
+      "gain_vs_250": [
+        0.0,
+        0.0
+      ],
+      "relative_gain_vs_250": [
+        0.0,
+        0.0
+      ],
+      "production_gain_vs_joint": [
+        0.0,
+        0.0
+      ],
+      "5k_gain_vs_joint": [
+        0.0,
+        0.0
+      ],
+      "production_gain_vs_250": [
+        0.0,
+        0.0
+      ],
+      "5k_gain_vs_250": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "leave_one_out": [
+    {
+      "omitted_unit": "scene",
+      "omitted": "scene-0002",
+      "a": 250,
+      "b": 250,
+      "c": 250,
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.3147426529670983,
+      "joint_fixed_lpips": 0.3147426529670983,
+      "official250_lpips": 0.3147426529670983,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    },
+    {
+      "omitted_unit": "scene",
+      "omitted": "scene-0246",
+      "a": 250,
+      "b": 250,
+      "c": 250,
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.33581556883667574,
+      "joint_fixed_lpips": 0.33581556883667574,
+      "official250_lpips": 0.33581556883667574,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    },
+    {
+      "omitted_unit": "scene",
+      "omitted": "scene-0395",
+      "a": 250,
+      "b": 250,
+      "c": 250,
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.3149094889059538,
+      "joint_fixed_lpips": 0.3149094889059538,
+      "official250_lpips": 0.3149094889059538,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    },
+    {
+      "omitted_unit": "scene",
+      "omitted": "scene-0398",
+      "a": 250,
+      "b": 250,
+      "c": 250,
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.3279623063229574,
+      "joint_fixed_lpips": 0.3279623063229574,
+      "official250_lpips": 0.3279623063229574,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    },
+    {
+      "omitted_unit": "log_token",
+      "omitted": "08ba46dd716d42a69d108638fef5bbb9",
+      "a": 250,
+      "b": 250,
+      "c": 250,
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.33581556883667574,
+      "joint_fixed_lpips": 0.33581556883667574,
+      "official250_lpips": 0.33581556883667574,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    },
+    {
+      "omitted_unit": "log_token",
+      "omitted": "6b6513e6c8384cec88775cae30b78c0e",
+      "a": 250,
+      "b": 250,
+      "c": 250,
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.3147426529670983,
+      "joint_fixed_lpips": 0.3147426529670983,
+      "official250_lpips": 0.3147426529670983,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    },
+    {
+      "omitted_unit": "log_token",
+      "omitted": "efa31cf3cd2f452789ca7f3e7541ea69",
+      "a": 250,
+      "b": 250,
+      "c": 250,
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.31759268432702425,
+      "joint_fixed_lpips": 0.31759268432702425,
+      "official250_lpips": 0.31759268432702425,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    }
+  ],
+  "per_scene_effects": [
+    {
+      "scene": "scene-0002",
+      "log_token": "6b6513e6c8384cec88775cae30b78c0e",
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.3492020581313904,
+      "joint_fixed_lpips": 0.3492020581313904,
+      "official250_lpips": 0.3492020581313904,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    },
+    {
+      "scene": "scene-0246",
+      "log_token": "08ba46dd716d42a69d108638fef5bbb9",
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.28598331052265813,
+      "joint_fixed_lpips": 0.28598331052265813,
+      "official250_lpips": 0.28598331052265813,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    },
+    {
+      "scene": "scene-0395",
+      "log_token": "efa31cf3cd2f452789ca7f3e7541ea69",
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.34870155031482375,
+      "joint_fixed_lpips": 0.34870155031482375,
+      "official250_lpips": 0.34870155031482375,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    },
+    {
+      "scene": "scene-0398",
+      "log_token": "efa31cf3cd2f452789ca7f3e7541ea69",
+      "E_prod": 0.0,
+      "E_5k": 0.0,
+      "dedicated_lpips": 0.309543098063813,
+      "joint_fixed_lpips": 0.309543098063813,
+      "official250_lpips": 0.309543098063813,
+      "gain_vs_joint": 0.0,
+      "relative_gain_vs_joint": 0.0,
+      "gain_vs_250": 0.0,
+      "relative_gain_vs_250": 0.0,
+      "production_gain_vs_joint": 0.0,
+      "5k_gain_vs_joint": 0.0,
+      "production_gain_vs_250": 0.0,
+      "5k_gain_vs_250": 0.0
+    }
+  ],
+  "coarse_gt_exposure_oracle": [
+    {
+      "version": "production",
+      "coarse_per_exposure_oracle_lpips": 0.28659830252683693,
+      "evaluated_grid_per_exposure_oracle_lpips": 0.28659830252683693,
+      "official250_lpips": 0.28844672089617507,
+      "locked_version_policy_lpips": 0.28844672089617507,
+      "coarse_oracle_gain_vs_250": 0.001848418369338134,
+      "evaluated_grid_oracle_gain_vs_locked_version_policy": 0.001848418369338134,
+      "relative_evaluated_grid_oracle_gain_vs_locked_version_policy": 0.006408179519584356,
+      "coarse_winner_counts": {
+        "175": 308,
+        "250": 390,
+        "350": 90,
+        "500": 1
+      },
+      "n_exposures": 789,
+      "scope": "GT-selected physical-exposure oracle; edit variants averaged before selection; coarse and evaluated grids reported separately"
+    },
+    {
+      "version": "5k",
+      "coarse_per_exposure_oracle_lpips": 0.35651202564947615,
+      "evaluated_grid_per_exposure_oracle_lpips": 0.35651202564947615,
+      "official250_lpips": 0.3582682876201676,
+      "locked_version_policy_lpips": 0.3582682876201676,
+      "coarse_oracle_gain_vs_250": 0.0017562619706914528,
+      "evaluated_grid_oracle_gain_vs_locked_version_policy": 0.0017562619706914528,
+      "relative_evaluated_grid_oracle_gain_vs_locked_version_policy": 0.004902086038252495,
+      "coarse_winner_counts": {
+        "175": 193,
+        "250": 528,
+        "350": 53,
+        "500": 15
+      },
+      "n_exposures": 789,
+      "scope": "GT-selected physical-exposure oracle; edit variants averaged before selection; coarse and evaluated grids reported separately"
+    }
+  ]
+}

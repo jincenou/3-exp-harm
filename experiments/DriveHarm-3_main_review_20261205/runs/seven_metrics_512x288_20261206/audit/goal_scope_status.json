@@ -1,0 +1,169 @@
+{
+  "date_utc": "2026-12-06",
+  "previous_goal_turn_classification": "progress: read new objective; froze and computed seven metrics using all eight GPUs; delivered audited tables, curves and media.",
+  "overall_goal_complete": false,
+  "evaluation_phase": "complete",
+  "self_rollout_training": "not_started",
+  "gpu_indices_used": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "requirements": [
+    {
+      "requirement": "固定数据、权重与旧结果复用",
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "evaluation/evaluation_manifest.jsonl",
+          "sha256": "a30361a06a5fc3ea42786fa2c03c29ca8a569edd6a7913878f493dea99720b13"
+        },
+        {
+          "path": "evaluation/methods.json",
+          "sha256": "293b6298e29f981fed2840927555b459c688c547ac9a379870dc30df66e0d7f6"
+        },
+        {
+          "path": "audit/model_weights.json",
+          "sha256": "c35fd60f490fffff46bd8f1b60fb3aa3855b8dde2fefc10e0f8c8964bf19a0c9"
+        }
+      ]
+    },
+    {
+      "requirement": "七指标及统一计算配置",
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "evaluation/protocol.yaml",
+          "sha256": "e2a0c43f3c7022987edb89792505d3d0150bd538af4dff8609f80ed85169bfb2"
+        },
+        {
+          "path": "evaluation/metrics_summary.json",
+          "sha256": "a4ba68869f9b3336dced799ad5dd9c3a972a03c89d1db52deb5dcde9b8d74fa7"
+        },
+        {
+          "path": "audit/final_integrity.json",
+          "sha256": "52282a81cf1895a835746b6784803c6c8a7dfd5ffa3ab29ae6b1a103c2d1535f"
+        }
+      ]
+    },
+    {
+      "requirement": "十五配置加Input、四条件共同评测",
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "evaluation/metrics_summary.csv",
+          "sha256": "f95662a91979b60c60d732bced47389eeafb0bff94892960a30ee4ab21d9b753"
+        },
+        {
+          "path": "evaluation/all_conditions_full_precision.csv",
+          "sha256": "aae2809359dfbb07deaf9c7cfb02c0a7ec493c5b3b19d123eff6f92dfbd2f69c"
+        },
+        {
+          "path": "audit/method_coverage.json",
+          "sha256": "2f3239c5e52bc416f7206680f49842ffc1c744f76fdccd9ec55f2092411eaa98"
+        }
+      ]
+    },
+    {
+      "requirement": "基线差值、历史效应与时间趋势",
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "evaluation/metric_deltas.json",
+          "sha256": "3162631af8c0572819e33e15cf5e770b298d003d3eb0403b0866fd9adf4b38c2"
+        },
+        {
+          "path": "evaluation/time_trends.json",
+          "sha256": "b7b183ac221b289f3830845735cce56495538a817064343141e2f3f493886bd9"
+        },
+        {
+          "path": "media/history_time_trends.pdf",
+          "sha256": "452472246e204a28eb2110f6f6ad18315c07dd6fe542b6aaa4e891dc9f504097"
+        }
+      ]
+    },
+    {
+      "requirement": "白底图片、视频及Mac下载包",
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "media/index.json",
+          "sha256": "f9d39d4fd654ac24cb39c5de36b5bf674ed13e9667806968bc39e8f5881d558d"
+        },
+        {
+          "path": "audit/media_timestamps.json",
+          "sha256": "2c3035583db5fe8f02e09dc6a651a3f046c0413a4e9a30ded76166eab0b89375"
+        },
+        {
+          "path": "downloads/packages.json",
+          "sha256": "9cde6fe5917dc915edde57610bc85910a69cf87bfd4f6cc43f908235113c31af"
+        }
+      ]
+    },
+    {
+      "requirement": "可复现入口、全精度数据及日志",
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "evaluation/evaluate.py",
+          "sha256": "6afca0738655413e3f2288dd286820d4f56ea2e15692a668876745d1fc49e3f5"
+        },
+        {
+          "path": "evaluation/run_evaluation.sh",
+          "sha256": "e04f4df1c095e58cdb21d411b2a220ba140560e7d9cf1c2d9680e299b5663dd7"
+        },
+        {
+          "path": "evaluation/per_frame_scores.jsonl",
+          "sha256": "b106a6ed3fd07eb0fee9cb00227eacc6d5e6d292601a19bcc11a5524ce7ee9bc"
+        },
+        {
+          "path": "logs/launcher.log",
+          "sha256": "00fbcc46bebeb96329e8dc90bf2b342e1cd23a3d987aabaf08d9e67e6bf9b16a"
+        }
+      ]
+    },
+    {
+      "requirement": "解释指标取舍与适用范围",
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "evaluation/evaluation_report.md",
+          "sha256": "1b05bb00093937ec3ed3073881e99bc95130ec88f7aaa479d0836ab9eecbd824"
+        },
+        {
+          "path": "evaluation/样本与状态补充说明.md",
+          "sha256": "62eb666b5f8c850cee6a16c7cbacd4a9676965be2c6b3723004dd9debf805fd2"
+        },
+        {
+          "path": "audit/scientific_review.json",
+          "sha256": "01e13a348db7493de4bcc79a69ea9a725b69416e1aea160c6c9458b4daf78ea3"
+        }
+      ]
+    },
+    {
+      "requirement": "严格Self-Rollout B1/B2",
+      "status": "incomplete_prerequisites_not_met",
+      "evidence": [
+        {
+          "path": "audit/self_rollout_status.json",
+          "sha256": "e5d963d407b1d4b181730fae3f7227e402171ddbe4e55ec6779a48fa60833285"
+        }
+      ]
+    }
+  ],
+  "conditional_scope": [
+    "512重启/扰动未被本次目标强制要求重跑；原1024证据保留",
+    "旧权重和模型推理未改动；没有新增训练或架构修改"
+  ],
+  "next_goal_action": "Only remaining research prerequisites concern strict Self-Rollout initialization, qualified validation and unchanged full-compute memory capacity. Do not rerun completed seven-metric jobs or reuse old three-turn blocker count after this goal was resumed.",
+  "gpu_release_check": {
+    "all_eight_devices_idle_after_scoring": true,
+    "memory_used_mib_each": 1,
+    "running_docker_containers": 0
+  }
+}

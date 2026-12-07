@@ -1,0 +1,258 @@
+{
+  "status": "complete",
+  "completed_utc": "2026-12-03T01:26:29.779668+00:00",
+  "scope": "Frozen DiffusionHarmonizer paired production/5k timestep experiment and agreed external diagnostics.",
+  "requirements": [
+    {
+      "id": "paired_quality_dataset",
+      "status": "complete",
+      "description": "配对曝光、相机、同GT、编辑及scene/log身份审核",
+      "evidence": [
+        {
+          "path": "audit/pair_audit.json",
+          "sha256": "ef54e9586bd2aed59c9096f304654bdab9a3375af81451d281308b233c28fce3"
+        },
+        {
+          "path": "audit/pair_notes.md",
+          "sha256": "1548ee427ea867824ab0334528d79c113b3bbcbd68cce9f473de4175732fe19c"
+        },
+        {
+          "path": "audit/scene_split_main.json",
+          "sha256": "a8ca23d5388d402f109537ffe668e00edc531a0ae43daa7c21cf21d0b841d5f5"
+        },
+        {
+          "path": "audit/renderer_version_review.md",
+          "sha256": "974c15272979c95d2c6222b31c7dc03c8a05660725aa7ac1cc49786976e95477"
+        }
+      ]
+    },
+    {
+      "id": "raw_quality_baseline",
+      "status": "complete",
+      "description": "同一预处理下原始输入对实拍GT的三指标及两版配对差",
+      "evidence": [
+        {
+          "path": "reports/A/all_coarse_input_global_metrics.csv",
+          "sha256": "c03cb1cd4e3233f909b309ab4872f8be1543450efcd0e29db1e3c42555139eef"
+        },
+        {
+          "path": "reports/A/all_coarse_input_paired_exposures.csv",
+          "sha256": "35656e522f3c75652b3eb6248417965cced91d01e811fd019c0a581686034a80"
+        },
+        {
+          "path": "reports/A/all_coarse_input_paired_scenes.csv",
+          "sha256": "0d71ee136748afbcd4215c10d7c15f8ddd71154709a2d74a573958d0e4f0cfe1"
+        }
+      ]
+    },
+    {
+      "id": "frozen_seven_point_scan",
+      "status": "complete",
+      "description": "冻结模型、history0、单次主干、A/B/Next50原七点实际覆盖",
+      "evidence": [
+        {
+          "path": "audit/smoke.json",
+          "sha256": "3152904be224e4113f8740d7735badefe8bb55c3957bf053cbc59d0f0b032211"
+        },
+        {
+          "path": "audit/statistical_plan.json",
+          "sha256": "fb09fc723b71f66b5390739f667dd0072a599a6a2834253202c2ee977f835589"
+        },
+        {
+          "path": "audit/final_integrity.json",
+          "sha256": "fc079efcdc65175a99cc86115ddc994fe4dd8a352817b82ca887bb2bb86c2e05"
+        }
+      ]
+    },
+    {
+      "id": "selection_and_refinement",
+      "status": "complete",
+      "description": "验证选择、预登记加密判据、先锁后测试",
+      "evidence": [
+        {
+          "path": "audit/selection_A.json",
+          "sha256": "4debfb1448d8c5aca0fdbf204f4962e3643833c68b27dff79563c2d6c6478c45"
+        },
+        {
+          "path": "audit/selection_B.json",
+          "sha256": "f6d1cb2a7bfbd6ed9e51e092e1f36b67fc4c0c153dec4a0309f9f9346398c22c"
+        },
+        {
+          "path": "audit/refinement_A.json",
+          "sha256": "234e0be6cbb4b5996e5e7b98a30dc50e2116af2e9193e5299d075dbb2e8eda26"
+        },
+        {
+          "path": "audit/refinement_B.json",
+          "sha256": "b9a812869d1843ac0b6e43008f65dd9ad93899a2265625641f4570a7eb49228f"
+        },
+        {
+          "path": "audit/final_integrity.json",
+          "sha256": "fc079efcdc65175a99cc86115ddc994fe4dd8a352817b82ca887bb2bb86c2e05"
+        }
+      ]
+    },
+    {
+      "id": "shift_cross_cost_policy_gain",
+      "status": "complete",
+      "description": "最佳点位移、交叉表、统一c及250、近最优集、重采样与逐一移除敏感性",
+      "evidence": [
+        {
+          "path": "reports/A/test_fine_report.json",
+          "sha256": "cbde8dabcf65a397e058c9f9c868c97340f347c0577eace21891e24242f7d2c7"
+        },
+        {
+          "path": "reports/B/test_fine_report.json",
+          "sha256": "6f18dd50be67e5b717a64f65b8d1532cdf3465c34bd5e51c652674347f109a47"
+        },
+        {
+          "path": "reports/A/val_coarse_develop.json",
+          "sha256": "2adc7c09d03131e048b4e4460158db6957e28c2b22d266340d04b4548a521445"
+        },
+        {
+          "path": "reports/B/val_coarse_develop.json",
+          "sha256": "531061d93d8831a5b39b92962553e56fed192dcd7077544e3f1adf6fd948eef6"
+        }
+      ]
+    },
+    {
+      "id": "within_version_oracle",
+      "status": "complete",
+      "description": "曝光内编辑先合并后逐曝光GT事后选步上限",
+      "evidence": [
+        {
+          "path": "reports/A/test_fine_report.json",
+          "sha256": "cbde8dabcf65a397e058c9f9c868c97340f347c0577eace21891e24242f7d2c7"
+        },
+        {
+          "path": "reports/B/test_fine_report.json",
+          "sha256": "6f18dd50be67e5b717a64f65b8d1532cdf3465c34bd5e51c652674347f109a47"
+        }
+      ]
+    },
+    {
+      "id": "B_support_regions_zero_semantics",
+      "status": "complete",
+      "description": "B同曝光A、可靠背景与资产局部、零编辑及语义敏感性",
+      "evidence": [
+        {
+          "path": "reports/A/test_fine_B_support_report.json",
+          "sha256": "04d483114dbece38069fc36748fa696fec319f2fa8918960631c267f6da19056"
+        },
+        {
+          "path": "reports/B/test_fine_report.json",
+          "sha256": "6f18dd50be67e5b717a64f65b8d1532cdf3465c34bd5e51c652674347f109a47"
+        },
+        {
+          "path": "reports/zero_edit_supplement/summary.json",
+          "sha256": "0eb4f25083878690fc52490095e6c2d5b385756724bca72d4af583e7dc7ed663"
+        },
+        {
+          "path": "reports/B/val_coarse_semantic_clean_report.json",
+          "sha256": "edefb27b65b3efd051145f7315f30be556a2f00daea5f72130b4c8fa14e3f0bf"
+        }
+      ]
+    },
+    {
+      "id": "next50_scene_stability",
+      "status": "complete",
+      "description": "Next50逐场景Ds、输入质量、近最优数及log独立性边界",
+      "evidence": [
+        {
+          "path": "reports/next50/all_coarse_next50.json",
+          "sha256": "234dd10827ba124e19a6362f6fcf0844b7773cc1f0e7c5cc7b2f6f3a1f5d0951"
+        },
+        {
+          "path": "reports/next50/all_coarse_250_opportunity.csv",
+          "sha256": "c04f9415cd8774bf0ad3deb9994025f25bcb4ef7e833736c0d6176ff1cecb81c"
+        },
+        {
+          "path": "audit/external_audit.json",
+          "sha256": "046bc5e1ca668e8955ce439128d719138157cd6595017eb9e77bb2cd47d22a9e"
+        }
+      ]
+    },
+    {
+      "id": "longseq_locked_policy",
+      "status": "complete",
+      "description": "930曝光四条件按外部唯一锁定250复核，保留训练及重叠身份",
+      "evidence": [
+        {
+          "path": "audit/longseq_selection.json",
+          "sha256": "c58d068caca8401be262cf365720717da5f6188685a8420cf569941672806421"
+        },
+        {
+          "path": "reports/longseq/summary.json",
+          "sha256": "f93c8ea082156837a356aae8ccf3b0b4ba6b45f9ac3e082367a78bfd271186f8"
+        },
+        {
+          "path": "reports/longseq/per_exposure.csv",
+          "sha256": "f2cc2333627a4405ebe419bf7609a6952e2e32c27a5200cfdf50717d4be7e5fe"
+        }
+      ]
+    },
+    {
+      "id": "reviewable_delivery",
+      "status": "complete",
+      "description": "完整报告、汇报摘要、8图、4案例与像素身份、原始指标入口",
+      "evidence": [
+        {
+          "path": "实验结果报告.md",
+          "sha256": "81eff7e18f49e2d0e3c31378cad06fe97ae9ac77d133e279f918ba19fbdbee6f"
+        },
+        {
+          "path": "汇报摘要.md",
+          "sha256": "0cf98a124cc590e38de7340aa02facf3ed783d912fe5a1738ba06e8099c99020"
+        },
+        {
+          "path": "复现运行指南.md",
+          "sha256": "2bb927bedae78a1896ae311f132e34acf289dfd20a5fd19d75698f3158556970"
+        },
+        {
+          "path": "reports/visual_cases.md",
+          "sha256": "97058956aad91ab4eb2666f3159289c95d1a0f3f17768f605b7e825f8c170163"
+        },
+        {
+          "path": "reports/visual_cases/receipt.json",
+          "sha256": "c80e444087a75c1b5be6abca350bb204dc3cc456c5235194694f583e730442d5"
+        },
+        {
+          "path": "reports/artifact_manifest.json",
+          "sha256": "693de32a8a38439886527ad22c7829994f9337cf2962bc9fa8aa61ca67be5009"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "audit/analysis_verification.json": {
+      "status": "passed",
+      "sha256": "3e8631c38be16d3132878ce7188e434486334dcaac2ff1fdfd4f80f75b12275a"
+    },
+    "audit/final_integrity.json": {
+      "status": "passed",
+      "sha256": "fc079efcdc65175a99cc86115ddc994fe4dd8a352817b82ca887bb2bb86c2e05"
+    },
+    "audit/final_method_review.json": {
+      "status": "passed",
+      "sha256": "f5b001be70bf22041c7612b1a7421ab087c31db39d4c6da475ab5ed20d953a93"
+    },
+    "audit/visual_review.json": {
+      "status": "passed",
+      "sha256": "41f52e3aa35dc62470d75f2f19f66269e817b7c771edd722204391b19b0980e8"
+    },
+    "audit/delivery_review.json": {
+      "status": "passed",
+      "sha256": "070e6b71e39eafc71d19d545cec697b0695721e5b0be2cd937829ff6029a40ad"
+    }
+  },
+  "formal_candidate_records": 346258,
+  "completed_jobs": 447,
+  "reused_zero_edit_candidates": 132748,
+  "conclusion": "A/B dev-selected a=b=c=250; no quality-version policy gain in this seven-point test. Per-exposure GT oracle headroom 0.51%-0.80%. Next50 has scene-dependent post-hoc preferences; overall scene oracle headroom 1.838%, not a deployable predictor result.",
+  "scope_notes": [
+    "Fine scan not triggered under the frozen preregistered rule; no claim between grid points.",
+    "Long sequence uses only externally locked250; no claim of its optimum.",
+    "FID, selector training, Harmonizer retraining and multi-expert models are outside the accepted current experiment.",
+    "Previously seen test scenes and overlapping acquisition logs remain explicitly disclosed."
+  ],
+  "remaining_required_work": []
+}

@@ -1,0 +1,61 @@
+{
+  "plan": {
+    "version": 1,
+    "code_sha256": "8f3fa16914c6e31253ad4bc734163c981acc6299b80a595c799bd49210f064ed",
+    "mask_audit_sha256": "1d1eb3ffb47b2ea77b92a1c3c208beda633b567f61f62da44973a14407f7f46e",
+    "core_sha256": "47fa4e2bc9706784f7d11810f657b5a070d4200c3a463f49cafd787f242d13fe",
+    "protocol_sha256": "75aabbf551fc09a503ed3488839b56f7ea7c3af995cb16c467b02d1affddc7f1",
+    "test_manifest_sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0",
+    "grid": [
+      50,
+      100,
+      175,
+      250,
+      350,
+      500,
+      750
+    ],
+    "split": "test",
+    "scope": "auxiliary_only",
+    "pixel_protocol": "saved round uint8 PNG converted to float32 [-1,1]; GT LANCZOS1024x576; same LPIPS/PSNR/SSIM implementations",
+    "asset": "existing padded joint bounding box; discrepancy to real GT, identity fidelity not verified",
+    "background": "one clean256x192 grid tile outside conservative pixel-footprint projection of all audited masks AND padded asset bbox, dilated16px; closest center then y,x",
+    "no_clean_tile": "explicit missing; all tau same coverage",
+    "selection": "none; regional GT preferred tau is a diagnostic, no assembled output"
+  },
+  "total_frames": 1635,
+  "background_covered": 1584,
+  "paired_frames": 693,
+  "disagreement_fraction": 0.6652236652236653,
+  "per_scene": [
+    {
+      "scene": "scene-0018",
+      "paired_frames": 170,
+      "disagreement_fraction": 0.6529411764705882,
+      "asset_regret_using_background_tau": 0.00393249322386349,
+      "background_regret_using_asset_tau": 0.007786207514650681
+    },
+    {
+      "scene": "scene-0103",
+      "paired_frames": 274,
+      "disagreement_fraction": 0.6386861313868614,
+      "asset_regret_using_background_tau": 0.003644187900706799,
+      "background_regret_using_asset_tau": 0.006733256344595095
+    },
+    {
+      "scene": "scene-0345",
+      "paired_frames": 97,
+      "disagreement_fraction": 0.6701030927835051,
+      "asset_regret_using_background_tau": 0.0035780142877519746,
+      "background_regret_using_asset_tau": 0.010161394003740292
+    },
+    {
+      "scene": "scene-0637",
+      "paired_frames": 152,
+      "disagreement_fraction": 0.7236842105263158,
+      "asset_regret_using_background_tau": 0.0034340096539572664,
+      "background_regret_using_asset_tau": 0.010852283062903504
+    }
+  ],
+  "no_extra_diffusion": true
+}

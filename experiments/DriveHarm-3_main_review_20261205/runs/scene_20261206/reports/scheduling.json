@@ -1,0 +1,9 @@
+{
+  "updated_epoch": 1796542344.341776,
+  "new_model_or_data_changes": false,
+  "main_queue": "harmonizer_scene.evaluate",
+  "early_native_work": "All six methods on val plus A0/common on test, four shards each; unchanged numeric contracts; main queue reuses complete receipts",
+  "concurrency": "8 GPU IDs, at most two native workers per GPU plus one serial A0 metric worker during overlap; observed native allocation about 6.7 GB per worker",
+  "guards": "distinct native shard locks, source/protocol identity verification, current main scoring precedes remaining native jobs",
+  "follow_up": "Confirm all overlap native tmux jobs finish before main native stage"
+}

@@ -1,0 +1,48 @@
+{
+  "status": "passed_for_evaluation_scope",
+  "protocol_sha256": "e2a0c43f3c7022987edb89792505d3d0150bd538af4dff8609f80ed85169bfb2",
+  "table_metrics": [
+    "FID",
+    "FVD",
+    "FID-A*",
+    "LPIPS",
+    "DINO",
+    "Temporal",
+    "Geometry"
+  ],
+  "scope": "3 scenes, historical test contact, single trained seeds, descriptive point estimates for new metrics; no broad generalization or causal architectural attribution across unmatched training.",
+  "checks": {
+    "oracle_history_marked": true,
+    "old_dino_distance_not_relabelled": true,
+    "no_input_output_resize_substitution": true,
+    "no_h1_score_target": true,
+    "fid_pooled_not_gpu_average": true,
+    "input_self_dino_is_reference_not_quality_win": true,
+    "no_asset_nans_replaced_by_zero": true,
+    "detector_gt_failures_disclosed": true,
+    "temporal_motion_blur_caveat": true,
+    "no_self_rollout_training_claim": true
+  },
+  "sample_counts": {
+    "30k": {
+      "asset_frame_crops": 2053,
+      "unique_assets": 30,
+      "frames_with_asset_crops": 498,
+      "geometry_reference_instances": 1533,
+      "frames_with_geometry_references": 495
+    },
+    "5k": {
+      "asset_frame_crops": 2053,
+      "unique_assets": 30,
+      "frames_with_asset_crops": 498,
+      "geometry_reference_instances": 1533,
+      "frames_with_geometry_references": 495
+    }
+  },
+  "training_prerequisites": "audit/self_rollout_status.json",
+  "not_proven": [
+    "universal temporal error accumulation",
+    "beneficial spatial expert specialization",
+    "Self-Rollout training improvement"
+  ]
+}

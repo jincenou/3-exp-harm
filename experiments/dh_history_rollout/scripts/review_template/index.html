@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>历史反馈 · 实验审片台</title><link rel="stylesheet" href="styles.css"><link rel="icon" href="data:,"></head>
+<body>
+<header><div class="eyebrow">DIFFUSION HARMONIZER / EXPERIMENT A</div><h1>历史反馈，如何改变修复？</h1><p>对齐同一次真实曝光，查看四种历史来源、重启对照与一次局部历史扰动。</p><div class="facts"><span>同一时序模型 · τ = 250</span><span>1024 × 576 · BF16</span><span>四帧历史 · 保存后读回</span><span id="coverage">读取覆盖范围…</span></div></header>
+<main>
+<section class="filters" aria-label="实验条件">
+<label>数据划分<select id="split"><option value="test">独立测试 · 长序列</option><option value="val">研究验证 · 短序列</option><option value="train">训练域 · 长序列展示</option></select></label>
+<label>场景<select id="scene"></select></label>
+<label>重建阶段<select id="step"><option value="5000">5k 重建</option><option value="30000">30k 重建</option></select></label>
+<label>编辑条件<select id="edit"><option value="multi">持续多对象回插</option><option value="none">无编辑</option></select></label>
+<button id="reset" class="quiet">恢复默认</button>
+</section>
+<div class="context"><p id="sequenceInfo"></p><span id="status" role="status">正在加载数据…</span></div>
+<section class="viewer-card">
+<div class="section-top"><div><h2 id="mediaTitle">同曝光修复对照</h2><p id="mediaHint">input · GT · A0 无历史 · A1 GT 历史 · A2 原输入历史 · A3 自身历史</p></div><div class="tabs"><button id="mainMode" aria-pressed="true">六图对照</button><button id="diagnosticMode" aria-pressed="false">历史扰动</button></div></div>
+<div id="mediaBox" class="media-box"><video id="video" preload="metadata" playsinline muted aria-label="按真实时间戳对齐的实验视频"></video><div id="mediaState" role="status">正在载入视频…</div></div>
+<div class="transport"><button id="play" aria-label="播放或暂停">播放</button><button id="previous" aria-label="上一次真实曝光">← 上一帧</button><button id="next" aria-label="下一次真实曝光">下一帧 →</button><label class="rate-label">速度<select id="rate"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button id="fullscreen" class="quiet">全屏</button><a id="videoDownload" download target="_blank" rel="noopener">原始 MP4</a></div>
+<div class="timeline"><input id="frame" type="range" min="0" max="1" value="0" aria-label="真实曝光位置"><output id="frameLabel"></output></div>
+<div class="frame-strip"><span id="timeLabel"></span><span id="feedbackLabel"></span><span id="objectsLabel"></span><span id="eventLabel"></span></div>
+<details id="witnessBox" hidden><summary>查看实际修改的历史图与局部区域</summary><img id="witness" alt="原历史图、加亮后的历史图及其局部差分"><p>只改一张历史图中央 20% × 20% 区域，RGB 各加 8/255。视频框为固定图像坐标参考，未按运动追踪对象。</p></details>
+</section>
+<section class="analysis-card">
+<div class="section-top"><div><h2>逐曝光指标与反馈长度</h2><p>点击曲线定位曝光。阴影虚线标记对象事件；前四帧为无历史启动。</p></div><button id="exportCsv" class="quiet">导出当前条件 CSV</button></div>
+<div class="chart-options"><label>指标<select id="metric"><option value="lpips">LPIPS ↓</option><option value="psnr">PSNR (dB) ↑</option><option value="ssim">SSIM ↑</option><option value="twe_l1">TWE ↓</option><option value="residual_change_l1">残差变化 ↓</option><option value="gt_warp_residual_l1">GT warp residual</option><option value="valid_fraction_of_frame">光流有效像素 / 整图</option><option value="output_mae">扰动传播：输出差异 MAE</option><option value="perturb_lpips">扰动：GT LPIPS 增量</option></select></label>
+<label>区域<select id="region"><option value="full">整图</option><option value="visible_asset_union">两阶段可见资产并集</option><option value="edit_support_union">两阶段编辑支持并集</option><option value="native_actor_proxy_union">原对象代理并集</option><option value="edit_boundary">编辑支持边界</option><option value="outside_edit_actor_proxy">编辑与原对象代理区域之外</option><option value="static_background">静态背景（缺可靠语义 mask）</option><option value="dynamic_original_objects">动态原对象（缺可靠语义 mask）</option></select></label>
+<label>比较<select id="comparison"><option value="absolute">各方法绝对值</option><option value="A0">A3 − A0</option><option value="A1">A3 − A1</option><option value="A2">A3 − A2</option><option value="restart">A3 − 重启分支</option></select></label>
+<label>横轴<select id="axis"><option value="seconds">真实经过秒数</option><option value="feedback">A3 连续反馈次数</option></select></label></div>
+<div id="legend" class="legend"></div><div class="plot-wrap"><canvas id="plot" aria-label="逐曝光指标曲线，点击定位；数字也可从下方表格和 CSV 读取"></canvas><p id="chartEmpty" hidden>该区域或指标没有有效测量，记为 N/A。</p></div><p id="metricNote" class="note"></p>
+<div class="table-wrap"><table><caption id="tableCaption">当前曝光</caption><thead><tr><th>方法</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>TWE ↓</th><th>有效像素 / 整图</th></tr></thead><tbody id="metricsBody"></tbody></table></div>
+<details><summary>查看可直接保存的完整曲线</summary><div id="curveLinks" class="curve-links"></div></details>
+</section>
+<section class="reading-note"><h2>阅读口径</h2><p><strong>A1 优于 A3</strong>说明历史来源影响修复；<strong>扰动离开四帧缓存后仍有差异</strong>支持影响通过新输出传播；<strong>持续反馈导致质量恶化</strong>还需要同曝光重启对照、输入难度和长序列趋势共同支持。</p><p>val 为三个场景的 17–28 帧短片段；test 为三个独立采集 log 的长序列；scene-1081 属于训练域展示。不同重建阶段、编辑方式和相邻帧均不是新增独立样本。原对象代理与区域外像素不等同于真实语义背景。资产和真实 GT 的外观不保证逐像素相同。</p><p>GT 估计的光流和遮挡有效性在方法间共享。区域 LPIPS 使用空间图，整图 LPIPS 使用标准标量；缺失与空区域保留 N/A。Self-Rollout 收益尚未验证。</p><nav><a href="documents/reports/历史误差实验结果.md">实验结果报告</a><a href="documents/configs/protocol_v1.json" download>冻结协议</a><a href="documents/训练前总览.md">训练前总览</a><a href="documents/复现运行指南.md">复现运行指南</a><a href="receipt.json" download>页面来源与 SHA</a><a href="summary_stats.json" download>覆盖统计</a></nav></section>
+<section class="reading-note"><h2>A2 的历史是什么？</h2><p>例如修复第10帧，A2参考第9、8、7、6帧的<strong>待修复输入图</strong>；A3参考自己已经修好的第9、8、7、6帧。这里“原始输入”是尚未经过Harmonizer的重建图，包含该帧已有的回插对象，并非真实相机GT。A2的修复输出不再作为后续帧的历史。</p></section>
+</main><footer>本地离线审片 · 所有曲线来自已提交的逐帧测量 · <span id="generated"></span></footer>
+<script src="data_index.js"></script><script src="viewer.js"></script></body></html>

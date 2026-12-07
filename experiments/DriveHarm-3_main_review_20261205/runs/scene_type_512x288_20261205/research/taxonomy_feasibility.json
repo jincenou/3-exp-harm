@@ -1,0 +1,83 @@
+{
+  "status": "research_feasibility_only_not_final_classes",
+  "raw_attribute_audit_sha256": "6b650b069fcb898839d6bd0dd6e98c86e26a6445c4cd6af85292b7a79a24ca08",
+  "trusted_map_regions": [
+    "boston-seaport",
+    "singapore-onenorth"
+  ],
+  "unqualified_map_regions": {
+    "singapore-hollandvillage": "All 167 road_segments have is_intersection=true; no binary discrimination. 176/277 active exposures also have no road polygon hit."
+  },
+  "trusted_map_state_coverage": {
+    "intersection": {
+      "physical_exposures": 7211,
+      "logs": 21
+    },
+    "nonintersection_road": {
+      "physical_exposures": 12264,
+      "logs": 24
+    }
+  },
+  "scene_context_transitions": 37,
+  "main_feature_reuse_context_coverage": {
+    "A": {
+      "records": 16002,
+      "missing_context_records": 0,
+      "by_map_state": {
+        "nonintersection_road": {
+          "records": 10071,
+          "scenes": 32,
+          "logs": 23
+        },
+        "intersection": {
+          "records": 5654,
+          "scenes": 27,
+          "logs": 20
+        },
+        "map_flag_unqualified": {
+          "records": 277,
+          "scenes": 1,
+          "logs": 1
+        }
+      }
+    },
+    "B": {
+      "records": 6464,
+      "missing_context_records": 0,
+      "by_map_state": {
+        "nonintersection_road": {
+          "records": 4184,
+          "scenes": 32,
+          "logs": 23
+        },
+        "intersection": {
+          "records": 2190,
+          "scenes": 27,
+          "logs": 20
+        },
+        "map_flag_unqualified": {
+          "records": 90,
+          "scenes": 1,
+          "logs": 1
+        }
+      }
+    },
+    "next50": {
+      "records": 3768,
+      "missing_context_records": 0,
+      "by_map_state": {
+        "nonintersection_road": {
+          "records": 2202,
+          "scenes": 17,
+          "logs": 8
+        },
+        "intersection": {
+          "records": 1566,
+          "scenes": 10,
+          "logs": 7
+        }
+      }
+    }
+  },
+  "recommendation": "Primary interpretable candidate: qualified ego road topology, with original traffic and motion as continuous explanatory attributes. Weather/light as parallel metadata axes; degradation clusters separate. Final bins/support/split pending development-only freeze."
+}

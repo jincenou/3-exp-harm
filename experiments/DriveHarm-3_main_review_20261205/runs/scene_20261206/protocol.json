@@ -1,0 +1,105 @@
+{
+  "status": "frozen",
+  "date_utc": "2026-12-06",
+  "classes": [
+    "day_ordinary",
+    "day_rain_wet"
+  ],
+  "night": "descriptive only; unique log excluded from formal train/validation/test",
+  "wet_validation_log": "b2685a235700404581dc7354dd5b4eda",
+  "wet_validation_choice": "minimum SHA256(42:log) among original training rain/wet logs; independent of image scores",
+  "support": {
+    "train": {
+      "day_ordinary": {
+        "pairs": 9761,
+        "exposures": 9731,
+        "scenes": 29,
+        "logs": 11
+      },
+      "day_rain_wet": {
+        "pairs": 2209,
+        "exposures": 2192,
+        "scenes": 3,
+        "logs": 3
+      }
+    },
+    "val": {
+      "day_ordinary": {
+        "pairs": 2810,
+        "exposures": 2804,
+        "scenes": 10,
+        "logs": 5
+      },
+      "day_rain_wet": {
+        "pairs": 585,
+        "exposures": 579,
+        "scenes": 1,
+        "logs": 1
+      }
+    },
+    "test": {
+      "day_ordinary": {
+        "pairs": 2146,
+        "exposures": 2138,
+        "scenes": 5,
+        "logs": 3
+      },
+      "day_rain_wet": {
+        "pairs": 604,
+        "exposures": 594,
+        "scenes": 1,
+        "logs": 1
+      }
+    },
+    "night": {
+      "night": {
+        "pairs": 277,
+        "exposures": 277,
+        "scenes": 1,
+        "logs": 1
+      }
+    }
+  },
+  "labels_sha256": "dc908df9350f99d613023c2da91b3d918a1ef5f851873140ce465b62ecd418bc",
+  "data_sha256": {
+    "branch_ledger.jsonl": "172c7226a1e860f384c8c9bfd13baf67a350e909b97ffeee1f6aa945374b2fa1",
+    "common_ledger.jsonl": "9087fbf36348764fccb9eabe4678a77a316a9fe03db31b2ff6db08de418f4693",
+    "night.jsonl": "1caefc60ba4981259bab7eb52787d6dcd95f7c4ffdc9fd38e2fe9da6ca705186",
+    "test.jsonl": "58c2ae1863e0fb6d5a7b22a60a7ad71d831c6be0b45bb058f0dd46b2e7656727",
+    "train.jsonl": "cfd689f42b22440ba11cf587c9e67e9add1d0952dc10f44af55c612a3daa0bd6",
+    "val.jsonl": "c5b21d4a36a0801b444fd62ec3869f01c6d1ca785ab6468bed9b6f9936997a60"
+  },
+  "config_sha256": {
+    "bank": "3100e9359a838bfd2fcb9a779228ba74505622a28ab5cb76284dc3ddcbd802cc",
+    "common": "dcbe7db3b7dc0544bee38af4a55eec8e12a51a0b5bca38de2a416e1ea0619b61",
+    "uniform16": "2112661edbaf020c73271ede42530b1ef167e320b6d8cfdccbe1144b4b1a0418",
+    "uniform8": "cedc76a6cbc536a6e77eb8e21e82080ea3e27519889dcfa36ace6bf0a76c1b97"
+  },
+  "common_passes": 2,
+  "branch_passes": 2,
+  "samples_per_stage": 23940,
+  "updates_per_stage": 2994,
+  "bank_optimizer": "one shared global schedule; known input environment selects one independent expert per image; SUM gradient synchronization; both experts share global AdamW update clock",
+  "bank_budget": "same sample order, weights, total presentations and updates as uniform8/uniform16",
+  "initialization": "official Harmonizer -> new common rank8 -> function-preserving copies/expansion for three branches; old U excluded",
+  "router_candidates": [
+    "semantic",
+    "degradation",
+    "combined"
+  ],
+  "router_selection": "train-log grouped CV chooses regularization; validation log-balanced balanced accuracy chooses representation; test only after lock",
+  "preprocessing": "full-field RGB BICUBIC 224 square, CLIP mean/std; no GT or mask input to router",
+  "external": "UniRestorer official full model on fixed development samples; availability/loading must be verified",
+  "storage": "native metrics for every member; fixed native visual subset; common 512 PNG outputs for full shared evaluation",
+  "evaluation": [
+    "full native validation/test all individual experts, uniform baselines, known-label route, predicted route, swapped route",
+    "common fixed 512 evaluation using existing scorers",
+    "per-environment and per-log differences, fixed-case visual review"
+  ],
+  "limitations": [
+    "single rain/wet held-out test log",
+    "historically inspected original test set",
+    "official pretraining membership unknown",
+    "environment labels previously assistant-reviewed, not independent human ground truth"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "purpose": "只读核查整图场景专家的数据条件；未启动新模型训练或外部恢复模型推理",
+  "label_status": "reviewed_and_frozen",
+  "label_reviewer": "assistant visual review; no independent human inter-rater claim",
+  "all_labeled": {
+    "day_ordinary": {
+      "scenes": 45,
+      "logs": 19
+    },
+    "day_rain_wet": {
+      "scenes": 5,
+      "logs": 5
+    },
+    "night": {
+      "scenes": 1,
+      "logs": 1
+    }
+  },
+  "original_training_splits": {
+    "train": {
+      "day_ordinary": {
+        "pairs": 9761,
+        "scenes": 29,
+        "logs": 11
+      },
+      "day_rain_wet": {
+        "pairs": 2794,
+        "scenes": 4,
+        "logs": 4
+      },
+      "night": {
+        "pairs": 277,
+        "scenes": 1,
+        "logs": 1
+      }
+    },
+    "val": {
+      "day_ordinary": {
+        "pairs": 2810,
+        "scenes": 10,
+        "logs": 5
+      },
+      "day_rain_wet": {
+        "pairs": 0,
+        "scenes": 0,
+        "logs": 0
+      },
+      "night": {
+        "pairs": 0,
+        "scenes": 0,
+        "logs": 0
+      }
+    },
+    "test": {
+      "day_ordinary": {
+        "pairs": 2146,
+        "scenes": 5,
+        "logs": 3
+      },
+      "day_rain_wet": {
+        "pairs": 604,
+        "scenes": 1,
+        "logs": 1
+      },
+      "night": {
+        "pairs": 0,
+        "scenes": 0,
+        "logs": 0
+      }
+    }
+  },
+  "old_training_cluster_vs_environment": {
+    "day_ordinary": {
+      "0": 7642,
+      "1": 2119
+    },
+    "day_rain_wet": {
+      "0": 839,
+      "1": 1955
+    },
+    "night": {
+      "0": 10,
+      "1": 267
+    }
+  },
+  "sources": {
+    "/mnt/ojc/workplace2/DriveHarm-3_main_review_20261205/runs/scene_type_512x288_20261205/versions/environment_conditions_v1/labels.json": "dc908df9350f99d613023c2da91b3d918a1ef5f851873140ce465b62ecd418bc",
+    "/mnt/ojc/workplace2/dh_scene/data/train.jsonl": "b6f3d48c4476280ff0d09c70cf1966593a02b38b5cccc5ac4543700948142f5e",
+    "/mnt/ojc/workplace2/dh_scene/data/val.jsonl": "98853bd01232a348479ece5188b78db9fc90a6bd17250e1456827e9632233802",
+    "/mnt/ojc/workplace2/dh_scene/data/test.jsonl": "fcc839f9ee6d8329c2024c2f0f71de82ec5749e9bd07b056737dccc3505e05fc",
+    "/mnt/ojc/workplace2/dh_scene/features/selection/train_assignments.jsonl": "28fada6940d255dd71ec1143223b57ba3e1b0b2260f7747e055563ffe3e272e1"
+  }
+}

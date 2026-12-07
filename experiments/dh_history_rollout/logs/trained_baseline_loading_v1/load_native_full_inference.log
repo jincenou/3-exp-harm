@@ -1,0 +1,50 @@
+| 2026-12-03 12:00:31,142 | [[ natten.context ]] [ WARNING ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | natten.context     ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[12/03/2026-12:00:34] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[12-03 12:00:34|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+[12-03 12:00:34|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:599:_video_vae] Loading checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 12:00:34|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py:601:_video_vae] Successfully loaded checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth
+[12-03 12:00:34|INFO|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:150:from_config] Loading DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+[12-03 12:00:36|SUCCESS|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:169:from_config] Successfully loaded DiT from checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/model.pt
+==================================================
+SUCCESS in initializing Cosmos model
+Number of parameters in UNet: 597.54M
+Number of parameters in VAE: 126.89M
+==================================================
+loading from /mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl
+  unet load: 0 missing, 0 unexpected
+    [OK] This is expected — name conversion during code migration.
+    [OK] Legacy ckpt stored both `net.*` (live) and `net_ema.*` (EMA) branches;
+    [OK] the current pipeline only has `dit.*`, so the renamed `dit_ema.*` keys
+    [OK] (~414) land as 'unexpected' and a few new `dit.*` buffers (~81) land as 'missing'.
+    [OK] Inference uses only the matched live weights — no action needed.
+  vae load: 0 missing, 0 unexpected
+==================================================
+Number of trainable parameters in UNet: 597.54M
+Number of trainable parameters in VAE: 124.57M
+==================================================
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A0", "position": 0, "total": 235, "seconds": 0.5272413976490498}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A0", "position": 1, "total": 235, "seconds": 0.23079930990934372}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A0", "position": 2, "total": 235, "seconds": 0.23046717420220375}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A0", "position": 3, "total": 235, "seconds": 0.23082785494625568}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A0", "position": 4, "total": 235, "seconds": 0.23118474707007408}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A0", "position": 5, "total": 235, "seconds": 0.23046346567571163}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A1", "position": 0, "total": 235, "seconds": 0.23072423785924911}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A1", "position": 1, "total": 235, "seconds": 0.23058701865375042}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A1", "position": 2, "total": 235, "seconds": 0.23110278137028217}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A1", "position": 3, "total": 235, "seconds": 0.23148220032453537}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A1", "position": 4, "total": 235, "seconds": 0.7871548775583506}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A1", "position": 5, "total": 235, "seconds": 0.7839360758662224}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A2", "position": 0, "total": 235, "seconds": 0.22940981574356556}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A2", "position": 1, "total": 235, "seconds": 0.2302221804857254}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A2", "position": 2, "total": 235, "seconds": 0.2287115342915058}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A2", "position": 3, "total": 235, "seconds": 0.22886756248772144}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A2", "position": 4, "total": 235, "seconds": 0.7836265992373228}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A2", "position": 5, "total": 235, "seconds": 0.7833124082535505}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A3", "position": 0, "total": 235, "seconds": 0.22774969786405563}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A3", "position": 1, "total": 235, "seconds": 0.23117810487747192}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A3", "position": 2, "total": 235, "seconds": 0.2296462319791317}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A3", "position": 3, "total": 235, "seconds": 0.22883416712284088}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A3", "position": 4, "total": 235, "seconds": 0.7848128136247396}
+{"key": ["scene-1081_CAM_FRONT_1542800447912463_1542800467412460", 30000, "none"], "branch": "A3", "position": 5, "total": 235, "seconds": 0.7834654953330755}

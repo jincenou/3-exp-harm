@@ -1,0 +1,44 @@
+| 2026-12-03 12:38:10,137 | [[ natten.context ]] [ WARNING ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | natten.context     ]: Attempted to enable KV parallelism in FNA, which is non-deterministic, but PyTorch's deterministic flag has been enabled. Ignoring...
+[WARNING  | torch_tensorrt.dynamo.conversion.converter_utils]: TensorRT-LLM is not installed. Please install TensorRT-LLM or set TRTLLM_PLUGINS_PATH to the directory containing libnvinfer_plugin_tensorrt_llm.so to use converters for torch.distributed ops
+[12/03/2026-12:38:13] [TRT] [W] Functionality provided through tensorrt.plugin module is experimental.
+[12-03 12:38:13|WARNING|../../../../usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py:104:from_config] precision torch.bfloat16
+Traceback (most recent call last):
+  File "/mnt/ojc/workplace2/dh_unified_eval/code/adapter_baseline_bridge.py", line 72, in <module>
+    main()
+  File "/mnt/ojc/workplace2/dh_unified_eval/code/adapter_baseline_bridge.py", line 40, in main
+    predict, model, runtime = load_base()
+                              ^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/dh_unified_eval/code/adapter_baseline_bridge.py", line 31, in load_base
+    predict, runtime = initialize_model(args, protocol)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/dh_history_rollout/scripts/run_inference.py", line 127, in initialize_model
+    model = upstream.Pix2Pix_Turbo(pretrained_path=str(args.model_path.resolve()),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/pix2pix_turbo_harmonizer.py", line 218, in __init__
+    self.initialize_cosmos_model(device=device, dtype=dtype)
+  File "/mnt/ojc/workplace2/diffusion_harmonizer/official/src/pix2pix_turbo_harmonizer.py", line 259, in initialize_cosmos_model
+    model = Text2ImagePipeline.from_config(config, 
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/cosmos_predict2/pipelines/text2image.py", line 122, in from_config
+    pipe.tokenizer = instantiate(config.tokenizer)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/imaginaire/lazy_config/instantiate.py", line 115, in instantiate
+    return cls(*args, **instantiate_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py", line 964, in __init__
+    self.model = VAE(
+                 ^^^^
+  File "/usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py", line 689, in __init__
+    self.model, self.img_mean, self.img_std, self.video_mean, self.video_std = _video_vae(
+                                                                               ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/cosmos_predict2/tokenizers/tokenizer.py", line 583, in _video_vae
+    ckpt = easy_io.load(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/imaginaire/utils/easy_io/easy_io.py", line 931, in load
+    with BytesIO(file_backend.get(file)) as f:
+                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/imaginaire/utils/easy_io/backends/local_backend.py", line 47, in get
+    with open(filepath, "rb") as f:
+         ^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/nvidia/Cosmos-Predict2-0.6B-Text2Image/tokenizer/tokenizer.pth'

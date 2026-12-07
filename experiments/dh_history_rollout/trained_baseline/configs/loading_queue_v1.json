@@ -1,0 +1,79 @@
+{
+  "name": "trained_baseline_loading_v1",
+  "status": "complete",
+  "jobs": [
+    {
+      "id": "load_native_full",
+      "status": "complete",
+      "commands": [
+        [
+          "inference",
+          [
+            "scripts/run_inference.py",
+            "--manifest",
+            "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/data/accepted_long_frames_v1.jsonl",
+            "--protocol",
+            "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/configs/inference_v1.json",
+            "--output-root",
+            "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/runs/loading_probe_v1",
+            "--official-src",
+            "/mnt/ojc/workplace2/diffusion_harmonizer/official/src",
+            "--model-path",
+            "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+            "--model-sha256",
+            "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c",
+            "--scene",
+            "scene-1081",
+            "--step",
+            "30000",
+            "--edit-mode",
+            "none",
+            "--branches",
+            "A0",
+            "A1",
+            "A2",
+            "A3",
+            "--max-frames",
+            "6"
+          ]
+        ]
+      ],
+      "gpu": 6,
+      "started_utc": "2026-12-03T12:00:19.413312+00:00",
+      "stage": "inference",
+      "pid": 1325878,
+      "log": "/mnt/ojc/workplace2/dh_history_rollout/logs/trained_baseline_loading_v1/load_native_full_inference.log",
+      "command": [
+        "/mnt/ojc/workplace2/dh_history_rollout/run.sh",
+        "scripts/run_inference.py",
+        "--manifest",
+        "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/data/accepted_long_frames_v1.jsonl",
+        "--protocol",
+        "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/configs/inference_v1.json",
+        "--output-root",
+        "/mnt/ojc/workplace2/dh_history_rollout/trained_baseline/runs/loading_probe_v1",
+        "--official-src",
+        "/mnt/ojc/workplace2/diffusion_harmonizer/official/src",
+        "--model-path",
+        "/mnt/hlk/runs/harmonizer_storm_splatad_paper_512x288_20261202/train/model_3000.pkl",
+        "--model-sha256",
+        "602630df64d5d7efae9357a1f41afea14d1fef5f360a3ecf86a6e693b5fe940c",
+        "--scene",
+        "scene-1081",
+        "--step",
+        "30000",
+        "--edit-mode",
+        "none",
+        "--branches",
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "--max-frames",
+        "6"
+      ],
+      "finished_utc": "2026-12-03T12:01:07.887078+00:00",
+      "returncode": 0
+    }
+  ]
+}

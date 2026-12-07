@@ -1,0 +1,26 @@
+{
+  "identity": {
+    "protocol_sha256": "b6a0b7089a1e19f15d484c86a588b6577e7d5d4163bfcb41ac10aa747bca8b76",
+    "code_sha256": {
+      "environment_policy_eval.py": "a3dedd29135c42b1d630b73f85b30b6c1b5c40d85ae233936c63586979a67519",
+      "statistics.py": "2e7171d8876c3f179ca402372887fd1bfc297fe59a74e712b4692aca6fba0c03",
+      "analyze.py": "d6e19f17c1d99a4bf6839077ee6e986674e77bf0eca714f98c17fb6e2caad2f4"
+    }
+  },
+  "created_utc": "2026-12-05T07:54:53.299922+00:00",
+  "policies": [
+    "global",
+    "quality",
+    "class",
+    "quality_class"
+  ],
+  "jobs": [
+    "A_test",
+    "B_test",
+    "A_on_B_test",
+    "next50_test"
+  ],
+  "bootstrap_seed_group_rule": "5000 + 2*job_index + (unit==log)",
+  "reference": "production GT features used for both paired qualities; GT RGB hashes must match and feature difference <=2e-5",
+  "scope": "exploratory follow-up; main per-scene results previously inspected; no new neural inference/training"
+}

@@ -1,0 +1,884 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-02T14:37:43.634159+00:00",
+  "completed_utc": "2026-12-02T14:38:08.701640+00:00",
+  "builder_sha256": "30e8acc35e617844a1d2ec60fb9100ed0f762b477f6695dfd7a2842fe1a7ad97",
+  "source_manifests": {
+    "next50_exposures": {
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/metadata/exposures.jsonl",
+      "sha256": "6d49091d5ee7e93ca7d8ffc550f340e8b546b1b41084a4aaba2b74b6bb7cea70"
+    },
+    "next50_groups": {
+      "path": "/mnt/ojc/workplace2/dataset/next50/versions/production_105302f8eeb46efd/metadata/groups.jsonl",
+      "sha256": "efdf6f3cde4eafbf62e69f2352341c070b41de1e109fc2d6b13f386779eb8de7"
+    },
+    "longseq_manifest": {
+      "path": "/mnt/ojc/workplace2/dataset/long_sequence_demos/versions/v1/manifest.jsonl",
+      "sha256": "3f57465163bb70aba507f01df2652a7d67a02439e7f9e9ce4e8f7640072e21f6"
+    },
+    "main34": {
+      "path": "/mnt/ojc/workplace2/dataset/new/versions/production_f9c0698a8bcf40db/metadata/exposures.jsonl",
+      "sha256": "50b1fcca87557cece86af33e538d866183b775474090a76a9f155764aa14401f"
+    },
+    "old_train": {
+      "path": "/mnt/ojc/workplace2/dh_moe/audit/train.jsonl",
+      "sha256": "2e4351477908e7b3aacab7ae3e63c8aba440b6ac8a8d6296830e3f6ba699a9bb"
+    },
+    "old_val": {
+      "path": "/mnt/ojc/workplace2/dh_tau/audit/val.jsonl",
+      "sha256": "81f75f378022523136f8a732bcc5a2c4ff33d2fbeb0d674d77487d948e7e8fe1"
+    },
+    "old_test": {
+      "path": "/mnt/ojc/workplace2/dh_tau/audit/test.jsonl",
+      "sha256": "5b3a485617803fc5b1477a177f9c97e7ae4275efb010bafe328cf936a93b33d0"
+    },
+    "official_scene": {
+      "path": "/mnt/public_data/nuScenes/v1.0-trainval/scene.json",
+      "sha256": "bdc3211bfbfda652d5e9dab73c45c7132925ca84f869bf45e8e14edeafb1d20b"
+    },
+    "official_log": {
+      "path": "/mnt/public_data/nuScenes/v1.0-trainval/log.json",
+      "sha256": "774c8256554a5569f64660e5f450394ce7e3a82168edfab530edab81f9ae7edc"
+    }
+  },
+  "manifests": {
+    "next50_all": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/next50_all.jsonl",
+      "sha256": "e22f59ca02a438ce65d1bb302df2dffd5f907822c9768a8ebda2c319ded60103",
+      "rows": 3768
+    },
+    "longseq_all": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/longseq_all.jsonl",
+      "sha256": "1975431c2faf74f001f866c9c26edd420c0cf3d4abd4d400a78bc7acf8faec3c",
+      "rows": 1860
+    },
+    "longseq_train": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/longseq_train.jsonl",
+      "sha256": "1f1b31c2d5ca17238630620f1e524074779db1f086d991cbd22db566283654a2",
+      "rows": 470
+    },
+    "longseq_test": {
+      "path": "/mnt/ojc/workplace2/dh_quality_shift/manifests/longseq_test.jsonl",
+      "sha256": "3f73608274ae1aa1959ee80ef8c40a93993d67d14dac5f5e8b2d54b644e9295b",
+      "rows": 1390
+    }
+  },
+  "hash_verification": {
+    "all_referenced_input_gt_masks_verified": true,
+    "unique_paths": 22465,
+    "bytes_read": 15367425318,
+    "mask_pngs_decoded": 9349,
+    "scope": "all referenced RGB file SHA256; all referenced masks decoded; no GPU inference"
+  },
+  "next50": {
+    "coverage": {
+      "rows": 3768,
+      "unique_exposures": 3750,
+      "scenes": 17,
+      "logs": 8,
+      "edited_rows": 1387,
+      "by_scene": {
+        "scene-0003": {
+          "rows": 394,
+          "unique_exposures": 394,
+          "edited_rows": 131,
+          "log_token": "92af2609d31445e5a71b2d895376fed6"
+        },
+        "scene-0005": {
+          "rows": 178,
+          "unique_exposures": 178,
+          "edited_rows": 61,
+          "log_token": "47620afea3c443f6a761e885273cb531"
+        },
+        "scene-0009": {
+          "rows": 44,
+          "unique_exposures": 44,
+          "edited_rows": 11,
+          "log_token": "47620afea3c443f6a761e885273cb531"
+        },
+        "scene-0011": {
+          "rows": 67,
+          "unique_exposures": 67,
+          "edited_rows": 18,
+          "log_token": "47620afea3c443f6a761e885273cb531"
+        },
+        "scene-0013": {
+          "rows": 211,
+          "unique_exposures": 211,
+          "edited_rows": 75,
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed"
+        },
+        "scene-0023": {
+          "rows": 84,
+          "unique_exposures": 84,
+          "edited_rows": 16,
+          "log_token": "bc41a49366734ebf978d6a71981537dc"
+        },
+        "scene-0029": {
+          "rows": 86,
+          "unique_exposures": 86,
+          "edited_rows": 13,
+          "log_token": "bc41a49366734ebf978d6a71981537dc"
+        },
+        "scene-0030": {
+          "rows": 195,
+          "unique_exposures": 195,
+          "edited_rows": 65,
+          "log_token": "bc41a49366734ebf978d6a71981537dc"
+        },
+        "scene-0031": {
+          "rows": 170,
+          "unique_exposures": 170,
+          "edited_rows": 56,
+          "log_token": "bc41a49366734ebf978d6a71981537dc"
+        },
+        "scene-0041": {
+          "rows": 278,
+          "unique_exposures": 278,
+          "edited_rows": 100,
+          "log_token": "d7fd2bb9696d43af901326664e42340b"
+        },
+        "scene-0043": {
+          "rows": 92,
+          "unique_exposures": 92,
+          "edited_rows": 27,
+          "log_token": "d7fd2bb9696d43af901326664e42340b"
+        },
+        "scene-0052": {
+          "rows": 155,
+          "unique_exposures": 155,
+          "edited_rows": 42,
+          "log_token": "f38ef5a1e9c941aabb2155768670b92a"
+        },
+        "scene-0060": {
+          "rows": 138,
+          "unique_exposures": 138,
+          "edited_rows": 45,
+          "log_token": "7e25a2c8ea1f41c5b0da1e69ecfa71a2"
+        },
+        "scene-0062": {
+          "rows": 56,
+          "unique_exposures": 56,
+          "edited_rows": 19,
+          "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc"
+        },
+        "scene-0065": {
+          "rows": 607,
+          "unique_exposures": 592,
+          "edited_rows": 296,
+          "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc"
+        },
+        "scene-0067": {
+          "rows": 587,
+          "unique_exposures": 584,
+          "edited_rows": 263,
+          "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc"
+        },
+        "scene-0070": {
+          "rows": 426,
+          "unique_exposures": 426,
+          "edited_rows": 149,
+          "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc"
+        }
+      }
+    },
+    "source_groups": 676,
+    "source_records": 3768,
+    "source_metadata_edited_records": 1406,
+    "actual_alpha_visible_records": 1387,
+    "log_overlap": {
+      "main34": [
+        "47620afea3c443f6a761e885273cb531",
+        "7a0fde44c3504eaeb18f9ad83bed65bc",
+        "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+        "92af2609d31445e5a71b2d895376fed6",
+        "bc41a49366734ebf978d6a71981537dc",
+        "d31dc715d1c34b99bd5afb0e3aea26ed",
+        "f38ef5a1e9c941aabb2155768670b92a"
+      ],
+      "old_train": [
+        "47620afea3c443f6a761e885273cb531",
+        "7a0fde44c3504eaeb18f9ad83bed65bc",
+        "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+        "f38ef5a1e9c941aabb2155768670b92a"
+      ],
+      "old_val": [],
+      "old_test": [
+        "92af2609d31445e5a71b2d895376fed6",
+        "d31dc715d1c34b99bd5afb0e3aea26ed"
+      ]
+    },
+    "exposure_overlap": {
+      "main34": 0,
+      "old_train": 0,
+      "old_val": 0,
+      "old_test": 0
+    },
+    "log_independent_subset": {
+      "rows": 370,
+      "unique_exposures": 370,
+      "scenes": 2,
+      "logs": 1,
+      "edited_rows": 127,
+      "by_scene": {
+        "scene-0041": {
+          "rows": 278,
+          "unique_exposures": 278,
+          "edited_rows": 100,
+          "log_token": "d7fd2bb9696d43af901326664e42340b"
+        },
+        "scene-0043": {
+          "rows": 92,
+          "unique_exposures": 92,
+          "edited_rows": 27,
+          "log_token": "d7fd2bb9696d43af901326664e42340b"
+        }
+      }
+    },
+    "scenes": {
+      "scene-0003": {
+        "official_scene": {
+          "token": "e7ef871f77f44331aefdebc24ec034b7",
+          "log_token": "92af2609d31445e5a71b2d895376fed6",
+          "nbr_samples": 40,
+          "first_sample_token": "fd8420396768425eabec9bdddf7e64b6",
+          "last_sample_token": "20684b77c01641e7a5ada48308a0b1e1",
+          "name": "scene-0003",
+          "description": "Parking lot, barrier, exit parking lot"
+        },
+        "official_log": {
+          "token": "92af2609d31445e5a71b2d895376fed6",
+          "logfile": "n015-2018-08-02-17-16-37+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-08-02",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": false,
+          "old_val": false,
+          "old_test": true
+        }
+      },
+      "scene-0005": {
+        "official_scene": {
+          "token": "6f5133fe62b240e797bac25aeff8b531",
+          "log_token": "47620afea3c443f6a761e885273cb531",
+          "nbr_samples": 39,
+          "first_sample_token": "633212bb7ffa4953ac240019c9de2414",
+          "last_sample_token": "28931837b96340ba84823cd4c6845780",
+          "name": "scene-0005",
+          "description": "Overtaken by taxi, construction site"
+        },
+        "official_log": {
+          "token": "47620afea3c443f6a761e885273cb531",
+          "logfile": "n015-2018-07-18-11-18-34+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-18",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": true,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0009": {
+        "official_scene": {
+          "token": "dd61533869aa48f2aaa7e8a6418bdbe6",
+          "log_token": "47620afea3c443f6a761e885273cb531",
+          "nbr_samples": 40,
+          "first_sample_token": "29a1e9bcb75740479cd5acdfa88b2cfd",
+          "last_sample_token": "9b5b6ccd74d44b519794b2a49c6d8806",
+          "name": "scene-0009",
+          "description": "Peds crossing, parked cars, garbage, peds waiting"
+        },
+        "official_log": {
+          "token": "47620afea3c443f6a761e885273cb531",
+          "logfile": "n015-2018-07-18-11-18-34+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-18",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": true,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0011": {
+        "official_scene": {
+          "token": "c075fbdd97124beaba95bc5c25149f30",
+          "log_token": "47620afea3c443f6a761e885273cb531",
+          "nbr_samples": 40,
+          "first_sample_token": "538d60ddf0014c268ee1efbec35289a1",
+          "last_sample_token": "9fe4ebc85e7d4bd697a956aa3d244e6b",
+          "name": "scene-0011",
+          "description": "Turn left, pass trucks on both sides, construction workers, sleeping construction workers, garbage, parked cars"
+        },
+        "official_log": {
+          "token": "47620afea3c443f6a761e885273cb531",
+          "logfile": "n015-2018-07-18-11-18-34+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-18",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": true,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0013": {
+        "official_scene": {
+          "token": "41fde20fedcd4d22ab26811688612870",
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "nbr_samples": 40,
+          "first_sample_token": "b9c60cfaf1814c8bb363037dec7abd35",
+          "last_sample_token": "51f7ea7d3e4e42dfaf183dbe9996f1fb",
+          "name": "scene-0013",
+          "description": "Follow bus, parked cars, trash cans, parked bicycles, nature"
+        },
+        "official_log": {
+          "token": "d31dc715d1c34b99bd5afb0e3aea26ed",
+          "logfile": "n015-2018-07-18-11-41-49+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-18",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": false,
+          "old_val": false,
+          "old_test": true
+        }
+      },
+      "scene-0023": {
+        "official_scene": {
+          "token": "d0880a386b6d434bb5cd13c134af7a3e",
+          "log_token": "bc41a49366734ebf978d6a71981537dc",
+          "nbr_samples": 40,
+          "first_sample_token": "a085faf3366241a095a88d527a3fdc1b",
+          "last_sample_token": "09c20b036021493ea64c166cd51ac14c",
+          "name": "scene-0023",
+          "description": "Overtake parked car, bus turning, motorcycle"
+        },
+        "official_log": {
+          "token": "bc41a49366734ebf978d6a71981537dc",
+          "logfile": "n015-2018-07-18-11-50-34+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-18",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": false,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0029": {
+        "official_scene": {
+          "token": "6520b5f0d568414c973f791b30ee1548",
+          "log_token": "bc41a49366734ebf978d6a71981537dc",
+          "nbr_samples": 40,
+          "first_sample_token": "20d3a69979874bae88d539b06e3d103a",
+          "last_sample_token": "91e81904bc56431ca8cb32441cb84776",
+          "name": "scene-0029",
+          "description": "Waiting, peds crossing intersection"
+        },
+        "official_log": {
+          "token": "bc41a49366734ebf978d6a71981537dc",
+          "logfile": "n015-2018-07-18-11-50-34+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-18",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": false,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0030": {
+        "official_scene": {
+          "token": "82aef599650d462db73731b7ff40918b",
+          "log_token": "bc41a49366734ebf978d6a71981537dc",
+          "nbr_samples": 40,
+          "first_sample_token": "bb972993952a499d8ed1a19fb2c52dd2",
+          "last_sample_token": "dd3d6515f2f54fc489c81a814713a8e7",
+          "name": "scene-0030",
+          "description": "Two parked motorcycles, overtake"
+        },
+        "official_log": {
+          "token": "bc41a49366734ebf978d6a71981537dc",
+          "logfile": "n015-2018-07-18-11-50-34+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-18",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": false,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0031": {
+        "official_scene": {
+          "token": "f444b757d7e2444c889da10f02b73491",
+          "log_token": "bc41a49366734ebf978d6a71981537dc",
+          "nbr_samples": 40,
+          "first_sample_token": "64dd47bcaabc44279c9be12aab064752",
+          "last_sample_token": "25bb601da8f74d6aadf9cbc447d3c0bb",
+          "name": "scene-0031",
+          "description": "Construction, workers sitting on grass, garbage"
+        },
+        "official_log": {
+          "token": "bc41a49366734ebf978d6a71981537dc",
+          "logfile": "n015-2018-07-18-11-50-34+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-18",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": false,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0041": {
+        "official_scene": {
+          "token": "359f9c029ae44e1d9d47c05bc7915561",
+          "log_token": "d7fd2bb9696d43af901326664e42340b",
+          "nbr_samples": 40,
+          "first_sample_token": "1315ebfd98fd43f4894a95eea2a41761",
+          "last_sample_token": "302fa5e1a4394b158800a0bd289e54b3",
+          "name": "scene-0041",
+          "description": "Turn left, arrive at busy intersection, red light"
+        },
+        "official_log": {
+          "token": "d7fd2bb9696d43af901326664e42340b",
+          "logfile": "n015-2018-07-24-11-03-52+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-24",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": false,
+          "old_train": false,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0043": {
+        "official_scene": {
+          "token": "70368a18644046f898ab836fc8a3c03f",
+          "log_token": "d7fd2bb9696d43af901326664e42340b",
+          "nbr_samples": 39,
+          "first_sample_token": "7ec5350531b74c35a02877ce8314a8d5",
+          "last_sample_token": "ab51516d2c3b4a0991c04f1528c7bc74",
+          "name": "scene-0043",
+          "description": "Busy intersection, oncoming traffic, construction zone on the left"
+        },
+        "official_log": {
+          "token": "d7fd2bb9696d43af901326664e42340b",
+          "logfile": "n015-2018-07-24-11-03-52+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-24",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": false,
+          "old_train": false,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0052": {
+        "official_scene": {
+          "token": "37b32e4e8cf846679b2c0cb342dbd4aa",
+          "log_token": "f38ef5a1e9c941aabb2155768670b92a",
+          "nbr_samples": 40,
+          "first_sample_token": "171c637d2681463fad3bf01068fab647",
+          "last_sample_token": "d2f63505f315460c80b7a54560e2a8ea",
+          "name": "scene-0052",
+          "description": "Oncoming car in the same lane, overtake parked car, turn left"
+        },
+        "official_log": {
+          "token": "f38ef5a1e9c941aabb2155768670b92a",
+          "logfile": "n015-2018-07-24-11-13-19+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-24",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": true,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0060": {
+        "official_scene": {
+          "token": "bb028034cb474e3da8953f83752a70a9",
+          "log_token": "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+          "nbr_samples": 40,
+          "first_sample_token": "be4da7572df94b7cace70800d4171cb6",
+          "last_sample_token": "eb841bf14dca4c8daa8c2110a2e4768e",
+          "name": "scene-0060",
+          "description": "Wait at intersection, bike on sidewalk, worker blowing leaves, bicycle crossing"
+        },
+        "official_log": {
+          "token": "7e25a2c8ea1f41c5b0da1e69ecfa71a2",
+          "logfile": "n015-2018-07-24-11-22-45+0800",
+          "vehicle": "n015",
+          "date_captured": "2018-07-24",
+          "location": "singapore-onenorth"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": true,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0062": {
+        "official_scene": {
+          "token": "762e6aac0d6f4c1b9b0286ab4b2da654",
+          "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+          "nbr_samples": 39,
+          "first_sample_token": "9cd981bf4a4547bc97c62058f5291d92",
+          "last_sample_token": "b986b0bd1ad64f70b85307972bffdca8",
+          "name": "scene-0062",
+          "description": "Change lane, parked cars, overhead walkways"
+        },
+        "official_log": {
+          "token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+          "logfile": "n008-2018-08-01-15-52-19-0400",
+          "vehicle": "n008",
+          "date_captured": "2018-08-01",
+          "location": "boston-seaport"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": true,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0065": {
+        "official_scene": {
+          "token": "59530445fcc04c2090bfaf63f342f794",
+          "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+          "nbr_samples": 40,
+          "first_sample_token": "a805936597f243a38745c2e8bcadf378",
+          "last_sample_token": "d51683a5d04540968046c8c27981be9f",
+          "name": "scene-0065",
+          "description": "Wait at intersection, truck, peds, turn right, parking lot"
+        },
+        "official_log": {
+          "token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+          "logfile": "n008-2018-08-01-15-52-19-0400",
+          "vehicle": "n008",
+          "date_captured": "2018-08-01",
+          "location": "boston-seaport"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": true,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0067": {
+        "official_scene": {
+          "token": "cb0cd06a1dd84271968466d7b65e48f8",
+          "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+          "nbr_samples": 40,
+          "first_sample_token": "0a71cd9e2ee94dfda79f9d87df741bba",
+          "last_sample_token": "bb778ab188a3477f9673cce754fceb5d",
+          "name": "scene-0067",
+          "description": "Exit construction, ped on crosswalk, construction workers, parking lot"
+        },
+        "official_log": {
+          "token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+          "logfile": "n008-2018-08-01-15-52-19-0400",
+          "vehicle": "n008",
+          "date_captured": "2018-08-01",
+          "location": "boston-seaport"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": true,
+          "old_val": false,
+          "old_test": false
+        }
+      },
+      "scene-0070": {
+        "official_scene": {
+          "token": "c0cb50847c3949a0b4baf2e200ac897c",
+          "log_token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+          "nbr_samples": 40,
+          "first_sample_token": "79caf3784b924bcfb74d2676c3b5dcdb",
+          "last_sample_token": "55a2bbbcad7b4781b5c8d13aacc87cd8",
+          "name": "scene-0070",
+          "description": "Peds, ped with bag, bus stop, parking lot, turn right, follow cyclist, trailers, turn left"
+        },
+        "official_log": {
+          "token": "7a0fde44c3504eaeb18f9ad83bed65bc",
+          "logfile": "n008-2018-08-01-15-52-19-0400",
+          "vehicle": "n008",
+          "date_captured": "2018-08-01",
+          "location": "boston-seaport"
+        },
+        "log_overlap": {
+          "main34": true,
+          "old_train": true,
+          "old_val": false,
+          "old_test": false
+        }
+      }
+    },
+    "interpretation": "17 distinct scenes are only 8 logs; main34-independent subset contains 2 scenes from 1 log. Do not claim 17 log-independent confirmations.",
+    "aggregation": "average editing variants within physical exposure, then exposures within scene; scene curves are posthoc diagnostics",
+    "release_split_not_research_split": true
+  },
+  "longseq": {
+    "coverage": {
+      "rows": 1860,
+      "unique_exposures": 930,
+      "scenes": 4,
+      "logs": 4,
+      "edited_rows": 742,
+      "by_scene": {
+        "scene-0018": {
+          "rows": 462,
+          "unique_exposures": 231,
+          "edited_rows": 142,
+          "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed"
+        },
+        "scene-0103": {
+          "rows": 458,
+          "unique_exposures": 229,
+          "edited_rows": 224,
+          "log_token": "53cf9c55dd8644bea67b9f009fc1ee38"
+        },
+        "scene-0637": {
+          "rows": 470,
+          "unique_exposures": 235,
+          "edited_rows": 142,
+          "log_token": "01ebe4444f624b4699ec6bf58837b153"
+        },
+        "scene-1081": {
+          "rows": 470,
+          "unique_exposures": 235,
+          "edited_rows": 234,
+          "log_token": "8fefc430cbfa4c2191978c0df302eb98"
+        }
+      }
+    },
+    "source_condition_rows": 3720,
+    "by_split": {
+      "test": {
+        "rows": 1390,
+        "unique_exposures": 695,
+        "scenes": 3,
+        "logs": 3,
+        "edited_rows": 508,
+        "by_scene": {
+          "scene-0018": {
+            "rows": 462,
+            "unique_exposures": 231,
+            "edited_rows": 142,
+            "log_token": "d31dc715d1c34b99bd5afb0e3aea26ed"
+          },
+          "scene-0103": {
+            "rows": 458,
+            "unique_exposures": 229,
+            "edited_rows": 224,
+            "log_token": "53cf9c55dd8644bea67b9f009fc1ee38"
+          },
+          "scene-0637": {
+            "rows": 470,
+            "unique_exposures": 235,
+            "edited_rows": 142,
+            "log_token": "01ebe4444f624b4699ec6bf58837b153"
+          }
+        }
+      },
+      "train": {
+        "rows": 470,
+        "unique_exposures": 235,
+        "scenes": 1,
+        "logs": 1,
+        "edited_rows": 234,
+        "by_scene": {
+          "scene-1081": {
+            "rows": 470,
+            "unique_exposures": 235,
+            "edited_rows": 234,
+            "log_token": "8fefc430cbfa4c2191978c0df302eb98"
+          }
+        }
+      }
+    },
+    "multi_zero_active_exposures": 187,
+    "multi_zero_visible_exposures": 188,
+    "test_overlap_old_test_unique_exposures": 254,
+    "stage_gt_identity_all_equal": true,
+    "stage_asset_binding_world_transform_identity_all_equal": true,
+    "stage_camera_metadata_all_equal": true,
+    "interpretation": "Test rows extend existing test scenes; train scene 1081 is a development case. No longseq validation split; use externally locked tau and history=0."
+  },
+  "mask_flag_disagreements": [
+    {
+      "key": "next50_2367dbb53a17cd5ded1c4b3abb3dbd22",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_8fd1506d63b36ccf9748820fd429b09c",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_b97a13ca35b2f8cf694d11293f349fc1",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_5969aace32ec75be46617c0e5769a906",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_09d2e99e97efe447e329769861eb8bb8",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_db9084abf421b692115c2739c997fb2d",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_0113b82c99a8c9d579a048119b1d2d96",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_fb92cd29811d3532db994a52b7f16188",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_fade15ffb8ef6d76ecc9a823e5cc4d4e",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_0d63810db31d5e84d868df2dcb353e8d",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_386903f82c2db58908d5f1a02aa7885e",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_297f973f7c65d6b81314b6675ec6cd70",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_a2675424296eaee5288534de10a99d01",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_c0ccf91a287dc6c8fb96f3a88199d286",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_64f5cbca38bf72c12e6273b27ed7e497",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_09c2401aa65b8ce49b28a4502bbb4051",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_798ad89744c5b0c84bfdd738926a38d1",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_00bd0092d3d38db4eb8019c561281ede",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "next50_698be56c8d64a48fd2d7395894660b3f",
+      "metadata_edited": true,
+      "visible": {
+        "production": false
+      }
+    },
+    {
+      "key": "longseq_816b17a53f674a1ea144446349ed407d_multi",
+      "metadata_edited": true,
+      "visible": {
+        "5k": false,
+        "30k": false
+      }
+    }
+  ],
+  "gt_conflicts": [],
+  "excluded_rows": []
+}
